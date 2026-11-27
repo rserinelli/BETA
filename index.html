@@ -2886,7 +2886,7 @@
 .ct2-tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 16px}
 .ct2-tre.piccoli{margin:6px 0 10px}
 .ct2-b{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:4px 6px;border-radius:12px;border:0;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:center;line-height:1.15}
-.ct2-b.oro{background:#b07d1a}.ct2-b.verde{background:#2f7d4f}.ct2-b.rosso{background:#d33a2f}
+.ct2-b.oro{background:linear-gradient(180deg,#f3d77c,var(--oro));color:#2a1f05;border:1px solid #c9962a;box-shadow:inset 0 -2px 0 rgba(120,85,10,.25)}.ct2-b.verde{background:#78c5f1;color:#1c4587;border:1px solid #4fa6d8}.ct2-b.rosso{background:#d33a2f;color:#fff}   /* v12.36 (Rossana, 27/11): Spesa dorata, Versamento azzurro della scuola, Da versare rosso con la scritta bianca (prima .verde/.rosso scurivano la scritta) */
 .ct2-b.chiaro{background:#fff;color:#1f5f99;border:1px solid #bcd6ec;font-size:13px;min-height:44px}
 .ct2-ico{display:inline-grid;place-items:center;flex:none}
 .ct2-riga{display:flex;align-items:center;gap:8px;margin:0 0 8px}
@@ -2964,6 +2964,10 @@
 .md-nuovo{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:10px;border:0;background:#1f5f99;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .md-nuovo.grande{height:48px;width:100%;justify-content:center;font-size:15px;border-radius:12px;margin:0 0 12px}
 .md-elenco{padding:2px 14px}.md-elenco .md-voce:first-child{border-top:0}
+.ct3-testa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 8px}@media (max-width:360px){.ct3-testa{gap:6px}.ct3-tn{padding:0 9px}}.ct3-testa .ct2-et{margin:0;display:inline;white-space:nowrap}.ct3-tn2{display:inline-flex;gap:6px;margin-left:auto}.ct3-n{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#1f5f99;color:#fff;font-size:13px;font-weight:800}.ct3-tn{height:34px;padding:0 12px;border-radius:999px;border:1px solid #d6e4ef;background:#fff;color:#1f5f99;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.ct3-lista{display:grid;gap:6px}.ct3-al{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 6px 4px 4px;border-radius:12px;border:1px solid #bcd6ec;background:#fff}.ct3-al.fuori{border-color:#e4e9ef;background:#f2f4f7}.ct3-al .nome{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.2;color:#15243b}.ct3-al.fuori .nome{color:#9aa8b8}.ct3-cb{flex:none;width:36px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}.ct3-cb span{width:22px;height:22px;border-radius:6px;border:2px solid #c3ccd6;background:#fff;color:#fff;display:grid;place-items:center;box-sizing:border-box}.ct3-cb.on span{border-color:#1f5f99;background:#1f5f99}.ct3-al .ct2-q{flex:none;width:84px;height:42px;text-align:right;font-size:16px;font-weight:800}.ct3-meno{flex:none;font-weight:900}.ct3-trat{flex:none;width:84px;text-align:right;color:#9aa8b8;font-weight:800;padding-right:10px}.ct3-conto{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f2f4f7;border:1px solid #e4e9ef}.ct3-conto.pieno{background:#eef8f1;border-color:#c4e6d0}.ct3-conto .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:800;font-variant-numeric:tabular-nums}.ct3-conto .r b{font-size:18px;font-weight:900}.ct3-conto .ok{display:flex;align-items:center;gap:6px;margin-top:4px;color:#1e6b3d;font-weight:800;font-size:13.5px}.ct3-conto .no{margin-top:4px;color:#b23b3b;font-weight:800;font-size:13.5px}   /* v12.36: spesa come l'anteprima */
+.ct-testa-dx{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.ct2-piede{display:grid;gap:8px;margin:16px 0 4px}.ct2-piede .md-manca{margin:0}.ct2-piede .ct2-salva-blu{background:#1c4587;color:#fff;margin:0;height:54px;font-size:17px;box-shadow:0 3px 0 #0f2c5c}.ct2-senza{height:48px;border-radius:14px;border:2px solid #78c5f1;background:#fff;color:#1c4587;font:inherit;font-size:15px;font-weight:800;cursor:pointer}.ct3-conto.pieno{background:#d9f1fe;border-color:#78c5f1}.ct3-conto .ok{color:#1c4587}   /* v12.36: colori della scuola al posto del verde */
+.md-foglio .campo-testo.mano{background:#fff4d4;border:2px solid #FDCA0D}.md-leggo{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;background:#fff4d4;color:#1c4587}.md-stella{font-size:20px;animation:mdPulsa 1s ease-in-out infinite alternate}@keyframes mdPulsa{from{opacity:.35}to{opacity:1}}.md-letta{display:block;color:#8a6212;font-weight:800}.md-manca{margin:10px 0 0;font-weight:800}.md-circ-b .ct2-b{min-height:52px;font-size:14.5px;border:2px dashed #bcd6ec;background:#f6fafd}   /* v12.36 */
+.md-dx{display:inline-flex;align-items:center;gap:6px;flex:none}.md-voce.md-mio{margin:4px 0 10px;padding:10px 12px;border:2px solid #FDCA0D;border-radius:12px;background:#fff4d4}   /* v12.36 */
 .md-voce{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-top:1px solid #eef2f6;background:none;font:inherit;color:#15243b;text-align:left;cursor:pointer}
 .md-voce .tx{flex:1;min-width:0}.md-voce .tx b{display:block}.md-voce .tx small{color:#5a6b80;font-weight:700;font-size:13px}
 .md-tipo{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:#1f5f99}
@@ -3453,7 +3457,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.35', SCRIPT_NECESSARIO = '12.35';   // v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.36', SCRIPT_NECESSARIO = '12.36';   // v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -3801,6 +3805,19 @@
   var SVG_OCCHIO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var SVG_ESTERNO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   function voceTonda(svg, colore) { var s = el('span', { classe: 'ic tondo' + (colore ? ' ' + colore : ''), 'aria-hidden': 'true' }); s.innerHTML = svg; return s; }
+  /** v12.36 (Rossana, 27/11): il menu nello stesso ordine della Home: Home · Contabilità (fondo cassa) · Calendario (prossimi 7 giorni) ·
+   *  i riquadri della griglia riga per riga (… Documenti · Moduli · Sondaggi) · poi il resto (Mensa). */
+  function ordineMenu(pagine) {
+    var prima = ['home', 'contabilita', 'calendario'], fine = ['comunicazioni', 'firme', 'sondaggi'];
+    var griglia = pagine.filter(function (p) { return prima.indexOf(p.id) < 0 && fine.indexOf(p.id) < 0 && p.inHome !== false && !PORTE_HOME[p.id]; });
+    var pos = function (p) {
+      var i = prima.indexOf(p.id); if (i >= 0) return i;
+      i = griglia.indexOf(p); if (i >= 0) return 10 + i;
+      i = fine.indexOf(p.id); if (i >= 0) return 100 + i;
+      return 200 + pagine.indexOf(p);
+    };
+    return pagine.slice().sort(function (a, b) { return pos(a) - pos(b); });
+  }
   function disegnaMenu() {
     var nav = $('menu'); nav.innerHTML = '';
     var tt = titoliTesta();
@@ -3808,7 +3825,7 @@
     chiudi.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     nav.appendChild(el('div', { classe: 'menu-testa' }, [el('img', { classe: 'stemma', src: IMMAGINI.stemma, alt: '' }),
       el('span', { classe: 'tx' }, [el('b', { testo: tt.titolo }), el('small', { testo: tt.sotto })]), chiudi]));
-    STATO.dati.pagine.forEach(function (p) {
+    ordineMenu(STATO.dati.pagine).forEach(function (p) {
       // v12.35 (Rossana, 27/11): Sondaggi sempre nel menu, per tutti (prima i profili docente solo se invitati)
       nav.appendChild(el('button', { classe: 'voce', 'data-id': p.id, onclick: function () { vaiA(p.id); chiudiMenu(); } }, [
         iconaPagina(p), el('span', { classe: 'tx', testo: p.titolo }), p.url ? svgSpan('esterno', SVG_ESTERNO) : null
@@ -3913,7 +3930,7 @@
   function entraVista(scelta) {
     var stessa = VISTA.persona && VISTA.scelta && JSON.stringify(VISTA.scelta) === JSON.stringify(scelta);
     if (!VISTA.attiva) VISTA.admin = fotografia();
-    if (stessa) { VISTA.attiva = true; var dove = STATO.pagina; ripristina(VISTA.persona); ridisegnaTutto(dove); return Promise.resolve(); }
+    if (stessa) { VISTA.attiva = true; var dove = STATO.pagina; ripristina(VISTA.persona); STATO.moduliP = null; STATO.contabP = null; ridisegnaTutto(dove); return Promise.resolve(); }   // v12.36: moduli riletti
     VISTA.scelta = scelta; VISTA.attiva = true; VISTA.persona = null;
     toast('Preparo la vista…');
     return chiama('avvio').then(function (r) {
@@ -3924,6 +3941,7 @@
       if (r.utente.manca) toast('Email della maestra non trovata nel foglio accessi: controlla “accessi” in Contenuti.gs');
       STATO.visti = null; STATO.calPrima = null; STATO.divPrima = null; STATO.casse = {};
       STATO.sdLista = null;                                              // v12.19: i sondaggi della persona mostrata, non quelli di Rossana
+      STATO.moduliP = null; STATO.contabP = null;                        // v12.36: i moduli della persona mostrata (prima restavano quelli di prima)
       var d = caricaDati(false);
       usaCarico(d);                                                      // v12.19
       ridisegnaTutto(dove);
@@ -3939,11 +3957,13 @@
     var dove = STATO.pagina;
     VISTA.persona = fotografia(); VISTA.attiva = false;
     ripristina(VISTA.admin);
+    STATO.moduliP = null; STATO.contabP = null;                          // v12.36
     ridisegnaTutto(dove);
   }
   function spegniVista(silenzioso) {
     var dove = STATO.pagina;
     if (VISTA.attiva && VISTA.admin) ripristina(VISTA.admin);
+    STATO.moduliP = null; STATO.contabP = null;                          // v12.36
     var era = VISTA.attiva || VISTA.scelta;
     VISTA.attiva = false; VISTA.scelta = null; VISTA.admin = null; VISTA.persona = null;
     chiudiSceltaVista();
@@ -4787,7 +4807,14 @@
   var SVG_CARTA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
   var SVG_BANCA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>';
   function adminVero() { return !!(STATO.sessione && STATO.sessione.amministratore && !STATO.sessione.vista); }
-  function modificaFoglio() { var a = el('a', { classe: 'ct-admin', href: URL_MASTER, target: '_blank', rel: 'noopener' }); a.innerHTML = SVG_MATITA; a.appendChild(document.createTextNode('Modifica il foglio')); return a; }
+  // v12.36 (Rossana, 27/11): niente più «Modifica il foglio» (il master): «Vedi il foglio» apre il file della classe sul Rendiconto
+  function modificaFoglio() {
+    var a = el('a', { classe: 'ct-admin', target: '_blank', rel: 'noopener', style: 'display:none' });   // display:none: .ct-admin è flex e ignorerebbe hidden
+    a.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    a.appendChild(document.createTextNode('Vedi il foglio'));
+    ctDati().then(function (d) { if (d && d.foglio) { a.href = d.foglio; a.style.display = ''; } }, function () {});
+    return a;
+  }
   // Titolo di sezione con (solo per Rossana) "Modifica il foglio" accanto
   function testaSezione(titolo, conFoglio, primo) {
     return el('div', { classe: 'ct-testa' + (primo ? ' primo' : '') }, [el('h3', { classe: 'sez', testo: titolo }), conFoglio && adminVero() ? modificaFoglio() : null]);
@@ -4841,7 +4868,7 @@
     // movimenti: sempre tutti, a due colonne, con le note
     if (ctNuovo(a)) {                                                    // v12.35: contabilità dall'app (fogli nuovi)
       sez.appendChild(ctPannello());
-      sez.appendChild(el('div', { classe: 'ct-testa' }, [el('h3', { classe: 'sez', testo: 'Movimenti' }), ctStampa()]));
+      sez.appendChild(el('div', { classe: 'ct-testa' }, [el('h3', { classe: 'sez', testo: 'Movimenti' }), el('span', { classe: 'ct-testa-dx' }, [modificaFoglio(), ctStampa()])]));   // v12.36: «Vedi il foglio»
     } else {
       sez.appendChild(testaSezione('Movimenti', true));
       if (adminVero()) sez.appendChild(el('p', { classe: 'ct-solo', testo: 'Solo per te · apre il master del fondo cassa in Google Fogli' }));
@@ -5006,7 +5033,7 @@
   function ctCampo(etichetta, input, sotto) { return el('label', { classe: 'ct2-campo' }, [el('span', { classe: 'ct2-et', testo: etichetta }), input, sotto || null]); }
   function ctInput(val, attr) { var i = el('input', Object.assign({ classe: 'campo-testo', value: val === undefined || val === null ? '' : String(val) }, attr || {})); return i; }
   function ctTesta(titolo, colore, icona) {
-    return el('div', { classe: 'ct2-testa' }, [el('span', { classe: 'ct2-badge', style: 'background:' + colore }, [ctIcona(icona || P_PIU, 20)]), el('h3', { testo: titolo })]);
+    return el('div', { classe: 'ct2-testa' }, [el('span', { classe: 'ct2-badge', style: 'background:' + colore + (colore === '#78c5f1' ? ';color:#1c4587' : '') }, [ctIcona(icona || P_PIU, 20)]), el('h3', { testo: titolo })]);
   }
   function ctStorico(lista) {
     if (!lista || !lista.length) return null;
@@ -5031,6 +5058,13 @@
     }
     base();
     return box;
+  }
+  /** v12.36 (Rossana, 27/11): in fondo ai fogli due pulsanti diversi: «✓ Salva e chiudi» blu della scuola e «Chiudi senza salvare» bianco.
+   *  Il primo si vede sempre: se manca qualcosa, la riga rossa sopra dice cosa. */
+  function ctPiede(salva, x, manca) {
+    salva.classList.add('ct2-salva-blu'); salva.style.background = '';
+    return el('div', { classe: 'ct2-piede' }, [manca || null, salva,
+      el('button', { type: 'button', classe: 'ct2-senza', testo: 'Chiudi senza salvare', onclick: function () { x.chiudi(); } })]);
   }
   function ctSalva(testo, colore) { return el('button', { type: 'button', classe: 'ct2-salva', style: 'background:' + colore, testo: testo }); }
   function ctLeggiFile(file) {
@@ -5199,16 +5233,34 @@
       });
     }
     disegnaRic();
-    // chi partecipa
-    p.appendChild(el('h4', { classe: 'ct2-h4', testo: 'Chi partecipa' }));
-    var lista = el('div', { classe: 'ct2-lista' });
+    // chi partecipa — v12.36: come l'anteprima approvata (pillola col numero, Tutti / Nessuno, caselle, «−» e quota, conto verde)
+    var nPill = el('span', { classe: 'ct3-n' });
+    p.appendChild(el('div', { classe: 'ct3-testa' }, [el('span', { classe: 'ct2-et', testo: 'Chi partecipa' }), nPill, el('span', { classe: 'ct3-tn2' }, [
+      el('button', { type: 'button', classe: 'ct3-tn', testo: 'Tutti', onclick: function () { tutti.forEach(function (a) { s.part[a.id] = true; }); dopoScelta(); } }),
+      el('button', { type: 'button', classe: 'ct3-tn', testo: 'Nessuno', onclick: function () { s.part = {}; s.fisse = {}; dopoScelta(); } })])]));
+    var lista = el('div', { classe: 'ct3-lista' });
     p.appendChild(lista);
-    var riep = el('div', { classe: 'ct2-riep' });
+    var riep = el('div', { classe: 'ct3-conto' });
     p.appendChild(riep);
-    var salva = ctSalva(mv ? 'Salva le modifiche' : 'Salva la spesa', '#b07d1a');
-    p.appendChild(salva);
-    if (mv) { p.appendChild(ctStorico(mv.storico)); p.appendChild(ctElimina(mv.id, x.chiudi)); }
-    p.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Chiudi', onclick: function () { x.chiudi(); } })]));
+    var manca = el('p', { classe: 'ct2-ris rosso md-manca' });
+    var salva = ctSalva('✓ Salva e chiudi', '');                         // v12.36: sempre visibile
+    if (mv) { var st = ctStorico(mv.storico); if (st) p.appendChild(st); p.appendChild(ctElimina(mv.id, x.chiudi)); }   // le righe di prima non hanno lo Storico
+    p.appendChild(ctPiede(salva, x, manca));
+    // la nota si scrive da sola quando partecipa solo una parte della classe («Solo Adele e Edoardo», «Tutti tranne Emma»); se la scrivi tu, resta la tua
+    var notaAuto = mv && mv.nota ? null : '';
+    iNota.addEventListener('input', function () { notaAuto = null; });
+    function nomeCorto(a) {
+      var n = a.nome || ctNomeBreve(a.alunno), doppio = tutti.some(function (b) { return b !== a && (b.nome || ctNomeBreve(b.alunno)) === n; });
+      return doppio ? n + ' ' + String(a.alunno).slice(n.length).trim().charAt(0) + '.' : n;
+    }
+    function elenca(l) { var n = l.map(nomeCorto); return n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n[0]; }
+    function notaPronta() {
+      if (notaAuto === null) return;
+      var si = tutti.filter(function (a) { return s.part[a.id]; }), no = tutti.filter(function (a) { return !s.part[a.id]; });
+      var t = !si.length || !no.length ? '' : si.length <= no.length ? 'Solo ' + elenca(si) : 'Tutti tranne ' + elenca(no);
+      if (iNota.value === notaAuto) { iNota.value = t; notaAuto = t; }
+    }
+    function dopoScelta() { notaPronta(); disegnaLista(); }
     var righe = {};
     function quote() {
       var ric = ctFormula(iRic.value), fisso = 0, liberi = [];
@@ -5224,19 +5276,23 @@
         var f = s.fisse[a.id] !== undefined ? ctFormula(s.fisse[a.id]) : NaN;
         out[a.id] = isFinite(f) ? f : base;
       });
-      return { ric: ric, q: out, liberi: liberi.length };
+      return { ric: ric, q: out, liberi: liberi.length, base: base };
     }
     function disegnaLista() {
       lista.innerHTML = '';
       tutti.forEach(function (a) {
-        var cb = el('input', { type: 'checkbox' }); cb.checked = !!s.part[a.id];
-        var inp = el('input', { classe: 'campo-testo ct2-q', inputmode: 'text', 'aria-label': 'Quota di ' + a.nome });
-        var rip = el('button', { type: 'button', classe: 'ct2-rip', 'aria-label': 'Quota uguale agli altri', onclick: function () { delete s.fisse[a.id]; disegnaLista(); aggiorna(); } }, [ctIcona(P_RIP, 15)]);
-        cb.addEventListener('change', function () { s.part[a.id] = cb.checked; if (!cb.checked) delete s.fisse[a.id]; disegnaLista(); aggiorna(); });
+        var on = !!s.part[a.id];
+        var cb = el('button', { type: 'button', classe: 'ct3-cb' + (on ? ' on' : ''), role: 'checkbox', 'aria-checked': on ? 'true' : 'false', 'aria-label': a.alunno });
+        cb.innerHTML = '<span>' + (on ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '') + '</span>';
+        cb.addEventListener('click', function () { s.part[a.id] = !on; if (on) delete s.fisse[a.id]; dopoScelta(); });
+        var inp = el('input', { classe: 'campo-testo ct2-q', inputmode: 'text', 'aria-label': 'Quota di ' + a.alunno });
+        var rip = el('button', { type: 'button', classe: 'ct2-rip', 'aria-label': 'Quota uguale agli altri', onclick: function () { delete s.fisse[a.id]; disegnaLista(); } }, [ctIcona(P_RIP, 15)]);
         inp.addEventListener('input', function () { s.fisse[a.id] = inp.value; s.aMano = true; aggiorna(); });
         inp.addEventListener('blur', function () { if (s.fisse[a.id] !== undefined && !String(s.fisse[a.id]).trim()) delete s.fisse[a.id]; aggiorna(); });
-        righe[a.id] = { inp: inp, rip: rip, riga: el('div', { classe: 'ct2-al' + (s.part[a.id] ? '' : ' fuori') }, [el('label', { classe: 'nome' }, [cb, a.alunno]), inp, rip]) };
-        lista.appendChild(righe[a.id].riga);
+        var riga = el('div', { classe: 'ct3-al' + (on ? '' : ' fuori') }, [cb, el('b', { classe: 'nome', testo: a.alunno }), rip,
+          on ? el('span', { classe: 'ct3-meno', testo: '−' }) : null, on ? inp : el('span', { classe: 'ct3-trat', testo: '—' })]);
+        righe[a.id] = { inp: inp, rip: rip, riga: riga };
+        lista.appendChild(riga);
       });
       aggiorna();
     }
@@ -5246,30 +5302,46 @@
         risRic.textContent = isFinite(c.ric) ? '= ' + eur2(c.ric) : 'formula da correggere';
         risRic.className = 'ct2-ris ' + (isFinite(c.ric) ? 'verde' : 'rosso');
       } else risRic.textContent = '';
+      nPill.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg>';
+      nPill.appendChild(document.createTextNode(String(n)));
       tutti.forEach(function (a) {
         var r = righe[a.id]; if (!r) return;
-        var fissa = s.fisse[a.id] !== undefined;
-        r.inp.disabled = !s.part[a.id];
+        var fissa = s.fisse[a.id] !== undefined && s.part[a.id];
         r.inp.classList.toggle('mano', fissa);
-        r.rip.style.visibility = fissa ? 'visible' : 'hidden';
+        r.rip.style.display = fissa ? '' : 'none';
         if (!fissa && document.activeElement !== r.inp) r.inp.value = s.part[a.id] && isFinite(c.q[a.id]) ? eur2(c.q[a.id]) : '';
       });
       var somma = Object.keys(c.q).reduce(function (t, k) { return t + (isFinite(c.q[k]) ? c.q[k] : NaN); }, 0);
       var mano = Object.keys(s.fisse).filter(function (k) { return s.part[k]; }).length;
+      var ricOk = isFinite(c.ric) && Math.abs(c.ric) >= 0.005;
+      var giusto = ricOk && n > 0 && isFinite(somma) && Math.abs(somma - Math.abs(c.ric)) < 0.005 && Object.keys(c.q).every(function (k) { return c.q[k] >= 0; });
       riep.innerHTML = '';
-      var giusto = isFinite(c.ric) && Math.abs(c.ric) >= 0.005 && n > 0 && isFinite(somma) && Math.abs(somma - Math.abs(c.ric)) < 0.005 && Object.keys(c.q).every(function (k) { return c.q[k] >= 0; });
-      riep.appendChild(el('span', { testo: n + (n === 1 ? ' bambino' : ' bambini') + (mano ? ' · ' + mano + (mano === 1 ? ' quota a mano' : ' quote a mano') : '') }));
-      if (giusto) riep.appendChild(el('b', { classe: 'verde', testo: '= ricevuta ✓' }));
-      else if (isFinite(c.ric) && isFinite(somma) && n) {
+      riep.className = 'ct3-conto' + (ricOk && n ? ' pieno' : '');
+      riep.appendChild(el('div', { classe: 'r' }, [el('span', { testo: n ? n + (n === 1 ? ' bambino' : ' bambini') + (mano ? ' · ' + mano + (mano === 1 ? ' quota a mano' : ' quote a mano') : (ricOk ? ' × ' + eur2(c.base) : '')) : 'Nessuno partecipa' }),
+        el('b', { testo: '−' + eur2(isFinite(somma) ? somma : 0) })]));
+      if (giusto) riep.appendChild(el('div', { classe: 'ok' }, [ctIcona(P_OK, 16), '= ricevuta']));
+      else if (ricOk && isFinite(somma) && n) {
         var diff = Math.abs(c.ric) - somma;
-        riep.appendChild(el('b', { classe: 'rosso', testo: diff > 0 ? 'Mancano ' + eur2(diff) + ' € per arrivare alla ricevuta' : eur2(-diff) + ' € in più della ricevuta' }));
+        riep.appendChild(el('div', { classe: 'no', testo: diff > 0 ? 'Mancano ' + eur2(diff) + ' € per arrivare alla ricevuta' : eur2(-diff) + ' € in più della ricevuta' }));
       }
-      var pronto = giusto && iDesc.value.trim() && s.tip && iData.value;
-      salva.style.display = pronto ? '' : 'none';
+      if (manca.textContent && !mancano().length) manca.textContent = '';
+    }
+    function mancano() {
+      var c = quote(), n = Object.keys(c.q).length, m = [];
+      var somma = Object.keys(c.q).reduce(function (t, k) { return t + c.q[k]; }, 0);
+      if (!iData.value) m.push('data');
+      if (!(isFinite(c.ric) && Math.abs(c.ric) >= 0.005)) m.push('importo della ricevuta');
+      if (!iDesc.value.trim()) m.push('cosa');
+      if (!s.tip) m.push('tipologia');
+      if (!n) m.push('chi partecipa');
+      else if (isFinite(c.ric) && !(isFinite(somma) && Math.abs(somma - Math.abs(c.ric)) < 0.005 && Object.keys(c.q).every(function (k) { return c.q[k] >= 0; }))) m.push('le quote devono fare la ricevuta');
+      return m;
     }
     [iRic, iDesc, iData].forEach(function (i) { i.addEventListener('input', aggiorna); });
     iData.addEventListener('change', function () { tutti = ctAlunniIn(d, iData.value || oggiISO()); disegnaLista(); });
     salva.addEventListener('click', function () {
+      var m = mancano();
+      if (m.length) { manca.textContent = 'Manca: ' + m.join(', '); return; }
       var c = quote();
       salva.disabled = true;
       chiama('spesaSalva', { id: mv ? mv.id : '', data: iData.value, descrizione: iDesc.value.trim(), tipologia: s.tip, ricevuta: Math.abs(c.ric),
@@ -5295,7 +5367,7 @@
     var x = foglioFile([]);
     var p = x.pannello;
     p.classList.add('ct2-foglio');
-    p.appendChild(ctTesta(mv ? 'Modifica versamento' : 'Nuovo versamento', '#2f7d4f', mv ? '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' : P_PIU));
+    p.appendChild(ctTesta(mv ? 'Modifica versamento' : 'Nuovo versamento', '#78c5f1', mv ? '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' : P_PIU));
     var iData = ctInput(mv ? mv.data : oggiISO(), { type: 'date' });
     var iDesc = ctInput(mv ? mv.desc : 'Versamento fondo cassa', { maxlength: 120 });
     var iNota = ctInput(mv ? mv.nota : '', { maxlength: 300, placeholder: 'facoltativa' });
@@ -5312,10 +5384,9 @@
     var iArr = ctInput('', { inputmode: 'text', placeholder: 'facoltativo', 'aria-label': 'Arrivati sul conto' });
     var risArr = el('small', { classe: 'ct2-ris' });
     p.appendChild(ctCampo('Arrivati sul conto €', iArr, risArr));
-    var salva = ctSalva(mv ? 'Salva le modifiche' : 'Salva il versamento', '#2f7d4f');
-    p.appendChild(salva);
-    if (mv) { p.appendChild(ctStorico(mv.storico)); p.appendChild(ctElimina(mv.id, x.chiudi)); }
-    p.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Chiudi', onclick: function () { x.chiudi(); } })]));
+    var salva = ctSalva('✓ Salva e chiudi', ''), mancaV = el('p', { classe: 'ct2-ris rosso md-manca' });
+    if (mv) { var st = ctStorico(mv.storico); if (st) p.appendChild(st); p.appendChild(ctElimina(mv.id, x.chiudi)); }   // v12.36: le righe di prima non hanno lo Storico (prima l’errore fermava «Chi partecipa»)
+    p.appendChild(ctPiede(salva, x, mancaV));
     var pill = {};
     d.alunni.filter(function (a) { return !a.uscito || importi[a.id]; }).forEach(function (a) {
       var inp = el('input', { classe: 'campo-testo ct2-q', inputmode: 'text', value: importi[a.id] || '', placeholder: '—', 'aria-label': 'Versato da ' + a.nome });
@@ -5343,10 +5414,12 @@
       var arr = iArr.value.trim() ? ctFormula(iArr.value) : NaN;
       risArr.textContent = isFinite(arr) ? (Math.abs(arr - tot) < 0.005 ? '✓ torna' : 'Sul conto ' + eur2(Math.abs(arr - tot)) + ' € ' + (arr > tot ? 'in più' : 'in meno')) : '';
       risArr.className = 'ct2-ris ' + (isFinite(arr) && Math.abs(arr - tot) < 0.005 ? 'verde' : 'rosso');
-      salva.style.display = ok && n && iData.value && iDesc.value.trim() ? '' : 'none';
+      salva.pronto = ok && n && iData.value && iDesc.value.trim();         // v12.36: il pulsante resta, se manca qualcosa lo dice
+      if (salva.pronto) mancaV.textContent = '';
     }
     [iArr, iDesc, iData].forEach(function (i) { i.addEventListener('input', aggiorna); });
     salva.addEventListener('click', function () {
+      if (!salva.pronto) { mancaV.textContent = 'Manca: ' + [!iData.value ? 'data' : '', !iDesc.value.trim() ? 'descrizione' : '', 'almeno un importo giusto'].filter(String).join(', '); return; }
       salva.disabled = true;
       chiama('versamentoSalva', { id: mv ? mv.id : '', data: iData.value, descrizione: iDesc.value.trim(), nota: iNota.value.trim(),
         importi: Object.keys(pill).map(function (id) { return { alunno: id, importo: String(importi[id] || '').trim() ? ctFormula(importi[id]) : 0 }; }).filter(function (q) { return q.importo > 0; }) })
@@ -5386,9 +5459,8 @@
     p.appendChild(totale);
     var anteprima = el('div');
     p.appendChild(anteprima);
-    var salva = ctSalva('Chiedi', '#d33a2f');
-    p.appendChild(salva);
-    p.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Chiudi', onclick: function () { x.chiudi(); } })]));
+    var salva = ctSalva('Chiedi', ''), mancaD = el('p', { classe: 'ct2-ris rosso md-manca' });
+    p.appendChild(ctPiede(salva, x, mancaD));
     function disegnaModi() {
       modi.innerHTML = '';
       [['uguale', 'Uguale per tutti'], ['saldo', 'Per arrivare a un saldo'], ['mano', 'A mano']].forEach(function (m) {
@@ -5433,12 +5505,14 @@
             el('span', { classe: 'ct-paga bonifico' }, [el('b', { testo: 'Paga con bonifico' }), el('small', { testo: 'IBAN e causale da copiare' })])]),
           el('small', { testo: 'Causale: ' + primo.a.alunno + ' - ' + (iCaus.value.trim() || 'Fondo cassa').toLowerCase() })]));
       }
-      salva.textContent = 'Chiedi a ' + n + (n === 1 ? ' famiglia' : ' famiglie');
-      salva.style.display = ok && n && iEntro.value ? '' : 'none';
+      salva.textContent = '✓ Chiedi a ' + n + (n === 1 ? ' famiglia' : ' famiglie') + ' e chiudi';
+      salva.pronto = ok && n && iEntro.value;                               // v12.36
+      if (salva.pronto) mancaD.textContent = '';
     }
     iUnico.addEventListener('input', applica); iObi.addEventListener('input', applica);
     [iEntro, iAlle, iCaus].forEach(function (i) { i.addEventListener('input', aggiorna); });
     salva.addEventListener('click', function () {
+      if (!salva.pronto) { mancaD.textContent = 'Manca: ' + (!iEntro.value ? 'entro il, ' : '') + 'almeno un importo'; return; }
       salva.disabled = true;
       chiama('daVersareSalva', { entro: iEntro.value, alle: iAlle.value, causale: iCaus.value.trim() || 'Fondo cassa',
         importi: alunni.map(function (a) { return { alunno: a.id, importo: String(s.importi[a.id] || '').trim() ? Math.round(ctFormula(s.importi[a.id]) * 100) / 100 : 0 }; }).filter(function (q) { return q.importo >= 0.01; }) })
@@ -5502,12 +5576,15 @@
   function mdDati() {
     if (!STATO.moduliP) STATO.moduliP = chiama('moduli').then(function (r) {
       r = r && r.moduli ? r : { moduli: [] };
-      STATO.mdDaFirmare = r.chi === 'famiglia' ? r.moduli.filter(function (m) { return !m.chiuso && (m.miei || []).some(function (x) { return (!x.firme.length && x.stato !== 'aspetta l’altro genitore' && x.stato !== 'non può firmare') || (x.unaFirma && !x.hoFirmato); }); }).length : 0;
+      STATO.mdDaFirmare = r.chi === 'famiglia' || r.chi === 'admin' ? r.moduli.filter(function (m) { return !m.chiuso && (m.miei || []).some(function (x) { return (!x.firme.length && x.stato !== 'aspetta l’altro genitore' && x.stato !== 'non può firmare') || (x.unaFirma && !x.hoFirmato); }); }).length : 0;   // v12.36: anche l’amministratrice per i suoi figli
       return r;
     }, function () { return { moduli: [] }; });
     return STATO.moduliP;
   }
   function mdDopo(msg) { STATO.moduliP = null; STATO.contabP = null; STATO.casse = {}; toast(msg); vaiA(STATO.pagina, true); }
+  /** v12.36: l’amministratrice è anche mamma: c’è qualcosa che deve firmare lei per i suoi figli? */
+  function mdTocca(m) { return !m.chiuso && !(STATO.sessione && STATO.sessione.vista) && (m.miei || []).some(function (x) { return (!x.firme.length && x.stato === 'manca la firma') || (x.unaFirma && !x.hoFirmato); }); }
+  function mdFirmaTag() { return el('span', { classe: 'sd-vai vota', testo: 'FIRMA' }); }
   function mdQuando(m) { return 'entro ' + dataCorta(m.entro) + (m.alle ? ', ' + m.alle : ''); }
   var MD_STATI = { 'firmato': ['firmato', 'verde'], 'non partecipa': ['non partecipa', 'rosso'], 'manca la firma': ['manca la firma', 'giallo'],
     'aspetta l’altro genitore': ['aspetta l’altro genitore', 'giallo'], 'non può firmare': ['non può firmare', 'grigio'] };
@@ -5532,8 +5609,8 @@
         var puo = r.chi === 'famiglia' && miei.some(function (x) { return (!x.firme.length && x.stato !== 'aspetta l’altro genitore') || (x.unaFirma && !x.hoFirmato); });
         var acarta = r.chi === 'famiglia' && miei.some(function (x) { return x.unaFirma && x.hoFirmato; });
         var dx = r.chi === 'famiglia' ? (puo ? el('span', { classe: 'sd-vai vota', testo: 'FIRMA' }) : acarta ? ctPill('MANCA L’ALTRA FIRMA', 'rosso') : el('span', { classe: 'sd-vai', testo: 'APRI' }))
-          : r.chi === 'admin' ? ctPill(((m.conta || {}).firmato || 0) + ((m.conta || {})['non partecipa'] || 0) + ' su ' + (m.alunni || []).length, m.chiuso ? 'grigio' : 'oro') : el('span', { classe: 'sd-vai', testo: 'APRI' });
-        card.appendChild(el('button', { type: 'button', classe: 'md-voce', onclick: function () { if (r.chi === 'famiglia') mdApriFamiglia(m); else mdRiepilogo(m.id); } }, [
+          : r.chi === 'admin' ? (mdTocca(m) ? mdFirmaTag() : ctPill(((m.conta || {}).firmato || 0) + ((m.conta || {})['non partecipa'] || 0) + ' su ' + (m.alunni || []).length, m.chiuso ? 'grigio' : 'oro')) : el('span', { classe: 'sd-vai', testo: 'APRI' });   // v12.36
+        card.appendChild(el('button', { type: 'button', classe: 'md-voce', onclick: function () { if (r.chi === 'famiglia' || mdTocca(m)) mdApriFamiglia(m); else mdRiepilogo(m.id); } }, [
           el('span', { classe: 'tx' }, [el('b', { testo: m.titolo }), el('small', { testo: sotto })]), dx]));
       });
       if (!lista.length) card.appendChild(el('p', { classe: 'av-vuoto', testo: 'Nessun modulo aperto: le famiglie non vedono questo riquadro.' }));
@@ -5565,7 +5642,10 @@
             dx = mi.some(function (x) { return x.finalizzato; }) && mi.every(function (x) { return x.finalizzato; }) ? ctPill('FINALIZZATO', 'oro')
               : mi.some(function (x) { return x.unaFirma; }) ? ctPill('MANCA L’ALTRA FIRMA', 'rosso')
               : !m.chiuso && mi.some(function (x) { return !x.firme.length && x.stato === 'manca la firma'; }) ? el('span', { classe: 'sd-vai vota', testo: 'FIRMA' }) : el('span', { classe: 'sd-vai', testo: 'APRI' });
-          } else if (r.chi === 'admin') dx = ctPill(((m.conta || {}).firmato || 0) + ((m.conta || {})['non partecipa'] || 0) + ' su ' + (m.alunni || []).length, m.chiuso ? 'grigio' : 'oro');
+          } else if (r.chi === 'admin') {
+            dx = ctPill(((m.conta || {}).firmato || 0) + ((m.conta || {})['non partecipa'] || 0) + ' su ' + (m.alunni || []).length, m.chiuso ? 'grigio' : 'oro');
+            if (mdTocca(m)) dx = el('span', { classe: 'md-dx' }, [mdFirmaTag(), dx]);   // v12.36: da firmare anche come mamma
+          }
           else dx = el('span', { classe: 'sd-vai', testo: 'APRI' });
           card.appendChild(el('button', { type: 'button', classe: 'md-voce', onclick: function () { if (r.chi === 'famiglia') mdApriFamiglia(m); else mdRiepilogo(m.id); } }, [
             el('span', { classe: 'tx' }, [el('b', { testo: m.titolo }), el('small', { testo: sotto })]), dx]));
@@ -5609,7 +5689,7 @@
         return;
       }
       if (a.stato === 'aspetta l’altro genitore') {
-        sez.appendChild(el('div', { classe: 'md-fatto grigio' }, [el('b', { testo: 'Serve la firma di tutti e due i genitori' }),
+        sez.appendChild(el('div', { classe: 'md-fatto grigio' }, [el('b', { testo: 'Questa autorizzazione richiede la firma di entrambi i genitori' }),
           el('span', { testo: 'Potrai firmare quando si sarà iscritto all’app anche l’altro genitore.' })]));
         return;
       }
@@ -5669,6 +5749,12 @@
       p.classList.add('ct2-foglio', 'md-foglio');
       p.appendChild(el('h3', { classe: 'md-tit', testo: m.titolo }));
       p.appendChild(el('p', { classe: 'ct2-sotto', testo: (m.chiuso ? 'Chiuso · ' : '') + mdQuando(m) + (m.tipo === 'dal fondo cassa' ? ' · ' + eur2(m.quota) + ' € a bambino' : ' · solo modulo') }));
+      if (admin && (m.miei || []).length) (m.miei || []).forEach(function (a) {   // v12.36: Rossana è anche mamma: la sua firma
+        var tag = mdTocca(m) && ((!a.firme.length && a.stato === 'manca la firma') || (a.unaFirma && !a.hoFirmato)) ? mdFirmaTag()
+          : a.finalizzato ? ctPill('FINALIZZATO', 'oro') : a.unaFirma ? ctPill('MANCA L’ALTRA FIRMA', 'rosso') : ctPill((MD_STATI[a.stato] || [a.stato])[0], (MD_STATI[a.stato] || [0, 'grigio'])[1]);
+        p.appendChild(el('button', { type: 'button', classe: 'md-voce md-mio', onclick: function () { x.chiudi(); mdApriFamiglia(m); } }, [
+          el('span', { classe: 'tx' }, [el('b', { testo: '✍️ ' + a.alunno }), el('small', { testo: 'la tua firma' })]), tag]));
+      });
       var c = m.conta || {};
       p.appendChild(el('div', { classe: 'ct2-pills' }, Object.keys(MD_STATI).filter(function (k) { return c[k]; }).map(function (k) { return ctPill(MD_STATI[k][0] + ' ' + c[k], MD_STATI[k][1]); })));
       if (m.tipo === 'dal fondo cassa') {
@@ -5679,7 +5765,7 @@
         else if (admin) {
           var iD = ctInput(oggiISO(), { type: 'date' }), iI = ctInput(eur2(tot), { inputmode: 'decimal' });
           var diff = el('small', { classe: 'ct2-ris' });
-          var bP = ctSalva('Ho pagato la scuola', '#2f7d4f');
+          var bP = ctSalva('Ho pagato la scuola', '#1c4587');   // v12.36: blu della scuola
           var vedi = function () { var v = ctFormula(iI.value); diff.textContent = isFinite(v) && Math.abs(v - tot) >= 0.005 ? 'Differenza ' + eur2(v - tot) + ' € con le quote firmate' : (isFinite(v) ? '= quote firmate ✓' : 'importo da correggere'); diff.className = 'ct2-ris ' + (isFinite(v) && Math.abs(v - tot) < 0.005 ? 'verde' : 'rosso'); };
           iI.addEventListener('input', vedi);
           box.appendChild(el('div', { classe: 'ct2-due' }, [ctCampo('Bonifico del', iD), ctCampo('Importo €', iI, diff)]));
@@ -5729,6 +5815,8 @@
     var p = x.pannello;
     p.classList.add('ct2-foglio', 'md-foglio');
     p.appendChild(ctTesta('Nuovo modulo', '#1f5f99'));
+    var circ = el('div', { classe: 'ct2-campo md-circ-box' });          // v12.36: la circolare per prima, Gemini riempie i campi
+    p.appendChild(circ);
     var iTit = ctInput('', { placeholder: 'es. Teatro a scuola – il Natale di Gian Burrasca', maxlength: 120 });
     var dom = new Date(); dom.setDate(dom.getDate() + 7);
     var iEv = ctInput('', { type: 'date' }), iEntro = ctInput(isoDi(dom), { type: 'date' }), iAlle = ctInput('20:00', { type: 'time' });
@@ -5743,11 +5831,9 @@
     p.appendChild(cQuota); p.appendChild(cTip);
     p.appendChild(el('div', { classe: 'ct2-campo' }, [el('span', { classe: 'ct2-et', testo: 'Firme' }), firme]));
     p.appendChild(ctCampo('Dal tagliando: dopo «AUTORIZZANO il/la proprio/a figlio/a»', iTesto));
-    var circ = el('div', { classe: 'ct2-campo' });
-    p.appendChild(circ);
-    var salva = ctSalva('Pubblica', '#1f5f99');
-    p.appendChild(salva);
-    p.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Chiudi', onclick: function () { x.chiudi(); } })]));
+    var manca = el('p', { classe: 'ct2-ris rosso md-manca' });
+    var salva = ctSalva('✓ Pubblica e chiudi', '');                    // v12.36: sempre visibile; se manca qualcosa lo dice in una riga
+    p.appendChild(ctPiede(salva, x, manca));
     function disegna() {
       tipi.innerHTML = ''; firme.innerHTML = ''; tips.innerHTML = '';
       [['solo modulo', 'Solo modulo'], ['dal fondo cassa', 'Dal fondo cassa']].forEach(function (t) {
@@ -5761,29 +5847,68 @@
       });
       cQuota.style.display = cTip.style.display = s.tipo === 'dal fondo cassa' ? '' : 'none';
       circ.innerHTML = '';
-      circ.appendChild(el('span', { classe: 'ct2-et', testo: 'Circolare della scuola (facoltativa)' }));
-      if (s.circolare) circ.appendChild(el('div', { classe: 'ct2-file' }, [el('span', { classe: 'tx' }, [el('b', { testo: s.circolare.titolo })]),
-        el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': 'Togli', onclick: function () { s.circolare = null; disegna(); } }, [ctIcona(P_MENO, 16)])]));
-      else circ.appendChild(el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: scegliCirc }, ['📄 Scegli da Comunicazioni']));
+      circ.appendChild(el('span', { classe: 'ct2-et', testo: 'Circolare della scuola' }));
+      if (s.leggo) circ.appendChild(el('div', { classe: 'md-leggo' }, [el('span', { classe: 'md-stella', testo: '✨' }), el('b', { testo: 'Leggo la circolare…' })]));
+      else if (s.circolare) {
+        circ.appendChild(el('div', { classe: 'ct2-file' }, [ctIcona(P_CLIP, 18), el('span', { classe: 'tx' }, [el('b', { testo: s.circolare.titolo }),
+          s.letto ? el('small', { classe: 'md-letta', testo: '✨ letta: controlla i campi dorati' }) : null]),
+          el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': 'Togli', onclick: function () { s.circolare = null; s.letto = false; segnaLetti([]); disegna(); } }, [ctIcona(P_MENO, 16)])]));
+      } else circ.appendChild(el('div', { classe: 'ct2-tre piccoli md-circ-b' }, [
+        el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: function () { telefono.click(); } }, ['📷 Dal telefono']),
+        el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: scegliCirc }, ['📄 Da Documenti'])]));
+      circ.appendChild(telefono);
       aggiorna();
+    }
+    // v12.36 (n. 70): PDF o foto dal telefono, oppure un documento già nell'app → Gemini propone titolo, date, quota, firme e testo
+    var telefono = el('input', { type: 'file', accept: 'application/pdf,image/*', classe: 'nascosto' });
+    telefono.addEventListener('change', function () {
+      var f = telefono.files && telefono.files[0]; telefono.value = '';
+      if (!f) return;
+      s.leggo = true; disegna();
+      ctLeggiFile(f).then(function (b64) { leggi({ dati: b64, mime: f.type || 'application/octet-stream', nome: f.name }); }, function () { s.leggo = false; disegna(); toast('File non leggibile: riprova.'); });
+    });
+    function segnaLetti(campi) { [iTit, iEv, iEntro, iAlle, iQuota, iTesto].forEach(function (i) { i.classList.toggle('mano', campi.indexOf(i) >= 0); }); }
+    function leggi(dati) {
+      s.leggo = true; disegna();
+      chiama('moduloLeggi', dati).then(function (r) {
+        s.leggo = false;
+        if (!r || !r.ok) { disegna(); ctErrore(r); return; }
+        s.circolare = r.circolare; s.letto = !!r.campi;
+        var c = r.campi, presi = [];
+        if (c) {
+          var metti = function (i, v) { if (v !== '' && v !== null && v !== undefined) { i.value = v; presi.push(i); } };
+          metti(iTit, c.titolo); metti(iEv, c.evento); metti(iEntro, c.entro); metti(iAlle, c.alle); metti(iTesto, c.testo);
+          if (c.quota) { s.tipo = 'dal fondo cassa'; metti(iQuota, eur2(c.quota)); }
+          s.firme = c.firme === 2 ? 2 : 1;
+        }
+        segnaLetti(presi);
+        disegna();
+        if (r.senzaChiave) toast('Circolare allegata · per leggerla serve la chiave di Gemini');
+        else if (!c) toast('Circolare allegata · non sono riuscito a leggerla: scrivi tu i campi');
+      }, function (e) { s.leggo = false; disegna(); ctErrore(e); });
     }
     function scegliCirc() {
       STATO.documenti.then(function (dd) {
         var sez = (dd && dd.sezioni) || {}, lista = (sez.comunicazioni || []).concat(sez.moduli || []);
         var y = foglioFile([el('h3', { testo: 'Circolare della scuola' })]);
         lista.slice(0, 40).forEach(function (f) {
-          y.pannello.appendChild(el('button', { type: 'button', classe: 'ct2-rich chiara', onclick: function () { s.circolare = { id: f.id, titolo: f.titolo || f.nome }; y.chiudi(); disegna(); } }, [
+          y.pannello.appendChild(el('button', { type: 'button', classe: 'ct2-rich chiara', onclick: function () { y.chiudi(); leggi({ id: f.id, titolo: f.titolo || f.nome }); } }, [
             el('span', { classe: 'tx' }, [el('b', { testo: f.titolo || f.nome }), el('small', { testo: f.data ? dataMedia(f.data) : '' })])]));
         });
         y.pannello.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Annulla', onclick: function () { y.chiudi(); } })]));
       });
     }
-    function aggiorna() {
-      var q = ctFormula(iQuota.value);
-      salva.style.display = iTit.value.trim() && iEntro.value && iTesto.value.trim() && (s.tipo === 'solo modulo' || q > 0) ? '' : 'none';
+    function mancano() {
+      var q = ctFormula(iQuota.value), m = [];
+      if (!iTit.value.trim()) m.push('titolo'); if (!iEntro.value) m.push('si firma entro il');
+      if (s.tipo === 'dal fondo cassa' && !(q > 0)) m.push('quota'); if (!iTesto.value.trim()) m.push('testo del tagliando');
+      return m;
     }
-    [iTit, iEntro, iTesto, iQuota].forEach(function (i) { i.addEventListener('input', aggiorna); });
+    function aggiorna() { if (manca.textContent && !mancano().length) manca.textContent = ''; }
+    [iTit, iEntro, iTesto, iQuota].forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('mano'); aggiorna(); }); });
     salva.addEventListener('click', function () {
+      var m = mancano();
+      if (m.length) { manca.textContent = 'Manca: ' + m.join(', '); return; }
       salva.disabled = true;
       chiama('moduloNuovo', { titolo: iTit.value.trim(), tipo: s.tipo, evento: iEv.value, entro: iEntro.value, alle: iAlle.value, firme: s.firme,
         quota: s.tipo === 'dal fondo cassa' ? ctFormula(iQuota.value) : '', tipologia: s.tip, testo: iTesto.value.trim(), circolare: s.circolare ? s.circolare.id : '' })
