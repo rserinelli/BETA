@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 12.47 · 29 novembre 2026 sera (Rossana): SONDAGGI per Rossana e le rappresentanti con quattro pillole «Vota» (si apre su questa), «Risultati», «Chi manca», «Azioni»: dentro «Vota» c'è anche la conferma di «quanti siamo» e «Vuoi partecipare?» come per tutte le famiglie. MODULI per Rossana con le pillole «Firma» (si apre su questa), «Risultati», «Azioni». Il pulsante blu accanto a «PDF unico» si chiama «Chiudi» e chiude la pagina: «Chiudi modulo» resta solo tra le Azioni. Contiene la 12.46. Va con lo script 12.46 (non cambia). -->
 <!-- pagina 12.44 · 29 novembre 2026 notte: «Leggo la circolare» più veloce (la foto dal telefono si rimpicciolisce a 2000 punti prima di partire) e, se si interrompe, un messaggio che non dà la colpa a internet. Contiene anche la 12.43 (pulsante «Vota per …» in Visualizza come → Rappresentante). Va con lo script 12.44 (nuovi tentativi e modello di riserva quando Gemini è sovraccarico). -->
 <!-- pagina 12.43 · 29 novembre 2026 sera: SONDAGGI, in Visualizza come → Rappresentante sotto i risultati compare (grigio) il pulsante «🗳️ Vota per …» / «Il tuo voto per …» che la rappresentante vera usa per votare per il figlio; apre la schermata del voto in sola lettura. Script invariato (12.42). -->
 <!-- pagina 12.42 · 29 novembre 2026 sera (tela «Moduli: novità dal confronto»): il modulo lo chiude solo Rossana (dopo la scadenza «SCADUTO · SI FIRMA ANCORA»); se il fondo cassa non basta, al posto di «Autorizzo» spento il PAGA della Home (stesso link Revolut con il da versare); domanda in più (es. allergie) con le risposte solo nel PDF per la scuola; si pubblica solo se saldo + da versare coprono i moduli (bozza con «Apri i versamenti», Da versare con la somma dei moduli e «NON COPRE»); dopo la pubblicazione «Aggiungi al calendario» già riempito con l'indirizzo della scuola; «porta SOLO il modulo firmato a scuola (hai scelto pagamento da Fondo Cassa)»; messaggio per tutti corto. Va con lo script 12.42. -->
@@ -2362,6 +2363,10 @@
   .sd-tabs button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border: 1px solid #d6e4ef; background: #fff;
     color: #15243b; border-radius: 999px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
   .sd-tabs button.on { background: #FDCA0D; border-color: #FDCA0D; color: #1c4587; }
+  .sd-tabs.quattro { gap: 4px; flex-wrap: nowrap; }   /* v12.47: quattro pillole su una riga anche a 320 px */
+  .sd-tabs.quattro button { flex: 1 1 auto; justify-content: center; padding: 8px 6px; gap: 4px; font-size: 13px; white-space: nowrap; }
+  .sd-tabs.quattro button i { min-width: 18px; height: 18px; padding: 0 4px; font-size: 11px; }
+  .md3 .sd-tabs { margin: 10px 0 14px; } .md3-firma-dentro > .md3-col { padding: 0; } .md3-firma-dentro .md3-tit { display: none; }   /* v12.47: pillole dei moduli; nella pillola Firma il titolo è già sopra */
   .sd-tabs button i { font-style: normal; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: rgba(21,36,59,.1);
     font-size: 12px; display: inline-grid; place-items: center; }
   .sd-tabs button.on i { background: rgba(255,255,255,.4); }
@@ -3681,7 +3686,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.46', SCRIPT_NECESSARIO = '12.46';   // v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.47', SCRIPT_NECESSARIO = '12.46';   // v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -6356,7 +6361,7 @@
         if (admin && m.alunni && (!m.chiuso || (m.tipo === 'dal fondo cassa' && !m.pagato))) {
           var mia = mdMiaDx(m);
           var v = mdVoce(m.titolo, mdSotto(m), el('span', { classe: 'md3-dx' }, [mia ? mia.dx : null, mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste')]),
-            function () { if (mia) mdApri(m.id, mia.x.id); else mdSituazione(m.id); });
+            function () { mdSituazione(m.id, mia ? 'firma' : null); });   // v12.47: la firma è nella pillola «Firma»
           if (mia && !mia.altra) v.setAttribute('data-firma', '1');
           adm.push(v);
         }
@@ -6468,8 +6473,9 @@
           if (m.chiuso && !pagare && !mia) return;
           var dxA = el('span', { classe: 'hf-dx' }, [mia ? dxModulo(m, mia.x, mia.f) : null, pagare && !mia ? hfPill('DA PAGARE', 'giallo') : null, hfPill(mdFatti(m), m.chiuso ? 'grigio' : 'cel')]);
           var urgA = !!(mia && mia.f.riga === 'urgente');
-          if (mia || pagare) fare.push({ o: urgA ? 0 : 1, n: riga('mod', m.titolo, { t: mia ? mia.f.sotto : 'segna «Ho pagato la scuola»', cls: 'giallo' }, dxA, apri(mia ? mia.x : null), true, urgA ? 'urgente' : '') });
-          else corso.push({ o: 1, n: riga('mod', m.titolo, null, dxA, apri(null), false) });
+          var apriA = function () { mdSituazione(m.id, mia ? 'firma' : pagare ? 'ris' : null); };   // v12.47: pillola «Firma» se tocca a lei firmare
+          if (mia || pagare) fare.push({ o: urgA ? 0 : 1, n: riga('mod', m.titolo, { t: mia ? mia.f.sotto : 'segna «Ho pagato la scuola»', cls: 'giallo' }, dxA, apriA, true, urgA ? 'urgente' : '') });
+          else corso.push({ o: 1, n: riga('mod', m.titolo, null, dxA, apriA, false) });
           return;
         }
         if (rm.chi === 'scuola' && m.chiuso && m.puoArrivi) {          // maestra principale: «Da ricevere»
@@ -6620,13 +6626,13 @@
   }
 
   /* ---------- Il modulo di un alunno (famiglia, e Rossana come mamma) ---------- */
-  function mdApri(id, alunnoId) {
-    var x = foglioFile([attesa('Apro il modulo…')]);
+  function mdApri(id, alunnoId, dentro) {                              // v12.47: dentro = { pannello, chiudi, ricarica } della pillola «Firma»
+    var x = dentro || foglioFile([attesa('Apro il modulo…')]);
     var p = x.pannello;
-    p.classList.add('ct2-foglio', 'md-foglio', 'md3');
+    if (!dentro) p.classList.add('ct2-foglio', 'md-foglio', 'md3');
     var modo = {};
     mdDati().then(disegna);
-    function ricarica() { p.innerHTML = ''; p.appendChild(attesa('Un momento…')); mdRicarica().then(function (r) { modo = {}; disegna(r); }); }
+    function ricarica() { if (dentro) { dentro.ricarica(); return; } p.innerHTML = ''; p.appendChild(attesa('Un momento…')); mdRicarica().then(function (r) { modo = {}; disegna(r); }); }
     function disegna(r) {
       p.innerHTML = '';
       var m = (r.moduli || []).filter(function (z) { return z.id === id; })[0];
@@ -6873,10 +6879,11 @@
   }
 
   /* ---------- Situazione del modulo (Rossana; da chiuso anche maestra principale e preside) ---------- */
-  function mdSituazione(id) {
+  function mdSituazione(id, tabPrima) {
     var x = foglioFile([attesa('Carico la situazione…')]);
     var p = x.pannello;
     p.classList.add('ct2-foglio', 'md-foglio', 'md3');
+    var scheda = tabPrima || null;                                      // v12.47: pillola scelta (Firma / Risultati / Azioni)
     mdDati().then(disegna);
     function ricarica() { p.innerHTML = ''; p.appendChild(attesa('Un momento…')); return mdRicarica().then(disegna); }
     function disegna(r) {
@@ -6890,12 +6897,33 @@
       col.appendChild(el('h3', { classe: 'md3-tit', testo: m.titolo }));
       col.appendChild(el('small', { classe: 'md3-sotto', testo: (m.chiuso ? 'Chiuso · ' + dataCorta(m.entro) : mdQuando(m)) + (fondo ? ' · ' + q + ' €' : ' · solo modulo') + ' · ' + (m.firme === 2 ? '2 genitori' : '1 genitore') }));
       if (m.scaduto && !m.chiuso) col.appendChild(el('div', { classe: 'md3-scaduto' }, ['SCADUTO · SI FIRMA FINCHÉ NON CHIUDI']));   // v12.42 (Rossana, 29/11): niente chiusura automatica
-      if (r.chi === 'admin') (m.miei || []).forEach(function (a) {                  // Rossana è anche mamma
-        var devo = mdDevoFirmare(m, a);
-        col.appendChild(el('button', { type: 'button', classe: 'md3-mia', onclick: function () { x.chiudi(); mdApri(m.id, a.id); } }, [
-          el('span', { classe: 'tx' }, [el('b', { testo: a.nome + ' · la tua firma' }), el('small', { testo: devo ? 'tocca per firmare come mamma' : 'tocca per vedere il modulo' })]),
-          devo ? mdFirmaDx(a) : mdStatoTag(m, a)]));
-      });
+      // v12.47 (Rossana, 29/11): pillole «Firma» (si apre su questa) · «Risultati» · «Azioni»
+      var miei = r.chi === 'admin' ? (m.miei || []) : [];
+      var tabs = admin ? (miei.length ? [['firma', 'Firma']] : []).concat([['ris', 'Risultati'], ['azioni', 'Azioni']]) : [];
+      if (tabs.length) {
+        if (!tabs.some(function (t) { return t[0] === scheda; })) scheda = tabs[0][0];
+        col.appendChild(el('div', { classe: 'sd-tabs quattro md3-pillole' }, tabs.map(function (t) {
+          var dx = null;
+          if (t[0] === 'firma') { var dv = miei.filter(function (a) { return mdDevoFirmare(m, a); }).length; if (dv) dx = el('i', { testo: String(dv) }); }
+          return el('button', { type: 'button', classe: scheda === t[0] ? 'on' : '', 'data-tab': t[0], onclick: function () { scheda = t[0]; disegna(r); } }, [t[1], dx]);
+        })));
+      } else scheda = 'ris';
+      if (scheda === 'firma') {
+        miei.forEach(function (a, i) {                                    // Rossana è anche mamma: la sua firma qui dentro
+          if (miei.length > 1) col.appendChild(el('small', { classe: 'md3-gruppo', testo: a.nome.toUpperCase() }));
+          var dentro = el('div', { classe: 'md3-firma-dentro' });
+          col.appendChild(dentro);
+          mdApri(m.id, a.id, { pannello: dentro, chiudi: x.chiudi, ricarica: ricarica });
+        });
+        return;
+      }
+      if (scheda === 'azioni') {
+        if (m.chiuso && m.tipo === 'dal fondo cassa' && !m.pagato) col.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Ho pagato la scuola', onclick: function () { mdPagato(m, ricarica); } }));
+        if (m.puoQuote) col.appendChild(el('button', { type: 'button', classe: 'md3-b bianco md4-quote', onclick: function () { mdQuote(m, ricarica); } }, [mdSvg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', 16), 'Quote dal fondo cassa']));
+        col.appendChild(mdAzioni(m, r, x, ricarica));
+        col.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: x.chiudi }));
+        return;
+      }
       var conta = function (n, t, cls) { return el('div', { classe: 'md3-conta ' + cls }, [el('b', { testo: String(n || 0) }), el('span', { testo: t })]); };
       col.appendChild(el('div', { classe: 'md3-conte' }, m.chiuso ? [conta(c.autorizzato, 'autorizzato', 'aut'), conta(c['non partecipa'], 'non partecipa', 'no'), conta(c.cartaceo, 'cartaceo', 'carta')]
         : [conta(c.autorizzato, 'autorizzato', 'aut'), conta(c['1 su 2'], '1 su 2', 'unsu2'), conta(c['non partecipa'], 'non partecipa', 'no'), conta(c.cartaceo, 'cartaceo', 'carta'), conta(c['non pervenuto'], 'non pervenuto', 'np')]));
@@ -6916,8 +6944,9 @@
           function (e) { bPdf.disabled = false; bPdf.textContent = t; mdErrore(null, e && e.message); });
       });
       due.appendChild(bPdf);
-      if (admin && m.chiuso && fondo && !m.pagato) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Ho pagato la scuola', onclick: function () { mdPagato(m, ricarica); } }));
-      else if (admin && !m.chiuso) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Chiudi modulo', onclick: function () { mdChiudiOra(m, ricarica); } }));   // v12.39 (Rossana, 28/11): non «Chiudi ora» (sembrava chiudere la pagina)
+      var bluPagato = admin && m.chiuso && fondo && !m.pagato;
+      if (bluPagato) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Ho pagato la scuola', onclick: function () { mdPagato(m, ricarica); } }));
+      else if (admin) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Chiudi', onclick: x.chiudi }));   // v12.47 (Rossana, 29/11): «Chiudi» chiude la pagina; «Chiudi modulo» solo tra le Azioni
       else due.classList.add('uno');
       // la tabella: Alunno · Modulo · Pagamento
       var tab = el('div', { classe: 'md3-tab' + (fondo ? '' : ' due') });
@@ -6933,7 +6962,6 @@
         else tab.appendChild(el('div', { classe: 'md3-tr' }, riga));
       });
       // v12.39b (Rossana, 29/11): l'elenco degli alunni sta in fondo, chiuso, come «Mostra tutti insieme» dei sondaggi
-      if (admin) col.appendChild(mdAzioni(m, r, x, ricarica));
       STATO.mdTabAperto = STATO.mdTabAperto || {};
       var tutti = el('div', { classe: 'sd-ti md3-tutti' });
       var nota = admin && (m.alunni || []).some(function (a) { return a.cartaceo; }) ? el('small', { classe: 'md3-nota-grigia', testo: 'Quando arriva un foglio di carta tocca la riga e segna «cartaceo arrivato».' }) : null;
@@ -6949,10 +6977,9 @@
         if (!aperto) return;
         tutti.appendChild(el('div', { classe: 'sd-ti-corpo' }, [tab, nota]));
       };
-      if (admin && m.puoQuote) col.appendChild(el('button', { type: 'button', classe: 'md3-b bianco md4-quote', onclick: function () { mdQuote(m, ricarica); } }, [mdSvg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', 16), 'Quote dal fondo cassa']));   // v12.40
       if (m.chiuso && (m.alunni || []).some(function (a) { return a.foglio !== undefined; })) col.appendChild(mdDaRicevere(m, ricarica));   // v12.40: «Da ricevere»
       else { riempiTutti(); col.appendChild(tutti); }
-      col.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: x.chiudi }));
+      if (!admin || bluPagato) col.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: x.chiudi }));   // v12.47: con il «Chiudi» blu in alto non serve
     }
   }
   /** v12.40 (Rossana, 29/11): a modulo chiuso, per la maestra principale (e Rossana) solo due cose per alunno: il foglio e i contanti.
@@ -12272,8 +12299,10 @@
       if (!ctx.soloScelte) {
         var fattoV = typeof ctx.fatto === 'function' ? ctx.fatto() : ctx.fatto;
         var FATTO = { inviato: 'Voto inviato. Grazie!', cambiato: 'Voto cambiato. Grazie!', confermato: 'Voto confermato. Grazie!', ritirato: 'Voto ritirato' };
-        box.appendChild(el('h2', { classe: 'sd-titolo grande', testo: s.titolo }));   // v12.25: il titolo prima di tutto (come la 12.24)
-        box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
+        if (!ctx.senzaTitolo) {
+          box.appendChild(el('h2', { classe: 'sd-titolo grande', testo: s.titolo }));   // v12.25: il titolo prima di tutto (come la 12.24)
+          box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
+        }
         if (ctx.chi && !s.mio) box.appendChild(el('div', { classe: 'sd-chi' }, [el('span', { classe: 'sd-av', testo: ctx.chi.iniziale }), el('span', {}, [el('b', { testo: ctx.chi.nome }), el('small', { testo: ctx.chi.sotto })])]));
         if (s.mio) {                                                       // v12.25: riquadro dorato con «Modifica il voto» (sblocca qui, senza cambiare schermata)
           var tit = s.mio.mano ? 'La rappresentante ha segnato il voto per ' + (s.io ? s.io.nome : '') : s.mio.io ? 'Hai già votato' : (s.mio.da || 'La tua famiglia') + ' ha già votato per ' + (s.io ? s.io.nome : '');
@@ -12346,7 +12375,7 @@
         box.appendChild(blocco);
       });
       var unaSch = princ && princ.tipo === 'uno' && (princ.m.modo === 'perData' || princ.m.modo === 'bottoni');   // v12.16
-      if (!ctx.soloScelte && !unaSch) box.appendChild(sdMancaBox(s, sel.length ? 1 : 0));
+      if (!ctx.soloScelte && !ctx.senzaManca && !unaSch) box.appendChild(sdMancaBox(s, sel.length ? 1 : 0));
       if (ctx.soloScelte || (s.stato === 'aperto' && (s.puoVotare || ctx.spento || ctx.anteprima) && !lk)) {   // v12.25: col voto bloccato il pulsante è «Modifica il voto» in cima
         btn = el('button', { type: 'button', classe: 'sd-btn' });
         nota = el('p', { classe: 'sd-nota', hidden: 'hidden' });
@@ -12356,7 +12385,7 @@
         if (ctx.spento) box.appendChild(el('p', { classe: 'vista-nota', style: 'margin-top:10px', testo: 'In Visualizza come non si cambia niente: il pulsante è quello che vede la famiglia.' }));
       }
       if (!ctx.soloScelte && qdData) box.appendChild(sdQuantiTesta(s, princ.m, sdQDOra(s, sel), cc.c, s.stato === 'chiuso'));   // v12.16: per la data in testa
-      if (!ctx.soloScelte && unaSch) box.appendChild(sdMancaBox(s, sel.length ? 1 : 0));
+      if (!ctx.soloScelte && !ctx.senzaManca && unaSch) box.appendChild(sdMancaBox(s, sel.length ? 1 : 0));
       if (!ctx.soloScelte && cc && princ && princ.tipo === 'uno') { var ti = sdTuttiInsieme(s, princ.m, { nomi: s.nomi, chiuso: s.stato === 'chiuso', anteprima: !!ctx.anteprima }); if (ti) box.appendChild(ti); }   // v12.26: per ultimo
     }
     disegna();
@@ -12521,7 +12550,7 @@
     });
   }
   function apriSondaggio(id) {
-    STATO.sdAperto = id; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdTab = 0; STATO.sdComeFamiglia = false; STATO.sdCambia = null;   // v12.13
+    STATO.sdAperto = id; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdTab = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null;   // v12.13
     if (STATO.sdSel) delete STATO.sdSel[id];
     delete STATO.sdFumettoVisto[id]; STATO.sdFumetto = null;          // v12.16: il fumetto di Mi adeguo torna a ogni apertura
     STATO.sdTieni = true; vaiA('sondaggi');
@@ -13297,25 +13326,27 @@
     return box;
   }
   /** Famiglia (e maestra): il voto, «Voto inviato!» con i risultati, oppure il sondaggio chiuso. */
-  function sdDettaglio(s, lista) {
+  function sdDettaglio(s, lista, dentro) {                              // v12.47: dentro = pillola «Vota» di Rossana e delle rappresentanti
     var box = el('div');
-    box.appendChild(sdIndietro(sdAdmin() ? 'I risultati' : 'Sondaggi', sdAdmin() ? function () { STATO.sdComeFamiglia = false; vaiA('sondaggi', true); } : null));
+    if (!dentro) box.appendChild(sdIndietro(sdAdmin() ? 'I risultati' : 'Sondaggi', sdAdmin() ? function () { STATO.sdComeFamiglia = false; vaiA('sondaggi', true); } : null));
     STATO.sdSel = STATO.sdSel || {};
-    if (s.continua) box.appendChild(sdContinuaDa(s));                   // v12.30
+    if (s.continua && !dentro) box.appendChild(sdContinuaDa(s));        // v12.30
     if (s.stato === 'chiuso') { box.appendChild(sdChiusoVista(s, lista)); return box; }
     var caso = sdPartecipaCaso(s);                                      // v12.30: chi aveva detto No (o non aveva votato) trova «Vuoi partecipare?»
-    if (caso) { box.appendChild(sdPartecipaVista(s, caso)); return box; }
+    if (caso) { box.appendChild(sdPartecipaVista(s, caso, dentro)); return box; }
     if (sdDaConfermare(s) && sdHaSi(s) && STATO.sdCambia !== s.id && !STATO.sdFatto) {   // v12.41 (Rossana, 29/11; tela 7): il Sì copiato si conferma
       var nP = sdPersone(s.mio.voto), offC = VISTA.attiva ? ' vista-off' : '';
-      box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
-      box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
+      if (!dentro) {
+        box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
+        box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
+      }
       box.appendChild(el('section', { classe: 'sd-conf', 'data-conferma': '1' }, [el('small', { testo: 'DAL SONDAGGIO DI PRIMA' }),
         el('div', { classe: 'riga' }, [el('span', { classe: 'num' }, [el('b', { testo: String(nP || '') }), el('small', { testo: nP === 1 ? 'persona' : 'persone' })]),
           el('b', { classe: 'dom', testo: (nP ? 'Sì, venite in ' + nP + '.' : 'Sì, venite.') + ' È ancora così?' })]),
         el('button', { type: 'button', classe: 'sd-conf-si' + offC, 'data-azione': 'conferma-numero', testo: '✓ Sì, confermo' + (nP ? ': siamo ' + nP : ''), onclick: function (e) {
           sdAzione('sondaggioVota', { id: s.id, voto: s.mio.voto.slice() }, e.currentTarget, function () { STATO.sdFatto = { id: s.id, tipo: 'confermato' }; toast('Grazie: confermato'); }).catch(function () {}); } }),
         el('button', { type: 'button', classe: 'sd-conf-mod' + offC, 'data-azione': 'modifica-voto', testo: 'Modifica il voto', onclick: function () { STATO.sdCambia = s.id; vaiA('sondaggi', true); window.scrollTo(0, 0); } })]));
-      if (s.conti) { var risC; box.appendChild(el('h3', { classe: 'sd-sez-ris' }, ['Quanti siamo fin qui', el('span', { testo: s.votati + ' su ' + s.totale })])); box.appendChild(risC = sdRisultati(s)); sdTiInFondo(box, risC); }
+      if (s.conti && !dentro) { var risC; box.appendChild(el('h3', { classe: 'sd-sez-ris' }, ['Quanti siamo fin qui', el('span', { testo: s.votati + ' su ' + s.totale })])); box.appendChild(risC = sdRisultati(s)); sdTiInFondo(box, risC); }
       return box;
     }
     // v12.25: UNA SOLA SCHERMATA per tutti i sondaggi. Chi ha già votato trova il suo voto BLOCCATO (lucchetto) con i voti degli altri;
@@ -13329,6 +13360,7 @@
     box.appendChild(sdVoto(s, {
       sel: function () { return STATO.sdSel[s.id]; }, setSel: function (x) { STATO.sdSel[s.id] = x; },
       spento: !!VISTA.attiva, chi: chi, fatto: function () { return STATO.sdFatto && STATO.sdFatto.id === s.id ? STATO.sdFatto.tipo : null; },
+      senzaTitolo: !!dentro, senzaManca: !!dentro,                        // v12.47: nella pillola «Vota» titolo e chi manca stanno già sopra e nella pillola accanto
       bloccato: bloccato,                                                 // v12.25
       modifica: function () { STATO.sdCambia = s.id; STATO.sdFatto = null; STATO.sdSel[s.id] = (s.mio && s.mio.voto) ? s.mio.voto.slice() : []; },
       annulla: function () { STATO.sdCambia = null; STATO.sdFumetto = null; STATO.sdSel[s.id] = (s.mio && s.mio.voto) ? s.mio.voto.slice() : []; },
@@ -13438,12 +13470,16 @@
       '<text x="50" y="49" text-anchor="middle" font-family="Nunito, sans-serif" font-size="27" font-weight="900" fill="#15243b">' + s.votati + '</text><text x="50" y="68" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#4f5f72">su ' + s.totale + '</text></svg>';
     anello.style.flex = 'none'; anello.style.flex = '0 0 96px';
     box.appendChild(el('div', { classe: 'sd-card sd-anello' }, [anello, el('span', {}, [el('b', { testo: 'hanno votato' }),
-      manca ? el('button', { type: 'button', onclick: function () { STATO.sdTab = 1; vaiA('sondaggi', true); } }, [manca === 1 ? 'Manca 1' : 'Mancano ' + manca, sdSvg('avanti')]) : null])]));
-    var tab = STATO.sdTab || 0;
-    box.appendChild(el('div', { classe: 'sd-tabs' }, ['Risultati', manca ? 'Chi manca' : 'Chi manca', 'Azioni'].map(function (n, i) {
-      return el('button', { type: 'button', classe: tab === i ? 'on' : '', 'data-tab': String(i), onclick: function () { STATO.sdTab = i; vaiA('sondaggi', true); } }, [n, i === 1 && manca ? el('i', { testo: String(manca) }) : null]);
+      manca ? el('button', { type: 'button', onclick: function () { STATO.sdTab = 'manca'; vaiA('sondaggi', true); } }, [manca === 1 ? 'Manca 1' : 'Mancano ' + manca, sdSvg('avanti')]) : null])]));
+    // v12.47 (Rossana, 29/11): «Vota» (si apre su questa, se c'è un figlio e il sondaggio è aperto) · Risultati · Chi manca · Azioni
+    var conVota = !!s.io && s.stato === 'aperto';
+    var tabs = (conVota ? [['vota', 'Vota']] : []).concat([['ris', 'Risultati'], ['manca', 'Chi manca'], ['azioni', 'Azioni']]);
+    var tab = tabs.some(function (t) { return t[0] === STATO.sdTab; }) ? STATO.sdTab : (conVota ? 'vota' : 'ris');
+    box.appendChild(el('div', { classe: 'sd-tabs' + (tabs.length === 4 ? ' quattro' : '') }, tabs.map(function (t) {
+      return el('button', { type: 'button', classe: tab === t[0] ? 'on' : '', 'data-tab': t[0], onclick: function () { STATO.sdTab = t[0]; STATO.sdFatto = null; vaiA('sondaggi', true); } }, [t[1], t[0] === 'manca' && manca ? el('i', { testo: String(manca) }) : null]);
     })));
-    if (tab === 0) {
+    if (tab === 'vota') box.appendChild(sdDettaglio(s, lista, true));
+    else if (tab === 'ris') {
       if (s.livello !== 'pubblico') box.appendChild(el('div', { classe: 'sd-banner' }, [sdSvg('lucchetto'), el('span', { testo: s.livello === 'riservato' ? (STATO.sdVice || sdVice() || sdVistaRapp() ? 'Chi ha votato cosa lo vedono solo le rappresentanti' : 'Chi ha votato cosa lo vedi solo tu') : 'Voto crittografato: chi ha votato cosa non lo vede nessuno' })]));
       if (Array.isArray(s.proposte) && s.proposte.length) box.appendChild(sdProposteAdmin(s));   // v12.2
       if (s.continua && s.stato === 'chiuso' && sdStep16()) box.appendChild(sdCambiAdmin(s));   // v12.30: alla chiusura · oggi, i cambi
@@ -13451,10 +13487,9 @@
       box.appendChild(risA);
       box.appendChild(el('div', { classe: 'sd-azioni-giu' }, [
         el('button', { type: 'button', classe: 'sd-btn wa', onclick: function () { sdFoglioRisultati(s); } },
-          [iconaWa(20), s.stato === 'chiuso' ? 'Risultati su WhatsApp' : 'Risultati parziali su WhatsApp']),
-        s.io && s.stato === 'aperto' && (s.puoVotare || (VISTA.attiva && (s.cambia || !s.mio))) ? el('button', { type: 'button', classe: 'sd-btn2' + (VISTA.attiva ? ' vista-off' : ''), 'data-azione': 'vota-figlio', onclick: function () { STATO.sdComeFamiglia = true; vaiA('sondaggi', true); } }, ['🗳️ ' + (s.mio ? 'Il tuo voto per ' : 'Vota per ') + s.io.nome]) : null]));   // v12.43: in Visualizza come → Rappresentante il pulsante c'è, grigio (apre il voto in sola lettura, come «Cambia il mio voto»)
+          [iconaWa(20), s.stato === 'chiuso' ? 'Risultati su WhatsApp' : 'Risultati parziali su WhatsApp'])]));   // v12.47: «Vota per …» è diventato la pillola «Vota»
       sdTiInFondo(box, risA);                                           // v12.26: per ultimo, sotto anche ai pulsanti
-    } else if (tab === 1) box.appendChild(sdChiManca(s));
+    } else if (tab === 'manca') box.appendChild(sdChiManca(s));
     else box.appendChild(sdAzioniAdmin(s));
     return box;
   }
@@ -13570,11 +13605,13 @@
     if (s.mio.voto.indexOf(no) < 0) return null;
     return new Date(s.mio.quando) > new Date(s.pubblicato) ? 'confermato' : 'no';
   }
-  function sdPartecipaVista(s, caso) {
+  function sdPartecipaVista(s, caso, dentro) {
     var box = el('div', { classe: 'sd' }), d = sdCnData(s), id = s.continua.data, quando = s.continua.chiusoIl ? sdGiornoCorto(s.continua.chiusoIl).toLowerCase() : '';
-    box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
-    box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
-    box.appendChild(sdCnDataCard(d));
+    if (!dentro) {                                                      // v12.47: nella pillola «Vota» titolo e data stanno già sopra
+      box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
+      box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
+      box.appendChild(sdCnDataCard(d));
+    }
     var vieni = function () { STATO.sdCambia = s.id; STATO.sdSel = STATO.sdSel || {}; STATO.sdSel[s.id] = [id + ':si']; vaiA('sondaggi', true); window.scrollTo(0, 0); };
     var off = VISTA.attiva ? ' vista-off' : '';
     if (caso === 'confermato') {
@@ -13593,6 +13630,7 @@
         no,
         caso === 'no' ? el('small', { testo: 'Se non tocchi niente resta il No di prima.' }) : null]));
     }
+    if (dentro) return box;                                             // v12.47: risultati e chi manca nelle altre pillole
     var ris = null;
     if (s.conti) { box.appendChild(el('h3', { classe: 'sd-sez-ris' }, ['Risultati parziali', el('span', { testo: s.votati + ' su ' + s.totale })])); box.appendChild(ris = sdRisultati(s)); }
     box.appendChild(sdMancaBox(s, 0));
@@ -13715,7 +13753,7 @@
     var crea = el('button', { type: 'button', classe: 'sd-btn', 'data-azione': 'crea-copia', testo: 'Crea e pubblica', onclick: function () {
       err.hidden = true;
       if (!scelta) { err.textContent = 'Scegli la data.'; err.hidden = false; return; }
-      sdAzione('sondaggioContinua', { id: s.id, data: scelta, chiude: chiude }, crea, function (r) { f.chiudi(); STATO.sdAperto = r.id; STATO.sdCondividi = r.id; STATO.sdTab = 0; })
+      sdAzione('sondaggioContinua', { id: s.id, data: scelta, chiude: chiude }, crea, function (r) { f.chiudi(); STATO.sdAperto = r.id; STATO.sdCondividi = r.id; STATO.sdTab = null; })
         .catch(function (x) { if (x && x.message) { err.textContent = x.message; err.hidden = false; } });
     } });
     var f = foglioFile([el('h3', { testo: '📸 Continua solo per i numeri' }),
@@ -13811,7 +13849,7 @@
       el('button', { type: 'button', classe: 'sd-btn', 'data-azione': 'continua', testo: '📸 Continua solo per i numeri', onclick: function () { sdFoglioContinua(s); } }),
       el('small', { testo: 'Questo resta com’è: si crea un sondaggio nuovo con la data scelta e i voti di adesso.' })]);   // v12.30
     if (s.stato === 'aperto') {
-      az.push(bt('chiudi', 'Chiudi ora', function () { sdChiedi('Chiudere adesso il sondaggio?', 'Sì, chiudi ora', function (b, f) { sdAzione('sondaggioChiudi', { id: s.id }, b, function () { f.chiudi(); STATO.sdTab = 0; toast('Sondaggio chiuso'); }).catch(function () {}); }); }));
+      az.push(bt('chiudi', 'Chiudi ora', function () { sdChiedi('Chiudere adesso il sondaggio?', 'Sì, chiudi ora', function (b, f) { sdAzione('sondaggioChiudi', { id: s.id }, b, function () { f.chiudi(); STATO.sdTab = null; toast('Sondaggio chiuso'); }).catch(function () {}); }); }));
       if (sdStep4()) az.push(bt('orologio', 'Cambia la chiusura', function () { sdFoglioChiusura(s, false); }));   // v12.4: giorno e ora, al posto di +2 giorni
       else az.push(bt('orologio', '+2 giorni', function (e) { sdAzione('sondaggioProroga', { id: s.id, giorni: 2 }, e.currentTarget, function (r) { toast('Chiude ' + sdQuando(r.chiude)); }).catch(function () {}); }));
     } else if (s.continuaIn) { /* v12.30: la fotografia non si riapre: i numeri vanno avanti nella copia */ }
@@ -14108,7 +14146,7 @@
     bPub.addEventListener('click', function () {
       err.hidden = true; aggiornaChiude();
       sdAzione('sondaggioSalva', { id: e.id || '', dati: sdDatiDaEdit(e), pubblica: true }, bPub, function (r) {
-        STATO.sdEdit = null; STATO.sdTab = 0; STATO.sdPubblicato = r.id;
+        STATO.sdEdit = null; STATO.sdTab = null; STATO.sdPubblicato = r.id;
         if (r.stato === 'programmato') { STATO.sdAperto = null; STATO.sdLinguetta = 'programmati'; } else STATO.sdAperto = r.id;   // v12.2
       }).then(function (r) {
         if (!r) return;
