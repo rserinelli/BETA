@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 12.39 · 28 novembre 2026 sera: CORREZIONI DI ROSSANA. Moduli: «Chiudi modulo» (non «Chiudi ora») e la X che chiude la pagina; MANCA LA QUOTA «paga il fondo cassa oppure usa il modulo cartaceo con … in contanti in busta chiusa»; Correggi con le firme richieste e la scadenza; nella riga di Rossana «MANCA L’ALTRA FIRMA · manca 1 firma di 2» anche dopo la sua firma. Classe: «Chiedi un versamento d’ingresso» non perde più la casella a ogni cifra; togliere un alunno o una persona con un foglio chiaro («Sì, togli» / «No, torna indietro»). Va con lo script 12.39. -->
 <!-- pagina 12.38 · 28 novembre 2026: CORREZIONI DI MODULI, CONTABILITÀ E ACCESSI. Contabilità: + Spesa / + Versamento / + Da versare a pillola (versione A); le caselle accettano operazioni («=5+5+5») che restano salvate; Da versare aggiorna le richieste (cifre già chieste, sostituite, due pulsanti; niente soglia +5 €). Gestione accessi: linguetta «Classe» (alunni anche a metà anno, chi lascia la classe con il conto di uscita, persone della famiglia con ospiti e rappresentante, insegnanti e preside). Moduli: «MANCA LA QUOTA» come «IL PAPÀ NON USA L'APP»; tutore e tutrice firmano come genitori. Ospiti (nonni, babysitter, altro) vedono solo le sezioni accese. Va con lo script 12.38. -->
 <!-- pagina 12.37 · 28 novembre 2026: MODULI E CONTABILITÀ (anteprima «Moduli: dalla Home alla firma» approvata da Rossana il 27/11 alle 22:59). Moduli: bozze, aperti e chiusi con le azioni dei sondaggi (Chiudi ora, Scadenza, Correggi, Duplica, WhatsApp, Cancella, Riapri); in Home DA FIRMARE con i pupazzetti dorati e «manca 1 firma»; DOPPIA FIRMA; Autorizzo / Non autorizzo con la frase intera e la motivazione; «Uso il modulo cartaceo» (quota dal fondo cassa o in contanti); MODULO FINALIZZATO / NON FINALIZZATO; Cambia e Resetta la firma; Visualizza il modulo con firma digitale; situazione Alunno · Modulo · Pagamento (aperto solo Rossana, chiuso anche maestra principale e preside); Sollecita i non pervenuti su WhatsApp; cartaceo arrivato; nuovo modulo con descrizione, tipo di richiesta, Salva in bozza ed errore di Gemini in un riquadro rosso fisso. Contabilità: matita dorata accanto a ogni movimento (la riga non si tocca più), «Elimina la spesa / il versamento» con «Sei sicura?», Da versare su «Per arrivare a un saldo» 10 € con chi deve versare evidenziato. Va con lo script 12.37. -->
 <!-- pagina 12.32 · 20 novembre 2026: ILLUSTRAZIONI DELLE PAGINE TUTTE GRANDI UGUALI (Rossana, anteprima scelta 1): accanto al titolo le scene con tante figure (Ricevimento, Divise, Sondaggi, Afterschool, Teatro) a 72 px invece di 58, così sembrano grandi come le altre. Comprende la 12.31. Script, contenuti e sw.js invariati -->
@@ -2903,6 +2904,9 @@
 .cl-rel,.cl-ruolo{flex:none;min-width:58px;text-align:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:900;background:#eef2f6;color:#5a6b80}.cl-rel.madre,.cl-rel.padre{background:#dff1fc;color:#1c4587}.cl-rel.tutore,.cl-rel.tutrice{background:#e8e2f6;color:#4b3a8a}
 .cl-ruolo.principale{background:#FDCA0D;color:#3d2b00}.cl-ruolo.preside{background:#1c4587;color:#fff}.cl-ruolo.maestro{background:#78c5f1;color:#0f2f5e}
 .cl-rapp-p{padding:1px 7px;border-radius:999px;background:#FDCA0D;color:#3d2b00;font-size:10.5px;font-weight:900}
+.cl-conf .cl-conf-ico{width:52px;height:52px;margin:6px auto 4px;border-radius:50%;display:grid;place-items:center;background:#fdecee;color:#d9485f}
+.cl-conf .cl-conf-tit{text-align:center;font-size:19px;line-height:1.3;color:#8a1024;margin:6px 0 10px}
+.cl-conf .cl-conf-righe{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f4f8fb;color:#33475b;font-size:14px;text-align:center}
 .cl-togli{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:4px 0;border-radius:12px;background:#fdecee;color:#8a1024;font-weight:800;font-size:14px}.cl-togli span{flex:1}
 .cl-piu-per{display:inline-flex;align-items:center;gap:4px;margin-top:6px;height:34px;padding:0 12px;border-radius:999px;border:1px dashed #78c5f1;background:#f6fafd;color:#1c4587;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .cl-usciti-t{color:#8a97a8}.cl-uscito{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:0 0 6px;border-radius:12px;background:#f2f4f7;color:#8a97a8}.cl-uscito .tx{flex:1}.cl-uscito small{display:block;font-size:12px;font-weight:700}
@@ -3052,6 +3056,7 @@
 .md3-mot .campo-testo{width:100%;box-sizing:border-box}
 .md3-firma{padding:9px 11px;border-radius:10px;border:1px solid #1c4587;background:#fff;font-size:13.5px}
 .md3-b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:6px 12px;box-sizing:border-box;border-radius:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.md3-x{position:sticky;top:0;float:right;align-self:flex-end;flex:none;z-index:3;width:38px;height:38px;margin:-4px -4px 4px 10px;border-radius:50%;border:1.5px solid #78c5f1;background:#fff;color:#1c4587;font-size:18px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgba(28,69,135,.15)}
 .md3-b.grande{min-height:52px;font-size:16.5px}.md3-b:disabled{opacity:.55;cursor:default}
 .md3-b.blu{border:0;background:#1c4587;color:#fff}.md3-b.celeste{border:1px solid #78c5f1;background:#d9f1fe;color:#1c4587}
 .md3-b.bianco{border:2px solid #78c5f1;background:#fff;color:#1c4587}.md3-b.grigio{border:2px solid #5a6b80;background:#eef2f6;color:#2f3e52}
@@ -3589,7 +3594,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.38', SCRIPT_NECESSARIO = '12.38';   // v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.39', SCRIPT_NECESSARIO = '12.39';   // v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -5694,13 +5699,18 @@
   function clMatita(f, etichetta) { return el('button', { type: 'button', classe: 'cl-matita', 'aria-label': etichetta, onclick: f }, [ctIcona(P_MATITA, 16)]); }
   /** «−» rosso → riga rosa «Togli …?» con ✓ / ✕ */
   function clMeno(riga, domanda, fai) {
-    return el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': domanda, onclick: function () {
-      var conf = el('div', { classe: 'cl-togli' }, [el('span', { testo: domanda }),
-        el('button', { type: 'button', classe: 'ct2-si', 'aria-label': 'Sì', onclick: function (e) { e.currentTarget.disabled = true; fai(); } }, [ctIcona(P_OK, 14)]),
-        el('button', { type: 'button', classe: 'ct2-no', 'aria-label': 'No', onclick: function () { conf.remove(); riga.classList.remove('nascosto'); } }, [ctIcona(P_NO, 14)])]);
-      riga.classList.add('nascosto');
-      riga.parentNode.insertBefore(conf, riga.nextSibling);
-    } }, [ctIcona(P_MENO, 16)]);
+    return el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': domanda, onclick: function () { clConferma(domanda, null, 'Sì, togli', fai); } }, [ctIcona(P_MENO, 16)]);
+  }
+  /** v12.39 (Rossana, 28/11): per togliere, un foglio chiaro con la domanda grande, «Sì, togli» rosso e «No, torna indietro»
+   *  (prima una striscia rosa con due quadratini ✓ ✕ che non si capivano). fai(fine): fine() chiude il foglio. */
+  function clConferma(domanda, righe, testoSi, fai) {
+    var si = el('button', { type: 'button', classe: 'md3-b rosso grande' }, [ctIcona(P_MENO, 16), testoSi]);
+    var f = foglioFile([el('div', { classe: 'cl-conf-ico' }, [ctIcona(P_MENO, 26)]), el('h3', { classe: 'cl-conf-tit', testo: domanda }),
+      righe ? el('div', { classe: 'cl-conf-righe' }, righe) : null, si,
+      el('button', { type: 'button', classe: 'md3-b bianco', style: 'margin-top:8px', testo: 'No, torna indietro', onclick: function () { f.chiudi(); } })]);
+    f.pannello.classList.add('md3', 'cl-conf');
+    si.addEventListener('click', function () { si.disabled = true; fai(function () { f.chiudi(); }); setTimeout(function () { f.chiudi(); }, 0); });
+    return f;
   }
   function clScelte(opzioni, valore, cambia) {
     var box = el('div', { classe: 'ct2-pills' });
@@ -5822,7 +5832,7 @@
       var iImp = ctInput('', { inputmode: 'text', placeholder: '0,00', 'aria-label': 'Versamento a mano' }), risImp = el('small', { classe: 'ct2-op' });
       var dom = new Date(); dom.setDate(dom.getDate() + 10);
       var iEntro = ctInput(isoDi(dom), { type: 'date' }), iAlle = ctInput('08:00', { type: 'time' });
-      var boxCome = el('div'), boxFondo = el('div');
+      var boxCome = el('div'), boxFondo = el('div'), scelteCome = el('div'), rigaImp = el('div', { classe: 'cl-riga-in' }, [iImp, risImp]);
       if (!a) {
         p.appendChild(el('div', { classe: 'ct2-campo' }, [el('span', { classe: 'ct2-et', testo: 'Fondo cassa' }),
           clScelte([['zero', 'Parte da 0 €'], ['porta', 'Porta un saldo']], s.fondo, function (v) { s.fondo = v; aggiorna(); }), boxFondo]));
@@ -5839,16 +5849,17 @@
       function comeClasse() { return Math.max(0, Math.round(((D.attivoMedio || 0) - (isFinite(porta()) ? porta() : 0)) * 100) / 100); }
       function aggiorna() {
         cDal.style.display = s.quando === 'data' ? '' : 'none';
-        striscia.textContent = s.quando === 'data' ? 'Prima del ' + clData(iDal.value) + ' le spese senza di lui · dopo divise anche per lui (÷ ' + n + ')' : '';
+        striscia.textContent = s.quando === 'data' ? 'Prima del ' + clData(iDal.value) + ' le spese senza di ' + (s.sesso === 'F' ? 'lei' : 'lui') + ' · dopo divise anche per ' + (s.sesso === 'F' ? 'lei' : 'lui') + ' (÷ ' + n + ')' : '';   // v12.39: lui / lei
         if (a) return;
         boxFondo.style.display = s.fondo === 'porta' ? '' : 'none';
         ctOpStato(iPorta, risPorta);
-        boxCome.innerHTML = '';
-        if (!s.chiedi) return;
-        boxCome.appendChild(clScelte([['classe', 'Come la classe: ' + eur2(comeClasse()) + ' €'], ['mano', 'A mano']], s.come, function (v) { s.come = v; aggiorna(); }));
-        if (s.come === 'mano') boxCome.appendChild(el('div', { classe: 'cl-riga-in' }, [iImp, risImp]));
+        // v12.39 (Rossana, 28/11): le caselle non si ridisegnano più a ogni cifra (prima «100» voleva un tocco per ogni cifra)
+        if (!boxCome.firstChild) boxCome.appendChild(el('div', {}, [scelteCome, rigaImp, el('div', { classe: 'ct2-due' }, [ctCampo('Entro il', iEntro), ctCampo('Alle', iAlle)])]));
+        boxCome.style.display = s.chiedi ? '' : 'none';
+        scelteCome.innerHTML = '';
+        scelteCome.appendChild(clScelte([['classe', 'Come la classe: ' + eur2(comeClasse()) + ' €'], ['mano', 'A mano']], s.come, function (v) { s.come = v; aggiorna(); if (v === 'mano') iImp.focus(); }));
+        rigaImp.style.display = s.come === 'mano' ? '' : 'none';
         ctOpStato(iImp, risImp);
-        boxCome.appendChild(el('div', { classe: 'ct2-due' }, [ctCampo('Entro il', iEntro), ctCampo('Alle', iAlle)]));
       }
       [iDal, iPorta, iImp].forEach(function (i) { i.addEventListener('input', aggiorna); });
       clSalvaCon(x, salva, function () {
@@ -5889,16 +5900,13 @@
       togli.addEventListener('click', function () {
         if (!s.conto) return;
         if (Math.abs(s.conto.finale) >= 0.005 && !s.saldo) { toast('Scegli cosa fare con il saldo'); return; }
-        zona.innerHTML = '';
-        zona.appendChild(el('div', { classe: 'cl-togli' }, [el('span', { testo: 'Togliere ' + a.nome + ' dal ' + clData(iUltimo.value) + '?' }),
-          el('button', { type: 'button', classe: 'ct2-si', 'aria-label': 'Sì', onclick: function (e) {
-            e.currentTarget.disabled = true;
-            chiama('alunnoEsce', { id: a.id, ultimo: iUltimo.value, saldo: s.saldo, genitori: s.genitori, fai: true }).then(function (r) { if (r.ok) { x.chiudi(); ricarica(a.nome + ' è negli Usciti'); } else ctErrore(r); }, ctErrore);
-          } }, [ctIcona(P_OK, 14)]),
-          el('button', { type: 'button', classe: 'ct2-no', 'aria-label': 'No', onclick: function () { zona.innerHTML = ''; zona.appendChild(togli); } }, [ctIcona(P_NO, 14)])]));
+        clConferma('Togliere ' + a.nome + ' dalla classe?', [el('span', { testo: 'Ultimo giorno in classe: ' + clData(iUltimo.value) }),
+          el('span', { testo: s.genitori === 'restano' ? 'Mamma, papà e ospiti restano fino al ' + fine.slice(0, 5) : 'Mamma, papà e ospiti escono il giorno dopo' })], 'Sì, togli dalla classe', function () {
+          chiama('alunnoEsce', { id: a.id, ultimo: iUltimo.value, saldo: s.saldo, genitori: s.genitori, fai: true }).then(function (r) { if (r.ok) { x.chiudi(); ricarica(a.nome + ' è negli Usciti'); } else ctErrore(r); }, ctErrore);
+        });
       });
       function calcola() {
-        striscia.textContent = 'Fino al ' + clData(iUltimo.value) + ' le spese anche sue · dopo senza di lui';
+        striscia.textContent = 'Fino al ' + clData(iUltimo.value) + ' le spese anche sue · dopo senza di ' + (a.sesso === 'F' ? 'lei' : 'lui');   // v12.39: lui / lei
         conto.innerHTML = ''; conto.appendChild(attesa('Faccio il conto…'));
         chiama('alunnoEsce', { id: a.id, ultimo: iUltimo.value }).then(function (c) {
           if (!c || !c.ok) { conto.innerHTML = ''; ctErrore(c); return; }
@@ -6170,6 +6178,15 @@
     if (x.stato === 'cartaceo') return mdTag('CARTACEO', 'carta');
     return mdTag('APRI', 'blu');
   }
+  /** v12.39 (Rossana, 28/11): nella riga di Rossana, se lei ha già firmato ma manca l'altra firma, lo si vede («manca 1 firma di 2»). */
+  function mdMiaDx(m) {
+    var miei = m.miei || [];
+    var mia = miei.filter(function (x) { return mdDevoFirmare(m, x); })[0];
+    if (mia) return { x: mia, dx: mdFirmaDx(mia) };
+    var altra = !m.chiuso && !m.bozza ? miei.filter(function (x) { return x.stato === '1 su 2'; })[0] : null;
+    if (altra) return { x: altra, dx: mdFirmaDx(altra, mdTag('1 SU 2', 'celeste'), 'manca 1 firma di 2'), altra: true };
+    return null;
+  }
   function mdVoce(titolo, sotto, dx, fai) {
     var lungo = dx && dx.querySelector && dx.querySelector('.md3-tag.grigio, .md3-tag.rosso') && dx.classList.contains('md3-firmadx');   // v12.37: pillola lunga → sotto il titolo, su una riga
     return el('button', { type: 'button', classe: 'md3-voce' + (lungo ? ' lungo' : ''), onclick: fai }, [el('span', { classe: 'tx' }, [el('b', { testo: titolo }), el('small', { testo: sotto })]), dx]);
@@ -6195,15 +6212,17 @@
             carta.push(mdVoce(tit, 'porta il modulo' + (m.tipo === 'dal fondo cassa' && x.pagamento === 'contanti' ? ' e ' + eur2(m.quota) + ' € in contanti' : ' firmato'), mdTag('CARTACEO', 'carta'), apri));
         });
         if (admin && m.alunni && (!m.chiuso || (m.tipo === 'dal fondo cassa' && !m.pagato))) {
-          var mia = miei.filter(function (x) { return mdDevoFirmare(m, x); })[0];
-          adm.push(mdVoce(m.titolo, mdSotto(m), el('span', { classe: 'md3-dx' }, [mia ? mdFirmaDx(mia) : null, mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste')]),
-            function () { if (mia) mdApri(m.id, mia.id); else mdSituazione(m.id); }));
+          var mia = mdMiaDx(m);
+          var v = mdVoce(m.titolo, mdSotto(m), el('span', { classe: 'md3-dx' }, [mia ? mia.dx : null, mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste')]),
+            function () { if (mia) mdApri(m.id, mia.x.id); else mdSituazione(m.id); });
+          if (mia && !mia.altra) v.setAttribute('data-firma', '1');
+          adm.push(v);
         }
       });
       if (admin) { firma = []; info = []; }                                 // Rossana: una riga per modulo, con il suo FIRMA dentro
       var voci = adm.concat(firma, info, carta);
       if (!voci.length) return;
-      var nFirma = admin ? adm.filter(function (v) { return v.querySelector('.md3-firmadx'); }).length : firma.length;
+      var nFirma = admin ? adm.filter(function (v) { return v.getAttribute('data-firma'); }).length : firma.length;
       var titolo = admin ? 'MODULI' : firma.length ? 'DA FIRMARE' : carta.length && !info.length ? 'DA PORTARE A SCUOLA' : 'MODULI';
       var card = el('section', { classe: 'md3-home' + (nFirma ? ' evid' : '') }, [el('div', { classe: 'md3-home-testa' }, [
         el('b', { testo: titolo }), nFirma ? el('span', { classe: 'md-n', testo: String(nFirma) }) : null])]);
@@ -6237,8 +6256,8 @@
           var dx;
           if (r.chi === 'admin') {
             dx = m.bozza ? mdTag('BOZZA', 'oro') : mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste');
-            var mia = (m.miei || []).filter(function (x) { return mdDevoFirmare(m, x); })[0];
-            if (mia && !mdVista()) dx = el('span', { classe: 'md3-dx' }, [mdFirmaDx(mia), dx]);
+            var mia = mdMiaDx(m);   // v12.39: anche «manca 1 firma di 2» quando ha già firmato lei
+            if (mia && !mdVista()) dx = el('span', { classe: 'md3-dx' }, [mia.dx, dx]);
           } else dx = mdTag('APRI', 'blu');
           box.appendChild(mdVoce(m.titolo, mdSotto(m), dx, function () { if (m.bozza) mdNuovo(m); else mdSituazione(m.id); }));
         });
@@ -6391,7 +6410,7 @@
           el('span', { classe: 'riga' }, [el('b', { testo: 'PER COMUNICARE L’ASSENZA: ' }), 'seleziona ', el('b', { testo: 'NON AUTORIZZO' }), ' e procedi in via digitale'])]));
         if (a2.blocco === 'soldi') c.appendChild(el('div', { classe: 'md3-avviso' }, [el('b', { testo: 'MANCA LA QUOTA' }),   // v12.38 (Rossana, 28/11): come «IL PAPÀ NON USA L'APP»
           el('span', { classe: 'md3-saldo' }, [el('span', { testo: 'saldo ' + eur2(a2.saldo) + ' €' }), el('span', { testo: 'quota ' + q + ' €' })]),
-          el('span', { classe: 'riga' }, [el('b', { testo: 'PER AUTORIZZARE: ' }), 'usa il modulo cartaceo e porta ' + q + ' € in contanti']),
+          el('span', { classe: 'riga' }, [el('b', { testo: 'PER AUTORIZZARE: ' }), 'paga il fondo cassa oppure usa il modulo cartaceo con ' + q + ' € in contanti in busta chiusa']),   // v12.39 (Rossana, 28/11)
           el('span', { classe: 'riga' }, [el('b', { testo: 'PER COMUNICARE L’ASSENZA: ' }), 'seleziona ', el('b', { testo: 'NON AUTORIZZO' }), ' e procedi in via digitale'])]));
         var bS = el('button', { type: 'button', classe: 'md3-scelta si' + (blocco ? ' chiuso' : ''), disabled: blocco ? 'disabled' : null }, blocco ? [mdSvg(P_LUCCHETTO, 15), 'Autorizzo'] : ['✓ Autorizzo']);
         var bN = el('button', { type: 'button', classe: 'md3-scelta no' }, ['✕ Non autorizzo']);
@@ -6504,6 +6523,7 @@
       var admin = r.chi === 'admin' && !mdVista(), fondo = m.tipo === 'dal fondo cassa', q = fondo ? eur2(m.quota) : '', c = m.conta || {};
       var col = el('div', { classe: 'md3-col' });
       p.appendChild(col);
+      col.appendChild(el('button', { type: 'button', classe: 'md3-x', 'aria-label': 'Chiudi la pagina', onclick: x.chiudi }, ['✕']));   // v12.39 (Rossana, 28/11): la X chiude la pagina, il modulo no
       col.appendChild(el('h3', { classe: 'md3-tit', testo: m.titolo }));
       col.appendChild(el('small', { classe: 'md3-sotto', testo: (m.chiuso ? 'Chiuso · ' + dataCorta(m.entro) : mdQuando(m)) + (fondo ? ' · ' + q + ' €' : ' · solo modulo') + ' · ' + (m.firme === 2 ? '2 genitori' : '1 genitore') }));
       if (r.chi === 'admin') (m.miei || []).forEach(function (a) {                  // Rossana è anche mamma
@@ -6533,7 +6553,7 @@
       });
       due.appendChild(bPdf);
       if (admin && m.chiuso && fondo && !m.pagato) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Ho pagato la scuola', onclick: function () { mdPagato(m, ricarica); } }));
-      else if (admin && !m.chiuso) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Chiudi ora', onclick: function () { mdChiudiOra(m, ricarica); } }));
+      else if (admin && !m.chiuso) due.appendChild(el('button', { type: 'button', classe: 'md3-b blu', testo: 'Chiudi modulo', onclick: function () { mdChiudiOra(m, ricarica); } }));   // v12.39 (Rossana, 28/11): non «Chiudi ora» (sembrava chiudere la pagina)
       else due.classList.add('uno');
       // la tabella: Alunno · Modulo · Pagamento
       var tab = el('div', { classe: 'md3-tab' + (fondo ? '' : ' due') });
@@ -6569,7 +6589,7 @@
       return chiama(azione, dati).then(function (z) { b.disabled = false; if (z && z.ok) poi(z); else mdErrore(null, z && z.messaggio); }, function (e) { b.disabled = false; mdErrore(null, e && e.message); });
     };
     if (!m.chiuso) {
-      az.push(bt('chiudi', 'Chiudi ora', function () { mdChiudiOra(m, ricarica); }));
+      az.push(bt('chiudi', 'Chiudi modulo', function () { mdChiudiOra(m, ricarica); }));   // v12.39
       az.push(bt('orologio', 'Scadenza', function () { mdScadenza(m, false, ricarica); }));
       az.push(bt('correggi', 'Correggi', function () { mdCorreggi(m, ricarica); }));
     } else if (!m.pagato) az.push(bt('riapri', 'Riapri', function () { mdScadenza(m, true, ricarica); }));
@@ -6585,7 +6605,7 @@
     return el('div', { classe: 'sd-az md3-az' }, az);
   }
   function mdChiudiOra(m, ricarica) {
-    sdChiedi('Chiudere adesso la raccolta firme? Chi non ha firmato (o ha una firma sola su due) porterà il modulo cartaceo' + (m.tipo === 'dal fondo cassa' ? ' e i contanti' : '') + '.', 'Sì, chiudi ora', function (b, f) {
+    sdChiedi('Chiudere adesso la raccolta firme? Chi non ha firmato (o ha una firma sola su due) porterà il modulo cartaceo' + (m.tipo === 'dal fondo cassa' ? ' e i contanti' : '') + '.', 'Sì, chiudi il modulo', function (b, f) {
       b.disabled = true;
       chiama('moduloChiudi', { id: m.id }).then(function (z) { b.disabled = false; f.chiudi(); if (z && z.ok) ricarica(); else mdErrore(null, z && z.messaggio); }, function (e) { b.disabled = false; mdErrore(null, e && e.message); });
     });
@@ -6610,15 +6630,25 @@
     iTe.value = m.testo || '';
     var iNo = ctInput(m.nonPartecipa || m.titolo, { maxlength: 200 });
     var iDo = ctInput(m.dove || '', { maxlength: 120, placeholder: 'es. Spettacolo a scuola' }), iOr = ctInput(m.oraEvento || '', { type: 'time' });
+    // v12.39 (Rossana, 28/11): in Correggi anche le firme richieste e la scadenza (giorno e ora)
+    var iEn = ctInput(m.entro || '', { type: 'date' }), iAl = ctInput(m.alle || '08:00', { type: 'time' });
+    var firme = m.firme === 2 ? 2 : 1, pF = el('div', { classe: 'ct2-pills' });
+    var disF = function () {
+      pF.innerHTML = '';
+      [[1, '1 genitore'], [2, 'Tutti e 2']].forEach(function (t) { pF.appendChild(el('button', { type: 'button', classe: 'ct2-scelta' + (firme === t[0] ? ' on' : ''), testo: t[1], onclick: function () { firme = t[0]; disF(); } })); });
+    };
+    disF();
     var err = el('div', { classe: 'md3-errore nascosto' });
     var b = el('button', { type: 'button', classe: 'md3-b blu grande', testo: '✓ Salva e chiudi' });
-    var f = foglioFile([el('h3', { testo: 'Correggi il modulo' }), ctCampo('Titolo', iT), el('div', { classe: 'ct2-due' }, [ctCampo('Dove', iDo), ctCampo('Ora dell’evento', iOr)]), ctCampo('Dopo «AUTORIZZA il/la proprio/a figlio/a»', iTe),
+    var f = foglioFile([el('h3', { testo: 'Correggi il modulo' }), ctCampo('Titolo', iT), el('div', { classe: 'ct2-due' }, [ctCampo('Dove', iDo), ctCampo('Ora dell’evento', iOr)]),
+      el('div', { classe: 'ct2-campo' }, [el('span', { classe: 'ct2-et', testo: 'Firme' }), pF]),
+      el('div', { classe: 'ct2-due' }, [ctCampo('Si firma fino al', iEn), ctCampo('Alle', iAl)]), ctCampo('Dopo «AUTORIZZA il/la proprio/a figlio/a»', iTe),
       ctCampo('Per chi non partecipa: «… NON PARTECIPERÀ a:»', iNo), el('p', { classe: 'md3-nota-grigia', testo: 'Le firme già date restano.' }), err, b,
       el('button', { type: 'button', classe: 'ct2-senza', style: 'width:100%;margin-top:8px', testo: 'Chiudi senza salvare', onclick: function () { f.chiudi(); } })]);
     f.pannello.classList.add('ct2-foglio', 'md3');
     b.addEventListener('click', function () {
       b.disabled = true;
-      chiama('moduloCorreggi', { id: m.id, titolo: iT.value.trim(), testo: iTe.value.trim(), nonPartecipa: iNo.value.trim() || iT.value.trim(), dove: iDo.value.trim(), oraEvento: iOr.value }).then(function (z) { b.disabled = false; if (z && z.ok) { f.chiudi(); ricarica(); } else mdErrore(err, z && z.messaggio); },
+      chiama('moduloCorreggi', { id: m.id, titolo: iT.value.trim(), testo: iTe.value.trim(), nonPartecipa: iNo.value.trim() || iT.value.trim(), dove: iDo.value.trim(), oraEvento: iOr.value, firme: firme, entro: iEn.value, alle: iAl.value }).then(function (z) { b.disabled = false; if (z && z.ok) { f.chiudi(); ricarica(); } else mdErrore(err, z && z.messaggio); },
         function (e) { b.disabled = false; mdErrore(err, e && e.message); });
     });
   }
