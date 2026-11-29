@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- pagina 12.44 · 29 novembre 2026 notte: «Leggo la circolare» più veloce (la foto dal telefono si rimpicciolisce a 2000 punti prima di partire) e, se si interrompe, un messaggio che non dà la colpa a internet. Contiene anche la 12.43 (pulsante «Vota per …» in Visualizza come → Rappresentante). Va con lo script 12.44 (nuovi tentativi e modello di riserva quando Gemini è sovraccarico). -->
+<!-- pagina 12.43 · 29 novembre 2026 sera: SONDAGGI, in Visualizza come → Rappresentante sotto i risultati compare (grigio) il pulsante «🗳️ Vota per …» / «Il tuo voto per …» che la rappresentante vera usa per votare per il figlio; apre la schermata del voto in sola lettura. Script invariato (12.42). -->
 <!-- pagina 12.42 · 29 novembre 2026 sera (tela «Moduli: novità dal confronto»): il modulo lo chiude solo Rossana (dopo la scadenza «SCADUTO · SI FIRMA ANCORA»); se il fondo cassa non basta, al posto di «Autorizzo» spento il PAGA della Home (stesso link Revolut con il da versare); domanda in più (es. allergie) con le risposte solo nel PDF per la scuola; si pubblica solo se saldo + da versare coprono i moduli (bozza con «Apri i versamenti», Da versare con la somma dei moduli e «NON COPRE»); dopo la pubblicazione «Aggiungi al calendario» già riempito con l'indirizzo della scuola; «porta SOLO il modulo firmato a scuola (hai scelto pagamento da Fondo Cassa)»; messaggio per tutti corto. Va con lo script 12.42. -->
 <!-- pagina 12.41 · 29 novembre 2026 pomeriggio: HOME IN DUE RIQUADRI (tela «Home più compatta e stato dei moduli», 4 · A): «DA FARE» oro in alto (moduli e sondaggi su cui fare qualcosa) e «IN CORSO» blu piccolo sotto (moduli e sondaggi a posto, avvisi); PAGINA MODULI delle famiglie in «DA FARE» oro e «A POSTO» blu con le righe colorate (3 · B); a 2 giorni dalla scadenza con una firma su due la riga forte «SCADE …» con «porta modulo e … in contanti in busta chiusa a scuola»; il cartaceo resta da fare finché la maestra non lo spunta; SONDAGGIO «· quanti siamo»: il voto copiato si conferma («✓ Sì, confermo: siamo N», 7). MODULI CHIUSI, «Da ricevere» (tela «Home più compatta e stato dei moduli», schermate 6 · B): per ogni alunno solo foglio e soldi, caselle per la maestra principale e per Rossana, «Già a posto» chiuso, un solo «Salva le modifiche»; «digitale» e «bonifico» già a posto. Quote dal fondo cassa a mano a modulo chiuso (matita della riga in contabilità o «Quote dal fondo cassa»), fino a «Ho pagato la scuola». Va con lo script 12.41. -->
 <!-- pagina 12.40 · 29 novembre 2026: MODULI, nella situazione l'elenco degli alunni sta in fondo, chiuso, con «Mostra tutti gli alunni» (come «Mostra tutti insieme» dei sondaggi). Va con lo script 12.40 (Stampa della contabilità corretta). -->
@@ -3678,7 +3680,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.42', SCRIPT_NECESSARIO = '12.42';   // v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.44', SCRIPT_NECESSARIO = '12.44';   // v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -5321,6 +5323,32 @@
       el('button', { type: 'button', classe: 'ct2-senza', testo: 'Chiudi senza salvare', onclick: function () { x.chiudi(); } }), elimina || null]);   // v12.37: terzo pulsante rosso
   }
   function ctSalva(testo, colore) { return el('button', { type: 'button', classe: 'ct2-salva', style: 'background:' + colore, testo: testo }); }
+  /** v12.43 (Rossana, 29/11: «ci mette i secoli»): la foto della circolare dal telefono (anche 5–10 MB) diventa un JPG largo al massimo
+   *  2000 punti, di solito 300–600 KB: arriva prima allo script e Gemini la legge prima. PDF e file che il telefono non sa aprire
+   *  (es. HEIC su alcuni Android) restano come sono. Risposta: { dati (base64), mime, nome }. */
+  function mdFotoLeggera(file) {
+    var tale = function () { return ctLeggiFile(file).then(function (b64) { return { dati: b64, mime: file.type || 'application/octet-stream', nome: file.name }; }); };
+    if (!/^image\//.test(file.type || '') || !window.URL || !document.createElement('canvas').toBlob) return tale();
+    return new Promise(function (ok) {
+      var url = URL.createObjectURL(file), img = new Image(), fatto = false;
+      var fine = function (x) { if (fatto) return; fatto = true; URL.revokeObjectURL(url); ok(x); };
+      setTimeout(function () { fine(null); }, 8000);
+      img.onerror = function () { fine(null); };
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 2000 / Math.max(w, h));
+          if (!w || !h) { fine(null); return; }
+          var cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+          cv.toBlob(function (b) {
+            if (!b || b.size >= file.size) { fine(null); return; }
+            ctLeggiFile(b).then(function (b64) { fine({ dati: b64, mime: 'image/jpeg', nome: String(file.name || 'Circolare').replace(/\.[a-z0-9]{2,5}$/i, '') + '.jpg' }); }, function () { fine(null); });
+          }, 'image/jpeg', 0.85);
+        } catch (e) { fine(null); }
+      };
+      img.src = url;
+    }).then(function (x) { return x || tale(); });
+  }
   function ctLeggiFile(file) {
     return new Promise(function (ok, ko) {
       var fr = new FileReader();
@@ -7303,7 +7331,7 @@
       var f = telefono.files && telefono.files[0]; telefono.value = '';
       if (!f) return;
       s.leggo = true; s.errore = ''; disegna();
-      ctLeggiFile(f).then(function (b64) { leggi({ dati: b64, mime: f.type || 'application/octet-stream', nome: f.name }); }, function () { s.leggo = false; s.errore = 'Il file non si legge dal telefono: riprova.'; disegna(); });
+      mdFotoLeggera(f).then(function (x) { leggi({ dati: x.dati, mime: x.mime, nome: x.nome }); }, function () { s.leggo = false; s.errore = 'Il file non si legge dal telefono: riprova.'; disegna(); });   // v12.43: foto rimpicciolita
     });
     function segnaLetti(campi) { [iTit, iEv, iOraEv, iDove, iEntro, iAlle, iQuota, iTesto, iDom].forEach(function (i) { i.classList.toggle('mano', campi.indexOf(i) >= 0); }); }
     function leggi(dati) {
@@ -7326,7 +7354,12 @@
           : r.nonLetto ? (r.motivo || 'Gemini non è riuscito a leggerla.') + ' La circolare è allegata: scrivi tu i campi.' : '';
         segnaLetti(presi);
         disegna();
-      }, function (e) { s.leggo = false; s.errore = (e && e.message) || 'Non riuscito: riprova.'; disegna(); });
+      }, function (e) {
+        s.leggo = false;
+        // v12.43: «Connessione non riuscita» qui di solito vuol dire che la lettura è andata troppo per le lunghe, non che manca internet
+        s.errore = e && e.codice === 'RETE' ? 'La lettura ci ha messo troppo e si è interrotta. Riprova tra qualche minuto; se succede ancora, scrivi tu i campi.' : (e && e.message) || 'Non riuscito: riprova.';
+        disegna();
+      });
     }
     function scegliCirc() {
       STATO.documenti.then(function (dd) {
@@ -13392,7 +13425,7 @@
       box.appendChild(el('div', { classe: 'sd-azioni-giu' }, [
         el('button', { type: 'button', classe: 'sd-btn wa', onclick: function () { sdFoglioRisultati(s); } },
           [iconaWa(20), s.stato === 'chiuso' ? 'Risultati su WhatsApp' : 'Risultati parziali su WhatsApp']),
-        s.io && s.stato === 'aperto' && s.puoVotare ? el('button', { type: 'button', classe: 'sd-btn2', onclick: function () { STATO.sdComeFamiglia = true; vaiA('sondaggi', true); } }, ['🗳️ ' + (s.mio ? 'Il tuo voto per ' : 'Vota per ') + s.io.nome]) : null]));
+        s.io && s.stato === 'aperto' && (s.puoVotare || (VISTA.attiva && (s.cambia || !s.mio))) ? el('button', { type: 'button', classe: 'sd-btn2' + (VISTA.attiva ? ' vista-off' : ''), 'data-azione': 'vota-figlio', onclick: function () { STATO.sdComeFamiglia = true; vaiA('sondaggi', true); } }, ['🗳️ ' + (s.mio ? 'Il tuo voto per ' : 'Vota per ') + s.io.nome]) : null]));   // v12.43: in Visualizza come → Rappresentante il pulsante c'è, grigio (apre il voto in sola lettura, come «Cambia il mio voto»)
       sdTiInFondo(box, risA);                                           // v12.26: per ultimo, sotto anche ai pulsanti
     } else if (tab === 1) box.appendChild(sdChiManca(s));
     else box.appendChild(sdAzioniAdmin(s));
