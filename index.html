@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 12.42 · 29 novembre 2026 sera (tela «Moduli: novità dal confronto»): il modulo lo chiude solo Rossana (dopo la scadenza «SCADUTO · SI FIRMA ANCORA»); se il fondo cassa non basta, al posto di «Autorizzo» spento il PAGA della Home (stesso link Revolut con il da versare); domanda in più (es. allergie) con le risposte solo nel PDF per la scuola; si pubblica solo se saldo + da versare coprono i moduli (bozza con «Apri i versamenti», Da versare con la somma dei moduli e «NON COPRE»); dopo la pubblicazione «Aggiungi al calendario» già riempito con l'indirizzo della scuola; «porta SOLO il modulo firmato a scuola (hai scelto pagamento da Fondo Cassa)»; messaggio per tutti corto. Va con lo script 12.42. -->
 <!-- pagina 12.41 · 29 novembre 2026 pomeriggio: HOME IN DUE RIQUADRI (tela «Home più compatta e stato dei moduli», 4 · A): «DA FARE» oro in alto (moduli e sondaggi su cui fare qualcosa) e «IN CORSO» blu piccolo sotto (moduli e sondaggi a posto, avvisi); PAGINA MODULI delle famiglie in «DA FARE» oro e «A POSTO» blu con le righe colorate (3 · B); a 2 giorni dalla scadenza con una firma su due la riga forte «SCADE …» con «porta modulo e … in contanti in busta chiusa a scuola»; il cartaceo resta da fare finché la maestra non lo spunta; SONDAGGIO «· quanti siamo»: il voto copiato si conferma («✓ Sì, confermo: siamo N», 7). MODULI CHIUSI, «Da ricevere» (tela «Home più compatta e stato dei moduli», schermate 6 · B): per ogni alunno solo foglio e soldi, caselle per la maestra principale e per Rossana, «Già a posto» chiuso, un solo «Salva le modifiche»; «digitale» e «bonifico» già a posto. Quote dal fondo cassa a mano a modulo chiuso (matita della riga in contabilità o «Quote dal fondo cassa»), fino a «Ho pagato la scuola». Va con lo script 12.41. -->
 <!-- pagina 12.40 · 29 novembre 2026: MODULI, nella situazione l'elenco degli alunni sta in fondo, chiuso, con «Mostra tutti gli alunni» (come «Mostra tutti insieme» dei sondaggi). Va con lo script 12.40 (Stampa della contabilità corretta). -->
 <!-- pagina 12.39 · 28 novembre 2026 sera: CORREZIONI DI ROSSANA. Moduli: «Chiudi modulo» (non «Chiudi ora») e la X che chiude la pagina; MANCA LA QUOTA «paga il fondo cassa oppure usa il modulo cartaceo con … in contanti in busta chiusa»; Correggi con le firme richieste e la scadenza; nella riga di Rossana «MANCA L’ALTRA FIRMA · manca 1 firma di 2» anche dopo la sua firma. Classe: «Chiedi un versamento d’ingresso» non perde più la casella a ogni cifra; togliere un alunno o una persona con un foglio chiaro («Sì, togli» / «No, torna indietro»). Va con lo script 12.39. -->
@@ -3052,6 +3053,17 @@
 .md3-scelta{display:flex;align-items:center;justify-content:center;gap:5px;height:50px;border-radius:12px;border:2px solid #d6e4ef;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#15243b;cursor:pointer}
 .md3-scelta.si.on{border-color:#1c4587;background:#d9f1fe;color:#1c4587}.md3-scelta.no.on{border-color:#d33a2f;background:#fdf0ef;color:#b23b3b}
 .md3-scelta.chiuso{border:2px dashed #c3ccd6;background:#eef2f6;color:#9aa8b8;cursor:not-allowed}
+.md3-scelta.md3-paga{flex-direction:column;gap:0;border-color:#1c4587;background:#1c4587;color:#fff;text-decoration:none;line-height:1.15}.md3-paga b{font-size:16px;font-weight:900}.md3-paga small{font-size:11px;font-weight:700;opacity:.9}   /* v12.42 */
+.md3-dom{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:2px solid #1c4587;border-radius:12px;background:#fff}.md3-dom .q{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:15px;font-weight:900;color:#15243b}
+.md3-dom .et{flex:none;font-size:10.5px;font-weight:900;letter-spacing:.5px;border-radius:999px;padding:3px 8px;background:#d9f1fe;color:#1c4587}.md3-dom .et.obbl{background:#FDCA0D;color:#15243b}
+.md3-dom textarea{font:inherit;font-size:15px;border:2px solid #d6e4ef;border-radius:10px;padding:8px 10px;resize:vertical;min-height:44px}.md3-dom .ps{display:flex;flex-wrap:wrap;gap:6px}
+.md3-bozza-np{border-radius:12px;overflow:hidden;border:2px solid #FDCA0D;background:#fff}.md3-bozza-np>b{display:flex;justify-content:space-between;gap:8px;background:#FDCA0D;color:#15243b;padding:7px 12px;font-size:12.5px;font-weight:900;letter-spacing:.5px}
+.md3-bozza-np>span{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px;font-weight:800}.md3-bozza-np.ok{border-color:#d9f1fe}.md3-bozza-np.ok>b{background:#d9f1fe;color:#8a6212}
+.md3-scaduto{align-self:flex-start;background:#FDCA0D;color:#15243b;font-size:12.5px;font-weight:900;letter-spacing:.6px;padding:5px 10px;border-radius:8px}
+.ag-mod{align-self:flex-start;margin-top:4px;padding:6px 12px;border-radius:999px;border:2px solid #1c4587;background:#fff;color:#1c4587;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.md3-b.oro{background:#c9a23a;color:#fff;border-color:#c9a23a}
+.ct2-mod-som{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#FDCA0D;color:#15243b}.ct2-mod-som>span{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;letter-spacing:.4px}.ct2-mod-som b{font-size:19px}.ct2-mod-som small{font-size:12px;font-weight:800}
+.ct2-np{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;background:#FDCA0D;color:#15243b;vertical-align:1px}.ct2-np.ok{background:#d9f1fe;color:#8a6212}
 .md3-frase{display:block;font-size:15.5px;font-weight:800;line-height:1.4}
 .md3-quota{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#fff4d4;color:#8a6212;font-weight:800;font-size:14px}
 .md3-mot small,.md3-firma small,.md3-bolla small,.md3-soldi small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#5a6b80;margin-bottom:3px}
@@ -3079,7 +3091,7 @@
 .hf-m .hf-p{padding:3px 8px;font-size:11px}
 .hf-p.blu{background:#1c4587;color:#FDCA0D}.hf-p.giallo{background:#FDCA0D;color:#15243b}.hf-p.crema{background:#f3e9d2;color:#5b4632;border:1.5px solid #c9a227}
 .hf-p.cel{background:#d9f1fe;color:#8a6212}.hf-p.grigio{background:#eef2f6;color:#5a6b80}.hf-p.forte{background:#b07d1a;color:#fff}
-.hf-sotto{align-self:flex-start;font-size:12px;font-weight:800;color:#5a6b80}
+.hf-sotto{align-self:flex-start;font-size:12px;font-weight:800;color:#5a6b80;white-space:pre-line}
 .hf-sotto.giallo{background:#FDCA0D;color:#15243b;padding:1px 7px;border-radius:6px}.hf-sotto.marr{color:#5b4632}.hf-sotto.cel{background:#d9f1fe;color:#8a6212;padding:1px 7px;border-radius:6px}
 .hf-r.urgente{background:#fff1c2;border:2px solid #b07d1a;border-radius:12px;padding:8px 8px;margin:4px 0}
 .hf-adm{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}.hf-adm .av-piu{margin:0}
@@ -3102,7 +3114,7 @@
 .md5-r.mezza{background:repeating-linear-gradient(135deg,#eef8fe 0 8px,#d9f1fe 8px 16px);border-color:#78c5f1}.md5-r.mezza .md5-ic{border-color:#78c5f1;color:#1c4587}
 .md5-r.urgente{background:#fff1c2;border:2.5px solid #b07d1a}.md5-r.urgente .md5-ic{border-color:#b07d1a;color:#8a6212}
 .md5-r.sospeso{background:#eef2f6}
-.md5-r.carta{background:#f3e9d2}.md5-r.carta .md5-ic{border-color:#c9a227;color:#5b4632}.md5-porta{color:#5b4632!important;font-weight:900!important}
+.md5-r.carta{background:#f3e9d2}.md5-r.carta .md5-ic{border-color:#c9a227;color:#5b4632}.md5-porta{color:#5b4632!important;font-weight:900!important;white-space:pre-line}
 .md5-r.ok{background:#1c4587;color:#fff}.md5-r.ok .tx small{color:#d9f1fe}.md5-r.ok .md5-ic{border-color:#fff;color:#1c4587}
 .md5-r.no{background:#fdecee}.md5-r.no .md5-ic{border-color:#d33a2f;color:#d33a2f}
 .md5-avviso{margin-top:4px;padding:6px 8px;border-radius:8px;background:#fff;border:1.5px solid #b07d1a;color:#5b4632;font-size:12.5px;font-weight:900;line-height:1.3}
@@ -3666,7 +3678,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.41', SCRIPT_NECESSARIO = '12.41';   // v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.42', SCRIPT_NECESSARIO = '12.42';   // v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4322,6 +4334,12 @@
   var RE_DOC_EVENTO = /\s*\[doc:([A-Za-z0-9_-]{10,})\]\s*/;
   function docEvento(e) { var m = RE_DOC_EVENTO.exec(String((e && e.note) || '')); return m ? m[1] : ''; }
   function notaEvento(e) { return String((e && e.note) || '').replace(RE_DOC_EVENTO, ' ').trim(); }
+  /** v12.42: l'appuntamento creato dopo la pubblicazione di un modulo ha nelle note il link «#modulo-MD..»: pulsante «Apri il modulo». */
+  function moduloDiEvento(e) {
+    var m = /#modulo-(MD\d+)/.exec(String((e && e.note) || ''));
+    if (!m || !STATO.dati || !STATO.dati.pagine || !STATO.dati.pagine.some(function (p) { return p.id === 'firme'; })) return null;
+    return el('button', { type: 'button', classe: 'ag-mod', onclick: function () { mdApriDaLink(m[1]); } }, ['📝 Apri il modulo']);
+  }
   function trovaDoc(dati, id) {
     var out = null;
     if (!id) return null;
@@ -5670,6 +5688,9 @@
     var iUnico = ctInput('', { inputmode: 'decimal', placeholder: '0,00' }), iObi = ctInput('10', { inputmode: 'decimal', placeholder: '0,00' });
     var cUnico = ctCampo('A testa €', iUnico), cObi = ctCampo('Saldo da raggiungere €', iObi);
     p.appendChild(cUnico); p.appendChild(cObi);
+    // v12.42 (Rossana, 29/11): solo un avviso — la somma dei moduli in corso e chi non la copre (saldo + «ora»). Le cifre non le cambia l'app.
+    var cpm = d.copertura && d.copertura.somma > 0 ? d.copertura : null, somMod = null;
+    if (cpm) { somMod = el('div', { classe: 'ct2-mod-som' }); p.insertBefore(somMod, p.children[1] || null); }
     var avviso = el('div', { classe: 'ct2-avviso-oro nascosto', testo: 'Le operazioni nelle caselle si perdono: diventano numeri.' });
     p.appendChild(avviso);
     var testa = el('div', { classe: 'ct2-dv-testa' }, [el('span', { testo: 'Famiglia' }), el('span', { testo: 'prima' }), el('span', { testo: 'ora' })]);
@@ -5695,14 +5716,15 @@
       cObi.style.display = s.modo === 'saldo' ? '' : 'none';
       if (s.modo === 'mano') avviso.classList.add('nascosto');
     }
-    var inp = {}, righe = {}, ris = {};
+    var inp = {}, righe = {}, ris = {}, copre = {};
     alunni.forEach(function (a) {
       var i = el('input', { classe: 'campo-testo ct2-q', inputmode: 'text', placeholder: '—', value: s.importi[a.id] || '', 'aria-label': 'Da versare per ' + a.nome });
       i.addEventListener('input', function () { s.importi[a.id] = i.value; if (s.modo !== 'mano') { s.modo = 'mano'; disegnaModi(); } aggiorna(); });
       inp[a.id] = i;
       ris[a.id] = el('small', { classe: 'ct2-op' });
+      copre[a.id] = cpm && cpm.serve[a.id] > 0 ? el('span', { classe: 'ct2-np' }) : null;   // v12.42
       righe[a.id] = el('div', { classe: 'ct2-al ct2-dv' }, [
-        el('span', { classe: 'nome' }, [a.alunno, el('small', { classe: a.saldo < 0 ? 'rosso' : '', testo: 'saldo ' + (a.saldo < 0 ? '−' : '+') + eur2(Math.abs(a.saldo)) }), ris[a.id]]),
+        el('span', { classe: 'nome' }, [a.alunno, copre[a.id], el('small', { classe: a.saldo < 0 ? 'rosso' : '', testo: 'saldo ' + (a.saldo < 0 ? '−' : '+') + eur2(Math.abs(a.saldo)) }), ris[a.id]]),
         el('span', { classe: 'prima', testo: prima[a.id] ? eur2(prima[a.id]) : '—' }), i]);
       lista.appendChild(righe[a.id]);
     });
@@ -5726,6 +5748,18 @@
         inp[a.id].classList.toggle('mano', cambiata && !inp[a.id].classList.contains('sbagliata'));
         righe[a.id].classList.toggle('sotto', isFinite(v) && v >= 0.01);
       });
+      if (somMod) {                                                       // v12.42
+        var nn = 0;
+        alunni.forEach(function (a) {
+          if (!copre[a.id]) return;
+          var v = valore(a), ok = a.saldo + (isFinite(v) && v > 0 ? v : 0) >= cpm.serve[a.id] - 0.004;
+          if (!ok) nn++;
+          copre[a.id].className = 'ct2-np' + (ok ? ' ok' : ''); copre[a.id].textContent = ok ? '✓ COPRE' : 'NON COPRE';
+        });
+        somMod.innerHTML = '';
+        somMod.appendChild(el('span', {}, [el('span', { testo: 'SOMMA DEI MODULI IN CORSO' }), el('b', { testo: eur2(cpm.somma) + ' €' })]));
+        somMod.appendChild(el('small', { testo: nn ? nn + ' su ' + alunni.length + ' non coprono' : '✓ tutti coprono' }));
+      }
       totale.innerHTML = '';
       totale.appendChild(el('span', { testo: 'Totale · ' + n + (n === 1 ? ' famiglia' : ' famiglie') }));
       totale.appendChild(el('b', { testo: eur2(tot) + ' €' }));
@@ -6236,7 +6270,7 @@
   /** v12.37 (Rossana, 28/11): nelle righe dei moduli due righe: «quota 12,00 €» e «entro 8:00 del 30 nov». */
   function mdSotto(m) {
     var g = dataMedia(m.entro).replace(/(\d+ \w{3})\w*/, '$1');
-    var quando = m.bozza ? 'bozza · non la vede nessuno' : m.chiuso ? 'chiuso il ' + g : 'entro ' + (m.alle ? mdOra(m.alle) + ' del ' : 'il ') + g;
+    var quando = m.bozza ? 'bozza · non la vede nessuno' : m.chiuso ? 'chiuso il ' + g : m.scaduto ? 'scaduto il ' + g + ' · si firma ancora' : 'entro ' + (m.alle ? mdOra(m.alle) + ' del ' : 'il ') + g;   // v12.42
     return (m.bozza ? '' : m.tipo === 'dal fondo cassa' && m.quota ? 'quota ' + eur2(m.quota) + ' €\n' : 'solo modulo\n') + quando;   // v12.37: «solo modulo» quando non si paga
   }
   function mdNegatoAltro(x) { return !!(x.negato && !(x.mia && x.mia.scelta === 'non autorizzo')); }
@@ -6323,11 +6357,11 @@
   function hfPill(testo, cls) { return el('span', { classe: 'hf-p ' + (cls || ''), testo: testo }); }
   /** Quanto manca alla scadenza del modulo, in ms. */
   function mdMsScadenza(m) { var p = String(m.entro || '').split('-'), o = String(m.alle || '08:00').split(':'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2], +o[0] || 0, +o[1] || 0).getTime() - Date.now() : Infinity; }
-  function mdScadeTesto(m) { var g = Math.floor(mdMsScadenza(m) / 864e5); return g <= 0 ? 'SCADE OGGI' : g === 1 ? 'SCADE DOMANI' : 'SCADE TRA 2 GIORNI'; }
+  function mdScadeTesto(m) { if (m.scaduto || mdMsScadenza(m) < 0) return 'SCADUTO'; var g = Math.floor(mdMsScadenza(m) / 864e5); return g <= 0 ? 'SCADE OGGI' : g === 1 ? 'SCADE DOMANI' : 'SCADE TRA 2 GIORNI'; }
   /** «porta …» secondo il pagamento (Rossana, 29/11). */
   function mdPorta(m, x) {
     if (m.tipo !== 'dal fondo cassa') return 'porta il modulo a scuola';
-    return x.pagamento === 'cassa' ? 'porta il modulo a scuola (pagato dal fondo cassa)' : 'porta modulo e contanti in busta chiusa a scuola';
+    return x.pagamento === 'cassa' ? 'porta SOLO il modulo firmato a scuola\n(hai scelto pagamento da Fondo Cassa)' : 'porta modulo e contanti in busta chiusa a scuola';   // v12.42 (commento di Rossana, 29/11)
   }
   function mdPortaUrg(m) { return m.tipo === 'dal fondo cassa' ? 'porta modulo e ' + eur2(m.quota) + ' € in contanti in busta chiusa a scuola' : 'porta il modulo firmato a scuola'; }
   /** v12.41 (3 · B): la riga colorata della pagina Moduli per la famiglia. */
@@ -6349,6 +6383,7 @@
     if (mdDevoFirmare(m, x)) {
       if (x.blocco === 'soldi') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: 'manca la quota · tocca per i dettagli', sottoCls: 'giallo', riga: 'sospeso', etichetta: 'IN SOSPESO · MANCA LA QUOTA' };
       if (x.blocco === 'altro') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: mdNonUsa(x.altroRuolo).toLowerCase() + ' · tocca per i dettagli', sottoCls: 'giallo', riga: 'sospeso', etichetta: mdNonUsa(x.altroRuolo) };
+      if (m.scaduto) return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: 'scaduto · si firma ancora', sottoCls: 'giallo', riga: 'urgente', etichetta: 'SCADUTO · SI FIRMA ANCORA', omini: true };   // v12.42: chiude solo Rossana
       return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: x.stato === '1 su 2' ? 'manca la tua firma' : 'manca la tua scelta', sottoCls: 'giallo', riga: 'firma', etichetta: x.stato === '1 su 2' ? 'MANCA LA TUA FIRMA' : 'MANCA LA TUA SCELTA', omini: true };
     }
     if (x.stato === '1 su 2') {
@@ -6534,7 +6569,7 @@
           }
           var dx;
           if (r.chi === 'admin') {
-            dx = m.bozza ? mdTag('BOZZA', 'oro') : mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste');
+            dx = m.bozza ? (m.copertura && m.copertura.non ? el('span', { classe: 'md3-dx' }, [mdTag('NON COPRONO ' + m.copertura.non, 'np'), mdTag('BOZZA', 'oro')]) : mdTag('BOZZA', 'oro')) : mdTag(mdFatti(m), m.chiuso ? 'grigio' : 'celeste');   // v12.42
             var mia = mdMiaDx(m);   // v12.39: anche «manca 1 firma di 2» quando ha già firmato lei
             if (mia && !mdVista()) dx = el('span', { classe: 'md3-dx' }, [mia.dx, dx]);
           } else dx = mdTag('APRI', 'blu');
@@ -6581,7 +6616,7 @@
         if (a.stato === 'autorizzato' && !a.cartaceo) { cont.appendChild(esitoSi()); cont.appendChild(mdVisualizza(m, a)); }
         else if (a.stato === 'non partecipa') { cont.appendChild(mdEsito('no', '✕ ' + nome + ' non partecipa', '', a.commento ? 'Motivazione: «' + a.commento + '»' : '')); cont.appendChild(mdVisualizza(m, a)); }
         else if (a.arrivato) cont.appendChild(mdEsito(a.pagamento === 'cassa' ? 'si' : 'si', '✓ ' + nome + ' partecipa', a.pagamento === 'cassa' ? '−' + q + ' € dal fondo cassa' : '', 'modulo cartaceo arrivato a scuola'));
-        else { cont.appendChild(mdCrema(fondo && a.pagamento !== 'cassa' ? 'Porta a scuola il modulo firmato e ' + q + ' € in contanti.' : 'Porta a scuola il modulo firmato.' + (fondo ? ' La quota è pagata dal fondo cassa.' : ''))); cont.appendChild(mdScarica(m)); }
+        else { cont.appendChild(mdCrema(fondo && a.pagamento !== 'cassa' ? 'Porta a scuola il modulo firmato e ' + q + ' € in contanti.' : (fondo ? 'Porta SOLO il modulo firmato a scuola (hai scelto pagamento da Fondo Cassa).' : 'Porta a scuola il modulo firmato.'))); cont.appendChild(mdScarica(m)); }
         cont.appendChild(mdChiudi());
         return;
       }
@@ -6689,14 +6724,20 @@
           el('span', { classe: 'riga' }, [el('b', { testo: 'PER COMUNICARE L’ASSENZA: ' }), 'seleziona ', el('b', { testo: 'NON AUTORIZZO' }), ' e procedi in via digitale'])]));
         if (a2.blocco === 'soldi') c.appendChild(el('div', { classe: 'md3-avviso' }, [el('b', { testo: 'MANCA LA QUOTA' }),   // v12.38 (Rossana, 28/11): come «IL PAPÀ NON USA L'APP»
           el('span', { classe: 'md3-saldo' }, [el('span', { testo: 'saldo ' + eur2(a2.saldo) + ' €' }), el('span', { testo: 'quota ' + q + ' €' })]),
-          el('span', { classe: 'riga' }, [el('b', { testo: 'PER AUTORIZZARE: ' }), 'paga il fondo cassa oppure usa il modulo cartaceo con ' + q + ' € in contanti in busta chiusa']),   // v12.39 (Rossana, 28/11)
+          el('span', { classe: 'riga' }, [el('b', { testo: 'PER AUTORIZZARE: ' }), (a2.pendenze ? 'paga il fondo cassa (poi, quando la rappresentante registra il versamento, torna «Autorizzo»)' : 'paga il fondo cassa') + ' oppure usa il modulo cartaceo con ' + q + ' € in contanti in busta chiusa']),   // v12.39; v12.42
           el('span', { classe: 'riga' }, [el('b', { testo: 'PER COMUNICARE L’ASSENZA: ' }), 'seleziona ', el('b', { testo: 'NON AUTORIZZO' }), ' e procedi in via digitale'])]));
-        var bS = el('button', { type: 'button', classe: 'md3-scelta si' + (blocco ? ' chiuso' : ''), disabled: blocco ? 'disabled' : null }, blocco ? [mdSvg(P_LUCCHETTO, 15), 'Autorizzo'] : ['✓ Autorizzo']);
+        // v12.42 (Rossana, 29/11): se il fondo cassa non basta, al posto di «Autorizzo» spento il PAGA della Home (stesso link Revolut, con il da versare)
+        var paga = a2.blocco === 'soldi' && a2.pendenze ? linkRevolut(a2) : null;
+        var bS = paga ? el('a', { classe: 'md3-scelta si md3-paga', href: vista ? null : paga, target: '_blank', rel: 'noopener' }, [el('b', { testo: 'PAGA ' + eur2(a2.pendenze.importo) + ' €' }), el('small', { testo: 'fondo cassa · entro il ' + dataMedia(a2.pendenze.scadenza).replace(/(\d+ \w{3})\w*/, '$1') })])
+          : el('button', { type: 'button', classe: 'md3-scelta si' + (blocco ? ' chiuso' : ''), disabled: blocco ? 'disabled' : null }, blocco ? [mdSvg(P_LUCCHETTO, 15), 'Autorizzo'] : ['✓ Autorizzo']);
         var bN = el('button', { type: 'button', classe: 'md3-scelta no' }, ['✕ Non autorizzo']);
         c.appendChild(el('div', { classe: 'md3-scelte' }, [bS, bN]));
-        var frase = el('b', { classe: 'md3-frase' }), quota = el('div'), motiv = el('div');
+        var frase = el('b', { classe: 'md3-frase' }), quota = el('div'), motiv = el('div'), domBox = el('div');
+        // v12.42 (Rossana, 29/11): la domanda in più (es. allergie); la risposta va solo nel PDF per la scuola
+        var dq = m2.domanda, risp = modo.risp !== undefined ? modo.risp : (a2.risposta || ''), iRisp = null;
+        if (dq && dq.tipo === 'testo') { iRisp = el('textarea', { rows: 2, maxlength: 300, 'aria-label': dq.testo }); iRisp.value = risp; iRisp.addEventListener('input', function () { modo.risp = iRisp.value; }); }
         var iMot = ctInput(a2.mia && a2.mia.scelta === 'non autorizzo' ? a2.mia.commento || '' : '', { placeholder: 'es. sarà assente per motivi familiari', maxlength: 300 });
-        c.appendChild(frase); c.appendChild(quota); c.appendChild(motiv);
+        c.appendChild(frase); c.appendChild(quota); c.appendChild(motiv); c.appendChild(domBox);
         var sess = STATO.sessione || {}, chiFirma = sess.nomeIntero || sess.nome || '…', ru = sess.ruolo || '';
         var ora = new Date(), dd = function (n) { return ('0' + n).slice(-2); };
         c.appendChild(el('div', { classe: 'md3-firma' }, [el('small', { testo: 'LA FIRMA NEL MODULO' }),
@@ -6718,12 +6759,25 @@
           quota.innerHTML = ''; motiv.innerHTML = '';
           if (scelta === 'si' && fondo && !(a2.stato === '1 su 2' && !a2.hoFirmato)) quota.appendChild(el('div', { classe: 'md3-quota' }, [el('span', { testo: 'dal fondo cassa di ' + nome }), el('b', { testo: '−' + q + ' €' })]));
           if (scelta === 'no') motiv.appendChild(el('label', { classe: 'md3-mot' }, [el('small', { testo: 'MOTIVAZIONE (FACOLTATIVA)' }), iMot]));
+          domBox.innerHTML = '';
+          if (dq && scelta === 'si' && !blocco) {
+            var ps = null;
+            if (dq.tipo !== 'testo') {
+              ps = el('div', { classe: 'ps' });
+              (dq.tipo === 'sino' ? ['Sì', 'No'] : dq.scelte).forEach(function (v) {
+                ps.appendChild(el('button', { type: 'button', classe: 'ct2-scelta' + (risp === v ? ' on' : ''), testo: v, onclick: function () { risp = modo.risp = v; aggiorna(); } }));
+              });
+            }
+            domBox.appendChild(el('div', { classe: 'md3-dom' }, [el('span', { classe: 'q' }, [el('span', { testo: dq.testo }), el('span', { classe: 'et' + (dq.obbligatoria ? ' obbl' : ''), testo: dq.obbligatoria ? 'OBBLIGATORIA' : 'FACOLTATIVA' })]), iRisp || ps]));
+          }
           bF.textContent = blocco ? '✓ Firma digitale: non autorizzo' : '✓ Firma digitale';
         }
         if (!blocco) bS.addEventListener('click', function () { scelta = 'si'; modo.scelta = 'si'; aggiorna(); });
         bN.addEventListener('click', function () { scelta = 'no'; modo.scelta = 'no'; aggiorna(); });
         bF.addEventListener('click', function () {
-          mdManda(bF, 'moduloFirma', { modulo: m2.id, alunno: a2.alunno, scelta: scelta === 'si' ? 'autorizzo' : 'non autorizzo', commento: scelta === 'no' ? iMot.value.trim() : '' }, err);
+          var rr = dq && scelta === 'si' ? String(iRisp ? iRisp.value : risp || '').trim() : '';
+          if (dq && scelta === 'si' && dq.obbligatoria && !rr) { mdErrore(err, 'Rispondi alla domanda: «' + dq.testo + '».'); return; }
+          mdManda(bF, 'moduloFirma', { modulo: m2.id, alunno: a2.alunno, scelta: scelta === 'si' ? 'autorizzo' : 'non autorizzo', commento: scelta === 'no' ? iMot.value.trim() : '', risposta: rr }, err);
         });
         aggiorna();
       }
@@ -6751,7 +6805,8 @@
     c.appendChild(el('h3', { classe: 'md3-tit', testo: m.titolo }));
     var quando = [m.dove || '', m.evento ? dataLunga(m.evento) : '', m.oraEvento ? 'ore ' + m.oraEvento : ''].filter(String);   // v12.37 (Rossana, 28/11): dove, giorno e ora subito sotto il titolo
     if (quando.length) c.appendChild(el('div', { classe: 'md3-quando' }, [mdSvg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 16), el('span', { testo: quando.join(' · ') })]));
-    c.appendChild(el('div', { classe: 'md3-info' }, [mdSvg('<path d="M7 3h7l4 4v8"/><path d="M14 3v4h4"/><path d="M7 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6"/><path d="M8 11h6M8 14.5h3"/><path d="M14.5 20.5l1-3 4.5-4.5 2 2-4.5 4.5z"/>', 16), el('span', { testo: (fondo ? eur2(m.quota) + ' € · ' : 'Solo modulo · ') + (m.chiuso ? 'chiuso il ' + dataMedia(m.entro) : mdQuando(m)) })]));   // v12.37 (Rossana, 28/11): icona del modulo (adesione e pagamento), come la puntina di dove/quando   // v12.37 (Rossana, 28/11): solo costo, giorno e ora di chiusura
+    c.appendChild(el('div', { classe: 'md3-info' }, [mdSvg('<path d="M7 3h7l4 4v8"/><path d="M14 3v4h4"/><path d="M7 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6"/><path d="M8 11h6M8 14.5h3"/><path d="M14.5 20.5l1-3 4.5-4.5 2 2-4.5 4.5z"/>', 16), el('span', { testo: (fondo ? eur2(m.quota) + ' € · ' : 'Solo modulo · ') + (m.chiuso ? 'chiuso il ' + dataMedia(m.entro) : m.scaduto ? 'scaduto il ' + dataMedia(m.entro).replace(/(\d+ \w{3})\w*/, '$1') + ', ore ' + mdOra(m.alle) : mdQuando(m)) })]));
+    if (m.scaduto && !m.chiuso) c.appendChild(el('div', { classe: 'md3-scaduto' }, ['SCADUTO · SI FIRMA ANCORA']));   // v12.42 (Rossana, 29/11): chiude solo la rappresentante   // v12.37 (Rossana, 28/11): icona del modulo (adesione e pagamento), come la puntina di dove/quando   // v12.37 (Rossana, 28/11): solo costo, giorno e ora di chiusura
     if (m.circolare) c.appendChild(el('button', { type: 'button', classe: 'md3-circ', onclick: function () { apriFile({ id: m.circolare, titolo: 'Circolare della scuola' }); } }, ['Circolare della scuola']));
     if (a && a.richieste === 2) {
       var om = el('span', { classe: 'om' }); om.innerHTML = MD_OMINO.replace(/16/g, '18') + MD_OMINO.replace(/16/g, '18');
@@ -6805,6 +6860,7 @@
       col.appendChild(el('button', { type: 'button', classe: 'md3-x', 'aria-label': 'Chiudi la pagina', onclick: x.chiudi }, ['✕']));   // v12.39 (Rossana, 28/11): la X chiude la pagina, il modulo no
       col.appendChild(el('h3', { classe: 'md3-tit', testo: m.titolo }));
       col.appendChild(el('small', { classe: 'md3-sotto', testo: (m.chiuso ? 'Chiuso · ' + dataCorta(m.entro) : mdQuando(m)) + (fondo ? ' · ' + q + ' €' : ' · solo modulo') + ' · ' + (m.firme === 2 ? '2 genitori' : '1 genitore') }));
+      if (m.scaduto && !m.chiuso) col.appendChild(el('div', { classe: 'md3-scaduto' }, ['SCADUTO · SI FIRMA FINCHÉ NON CHIUDI']));   // v12.42 (Rossana, 29/11): niente chiusura automatica
       if (r.chi === 'admin') (m.miei || []).forEach(function (a) {                  // Rossana è anche mamma
         var devo = mdDevoFirmare(m, a);
         col.appendChild(el('button', { type: 'button', classe: 'md3-mia', onclick: function () { x.chiudi(); mdApri(m.id, a.id); } }, [
@@ -7117,18 +7173,31 @@
     });
     var senza = np.filter(function (a) { return !(a.genitori || []).length; }).length;   // i figli di Rossana e chi non ha genitori nell'app
     c.appendChild(el('small', { classe: 'md3-nota-grigia', testo: 'Una chat alla volta: accanto compare «✓ Sollecitato».' + (senza ? ' ' + senza + (senza === 1 ? ' alunno senza' : ' alunni senza') + ' genitori da sollecitare nell’app: usa il messaggio per tutti.' : '') }));
-    // v12.37: testi scritti da Rossana (28/11, 15:15), adattati al modulo senza quota
-    var due = m.firme === 2, q = fondo ? eur2(m.quota) : '', carta = fondo ? '«Uso il modulo cartaceo con la quota dal fondo cassa»' : '«Uso il modulo cartaceo»';
-    var corpo = due ? ['Per autorizzare, servono le firme di entrambi i genitori:',
-        '1. con una sola firma digitale, alla chiusura il modulo elettronico non parte. Chi ha una sola firma deve passare al *modulo cartaceo' + (fondo ? ' con ' + q + ' € in contanti' : '') + '*.',
-        '2. Se non è possibile avere la doppia firma digitale, anche 1 solo genitore può selezionare invece ' + carta + ' per portare a scuola solo la stampa del modulo firmato da entrambi.']
-      : ['', '1. Per il modulo digitale, basta la firma elettronica di un genitore.',
-        '2. In qualsiasi momento potete anche selezionare ' + carta + ' per portare a scuola la stampa del modulo firmato.'];
-    var tutti = 'Ciao a tutti! Sto per chiudere la raccolta firme del modulo «' + m.titolo + '» (' + dataLunga(m.entro) + ' alle ' + mdOra(m.alle) + ').\n\n' + corpo.join('\n') + '\n\nGrazie! Rossana';   // v12.37: riga vuota prima di «Per autorizzare» / «Per il modulo digitale»
+    // v12.42 (Rossana, 29/11: «hai ragione ok»): messaggio per tutti corto — quando si chiude, cosa portare se non si firma nell'app, il link.
+    // Ognuno vede nell'app la sua situazione (righe gialle «SCADE …», «se il papà non firma …»), quindi qui niente regole.
+    var q = fondo ? eur2(m.quota) : '';
+    var tutti = 'Ciao a tutti! Si chiude la raccolta firme per «' + m.titolo + '»: *' + dataLunga(m.entro) + ' alle ' + mdOra(m.alle) + '*.\n' +
+      (m.firme === 2 ? '*Servono le firme di entrambi i genitori.*\n' : '') +
+      'Chi non firma nell’app deve portare a scuola *' + (fondo ? 'modulo e ' + q + ' € in contanti in busta chiusa' : 'il modulo firmato') + '*.\n' +
+      '👉 ' + (url || '') + '#modulo-' + m.id + '\nGrazie! Rossana';
     c.appendChild(el('b', { classe: 'md3-h4', testo: 'Messaggio per tutti' }));
     c.appendChild(el('div', { classe: 'md3-bolla' }, [mdBollaTesto(tutti)]));
     c.appendChild(el('a', { classe: 'md3-b wa', href: linkWhatsapp(tutti), target: '_blank', rel: 'noopener' }, [mdSvg(MD_ICO_WA, 17), 'Condividi su WhatsApp']));
     c.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: f.chiudi }));
+  }
+
+  /** v12.42 (Rossana, 29/11): dopo la pubblicazione si apre «Aggiungi al calendario» già riempito; lei controlla e decide se e come caricarlo. */
+  function mdCalendario(m, r2, poi) {
+    if (!m.evento) { poi(); return; }
+    STATO.documenti.then(function (dati) {
+      if (Array.isArray(dati && dati.modificabili)) STATO.calModificabili = dati.modificabili;
+      if (!(STATO.calModificabili || []).length) { poi(); return; }
+      var ora = m.oraEvento || '', h = ora ? Math.min(23, +ora.slice(0, 2) + 1) : 0;
+      var note = [m.dove || '', (m.tipo === 'dal fondo cassa' && m.quota ? 'Quota ' + eur2(m.quota) + ' € · ' : '') + 'si firma entro ' + dataLunga(m.entro) + ' alle ' + mdOra(m.alle),
+        'Modulo: ' + (r2.urlApp || '') + '#modulo-' + m.id].filter(String).join('\n');
+      moduloEvento(dati, 'nuovo', { titolo: m.titolo, data: m.evento, ora: ora, oraFine: ora ? ('0' + h).slice(-2) + ora.slice(2) : '', luogo: r2.indirizzo || '', note: note, ci: 0 },
+        null, { modulo: true, dopo: poi, indirizzo: r2.indirizzo || '' });
+    }, function () { poi(); });
   }
 
   /* ---------- Nuovo modulo / bozza (Rossana) ---------- */
@@ -7165,8 +7234,36 @@
     p.appendChild(el('div', { classe: 'ct2-campo' }, [el('span', { classe: 'ct2-et', testo: 'Firme' }), firme]));
     p.appendChild(ctCampo('Dal tagliando: dopo «AUTORIZZA il/la proprio/a figlio/a»', iTesto));
     p.appendChild(ctCampo('Per chi non partecipa: «… NON PARTECIPERÀ a:»', iNo, el('small', { classe: 'md3-nota-sotto', testo: 'Si scrive da solo con il titolo; puoi cambiarlo.' })));
+    // v12.42 (Rossana, 29/11): una domanda in più per le famiglie (es. allergie); le risposte vanno solo nel PDF per la scuola
+    var dq0 = b0.domanda || null;
+    s.dom = { on: !!dq0, tipo: dq0 ? dq0.tipo : 'testo', obbl: !!(dq0 && dq0.obbligatoria) };
+    var iDom = ctInput(dq0 ? dq0.testo : '', { placeholder: 'es. Allergie o intolleranze da segnalare?', maxlength: 160 });
+    var iScelte = ctInput(dq0 && dq0.scelte ? dq0.scelte.join('; ') : '', { placeholder: 'es. Pranzo al sacco; Pranzo della mensa', maxlength: 300 });
+    var domBox = el('div', { classe: 'ct2-campo' });
+    p.appendChild(domBox);
+    function disegnaDom() {
+      domBox.innerHTML = '';
+      var pil = function (lista, val, fai) { var d = el('div', { classe: 'ct2-pills' }); lista.forEach(function (t) { d.appendChild(el('button', { type: 'button', classe: 'ct2-scelta' + (val === t[0] ? ' on' : ''), testo: t[1], onclick: function () { fai(t[0]); disegnaDom(); } })); }); return d; };
+      domBox.appendChild(el('span', { classe: 'ct2-et', testo: 'Domanda alle famiglie' }));
+      domBox.appendChild(pil([[false, 'Nessuna'], [true, '+ Domanda']], s.dom.on, function (v) { s.dom.on = v; }));
+      if (!s.dom.on) return;
+      domBox.appendChild(iDom);
+      domBox.appendChild(pil([['testo', 'Testo'], ['sino', 'Sì / No'], ['scelta', 'Scelta']], s.dom.tipo, function (v) { s.dom.tipo = v; }));
+      if (s.dom.tipo === 'scelta') domBox.appendChild(iScelte);
+      domBox.appendChild(pil([[false, 'Facoltativa'], [true, 'Obbligatoria']], s.dom.obbl, function (v) { s.dom.obbl = v; }));
+    }
+    disegnaDom();
     var manca = el('p', { classe: 'ct2-ris rosso md-manca' });
     var bPub = el('button', { type: 'button', classe: 'md3-b blu grande', testo: '✓ Pubblica' });
+    // v12.42 (Rossana, 29/11): si pubblica solo se saldo + da versare coprono i moduli in corso; se no, «Apri i versamenti» (decide lei)
+    var cp = bozza && b0.copertura;
+    if (cp) {
+      p.insertBefore(el('div', { classe: 'md3-bozza-np' + (cp.non ? '' : ' ok') }, [
+        el('b', {}, [el('span', { testo: cp.non ? 'I FONDI NON COPRONO I MODULI' : '✓ I FONDI COPRONO I MODULI' }), el('span', { testo: (cp.non || cp.totale) + ' su ' + cp.totale })]),
+        el('span', {}, [el('span', { testo: 'somma dei moduli' }), el('span', { testo: eur2(cp.somma) + ' €' })]),
+        cp.non ? el('div', { style: 'padding:0 12px 12px' }, [el('button', { type: 'button', classe: 'md3-b oro', testo: 'Apri i versamenti', onclick: function () { x.chiudi(); ctDati(true).then(function (d) { ctDaVersare(d); }); } })]) : null]), circ);
+      if (cp.non) { bPub.disabled = true; bPub.textContent = ''; bPub.appendChild(mdSvg(P_LUCCHETTO, 15)); bPub.appendChild(document.createTextNode(' Pubblica')); }
+    }
     var bBozza = el('button', { type: 'button', classe: 'md3-b celeste', testo: 'Salva in bozza' });
     var piede = el('div', { classe: 'ct2-piede' }, [manca, bPub, bBozza, el('button', { type: 'button', classe: 'ct2-senza', testo: 'Chiudi senza salvare', onclick: function () { x.chiudi(); } })]);
     if (bozza) piede.appendChild(el('button', { type: 'button', classe: 'md3-b rosso-b', testo: 'Elimina la bozza', onclick: function () {
@@ -7208,7 +7305,7 @@
       s.leggo = true; s.errore = ''; disegna();
       ctLeggiFile(f).then(function (b64) { leggi({ dati: b64, mime: f.type || 'application/octet-stream', nome: f.name }); }, function () { s.leggo = false; s.errore = 'Il file non si legge dal telefono: riprova.'; disegna(); });
     });
-    function segnaLetti(campi) { [iTit, iEv, iOraEv, iDove, iEntro, iAlle, iQuota, iTesto].forEach(function (i) { i.classList.toggle('mano', campi.indexOf(i) >= 0); }); }
+    function segnaLetti(campi) { [iTit, iEv, iOraEv, iDove, iEntro, iAlle, iQuota, iTesto, iDom].forEach(function (i) { i.classList.toggle('mano', campi.indexOf(i) >= 0); }); }
     function leggi(dati) {
       s.leggo = true; s.errore = ''; disegna();
       chiama('moduloLeggi', dati).then(function (r) {
@@ -7222,6 +7319,7 @@
           if (c.quota) { s.tipo = 'dal fondo cassa'; metti(iQuota, eur2(c.quota)); }
           s.firme = c.firme === 2 ? 2 : 1; s.lettiF = true;
           if (c.richiesta) { s.tip = c.richiesta; s.lettiT = true; }
+          if (c.domanda) { s.dom.on = true; s.dom.tipo = 'testo'; iDom.value = c.domanda; presi.push(iDom); disegnaDom(); }   // v12.42
         }
         s.errore = r.senzaChiave ? 'Manca la chiave di Gemini: nello script (copia TEST) → Impostazioni progetto → Proprietà dello script → GEMINI_CHIAVE. La circolare è allegata: scrivi tu i campi.'
           : r.nonLeggibile ? 'Gemini legge solo PDF e foto (JPG, PNG). La circolare è allegata: scrivi tu i campi.'
@@ -7243,7 +7341,8 @@
     }
     function campi() {
       return { titolo: iTit.value.trim(), tipo: s.tipo, evento: iEv.value, oraEvento: iOraEv.value, dove: iDove.value.trim(), entro: iEntro.value, alle: iAlle.value, firme: s.firme,
-        quota: s.tipo === 'dal fondo cassa' ? ctFormula(iQuota.value) : '', tipologia: s.tip, testo: iTesto.value.trim(), nonPartecipa: iNo.value.trim() || iTit.value.trim(), circolare: s.circolare ? s.circolare.id : '' };
+        quota: s.tipo === 'dal fondo cassa' ? ctFormula(iQuota.value) : '', tipologia: s.tip, testo: iTesto.value.trim(), nonPartecipa: iNo.value.trim() || iTit.value.trim(), circolare: s.circolare ? s.circolare.id : '',
+        domanda: s.dom.on && iDom.value.trim() ? { testo: iDom.value.trim(), tipo: s.dom.tipo, scelte: iScelte.value, obbligatoria: s.dom.obbl } : null };   // v12.42
     }
     function mancano(pubblica) {
       var q = ctFormula(iQuota.value), m = [];
@@ -7268,7 +7367,9 @@
         mdRicarica().then(function (r2) {
           if (!pubblica) return;
           var m = (r2.moduli || []).filter(function (y) { return y.id === (r.id || b0.id); })[0];
-          if (m) sdFoglioWa('Avvisa le famiglie su WhatsApp', mdTestoWa(m, r2.urlApp));
+          if (!m) return;
+          if (m.bozza) { toast('Salvato in bozza: i fondi non coprono i moduli'); mdNuovo(m); return; }   // v12.42: solo bozza, con «Apri i versamenti»
+          mdCalendario(m, r2, function () { sdFoglioWa('Avvisa le famiglie su WhatsApp', mdTestoWa(m, r2.urlApp)); });   // v12.42: prima il calendario, poi WhatsApp
         });
       }, function (e) { b.disabled = false; manca.textContent = (e && e.message) || 'Non riuscito: riprova.'; });
     }
@@ -7534,6 +7635,7 @@
         mappa,
         notaEvento(e) ? el('small', { classe: extra, testo: notaEvento(e) }) : null,
         pdfEvento(e),                                                     // v11.27 (n. 74): il documento collegato, sempre visibile
+        moduloDiEvento(e),                                                // v12.42: appuntamento di un modulo → «Apri il modulo»
         e.calendario ? colora(el('span', { classe: 'ag-cal' + (compatta ? ' ag-extra' : '') }, [el('i'), el('span', { testo: e.calendario })]), e.colore) : null,
         compatta || e.ci === CI_DIVISE ? azioniRossana(e) : null        // Divise: pulsanti sempre visibili sotto ogni data
       ]),
@@ -7593,7 +7695,8 @@
     vaiA(STATO.pagina, true);
   }
   // modo: 'nuovo' | 'modifica' | 'duplica'; e = appuntamento di partenza; giorno = data proposta per un nuovo appuntamento
-  function moduloEvento(dati, modo, e, giorno) {
+  // v12.42: opz = { modulo: true, dopo: fn, indirizzo } → dopo la pubblicazione di un modulo: «Aggiungi al calendario», «Non ora», indirizzo della scuola
+  function moduloEvento(dati, modo, e, giorno, opz) {
     var divise = !!(e && e.ci === CI_DIVISE);
     var cal = divise ? [{ nome: 'BARBARIGO Divise', colore: e.colore || '#1f5f99', ci: CI_DIVISE }]
       : calendariDi(dati).filter(function (c) { return (STATO.calModificabili || []).indexOf(c.ci) >= 0; });
@@ -7637,9 +7740,11 @@
     var errore = el('p', { classe: 'ev-errore nascosto', role: 'alert' });
     var salva = el('button', { type: 'submit', classe: 'salva', testo: modo === 'duplica' ? 'Crea la copia' : 'Salva' });
     var velo = el('div', { classe: 'velo-doc' });
-    var chiudi = function () { velo.remove(); };
+    var chiudi = function () { velo.remove(); if (opz && opz.dopo) { var f = opz.dopo; opz.dopo = null; f(); } };
+    var fIndir = opz && opz.modulo ? el('input', { type: 'checkbox' }) : null;          // v12.42: ogni scuola ha il suo indirizzo
+    if (fIndir) fIndir.checked = !opz.indirizzo;
     var modulo = el('form', { classe: 'pannello ev-foglio', role: 'dialog', 'aria-label': 'Appuntamento', novalidate: 'novalidate' }, [
-      el('h3', { testo: divise ? (modo === 'modifica' ? 'Modifica la data delle divise' : modo === 'duplica' ? 'Duplica la data delle divise' : 'Nuova data delle divise')
+      el('h3', { testo: opz && opz.modulo ? 'Aggiungi al calendario' : divise ? (modo === 'modifica' ? 'Modifica la data delle divise' : modo === 'duplica' ? 'Duplica la data delle divise' : 'Nuova data delle divise')
         : modo === 'modifica' ? 'Modifica appuntamento' : modo === 'duplica' ? 'Duplica appuntamento' : 'Nuovo appuntamento' }),
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Titolo' }), fTitolo]),
       el('div', { classe: 'ev-campo' }, [el('span', { testo: 'Calendario' }), chips]),
@@ -7650,10 +7755,11 @@
       ]),
       ore,
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Luogo (si apre su Maps)' }), fLuogo]),
+      fIndir ? el('label', { classe: 'ev-interr' }, [fIndir, ' È l’indirizzo della scuola: ricordalo']) : null,
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Note' }), fNote]),
       fDoc ? el('label', { classe: 'ev-campo' }, [el('span', { testo: '📎 Documento' }), fDoc]) : null,
       errore,
-      el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Annulla', onclick: chiudi }), salva]),
+      el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: opz && opz.modulo ? 'Non ora' : 'Annulla', onclick: chiudi }), salva]),
       divise ? null : el('p', { classe: 'ev-google' }, ['Compleanni e appuntamenti che si ripetono: ',
         el('a', { href: URL_GOOGLE_CALENDAR, target: '_blank', rel: 'noopener', testo: 'apri Google Calendar' })])
     ]);
@@ -7671,6 +7777,7 @@
       else if (divise && docEvento(e)) richiesta.note = ('[doc:' + docEvento(e) + '] ' + richiesta.note).trim();
       if (modo === 'modifica') { richiesta.id = e.id; richiesta.calDa = e.ci; }
       occupato(salva, true, 'Salvo…');
+      if (fIndir && fIndir.checked && richiesta.luogo && richiesta.luogo !== opz.indirizzo) chiama('indirizzoScuola', { indirizzo: richiesta.luogo }).then(function () { STATO.moduliP = null; }, function () {});   // v12.42
       chiama(modo === 'modifica' ? 'eventoModifica' : 'eventoNuovo', richiesta).then(function (r) {
         chiudi();
         dopoSalvataggio(r, scelto);
