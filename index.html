@@ -2949,6 +2949,7 @@
 .ct2-si{border:0;background:#2f7d4f;color:#fff}.ct2-no{border:1px solid #d6e4ef;background:#fff;color:#5a6b80}
 .ct2-rich{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:12px 14px;border-radius:14px;border:1px solid #f2c9c4;background:#fdf0ef;font:inherit;color:#15243b;text-align:left;cursor:pointer}
 .ct2-rich.chiara{border-color:#d6e4ef;background:#fff}
+.md-circ-allega{grid-template-columns:1fr;margin-top:8px}.md-circ-sez{margin:4px 0 12px}.md-circ-sez .ct2-scelta b{font-weight:900;opacity:.75}   /* v12.46: circolare da tutti i Documenti */
 .ct2-rich .tx{flex:1;min-width:0}.ct2-rich .tx b{display:block;color:#b23b3b}.ct2-rich.chiara .tx b{color:#15243b}
 .ct2-rich .tx small{font-size:13px;color:#5a6b80;font-weight:700}
 .ct2-rich .n{flex:none;color:#b23b3b;font-variant-numeric:tabular-nums}
@@ -3680,7 +3681,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '12.44', SCRIPT_NECESSARIO = '12.44';   // v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '12.46', SCRIPT_NECESSARIO = '12.46';   // v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -7317,12 +7318,15 @@
       circ.appendChild(el('span', { classe: 'ct2-et', testo: 'Circolare della scuola' }));
       if (s.leggo) circ.appendChild(el('div', { classe: 'md-leggo' }, [el('span', { classe: 'md-stella', testo: '✨' }), el('b', { testo: 'Leggo la circolare…' })]));
       else if (s.circolare) {
-        circ.appendChild(el('div', { classe: 'ct2-file' }, [ctIcona(P_CLIP, 18), el('span', { classe: 'tx' }, [el('b', { testo: s.circolare.titolo }),
+        var soloLetta = !s.circolare.id;                                    // v12.46: dal telefono, letta e non salvata
+        circ.appendChild(el('div', { classe: 'ct2-file' }, [soloLetta ? el('span', { testo: '📷' }) : ctIcona(P_CLIP, 18), el('span', { classe: 'tx' }, [el('b', { testo: s.circolare.titolo }),
           s.letto ? el('small', { classe: 'md-letta', testo: '✨ letta: controlla i campi dorati' }) : null]),
           el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': 'Togli', onclick: function () { s.circolare = null; s.letto = false; s.errore = ''; segnaLetti([]); disegna(); } }, [ctIcona(P_MENO, 16)])]));
+        if (soloLetta) circ.appendChild(el('div', { classe: 'ct2-tre piccoli md-circ-b md-circ-allega' }, [
+          el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: function () { scegliCirc(true); } }, ['📎 Allega da Documenti'])]));   // v12.46: allega senza rileggere
       } else circ.appendChild(el('div', { classe: 'ct2-tre piccoli md-circ-b' }, [
         el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: function () { telefono.click(); } }, ['📷 Foto o PDF']),
-        el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: scegliCirc }, ['📄 Da Documenti'])]));
+        el('button', { type: 'button', classe: 'ct2-b chiaro', onclick: function () { scegliCirc(false); } }, ['📄 Da Documenti'])]));
       if (s.errore) circ.appendChild(el('div', { classe: 'md3-errore' }, [el('b', { testo: 'Gemini non ha letto la circolare' }), el('span', { testo: s.errore })]));   // resta finché non si cambia circolare
       circ.appendChild(telefono);
     }
@@ -7349,9 +7353,10 @@
           if (c.richiesta) { s.tip = c.richiesta; s.lettiT = true; }
           if (c.domanda) { s.dom.on = true; s.dom.tipo = 'testo'; iDom.value = c.domanda; presi.push(iDom); disegnaDom(); }   // v12.42
         }
-        s.errore = r.senzaChiave ? 'Manca la chiave di Gemini: nello script (copia TEST) → Impostazioni progetto → Proprietà dello script → GEMINI_CHIAVE. La circolare è allegata: scrivi tu i campi.'
-          : r.nonLeggibile ? 'Gemini legge solo PDF e foto (JPG, PNG). La circolare è allegata: scrivi tu i campi.'
-          : r.nonLetto ? (r.motivo || 'Gemini non è riuscito a leggerla.') + ' La circolare è allegata: scrivi tu i campi.' : '';
+        var dopo = r.circolare && r.circolare.id ? ' La circolare è allegata: scrivi tu i campi.' : ' Scrivi tu i campi.';   // v12.46: dal telefono non si allega
+        s.errore = r.senzaChiave ? 'Manca la chiave di Gemini: nello script (copia TEST) → Impostazioni progetto → Proprietà dello script → GEMINI_CHIAVE.' + dopo
+          : r.nonLeggibile ? 'Gemini legge solo PDF e foto (JPG, PNG).' + dopo
+          : r.nonLetto ? (r.motivo || 'Gemini non è riuscito a leggerla.') + dopo : '';
         segnaLetti(presi);
         disegna();
       }, function (e) {
@@ -7361,14 +7366,36 @@
         disegna();
       });
     }
-    function scegliCirc() {
+    // v12.46 (Rossana, 29/11): la circolare si pesca da tutti i Documenti (Comunicazioni, Moduli, Verbali, Archivio), mai dalle Ricevute.
+    // soloAllega = dopo una foto già letta: allega il documento senza farlo rileggere a Gemini.
+    function scegliCirc(soloAllega) {
       STATO.documenti.then(function (dd) {
-        var sez = (dd && dd.sezioni) || {}, lista = (sez.comunicazioni || []).concat(sez.moduli || []);
+        var SEZ = [['comunicazioni', 'Comunicazioni'], ['moduli', 'Moduli'], ['verbali', 'Verbali'], ['archivio', 'Archivio']];
+        var tutti = [];
+        SEZ.forEach(function (k) { (elencoSezione(dd, k[0]) || []).forEach(function (f) { if (!f.url) tutti.push({ f: f, sez: k[0] }); }); });
+        tutti.sort(function (a, b) { return String(b.f.data || '').localeCompare(String(a.f.data || '')); });
         var y = foglioFile([el('h3', { testo: 'Circolare della scuola' })]);
-        lista.slice(0, 40).forEach(function (f) {
-          y.pannello.appendChild(el('button', { type: 'button', classe: 'ct2-rich chiara', onclick: function () { y.chiudi(); leggi({ id: f.id, titolo: f.titolo || f.nome }); } }, [
-            el('span', { classe: 'tx' }, [el('b', { testo: f.titolo || f.nome }), el('small', { testo: f.data ? dataMedia(f.data) : '' })])]));
-        });
+        var schede = el('div', { classe: 'ct2-pills md-circ-sez' }), lista = el('div', { classe: 'md-circ-lista' }), scelta = '';
+        y.pannello.appendChild(schede); y.pannello.appendChild(lista);
+        function mostra() {
+          schede.innerHTML = ''; lista.innerHTML = '';
+          [['', 'Tutti']].concat(SEZ).forEach(function (k) {
+            var n = k[0] ? tutti.filter(function (x) { return x.sez === k[0]; }).length : tutti.length;
+            if (k[0] && !n) return;
+            schede.appendChild(el('button', { type: 'button', classe: 'ct2-scelta' + (scelta === k[0] ? ' on' : ''), onclick: function () { scelta = k[0]; mostra(); } }, [k[1] + ' ', el('b', { testo: String(n) })]));
+          });
+          tutti.filter(function (x) { return !scelta || x.sez === scelta; }).forEach(function (x) {
+            var f = x.f;
+            lista.appendChild(el('button', { type: 'button', classe: 'ct2-rich chiara', onclick: function () {
+              y.chiudi();
+              if (soloAllega) { s.circolare = { id: f.id, titolo: f.titolo || f.nome }; disegna(); return; }
+              leggi({ id: f.id, titolo: f.titolo || f.nome });
+            } }, [el('span', { testo: ICONE_SEZ[x.sez] || '📄' }),
+              el('span', { classe: 'tx' }, [el('b', { testo: f.titolo || f.nome }), el('small', { testo: f.data ? dataMedia(f.data) : '' })])]));
+          });
+          if (!tutti.length) lista.appendChild(el('p', { classe: 'ct2-ris', testo: 'Nessun documento.' }));
+        }
+        mostra();
         y.pannello.appendChild(el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Annulla', onclick: function () { y.chiudi(); } })]));
       });
     }
