@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presepe Ville</title>
+<meta name="robots" content="noindex">
+<!-- v13.19 BETA, 15/12/2026: si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa di Natale in famiglia, meraviglia notturna, per bambini di 10 anni e i loro genitori
+   IDEA: il presepe di casa sulla mensola, costruito una statuina alla volta
+   PICTURE: grande diorama notturno con Betlemme illuminata, grotta calda, cometa
+   COLOUR and TYPE: blu notte, oro lucido dell'app (oro D, scritta marrone), luce calda; Italianno per i titoli, Cinzel per le lettere degli enigmi, Nunito per il resto
+   LAYOUT: copertina con la scelta presepe o giochini; poi diorama in alto e sotto enigma, mano, bottega, classifiche */
+:root{color-scheme:dark;--bg:#0a0f26;--ink:#f6ecd4;--muto:#c9bfa6;--marrone:#5c3a00;--blu:#2a6fdb;--linea:rgba(232,184,48,.28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#1c2558 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+.oro{background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border:1px solid #c99212;color:var(--marrone);font-weight:800}
+.crema{background:#f6efd9;border:1px solid #e4d6ae;color:var(--marrone);font-weight:600}
+.azione{background:var(--blu);border:0;color:#fff;font-weight:800}
+.pill{border-radius:999px;padding:8px 16px;min-height:44px}
+.titolo-oro{font-family:Italianno,serif;font-weight:400;background:linear-gradient(180deg,#fff7d6 10%,#f2cf63 45%,#a8740c 62%,#ffe7a0 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes lampo{0%{filter:brightness(1)}40%{filter:brightness(1.35)}100%{filter:brightness(1)}}
+.oro.scelta{animation:lampo .7s ease-out}
+.striscia{background:#7a1f2b;color:#ffe6e6;text-align:center;font-size:13px;font-weight:800;letter-spacing:.04em;padding:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.copertina{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:32px 16px 40px;overflow:hidden}
+.copertina>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.copertina::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,32,.55),rgba(5,9,32,.15) 40%,rgba(5,9,32,.85));z-index:0}
+.copertina>*:not(svg){position:relative;z-index:1}
+.copertina h1{margin:0;font-size:clamp(84px,22vw,170px);line-height:.85;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+.copertina .date{margin:6px 0 18px;font:600 15px Cinzel,serif;letter-spacing:.12em;color:#ffe7a3;text-shadow:0 2px 8px #000}
+.chi{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chi b{font-size:14px;color:#ffe7a3;font-weight:600;text-shadow:0 2px 6px #000}
+.copertina>.esci{position:absolute;top:12px;right:12px;z-index:3}
+.chi-lista{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chi-lista small{font-weight:600;font-size:12px;opacity:.8}
+.porta:disabled{opacity:.55}
+.pioggia{position:fixed;inset:0;z-index:8;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(20,28,80,.82),rgba(4,8,30,.9));display:grid;place-items:center;transition:opacity .6s}
+.pioggia.via{opacity:0}
+.pioggia i{position:absolute;top:-50px;animation:pioggia 3s linear both;filter:drop-shadow(0 0 7px #f2cf63)}
+.pioggia i svg{display:block;width:100%;height:100%}
+@keyframes pioggia{to{transform:translate(var(--v),115vh) rotate(var(--g))}}
+.pioggia-testo{position:relative;display:grid;justify-items:center;text-align:center;gap:4px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+.pioggia-testo b{font-size:clamp(56px,16vw,96px);line-height:.95}
+.pioggia-testo strong{font:800 clamp(44px,13vw,72px)/1.1 Nunito,sans-serif;color:#ffe29a;text-shadow:0 0 24px rgba(242,207,99,.8)}
+.pioggia-testo span{font-weight:800;font-size:18px}
+.modulo button:disabled{opacity:.5}
+.modulo .due .pill{padding:8px 6px}
+.modulo{display:grid;gap:12px;max-width:340px;margin:8px auto 0;text-align:left}
+.modulo label{font-size:14px;font-weight:800;color:#ffe29a}
+.modulo input{width:100%;margin-top:4px;font:600 17px Nunito,sans-serif;padding:10px 14px;min-height:48px;border-radius:12px;border:2px solid #c99212;background:#0b112c;color:var(--ink)}
+.modulo .due{display:flex;gap:8px}
+.modulo .due button{flex:1}
+.errore{color:#ffc9c9;font-weight:700;font-size:14px;margin:0}
+.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(640px,100%)}
+.porta{border-radius:24px;padding:16px 12px 18px;display:grid;justify-items:center;gap:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);min-height:200px}
+.porta svg{width:100%;max-width:200px;height:110px;border-radius:16px;background:radial-gradient(circle,#26306a,#0d1330)}
+.porta strong{font:400 44px/1 Italianno,serif}
+.porta span{font-size:14px;font-weight:600}
+.porta.oro strong{color:#4a2c00}
+.porta.notte{background:linear-gradient(180deg,rgba(38,48,106,.95),rgba(13,19,48,.95));border:1px solid #c99212;color:var(--ink)}
+.porta.notte strong{color:#ffe29a}
+.giochetti{display:flex;justify-content:center;gap:6px;height:110px;align-items:center;font-size:46px}
+</style>
+<section class="copertina" id="copertina">
+  <svg id="sfondo" viewBox="300 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <button class="casa crema esci" data-esci aria-label="Torna all'app">✕</button>
+  <h1 class="titolo-oro">Presepe Ville</h1>
+  <div class="date">18 dicembre · 6 gennaio</div>
+  <div class="chi"><b>Chi gioca?</b><span id="chiLista" class="chi-lista"></span></div>
+  <button class="pill oro" id="tastoPioggia" data-pioggia hidden style="margin:-8px 0 18px">🌠 Pioggia di stelle</button>
+  <div class="porte">
+    <button class="porta oro" data-vai="presepe"><svg id="miniPresepe" viewBox="560 300 300 190" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
+    <button class="porta notte" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Giochini</strong><span id="statoGiochi"></span></button>
+  </div>
+</section>
+
+<style>
+.testa{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,14px) 4px;max-width:1240px;margin:auto}
+.testa h1{margin:0;font-size:clamp(44px,9vw,66px);line-height:.9;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.casa{width:44px;height:44px;border-radius:50%;flex:none;font-size:20px}
+.giorno{color:var(--muto);font-size:14px}
+.borsa{white-space:nowrap;font-size:15px;padding:6px 14px;border-radius:999px}
+.comandi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px max(4vw,14px) 10px;max-width:1240px;margin:auto}
+.gruppo{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.freccia{width:44px;height:44px;border-radius:50%}
+.data{min-width:118px;text-align:center;font-weight:800}
+.prova{font-size:12px;color:#ffb8b8;font-weight:800;border:1px dashed #ffb8b8;border-radius:6px;padding:2px 6px}
+</style>
+<div id="paginaPresepe" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
+  <div style="flex:1"><h1 class="titolo-oro">Presepe Ville</h1><div class="giorno" id="sottotitolo"></div></div>
+  <button class="casa crema" id="musica" aria-label="Spegni la musica" hidden style="border:2px solid #c99212;box-shadow:0 0 10px rgba(242,207,99,.55)">🔊</button>
+  <div class="borsa oro" id="borsa">⭐ 0</div>
+</header>
+<nav class="comandi">
+  <div class="gruppo"><button class="pill crema" id="vistaMio">Il mio presepe</button><button class="pill crema" id="vistaClasse">Betlemme della 4a</button></div>
+  <div class="gruppo" id="barraProva" hidden><span class="prova">solo BETA</span><button class="freccia crema" id="prima" aria-label="Giorno prima">◀</button><span class="data" id="data"></span><button class="freccia crema" id="dopo" aria-label="Giorno dopo">▶</button><button class="pill crema" id="daCapo">↺ Da capo</button><button class="pill crema" id="regalo">+⭐ 200</button></div>
+</nav>
+
+<style>
+.cornice{position:relative;max-width:1400px;margin:0 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;border-block:2px solid #3a2a18;background:#070b1f}
+#scena{display:block;height:min(62vh,430px);width:auto;max-width:none}
+#scena.mano{cursor:copy}
+@media(min-width:1100px){#scena{width:100%;height:auto}}
+.ruota{animation:gira 9s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gira{to{transform:rotate(360deg)}}
+.brilla{animation:brilla 3s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.25}}
+.pulsa{animation:pulsa 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulsa{50%{transform:scale(1.12);opacity:.85}}
+.fuoco{animation:fuoco .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+@keyframes fuoco{to{transform:scaleY(1.18) scaleX(.92)}}
+.tremola{animation:tremola 1.7s ease-in-out infinite}
+@keyframes tremola{50%{opacity:.55}}
+.onda{animation:onda 2.4s linear infinite}
+@keyframes onda{to{stroke-dashoffset:-40}}
+.cade{animation:cade 6s ease-in infinite;opacity:0}
+@keyframes cade{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}14%{opacity:0;transform:translate(-160px,70px)}100%{opacity:0}}
+.vive{animation:vive 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes vive{50%{transform:rotate(1.8deg)}}
+.bruca{animation:bruca 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bruca{50%{transform:rotate(-2.5deg) translateY(1px)}}
+.cammina{animation:cammina .8s ease-in-out infinite}
+@keyframes cammina{50%{transform:translateY(-2px)}}
+svg .nota{animation:nota 3s ease-out infinite;opacity:0}
+.soffia{animation:soffia 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes soffia{50%{transform:scale(.92,1.05)}}
+@media (prefers-reduced-motion:reduce){.soffia{animation:none}}
+@keyframes nota{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-34px)}}
+.pala{animation:pala 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 0}
+@keyframes pala{50%{transform:translate(5px,3px)}}
+.sega{animation:sega .55s ease-in-out infinite alternate}
+@keyframes sega{from{transform:translate(-1.5px,-4px)}to{transform:translate(1.5px,4px)}}
+.accendi{animation:accendi 1.4s ease-out both}
+@keyframes accendi{from{opacity:0}}
+.polvere{animation:polvere 1.1s linear infinite;opacity:0}
+@keyframes polvere{10%{opacity:.95}100%{opacity:0;transform:translate(2px,13px)}}
+.respira{animation:respira 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes respira{50%{transform:scale(1.025,1.07)}}
+.pbocca{transform:scaleY(.15);transform-box:fill-box;transform-origin:center}
+.bel .pbocca{animation:pbocca .2s ease-in-out 6 alternate}
+@keyframes pbocca{from{transform:scaleY(.4)}to{transform:scaleY(1.25)}}
+.ptesta{transform:rotate(-8deg);transform-origin:8px -12px}
+.bel .ptesta{animation:ptesta 1.5s ease-in-out}
+@keyframes ptesta{20%,75%{transform:rotate(-26deg)}}
+.beee{opacity:0}
+.bel .beee{animation:beee 1.5s ease-out}
+@keyframes beee{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(4px,-10px)}}
+.scroscio{animation:scroscio .6s linear infinite}
+@keyframes scroscio{to{stroke-dashoffset:-16}}
+.schiuma{animation:schiuma 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes schiuma{to{transform:scale(1.14,1.3);opacity:.45}}
+.secchio{animation:secchio 4s ease-in-out infinite}
+@keyframes secchio{50%{transform:translateY(-14px)}}
+.canna{animation:canna 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}
+@keyframes canna{50%{transform:rotate(3deg)}}
+.galleggia{animation:galleggia 4s ease-in-out infinite}
+@keyframes galleggia{50%{transform:translateY(-6px)}}
+.zz{animation:zz 3s ease-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+.slot{cursor:pointer;animation:slot 1.4s ease-in-out infinite}
+@keyframes slot{50%{opacity:.45}}
+.nuovo{animation:pop .8s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box;transform-origin:center bottom}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.scint{animation:scint 1s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes scint{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.coria{animation:coria 3.2s ease-in forwards}
+@keyframes coria{to{transform:translate(var(--dx),720px) rotate(720deg)}}
+[data-deco]{cursor:grab}
+.inmano{opacity:.45}
+.avviso{position:sticky;left:50%;transform:translateX(-50%);top:10px;display:inline-block;margin-bottom:-60px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s}
+.avviso.on{opacity:1}
+.avviso span{display:block;width:max-content;max-width:86vw;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.scorri{display:none;text-align:center;font-size:13px;color:var(--muto);padding:4px}
+@media(max-width:1099px){.scorri{display:block}}
+</style>
+<div class="cornice" id="cornice"><div class="avviso" id="avviso"><span class="oro"></span></div><svg id="scena" viewBox="0 0 1400 640" role="img" aria-label="Il presepe"></svg></div>
+<div class="scorri">◀ scorri il presepe con il dito ▶</div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.largo{grid-column:1/-1}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--linea);border-radius:18px;padding:16px}
+.card h2{margin:0 0 10px;font-size:19px;color:#ffe29a}
+.oggi{display:flex;gap:14px;align-items:center}
+.medaglia{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2b3770,#0d1330);border:2px solid #c99212;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 24px rgba(242,207,99,.25)}
+.medaglia svg{width:84px;height:84px}
+.chiuso svg{filter:brightness(0) opacity(.55)}
+.oggi p{margin:0 0 8px;color:var(--muto);font-size:15px}
+.oggi strong{color:var(--ink);font-size:17px}
+.pezzi{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.pezzo{flex:none;width:112px;border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.2;background:#f6efd9;border:1px solid #e4d6ae;color:var(--marrone)}
+.pezzo.sel{background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border-color:#c99212;font-weight:800;animation:lampo .7s ease-out}
+.pezzo svg{width:96px;height:62px;display:block;margin:0 auto 4px;background:radial-gradient(circle,#26306a,#10163a);border-radius:10px}
+.pezzo.lucchetto{background:rgba(255,255,255,.06);color:var(--muto);border-color:var(--linea)}
+.pezzo.lucchetto svg{filter:brightness(0) opacity(.5)}
+.vuoto{color:var(--muto);font-size:14px;margin:0}
+.mano-box{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(242,201,76,.14);border:1px solid #c99212;margin-bottom:12px}
+.mano-box svg{width:64px;height:64px;flex:none;background:radial-gradient(circle,#26306a,#10163a);border-radius:12px}
+.mano-box p{margin:0;font-size:15px}
+.mano-box .bottoni{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mano-box .bottoni button{min-height:40px;padding:6px 12px;font-size:14px}
+.schede{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.schede button{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+.bottega{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.merce{border-radius:14px;padding:6px 4px 8px;text-align:center;font-size:13px;line-height:1.2;min-height:44px}
+.merce svg{width:70px;height:64px;display:block;margin:0 auto 2px}
+.merce b{display:block;margin-top:2px}
+.merce.caro{opacity:.55}
+.merce small{display:block;font-size:12px;opacity:.8}
+.cielo .barra{height:16px;border-radius:999px;background:#0b112c;border:1px solid var(--linea);overflow:hidden}
+.cielo .barra i{display:block;height:100%;background:linear-gradient(90deg,#c99212,#ffe08a);box-shadow:0 0 12px #f2cf63}
+.cielo p{margin:8px 0 0;color:var(--muto);font-size:14px}
+.classifica ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.classifica li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.classifica li.io{background:rgba(242,201,76,.18);border:1px solid #c99212}
+.classifica .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<main>
+  <section class="card" id="cardOggi"></section>
+  <section class="card"><h2 id="titoloPezzi">Nelle tue mani</h2><div id="mano"></div><div class="pezzi" id="pezzi"></div></section>
+  <section class="card largo"><h2>Bottega delle stelle</h2><div class="schede" id="schede"></div><div class="bottega" id="bottega"></div></section>
+  <section class="card cielo"><h2>Il cielo della 4a</h2><div class="barra"><i id="barraCielo"></i></div><p id="testoCielo"></p></section>
+  <section class="card classifica"><h2 id="titoloClass">Classifica degli enigmi</h2><ol id="classifica"></ol></section>
+</main>
+</div>
+
+<style>
+.giochi{max-width:900px;margin:auto;padding:8px max(4vw,14px) 40px;display:grid;gap:14px}
+.gioco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.gioco .ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 50% 40%,#2b3770,#0d1330);border:2px solid #c99212;box-shadow:0 0 24px rgba(242,207,99,.25)}
+.gioco h3{margin:0;font:400 38px/1 Italianno,serif;color:#ffe29a}
+.gioco p{margin:2px 0 8px;color:var(--muto);font-size:14px}
+.gioco ol{margin:0 0 10px;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.gioco ol li{background:rgba(255,255,255,.06);border-radius:999px;padding:4px 10px}
+.gioco.chiuso{opacity:.6}
+.gioco.chiuso .ico{filter:grayscale(1)}
+</style>
+<div id="paginaGiochi" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
+  <div style="flex:1"><h1 class="titolo-oro">Giochini</h1><div class="giorno" id="sottoGiochi"></div></div>
+  <div class="borsa oro" id="borsa2">⭐ 0</div>
+</header>
+<div class="giochi" id="listaGiochi"></div>
+</div>
+
+<style>
+.velo{position:fixed;inset:0;background:rgba(3,6,20,.82);display:none;align-items:center;justify-content:center;padding:12px;z-index:5;backdrop-filter:blur(3px)}
+.velo.on{display:flex}
+.finestra{width:min(540px,100%);max-height:94vh;overflow:auto;background:radial-gradient(130% 80% at 50% 0,#2a3474,#111739 70%);border:2px solid #c99212;border-radius:26px;padding:22px 18px 20px;position:relative;box-shadow:inset 0 0 0 5px #0f1534,inset 0 0 0 6px rgba(242,207,99,.45),0 24px 70px rgba(0,0,0,.7);text-align:center}
+.finestra::before,.finestra::after{content:"✦";position:absolute;top:10px;color:#f2cf63;font-size:16px}
+.finestra::before{left:16px}.finestra::after{right:64px}
+.chiudi{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:0;color:var(--ink);font-size:20px}
+.etichette{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tipo{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px}
+.finestra h3{margin:6px 0 8px;font-size:clamp(44px,11vw,56px);line-height:1}
+.indizio{white-space:pre-line;font:600 19px/1.5 Nunito,sans-serif;margin:0 auto 14px;max-width:420px;color:#fff6e0}
+.rebus{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+.rebus svg{width:130px;height:96px;background:radial-gradient(circle,#2a356f,#121941);border-radius:16px;border:1px solid #c99212}
+.rebus b{font:800 34px Cinzel,serif;color:#ffe29a}
+.caselle{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
+.caselle span{width:clamp(34px,9vw,46px);height:clamp(44px,11vw,56px);border-radius:10px;display:grid;place-items:center;font:800 clamp(20px,6vw,28px) Cinzel,serif;background:rgba(0,0,0,.35);border:2px dashed rgba(242,207,99,.55);color:var(--marrone)}
+.caselle span.piena{background:linear-gradient(180deg,#fffaf0,#efe1c2);border:0;border-bottom:4px solid #b89a63;animation:pop .35s ease-out}
+.caselle span.aiuto{background:linear-gradient(180deg,#fff2b8,#f2c94c);border:0;border-bottom:4px solid #c99212}
+.vassoio{background:linear-gradient(180deg,#5a3b22,#3a2414);border-radius:18px;padding:12px 10px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5),0 1px 0 #a77a48}
+.tessere{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:58px}
+.tessere button{width:clamp(40px,11vw,50px);height:clamp(48px,12vw,58px);border-radius:10px;font:800 clamp(22px,6vw,30px) Cinzel,serif;background:linear-gradient(180deg,#fffaf0,#efe1c2);border:0;border-bottom:5px solid #b89a63;color:var(--marrone);box-shadow:0 4px 10px rgba(0,0,0,.45);transition:transform .1s}
+.tessere button:active{transform:translateY(3px);border-bottom-width:2px}
+.risposta{display:flex;gap:8px;max-width:420px;margin:0 auto}
+.risposta input{flex:1;font:800 20px Cinzel,serif;text-transform:uppercase;padding:10px 14px;border-radius:12px;border:2px solid #c99212;background:#0b112c;color:var(--ink);min-height:52px;letter-spacing:.12em;text-align:center}
+.risposta input::placeholder{letter-spacing:0;text-transform:none;font:600 16px Nunito,sans-serif}
+.risposta button{border-radius:12px;padding:0 20px;min-height:52px}
+.sotto{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.vite{font-size:26px;letter-spacing:4px;color:#f2cf63;text-shadow:0 0 10px rgba(242,207,99,.6)}
+.vite i{font-style:normal;color:#3a3f60;text-shadow:none}
+.chiave{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}
+.chiave span{display:grid;grid-template-rows:auto auto;place-items:center;width:44px;padding:4px 0;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--linea);font:800 16px Cinzel,serif}
+.chiave span em{font-style:normal;font-size:22px;color:#ffe29a}
+.cifra{display:flex;gap:6px;justify-content:center;margin:0 0 6px;font-size:34px;color:#ffe29a;text-shadow:0 0 12px rgba(242,207,99,.6)}
+.opzioni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto}
+.opzioni button{min-height:56px;border-radius:16px;padding:8px 10px;font-size:16px;line-height:1.25}
+.opzioni button.no{opacity:.3}
+.sequenza{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.sequenza span{min-width:56px;height:64px;border-radius:14px;display:grid;place-items:center;font:800 26px Cinzel,serif;background:rgba(255,255,255,.07);border:1px solid var(--linea);padding:0 8px}
+.sequenza span.q{border:2px dashed #f2cf63;color:#f2cf63}
+.ombra{width:min(260px,70vw);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#3a4690,#0d1330);border:2px solid #c99212;display:grid;place-items:center;overflow:hidden}
+.ombra svg{width:92%;height:92%;filter:brightness(0) drop-shadow(0 0 8px rgba(242,207,99,.6))}
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(320px,82vw);margin:0 auto 10px;padding:4px;background:#3a2414;border-radius:14px}
+.puzzle button{position:relative;padding:0;border:0;aspect-ratio:1;border-radius:8px;overflow:hidden;background-color:#1a2350;background-size:300% 300%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.puzzle button b{position:absolute;left:4px;top:3px;min-width:20px;height:20px;border-radius:10px;background:rgba(10,15,38,.75);color:#ffe7a3;font:800 13px/20px Nunito,sans-serif}
+.puzzle button.mobile{box-shadow:inset 0 0 0 3px #f2cf63,0 0 12px rgba(242,207,99,.8);animation:lampo 1.6s ease-in-out infinite}
+.puzzle button.vuota{background:rgba(0,0,0,.45);box-shadow:inset 0 2px 8px #000}
+.modello{width:110px;aspect-ratio:1;margin:0 auto 10px;border-radius:10px;border:2px solid #c99212;background-size:cover}
+.esito .medaglia{width:170px;height:170px;margin:10px auto 14px;position:relative;overflow:visible}
+.esito .medaglia::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(rgba(242,207,99,.35) 0 8deg,transparent 8deg 20deg);animation:gira 14s linear infinite;z-index:-1}
+.esito .medaglia svg{width:160px;height:160px}
+.esito .punti{font:800 32px Cinzel,serif;color:#ffe29a}
+.nota{font-size:13px;color:var(--muto);margin:10px 0 0}
+.scuoti{animation:scuoti .4s}
+@keyframes scuoti{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div class="velo" id="velo"><div class="finestra" id="finestra"></div></div>
+
+<script>
+{
+/* ---------- dati ---------- */
+const INIZIO = new Date(2026, 11, 18);
+const fFar = x => 330 + 16 * Math.sin(x / 170) + 9 * Math.sin(x / 53 + 1);
+const fMid = x => 420 + 20 * Math.sin(x / 210 + 1) + 7 * Math.sin(x / 70);
+const fTerra = x => 458 + 8 * Math.sin(x / 150);
+const fPrato = x => 560 + 12 * Math.sin(x / 120 + 2);
+function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+const MAGI = { magi1: [1225, fFar(1260) - 58, 0.36], magi2: [1150, fMid(1150) + 18, 0.64], magi3: [1030, 468, 0.92], magi4: [838, 488, 1] };
+const PEZZI = [
+  { id: 'capanna', g: 0, nome: 'La grotta', z: 63, box: [572, 330, 268, 158] },
+  { id: 'zampognari', g: 1, nome: 'Gli zampognari', z: 44, box: [452, 372, 66, 62], parola: 'ZAMPOGNA' },
+  { id: 'pastori', g: 2, nome: 'Pastori e pecore', z: 45, box: [278, 392, 160, 58], parola: 'PECORE' },
+  { id: 'pozzo', g: 3, nome: 'Il pozzo', z: 64, box: [1004, 466, 104, 66], parola: 'POZZO' },
+  { id: 'ruscello', g: 4, nome: 'La cascata e il ruscello', z: 71, box: [0, 286, 430, 374], parola: 'RUSCELLO' },
+  { id: 'mulino', g: 5, nome: 'Il mulino', z: 72, box: [86, 440, 134, 100], parola: 'MULINO' },
+  { id: 'famiglia', g: 6, nome: 'Maria, Giuseppe, il bue e l’asinello', z: 64.5, box: [612, 416, 196, 76], parola: 'ASINELLO' },
+  { id: 'gesu', g: 7, nome: 'Gesù Bambino e la cometa', z: 65, box: [686, 452, 40, 24], parola: 'COMETA' },
+  { id: 'forno', g: 8, nome: 'Il forno', z: 73, box: [462, 556, 130, 52], parola: 'FORNO' },
+  { id: 'mercato', g: 9, nome: 'Il mercato', z: 74, box: [748, 538, 110, 66], parola: 'MERCATO' },
+  { id: 'falegname', g: 10, nome: 'Il falegname', z: 75, box: [998, 536, 112, 86], parola: 'FALEGNAME' },
+  { id: 'laghetto', g: 11, nome: 'Il pescatore al laghetto', z: 76, box: [1100, 528, 290, 90], parola: 'PESCATORE' },
+  { id: 'locanda', g: 12, nome: 'La locanda', z: 34, box: [1040, fFar(1080) - 70, 104, 76], parola: 'LOCANDA' },
+  { id: 'lanterne', g: 13, nome: 'Le luci del paese', z: 80, box: [636, 486, 140, 158], parola: 'LUCI' },
+  { id: 'cadenti', g: 14, nome: 'Le stelle cadenti', z: 12, box: [150, 40, 220, 100], parola: 'STELLE' },
+  { id: 'magi1', g: 15, nome: 'I Re Magi all’orizzonte', z: 36, parola: 'CAMMELLO' },
+  { id: 'dorme', g: 16, nome: 'Il pastore che dorme', z: 64, box: [492, 422, 64, 70], parola: 'SOGNO' },
+  { id: 'magi2', g: 17, nome: 'I Re Magi più vicini', z: 66, parola: 'ORO' },
+  { id: 'magi3', g: 18, nome: 'I Re Magi alle porte', z: 67, parola: 'INCENSO' },
+  { id: 'magi4', g: 19, nome: 'I Re Magi alla capanna', z: 66.5, parola: 'MIRRA' }
+];
+PEZZI.forEach(p => { if (MAGI[p.id]) { const [x, y, s] = MAGI[p.id]; p.box = p.id === 'magi4' ? [x - 34 * s, y - 76 * s, 210 * s, 82 * s] : [x - 30 * s, y - 80 * s, 200 * s, 84 * s]; } });
+const PZ = Object.fromEntries(PEZZI.map(p => [p.id, p]));
+
+/* ---------- enigmi: un tipo diverso quasi ogni giorno, solo 3 anagrammi ---------- */
+const SIMBOLI = { A: '★', C: '☾', E: '❄', I: '♥', L: '✿', M: '☀', O: '♠', R: '✚', T: '♦', N: '♣', S: '♪', P: '▲', D: '●', U: '✦' };
+const ENIGMI = {
+  ruscello: { tipo: 'Indovinello', bimbo: { k: 'parola', testo: 'Ho un letto ma non dormo mai,\ncorro giù dal monte senza gambe,\nchiacchiero con i sassi\nma sono troppo piccolo per chiamarmi fiume.' }, grande: { k: 'parola', alt: ['TORRENTELLO', 'RIVOLO'], testo: 'Il chiacchierone\nNon sta mai fermo e parla con ogni sasso che incontra;\nlo trovi sempre a letto, eppure non dorme mai;\nquando cresce cambia nome e comincia a darsi arie.' } },
+  pastori: { tipo: 'L’ombra', bimbo: { k: 'ombra', opzioni: ['pastori', 'mulino', 'forno', 'pozzo'] }, grande: { k: 'ombra', spot: 1, opzioni: ['pastori', 'pozzo', 'mulino', 'forno', 'zampognari', 'capanna'] } },
+  pozzo: { tipo: 'Sequenza', bimbo: { k: 'scelta', testo: 'Il pastore conta le pecore in modo strano.\nQuale numero viene dopo?', seq: ['1', '4', '9', '16', '?'], opzioni: ['20', '24', '25', '32'], giusta: 2 }, grande: { k: 'scelta', testo: 'La donna del pozzo segna le sue brocche\ncon una lettera sola. Quale viene dopo?', seq: ['G', 'F', 'M', 'A', 'M', 'G', '?'], opzioni: ['A', 'L', 'S', 'G'], giusta: 1 } },
+  mulino: { tipo: 'Rebus', bimbo: { k: 'parola', rebus: 1, testo: 'Guarda il disegno,\npoi togli e aggiungi le lettere.' }, grande: { k: 'parola', tipo: 'Crittografia', testo: 'Crittografia\nUn mulo piccolo piccolo\nche lavora solo quando piove a monte.' } },
+  forno: { tipo: 'Indovinello', bimbo: { k: 'parola', testo: 'Ho una bocca calda calda:\ndi notte il fornaio mi dà da mangiare\ne al mattino tutto il paese\nmangia quello che esce da me.' }, grande: { k: 'parola', testo: 'Il tiranno\nHa la bocca sempre spalancata e non dice una parola;\nchi gli entra dentro pallido e molle esce cambiato;\nlavora quando gli altri dormono\ne c’è chi si alza alle tre per dargli da mangiare.' } },
+  famiglia: { tipo: 'Puzzle', bimbo: { k: 'puzzle', mosse: 10, guida: 1, testo: 'Fai scorrere i pezzi\nper ricomporre il disegno.' }, grande: { k: 'puzzle', mosse: 40, testo: 'Fai scorrere i pezzi.\nSenza modello e senza numeri.' } },
+  gesu: { tipo: 'Cifrario', bimbo: { k: 'parola', cifra: 1, chiave: 'COMETAIS', testo: 'Ogni simbolo è una lettera.\nCosa segue i Re Magi?' }, grande: { k: 'parola', cifra: 1, chiave: 'CEIS', alt: ['STELLACOMETA'], tipo: 'Cifrario', testo: 'Ha la coda ma non è un animale,\nha la chioma ma non va dal barbiere;\ndopo quella notte nessuno l’ha più rivista.' } },
+  zampognari: { tipo: 'Quiz', bimbo: { k: 'scelta', testo: 'In quale città nasce Gesù?', opzioni: ['Nazareth', 'Betlemme', 'Gerusalemme', 'Roma'], giusta: 1 }, grande: { k: 'scelta', testo: 'San Francesco allestì il primo presepe vivente\na Greccio, la notte di Natale del…', opzioni: ['1182', '1210', '1223', '1226'], giusta: 2 } },
+  mercato: { tipo: 'Anagramma', bimbo: { k: 'tessere', tessere: 'TOMCARE', testo: 'Metti in ordine le lettere:\nqui si comprano frutta e verdura.' }, grande: { k: 'tessere', tessere: 'CRLAOTNEIM', testo: 'Apre all’alba e chiude con i prezzi più bassi.\nTre lettere sono di troppo.' } },
+  falegname: { tipo: 'L’ombra', bimbo: { k: 'ombra', opzioni: ['falegname', 'zampognari', 'mercato', 'forno'] }, grande: { k: 'ombra', spot: 1, opzioni: ['falegname', 'zampognari', 'pastori', 'mercato', 'forno', 'pozzo'] } },
+  laghetto: { tipo: 'Sequenza', bimbo: { k: 'scelta', testo: 'Ogni giorno il pescatore prende\nqualche pesce in più del giorno prima.\nQuanti ne prenderà dopo?', seq: ['1', '2', '4', '7', '11', '?'], opzioni: ['14', '15', '16', '22'], giusta: 2 }, grande: { k: 'scelta', testo: 'Il pescatore conta i pesci a modo suo.\nChe lettera viene dopo?', seq: ['U', 'D', 'T', 'Q', 'C', 'S', '?'], opzioni: ['O', 'N', 'S', 'D'], giusta: 2 } },
+  locanda: { tipo: 'Anagramma', bimbo: { k: 'tessere', tessere: 'CANDOLA', testo: 'Metti in ordine le lettere:\nè dove dormono i viaggiatori.' }, grande: { k: 'tessere', tessere: 'DSACNTOLRA', testo: '«Non c’era posto per loro».\nTre lettere sono di troppo.' } },
+  lanterne: { tipo: 'Puzzle', bimbo: { k: 'puzzle', mosse: 10, guida: 1, testo: 'Fai scorrere i pezzi\nper ricomporre il disegno.' }, grande: { k: 'puzzle', mosse: 40, testo: 'Fai scorrere i pezzi.\nSenza modello e senza numeri.' } },
+  cadenti: { tipo: 'Indovinello', bimbo: { k: 'parola', testo: 'Ci accendiamo quando il sole va a dormire,\nsiamo così tante che nessuno ci ha contate,\ne una di noi ha guidato i Magi.' }, grande: { k: 'parola', alt: ['STELLECADENTI', 'STELLA'], testo: 'Le vecchie bugiarde\nTi mostrano la faccia che avevano mille anni fa;\nc’è chi le conta per non dormire e chi le segue per non perdersi;\nquando una cade tutti le chiedono qualcosa.' } },
+  magi1: { tipo: 'Cifrario', bimbo: { k: 'parola', cifra: 1, chiave: 'CAMELOS', testo: 'Ogni simbolo è una lettera.\nChi porta i Re Magi nel deserto?' }, grande: { k: 'parola', cifra: 1, chiave: 'LS', testo: 'Porta la dispensa sulla schiena\ne nel Vangelo passa dalla cruna di un ago\nprima di un ricco.' } },
+  dorme: { tipo: 'Indovinello', bimbo: { k: 'parola', testo: 'Lo fai a occhi chiusi:\na volte voli, a volte cadi,\ne al mattino spesso lo dimentichi.' }, grande: { k: 'parola', testo: 'Il bugiardo onesto\nTi racconta storie mai successe e tu ci credi tutte;\ndura un attimo ma può contenere una vita;\na Giuseppe disse la verità quattro volte.' } },
+  magi2: { tipo: 'Quiz', bimbo: { k: 'scelta', testo: 'Da dove venivano i Re Magi?', opzioni: ['Da Occidente', 'Da Oriente', 'Dal mare', 'Da Roma'], giusta: 1 }, grande: { k: 'scelta', testo: 'Quanti erano i Magi,\nsecondo il Vangelo di Matteo?', opzioni: ['Tre', 'Quattro', 'Dodici', 'Il Vangelo non lo dice'], giusta: 3 } },
+  magi3: { tipo: 'Anagramma', bimbo: { k: 'tessere', tessere: 'CONSINE', testo: 'Metti in ordine le lettere:\nè uno dei doni e profuma.' }, grande: { k: 'tessere', tessere: 'NARCSMEONI', testo: 'Sale verso il cielo e lascia il profumo in chiesa.\nTre lettere sono di troppo.' } },
+  magi4: { tipo: 'Cifrario', bimbo: { k: 'parola', cifra: 1, chiave: 'MIRAOS', testo: 'Ogni simbolo è una lettera.\nIl terzo dono dei Magi.' }, grande: { k: 'parola', cifra: 1, chiave: 'I', testo: 'Non brilla e non profuma di festa;\narriva per terza alla grotta\ne ritorna sul Calvario, mescolata al vino.' } }
+};
+
+/* ---------- disegni (stile acquerello: pietra calda, ulivi, notte blu, statuine dipinte) ---------- */
+const DEFS = `<defs>
+<linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1650"/><stop offset=".4" stop-color="#1c2a78"/><stop offset=".72" stop-color="#2f3a8c"/><stop offset="1" stop-color="#5d5496"/></linearGradient>
+<radialGradient id="gStella"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2c14e"/></radialGradient>
+<radialGradient id="gCometa"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe7a0" stop-opacity=".55"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient>
+<linearGradient id="gRaggio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0" stop-opacity=".75"/><stop offset=".6" stop-color="#ffd76a" stop-opacity=".25"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient>
+<linearGradient id="gRaggio2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".7"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".28"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".26"/></linearGradient>
+<linearGradient id="gCoda" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></linearGradient>
+<linearGradient id="gMonti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55508e"/><stop offset="1" stop-color="#3d3a72"/></linearGradient>
+<linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c6f74"/><stop offset="1" stop-color="#6a5468"/></linearGradient>
+<linearGradient id="gColle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8453"/><stop offset="1" stop-color="#76683f"/></linearGradient>
+<linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9e5e"/><stop offset="1" stop-color="#b4844b"/></linearGradient>
+<linearGradient id="gPrato" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae6c"/><stop offset="1" stop-color="#b78549"/></linearGradient>
+<linearGradient id="gMuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d49c"/><stop offset="1" stop-color="#d4a465"/></linearGradient>
+<linearGradient id="gMuroS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98b58"/><stop offset="1" stop-color="#946840"/></linearGradient>
+<linearGradient id="gMuroL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b98a"/><stop offset="1" stop-color="#b8916a"/></linearGradient>
+<radialGradient id="gCupola" cx=".35" cy=".3"><stop offset="0" stop-color="#fbeccb"/><stop offset="1" stop-color="#c7a175"/></radialGradient>
+<linearGradient id="gPietra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efd6a6"/><stop offset=".65" stop-color="#cfa671"/><stop offset="1" stop-color="#a98252"/></linearGradient>
+<linearGradient id="gRoccia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dfba"/><stop offset="1" stop-color="#b99a6b"/></linearGradient>
+<linearGradient id="gPaglia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8bd66"/><stop offset="1" stop-color="#a8752e"/></linearGradient>
+<linearGradient id="gLegno" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a33"/><stop offset="1" stop-color="#5e3b20"/></linearGradient>
+<linearGradient id="gAcqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8bcf"/><stop offset="1" stop-color="#2b4f8a"/></linearGradient>
+<linearGradient id="gOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e8b830"/><stop offset="1" stop-color="#a8740c"/></linearGradient>
+<linearGradient id="gAla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3d9c6"/></linearGradient>
+<linearGradient id="gTerracotta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d77a4a"/><stop offset="1" stop-color="#9a4a26"/></linearGradient>
+<radialGradient id="gLuce"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset=".45" stop-color="#ffb84a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gInterno" cy=".7"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".6" stop-color="#e8a24c"/><stop offset="1" stop-color="#7a4a22"/></radialGradient>
+<radialGradient id="gAlone"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient>
+<radialGradient id="gFuoco" cy=".8"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ff9a2a"/><stop offset="1" stop-color="#c2361a"/></radialGradient>
+<filter id="fGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fOmbra"><feFlood flood-color="#1d1f48"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+<filter id="fNebbia"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="fMacchia" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<filter id="fAcq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter>
+<filter id="fGrana" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 -.9 .55"/></filter>
+</defs>`;
+
+function stella(cx, cy, k, fill, cls) { const p = [[0, -12], [3, -3], [12, 0], [3, 3], [0, 12], [-3, 3], [-12, 0], [-3, -3]].map(([x, y]) => (cx + x * k).toFixed(1) + ',' + (cy + y * k).toFixed(1)).join(' '); return `<polygon points="${p}" fill="${fill}" ${cls ? 'class="' + cls + '"' : ''}/>`; }
+function stella8(cx, cy, k, fill) {
+  const L = [1, .3, .62, .3, 1.7, .3, .62, .3], pts = [];
+  for (let i = 0; i < 8; i++) { const a = (i * 45 - 90) * Math.PI / 180, b = (i * 45 - 67.5) * Math.PI / 180; pts.push([cx + Math.cos(a) * L[i] * k, cy + Math.sin(a) * L[i] * k], [cx + Math.cos(b) * .07 * k, cy + Math.sin(b) * .07 * k]); }
+  return `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${fill}"/>`;
+}
+
+/* statuina dipinta: base d'erba, veste con pieghe, manto, braccia, viso */
+function cornamusa(x, y, s) {
+  const sacca = `<g class="soffia"><path d="M-12 -34C-22 -36 -26 -24 -20 -17C-15 -11 -4 -14 -2 -22C0 -30 -5 -33 -12 -34Z" fill="#2f5a3a"/><path d="M-22 -28H-3M-23 -21H-4M-16 -35V-12M-9 -35V-13" stroke="#a3262f" stroke-width="1.6" opacity=".85"/><path d="M-22 -24.5H-3M-12.5 -35V-12" stroke="#e8c45a" stroke-width=".7" opacity=".8"/></g>`;
+  const bordoni = `<path d="M-14 -32L-32 -60M-12 -33L-26 -66M-10 -34L-18 -63" stroke="#3a2414" stroke-width="2.4" stroke-linecap="round"/><path d="M-33.5 -61.5l3 2M-27.5 -67.5l3 2M-19.5 -64.5l3 1.5" stroke="#e8dcc0" stroke-width="2.6" stroke-linecap="round"/><path d="M-27 -52l3 1M-22 -55l3 1M-16 -53l3 1" stroke="#e8dcc0" stroke-width="1.6"/><path d="M-30 -57Q-24 -50 -17 -59" stroke="#a3262f" stroke-width="1.3" fill="none"/><path d="M-24 -53l-1 6M-22 -53l1 5" stroke="#a3262f" stroke-width="1.1"/>`;
+  const canna = `<path d="M-4 -19L4 -4" stroke="#3a2414" stroke-width="2.6" stroke-linecap="round"/><path d="M3 -6l2.4 3.6" stroke="#e8dcc0" stroke-width="3" stroke-linecap="round"/><path d="M-4 -30Q-3 -38 1 -41" stroke="#3a2414" stroke-width="1.6" fill="none"/>`;
+  return `<g class="vive">` + fig(x, y, s, { flip: 1, veste: '#5a4a2a', manto: '#2f5a3a', manica: '#e8dcc0', capelli: '#8a4a22', barba: '#8a4a22', cappello: '#2f3a5a', cintura: '#3a2414', extra: bordoni + sacca + canna }) + '</g>' + [0, 1, 2].map(i => `<text x="${x + 10 + i * 8}" y="${y - 74 * s - i * 4}" class="nota" style="animation-delay:${i * .9}s" font-size="14" fill="#ffe08a">${i % 2 ? '♫' : '♪'}</text>`).join('');
+}
+function fig(x, y, s, o) {
+  const fx = o.flip ? -s : s, h = o.basso ? 0.7 : 1, hy = -45 * h;
+  let g = `<g transform="translate(${x} ${y}) scale(${fx} ${s})">` + (o.vola ? `<ellipse cx="-8" cy="0" rx="12" ry="6" fill="#f4f1ea" opacity=".9"/><ellipse cx="7" cy="1" rx="14" ry="6.5" fill="#ffffff" opacity=".95"/><ellipse cx="0" cy="-3" rx="10" ry="6" fill="#ffffff"/>` : `<ellipse cy="1" rx="15" ry="4.4" fill="#000" opacity=".3"/><ellipse cy="0" rx="13.5" ry="3.8" fill="#5e6b32"/><ellipse cy="-.8" rx="12" ry="2.8" fill="#8a9a4c"/>`);
+  if (o.ali) g += `<path d="M-4 -38C-30 -60 -40 -30 -28 -8C-22 -20 -14 -28 -4 -30Z" fill="url(#gAla)"/><path d="M4 -38C30 -60 40 -30 28 -8C22 -20 14 -28 4 -30Z" fill="url(#gAla)"/><path d="M-10 -36C-20 -40 -26 -30 -26 -16M10 -36C20 -40 26 -30 26 -16M-14 -32C-20 -30 -22 -22 -22 -14M14 -32C20 -30 22 -22 22 -14" stroke="#c9bca0" stroke-width=".8" fill="none"/>`;
+  if (o.dietro) g += o.dietro;
+  g += `<g transform="scale(1 ${h})"><path d="M-11 -1C-12 -16 -9 -30 -6.5 -38L6.5 -38C9 -30 12 -16 11 -1Z" fill="${o.veste}"/><path d="M-4 -30C-5 -18 -6 -8 -6 -1M3 -30C4 -18 5 -8 5 -1M-1 -26C-1 -14 -1 -6 -1 -1" stroke="#000" stroke-opacity=".16" stroke-width="1.2" fill="none"/><path d="M3 -38L6.5 -38C9 -30 12 -16 11 -1L4 -1C5 -14 5 -28 3 -38Z" fill="#000" opacity=".16"/>`;
+  if (o.grembiule) g += `<path d="M-6.5 -24L6.5 -24L7.5 -5L-7.5 -5Z" fill="${o.grembiule}"/>`;
+  if (o.manto) g += `<path d="M-7 -38C-14 -26 -13 -12 -10.5 -2C-4 -9 3 -19 9 -31L6.5 -38Z" fill="${o.manto}"/><path d="M-10.5 -2C-4 -9 3 -19 9 -31" stroke="#fff" stroke-opacity=".3" stroke-width="1" fill="none"/>`;
+  if (o.cintura) g += `<path d="M-7.5 -23H7.5" stroke="${o.cintura}" stroke-width="2.4"/>`;
+  if (o.bordo) g += `<path d="M-11 -2H11" stroke="${o.bordo}" stroke-width="2.6"/>`;
+  g += `<path d="${o.unBraccio ? '' : 'M6 -36C11 -31 10 -25 4 -23'}M-6 -36C-11 -31 -10 -25 -4 -23" stroke="${o.manica || o.veste}" stroke-width="5" stroke-linecap="round" fill="none"/>${o.unBraccio ? '' : `<circle cx="3.4" cy="-23" r="2.3" fill="${o.pelle || '#f0c9a0'}"/>`}<circle cx="-3.4" cy="-23" r="2.3" fill="${o.pelle || '#f0c9a0'}"/>`;
+  g += `<path d="M-11 -1C-12 -16 -9 -30 -6.5 -38" fill="none" stroke="#ffe4b0" stroke-width="1.2" opacity=".5"/></g>`;
+  if (o.aureola) g += `<circle cy="${hy}" r="14" fill="url(#gAlone)"/><circle cy="${hy}" r="10" fill="none" stroke="#f6d77a" stroke-width="1.4"/>`;
+  g += `<rect x="-2" y="${hy + 4}" width="4" height="4" fill="${o.pelle || '#f0c9a0'}"/><circle cy="${hy}" r="6.6" fill="${o.pelle || '#f0c9a0'}"/>`;
+  if (o.capelli) g += `<path d="M-6.6 ${hy}C-7 ${hy - 8} 7 ${hy - 8} 6.6 ${hy}C5 ${hy - 4} -5 ${hy - 4} -6.6 ${hy}Z" fill="${o.capelli}"/>`;
+  g += `<circle cx="-2.3" cy="${hy - .3}" r=".9" fill="#3a2414"/><circle cx="2.3" cy="${hy - .3}" r=".9" fill="#3a2414"/><circle cx="-3.6" cy="${hy + 2}" r="1.5" fill="#e88a7a" opacity=".45"/><circle cx="3.6" cy="${hy + 2}" r="1.5" fill="#e88a7a" opacity=".45"/>`;
+  if (o.barba) g += `<path d="M-5.6 ${hy + 1}C-5.6 ${hy + 9} 5.6 ${hy + 9} 5.6 ${hy + 1}C3 ${hy + 4} -3 ${hy + 4} -5.6 ${hy + 1}Z" fill="${o.barba}"/>`;
+  if (o.capo) g += `<path d="M-8 ${hy + 5}C-9 ${hy - 6} -5 ${hy - 9.5} 0 ${hy - 9.5}C5 ${hy - 9.5} 9 ${hy - 6} 8 ${hy + 5}L10 ${hy + 11}L6 ${hy + 9}C6.5 ${hy} 4 ${hy - 5} 0 ${hy - 5}C-4 ${hy - 5} -6.5 ${hy} -6 ${hy + 9}L-10 ${hy + 11}Z" fill="${o.capo}"/>`;
+  if (o.cappello) g += `<ellipse cy="${hy - 5}" rx="10" ry="2.6" fill="${o.cappello}"/><path d="M-5.5 ${hy - 5}C-5 ${hy - 12} 5 ${hy - 12} 5.5 ${hy - 5}Z" fill="${o.cappello}"/>`;
+  if (o.corona) g += `<path d="M-6 ${hy - 4}L-6.5 ${hy - 12}L-3 ${hy - 8}L0 ${hy - 13.5}L3 ${hy - 8}L6.5 ${hy - 12}L6 ${hy - 4}Z" fill="url(#gOro)"/><circle cy="${hy - 7}" r="1.3" fill="#c2361a"/>`;
+  if (o.bastone) g += `<path d="M12 ${hy - 10}V0" stroke="#5b3d22" stroke-width="2.2" stroke-linecap="round"/><path d="M12 ${hy - 10}q0 -7 -6 -6" fill="none" stroke="#5b3d22" stroke-width="2.2"/>`;
+  if (o.extra) g += o.extra;
+  return o.fermo ? g + '</g>' : `<g class="vive" style="animation-delay:-${((x * 7.3 + y) % 30 / 10).toFixed(1)}s">` + g + '</g></g>';
+}
+const tr = (x, y, s, f, inner) => `<g transform="translate(${x} ${y}) scale(${f ? -s : s} ${s})">${inner}</g>`;
+const LANA = (dy) => [[-8, -12], [-3, -15], [3, -15], [8, -12], [-6, -7], [0, -8], [6, -7], [-10, -8], [10, -8]].map(([a, b]) => `<circle cx="${a}" cy="${b + dy}" r="3.2" fill="#f8f1e1" stroke="#d6c8a8" stroke-width=".7"/>`).join('');
+/* m: 'bruca' (di base), 'dorme' (sdraiata, occhi chiusi, z), 'bela' (alza la testa, apre la bocca e fa «bèèè»: la muove belato()) */
+const pecora = (x, y, s, f, m) => {
+  const ritardo = `animation-delay:-${((x * 3.1) % 26 / 10).toFixed(1)}s`, ombra = `<ellipse cy="1" rx="13" ry="3" fill="#000" opacity=".28"/>`;
+  if (m === 'dorme') return `<g>` + tr(x, y, s, f, `<ellipse cy="1" rx="15" ry="3.2" fill="#000" opacity=".28"/><path d="M-9 0h5M5 0h5" stroke="#4a3a2c" stroke-width="1.8" stroke-linecap="round"/><g class="respira" style="${ritardo}"><ellipse cy="-5" rx="13" ry="6.5" fill="#efe5cf"/>${LANA(6)}</g><g transform="rotate(12 12 -4)"><ellipse cx="13" cy="-4" rx="4.4" ry="3.2" fill="#f3e2cc"/><ellipse cx="9.5" cy="-5.5" rx="2.8" ry="1.2" fill="#e6cdb0" transform="rotate(25 9.5 -5.5)"/><path d="M11.6 -4.6q1.3 1 2.6 0" stroke="#2a1a10" stroke-width=".8" fill="none"/><circle cx="16.6" cy="-3" r=".8" fill="#d98a7a"/></g>`) + [0, 1].map(i => `<text x="${(x + (f ? -1 : 1) * (14 + i * 5) * s).toFixed(1)}" y="${(y - (12 + i * 6) * s).toFixed(1)}" class="zz" style="animation-delay:${(i * 1.3 + (x % 7) / 4).toFixed(1)}s" font-family="Nunito" font-weight="800" font-size="${((9 - i * 2) * s).toFixed(1)}" fill="#ffe08a">z</text>`).join('') + '</g>';
+  const testa = `<ellipse cx="12" cy="-12" rx="4.2" ry="3.4" fill="#f3e2cc" transform="rotate(-15 12 -12)"/><ellipse cx="9" cy="-15" rx="2.6" ry="1.2" fill="#e6cdb0"/><circle cx="13" cy="-13" r=".8" fill="#2a1a10"/><circle cx="15.5" cy="-11" r=".9" fill="#d98a7a"/>`;
+  const corpo = `${ombra}<path d="M-7 -6V0M-3 -6V0M4 -6V0M7 -6V0" stroke="#4a3a2c" stroke-width="1.8"/><ellipse cy="-10" rx="12" ry="7.5" fill="#efe5cf"/>${LANA(0)}`;
+  if (m === 'bela') return `<g class="pecBela"${s < 1 ? ' data-agnello="1"' : ''}>` + tr(x, y, s, f, corpo + `<g class="ptesta">${testa}<ellipse class="pbocca" cx="15.2" cy="-9.3" rx="1.6" ry="1.2" fill="#5a2a22"/></g>`) + `<text x="${(x + (f ? -1 : 1) * 16 * s).toFixed(1)}" y="${(y - 22 * s).toFixed(1)}" text-anchor="middle" class="beee" font-family="Nunito" font-weight="800" font-size="${(8 * s).toFixed(1)}" fill="#fff6d0" stroke="#3a2a1a" stroke-width="${(1.6 * s).toFixed(1)}" paint-order="stroke">bèèè!</text></g>`;
+  return `<g class="bruca" style="${ritardo}">` + tr(x, y, s, f, corpo + testa) + '</g>';
+};
+const MODI_PECORA = ['bela', 'dorme', 'bruca'];
+const bue = (x, y, s, f) => tr(x, y, s, f, `<ellipse cy="1" rx="24" ry="3.4" fill="#000" opacity=".28"/><path d="M-15 -8V0M-9 -8V0M9 -8V0M15 -8V0" stroke="#5a3a26" stroke-width="3.4"/><ellipse cy="-16" rx="21" ry="12" fill="#a0754e"/><ellipse cx="-4" cy="-20" rx="13" ry="5" fill="#c49a6e" opacity=".6"/><ellipse cy="-11" rx="18" ry="6" fill="#000" opacity=".12"/><ellipse cx="21" cy="-21" rx="8" ry="7" fill="#8e6442"/><ellipse cx="26" cy="-17" rx="5" ry="3.8" fill="#e8cdb0"/><path d="M15 -26q-5 -7 -9 -4M27 -26q5 -7 9 -4" fill="none" stroke="#f4ead2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="-23" r="1.2" fill="#111"/><path d="M-21 -14q-4 4 -2 10" stroke="#8e6442" stroke-width="2" fill="none"/>`);
+const asino = (x, y, s, f) => tr(x, y, s, f, `<ellipse cy="1" rx="19" ry="3" fill="#000" opacity=".28"/><path d="M-11 -7V0M-6 -7V0M7 -7V0M12 -7V0" stroke="#5e5752" stroke-width="2.8"/><ellipse cy="-13" rx="16" ry="8.5" fill="#9d958d"/><ellipse cy="-9" rx="12" ry="4" fill="#d8d0c4" opacity=".55"/><path d="M11 -16C16 -20 16 -26 18 -28L22 -24C20 -20 18 -15 14 -11Z" fill="#9d958d"/><path d="M12 -18C15 -22 16 -26 18 -28" stroke="#4a4440" stroke-width="2" fill="none"/><ellipse cx="21" cy="-27" rx="7" ry="4.4" transform="rotate(25 21 -27)" fill="#9d958d"/><ellipse cx="25" cy="-24.5" rx="3.4" ry="2.8" fill="#e6ded2"/><ellipse cx="16" cy="-35" rx="1.9" ry="6.4" transform="rotate(-15 16 -35)" fill="#857d76"/><ellipse cx="19.5" cy="-35" rx="1.9" ry="6.4" transform="rotate(10 19.5 -35)" fill="#9d958d"/><circle cx="20" cy="-28.5" r="1" fill="#111"/>`);
+const cammello = (x, y, s, f) => tr(x, y, s, f, `<ellipse cy="1" rx="26" ry="3.4" fill="#000" opacity=".28"/><path d="M-15 -13V0M-9 -13V0M10 -13V0M16 -13V0" stroke="#b08654" stroke-width="3.2"/><path d="M-22 -14C-22 -27 -10 -27 -6 -31C-2 -42 8 -40 10 -29C14 -25 22 -23 22 -14C22 -8 -22 -8 -22 -14Z" fill="#d6aa70"/><path d="M-10 -29L12 -28L14 -13L-12 -13Z" fill="#a3262f"/><path d="M-12 -13H14M-10 -24H12" stroke="#f2cf63" stroke-width="1.8"/>${[-9, -3, 3, 9].map(a => `<circle cx="${a}" cy="-12" r="1.6" fill="#f2cf63"/>`).join('')}<path d="M20 -18C28 -22 30 -38 29 -45L36 -45C37 -36 34 -24 24 -13Z" fill="#d6aa70"/><ellipse cx="35" cy="-47" rx="8.5" ry="4.8" fill="#c79a5e"/><circle cx="35" cy="-49" r="1" fill="#111"/><path d="M28 -44h9" stroke="#a3262f" stroke-width="1.6"/>`);
+function cavaliere(c) {
+  return `<path d="M-6 -34C-9 -42 -6 -52 0 -56L6 -56C10 -48 10 -40 8 -34Z" fill="${c.veste}"/><path d="M-7 -34C-10 -26 -8 -18 -3 -15L6 -15C8 -22 9 -28 7 -34Z" fill="${c.manto}"/><path d="M-7 -16H6" stroke="#f2cf63" stroke-width="1.6"/><path d="M4 -50C-2 -46 -8 -44 -14 -44" stroke="${c.veste}" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="-44" r="2" fill="${c.pelle}"/><circle cx="2" cy="-62" r="5.6" fill="${c.pelle}"/>${c.barba ? `<path d="M-3 -61C-3 -54 6 -54 6 -61Z" fill="${c.barba}"/>` : ''}${c.turbante ? `<path d="M-4 -64C-5 -72 9 -72 8 -64Z" fill="${c.turbante}"/><circle cx="2" cy="-70" r="1.6" fill="#f2cf63"/>` : `<path d="M-3 -66L-3.5 -73L-.5 -70L2 -75L4.5 -70L7.5 -73L7 -66Z" fill="url(#gOro)"/>`}<path d="M-6 -48h3" stroke="none"/>`;
+}
+const RE = [{ veste: '#a3262f', manto: '#2a4f9a', pelle: '#f0c9a0', barba: '#f2ede4' }, { veste: '#1e6b52', manto: '#b8323a', pelle: '#e0b088', barba: '#6b4a2a', turbante: '#f2e6c7' }, { veste: '#5a2d8a', manto: '#e0b84a', pelle: '#7a4c30', turbante: '#2a4f9a' }];
+function cammelloSeduto() { return `<ellipse cy="1" rx="30" ry="3.6" fill="#000" opacity=".3"/><path d="M-26 0C-28 -14 -14 -22 0 -22C10 -30 20 -26 24 -16C28 -10 30 -4 28 0Z" fill="#d6aa70"/><path d="M-18 -18L14 -20L18 -6L-20 -6Z" fill="#a3262f"/><path d="M-20 -6H18" stroke="#f2cf63" stroke-width="1.8"/>${[-14, -6, 2, 10].map(a => `<path d="M${a} -6v5" stroke="#f2cf63" stroke-width="1.4"/><circle cx="${a}" cy="0" r="1.4" fill="#f2cf63"/>`).join('')}<path d="M24 -14C34 -18 36 -32 34 -40L41 -40C43 -30 40 -18 30 -10Z" fill="#d6aa70"/><ellipse cx="40" cy="-42" rx="8.5" ry="4.8" fill="#c79a5e"/><circle cx="41" cy="-44" r="1" fill="#111"/><path d="M-30 0h60" stroke="#b08654" stroke-width="3" stroke-linecap="round"/>`; }
+function magi(x, y, s, modo) {
+  if (modo === 'arrivo') {
+    const dono = (c) => `<rect x="-5" y="-27" width="9" height="7" rx="1" fill="${c}"/><path d="M-5 -24h9" stroke="#fff1b8" stroke-width="1"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g transform="translate(48 -16) scale(-.92 .92)">${cammello(0, 0, 1, false)}</g><g transform="translate(96 -12) scale(-.96 .96)">${cammello(0, 0, 1, false)}</g><g transform="translate(126 0)">${cammelloSeduto()}</g>${fig(56, 0, 1, { veste: RE[2].veste, manto: RE[2].manto, bordo: '#f2cf63', pelle: RE[2].pelle, manica: '#4a2370', cappello: RE[2].turbante, extra: dono('url(#gOro)') })}${fig(28, 0, 1, { veste: RE[1].veste, manto: RE[1].manto, bordo: '#f2cf63', corona: 1, barba: RE[1].barba, pelle: RE[1].pelle, extra: dono('#c9a04a') })}${fig(0, 0, 1, { veste: RE[0].veste, manto: RE[0].manto, bordo: '#f2cf63', corona: 1, barba: '#f2ede4', capelli: '#f2ede4', extra: dono('url(#gOro)') })}<rect x="-30" y="-9" width="13" height="9" rx="1.5" fill="url(#gOro)"/><path d="M-30 -5h13M-23.5 -9v9" stroke="#8e1f2b" stroke-width="1.4"/></g>`;
+  }
+  const uno = (i) => `<g transform="translate(${i * 70} 0) scale(-1 1)"><g class="cammina" style="animation-delay:-${i * .3}s">${cammello(0, 0, 1, false)}${cavaliere(RE[i])}</g></g>`;
+  const g = `<g transform="translate(${x} ${y}) scale(${s})">${uno(0)}${uno(1)}${uno(2)}</g>`;
+  return modo === 'ombra' ? `<g filter="url(#fOmbra)">${g}</g>` : g;
+}
+function oliva(x, y, s, seme) {
+  const r = rng(seme || Math.round(x * 7 + 3)), V = ['#5f6f3a', '#7d8c4a', '#97a35c', '#4a5830', '#a9b06a'];
+  let f = '';
+  [[-34, -82], [-6, -98], [24, -88], [-18, -70], [14, -70], [44, -72], [-48, -66], [0, -112], [-28, -100], [34, -104]].forEach(([cx, cy]) => {
+    f += `<ellipse cx="${cx}" cy="${cy}" rx="20" ry="13" fill="${V[3]}" opacity=".55"/>`;
+    for (let i = 0; i < 11; i++) { const a = r() * 180 - 90, lx = cx + (r() - .5) * 34, ly = cy + (r() - .5) * 22; f += `<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="5.2" ry="1.7" transform="rotate(${a.toFixed(0)} ${lx.toFixed(1)} ${ly.toFixed(1)})" fill="${V[Math.floor(r() * 5)]}"/>`; }
+  });
+  return tr(x, y, s, false, `<ellipse cy="2" rx="34" ry="5" fill="#000" opacity=".22"/><path d="M-12 0C-16 -14 -4 -26 -8 -40C-10 -52 -2 -62 -14 -74L-8 -78C0 -68 0 -56 4 -48C8 -60 16 -70 24 -80L30 -76C22 -64 14 -54 10 -40C8 -26 16 -14 12 0Z" fill="#6b4a2e"/><path d="M-6 -6C-8 -16 0 -26 -3 -38M6 -6C8 -18 4 -30 8 -42" stroke="#8f6b46" stroke-width="2.2" fill="none"/><path d="M-4 -40C-12 -50 -26 -56 -36 -60M8 -44C16 -56 30 -64 42 -66" stroke="#6b4a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>${f}`);
+}
+const ulivo = (x, y, s) => oliva(x, y, (s || 1) * .55);
+const cipresso = (x, y, s) => tr(x, y, s || 1, false, `<ellipse cy="1" rx="7" ry="2" fill="#000" opacity=".25"/><rect x="-1.6" y="-8" width="3.2" height="8" fill="#5a3b22"/><path d="M0 -84C12 -60 11 -24 7 -6L-7 -6C-11 -24 -12 -60 0 -84Z" fill="#26402a"/><path d="M0 -84C12 -60 11 -24 7 -6L2 -6C5 -26 5 -56 0 -84Z" fill="#3b5a37"/><path d="M-4 -60l4 -6M-5 -44l5 -7M-5 -28l6 -7M2 -70l3 -5M3 -52l4 -6M3 -34l4 -6" stroke="#4f7046" stroke-width="1.6"/>`);
+const palma = (x, y, s) => tr(x, y, s || 1, false, `<ellipse cy="1" rx="14" ry="3" fill="#000" opacity=".22"/><path d="M-3 0C-5 -30 0 -60 4 -84L9 -84C5 -60 4 -30 5 0Z" fill="#8a6440"/><path d="M-1 -6h6M0 -18h6M1 -30h6M2 -42h6M3 -54h6M4 -66h5" stroke="#5e3f22" stroke-width="1.4"/><g fill="#4f7a3e"><path d="M6 -86C-10 -96 -30 -88 -40 -72C-24 -84 -10 -86 6 -82Z"/><path d="M6 -86C22 -98 44 -92 50 -74C34 -86 20 -86 6 -82Z"/><path d="M6 -86C-4 -106 -22 -110 -32 -100C-16 -100 -6 -94 6 -84Z"/><path d="M6 -86C16 -108 36 -112 44 -100C28 -100 16 -94 6 -84Z"/></g><path d="M6 -86C-10 -92 -26 -86 -34 -76M6 -86C22 -94 38 -88 44 -78" stroke="#7aa35a" stroke-width="1.2" fill="none"/><circle cx="4" cy="-82" r="2.6" fill="#8a4a1a"/><circle cx="8" cy="-80" r="2.6" fill="#8a4a1a"/>`);
+/* lucerna di terracotta con la fiammella (al posto dei lampioni, troppo moderni) */
+const lucerna = (x, y, s, i) => tr(x, y, s || 1, false, `<ellipse cy="1" rx="8" ry="1.8" fill="#000" opacity=".3"/><circle cx="7" cy="-10" r="17" fill="url(#gLuce)" class="tremola" style="animation-delay:-${((i || 0) * .37 % 1.7).toFixed(2)}s"/><path d="M-8 -3C-9 -8 -3 -10.5 2 -9.5L8.5 -7.5C10 -6.6 10 -4.4 8 -3.4L2 -2C-2 -.2 -6.5 -.2 -8 -3Z" fill="url(#gTerracotta)"/><path d="M-7.5 -3.2C-5 -1.6 -1 -1.4 2 -2.2" stroke="#7a3a1e" stroke-width=".8" fill="none"/><ellipse cx="-1" cy="-8.6" rx="3.6" ry="1.1" fill="#6a2e16"/><path d="M-8 -6c-3.4 -1 -4.6 2.4 -2.2 3.4" stroke="#a5532e" stroke-width="1.5" fill="none"/><path d="M-6 -1h11" stroke="#c98a5a" stroke-width=".7" opacity=".6"/><ellipse cx="9" cy="-10.5" rx="1.9" ry="3.4" fill="url(#gFuoco)" class="fuoco"/><circle cx="9" cy="-9" r="1" fill="#fff6d0"/>`);
+const anfora = (x, y, s) => tr(x, y, s || 1, false, `<ellipse cy="1" rx="9" ry="2" fill="#000" opacity=".25"/><path d="M-4 -24h8l-1 3C6 -18 9 -12 8 -6C7 -1 -7 -1 -8 -6C-9 -12 -6 -18 -3 -21Z" fill="url(#gTerracotta)"/><path d="M-5 -24h10" stroke="#7a3a1a" stroke-width="1.6"/><path d="M-6 -10C-2 -8 2 -8 6 -10" stroke="#f0b080" stroke-width=".8" fill="none" opacity=".7"/>`);
+function sasso(x, y, w, h) { return `<path d="M${x - w} ${y}C${x - w - 2} ${y - h * .7} ${x - w * .4} ${y - h} ${x} ${y - h}C${x + w * .6} ${y - h} ${x + w + 2} ${y - h * .5} ${x + w} ${y}Z" fill="url(#gRoccia)"/><path d="M${x - w * .2} ${y - h * .9}C${x + w * .4} ${y - h * .8} ${x + w * .8} ${y - h * .4} ${x + w * .8} ${y}" stroke="#a5875a" stroke-width="1.2" fill="none" opacity=".7"/>`; }
+function muretto(x1, x2, f, dy, k) { const r = rng(Math.round(x1 + dy)); let s = ''; for (let x = x1; x < x2; x += 9 + r() * 5) { const w = 9 + r() * 6, y = f(x) + dy; s += `<rect x="${x.toFixed(0)}" y="${(y - 6).toFixed(1)}" width="${w.toFixed(1)}" height="6.5" rx="2.4" fill="${r() < .5 ? '#d8c09a' : '#c7ab80'}" stroke="#9c815a" stroke-width=".6" opacity="${k || 1}"/>`; if (r() < .6) s += `<rect x="${(x + 3).toFixed(0)}" y="${(y - 12).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="6" rx="2.4" fill="#dec8a4" stroke="#9c815a" stroke-width=".6" opacity="${k || 1}"/>`; } return s; }
+function blocchi(x, y, w, h, c1, c2) { const r = rng(Math.round(x * 3 + y)); let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c1 || 'url(#gPietra)'}"/>`; for (let yy = y; yy < y + h - 2; yy += 8) { let xx = x + (((yy - y) / 8) % 2) * 6; while (xx < x + w - 2) { const bw = 10 + r() * 8; s += `<rect x="${xx.toFixed(1)}" y="${yy + .6}" width="${Math.min(bw, x + w - xx - .6).toFixed(1)}" height="7" rx="1.8" fill="none" stroke="${c2 || '#a98252'}" stroke-width=".8" opacity=".8"/>`; xx += bw + 1; } } return s; }
+function finestra(x, y, w, h, porta) { return `<path d="M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z" fill="${porta ? '#ffc864' : '#ffd56a'}" filter="url(#fGlow)"/><path d="M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}" fill="none" stroke="#8a5a2e" stroke-width=".8"/>`; }
+
+let cittaLuci = 0, cittaNuove = 0;
+function citta() {
+  const r = rng(11); let s = '', nf = 0;
+  const fin = (x, y, w, h) => { const k = nf++; if (cittaLuci || k % 3 === 0) { const f = finestra(x, y, w, h); return cittaNuove && k % 3 ? `<g class="accendi" style="animation-delay:${(.4 + (k * .173) % 3.2).toFixed(2)}s">${f}</g>` : f; } return `<path d="M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z" fill="#3a2e44" opacity=".8" stroke="#8a5a2e" stroke-width=".8"/>`; };
+  const casa = (x, base, w, h, k) => {
+    const d = w * .28, top = base - h;
+    let c = `<polygon points="${x + w},${base} ${x + w},${top} ${x + w + d},${top - d * .35} ${x + w + d},${base - d * .35}" fill="url(#gMuroS)" opacity="${k}"/><rect x="${x}" y="${top}" width="${w}" height="${h + 8}" fill="url(#gMuro)" opacity="${k}"/><polygon points="${x},${top} ${x + w},${top} ${x + w + d},${top - d * .35} ${x + d},${top - d * .35}" fill="#f6e2b8" opacity="${k}"/><path d="M${x} ${top + 1}H${x + w}" stroke="#c49a62" stroke-width="1.4" opacity="${k}"/>`;
+    for (let i = 0; i < 3; i++) { const lx = x + 3 + r() * (w - 6), ly = top + 6 + r() * (h - 8); c += `<path d="M${lx.toFixed(0)} ${ly.toFixed(0)}h${(4 + r() * 6).toFixed(0)}" stroke="#b98d58" stroke-width=".8" opacity="${k * .8}"/>`; }
+    const n = Math.max(1, Math.floor(w / 12)), ww = Math.min(5.5, w / 4);
+    for (let i = 0; i < n; i++) if (r() < .9) c += fin(x + (i + .5) * w / n - ww / 2, top + h * .25 + (r() < .3 ? h * .3 : 0), ww, ww * 1.7);
+    if (h > 26 && r() < .35) c += finestra(x + w / 2 - 4, base - 13, 8, 13, 1);
+    if (r() < .2 && w > 22) c += `<path d="M${x + w * .2 + d * .5} ${top - d * .2}A${w * .3} ${w * .3} 0 0 1 ${x + w * .8 + d * .5} ${top - d * .2}Z" fill="url(#gCupola)" opacity="${k}"/>`;
+    return c;
+  };
+  for (let x = 60; x < 1340; x += 16 + r() * 14) { const w = 18 + r() * 16; s += casa(x, fFar(x + w / 2) - 26 - r() * 10, w, 14 + r() * 16, .78); }
+  [[150, 260], [1080, 1200]].forEach(() => { });
+  s += `<g>${blocchi(560, fFar(620) - 92, 120, 60)}<path d="M556 ${fFar(620) - 92}h128" stroke="#c49a62" stroke-width="3"/><path d="M580 ${fFar(620) - 92}A40 40 0 0 1 660 ${fFar(620) - 92}Z" fill="url(#gCupola)"/><rect x="616" y="${fFar(620) - 142}" width="8" height="12" fill="#e6c48a"/><circle cx="620" cy="${fFar(620) - 145}" r="4" fill="url(#gCupola)"/>${finestra(578, fFar(620) - 80, 8, 16)}${finestra(612, fFar(620) - 80, 8, 16)}${finestra(646, fFar(620) - 80, 8, 16)}</g>`;
+  const tx = 930, tb = fFar(tx) - 30;
+  s += `<g><rect x="${tx}" y="${tb - 118}" width="30" height="120" fill="url(#gMuro)"/><rect x="${tx + 30}" y="${tb - 118}" width="8" height="120" fill="url(#gMuroS)"/><path d="M${tx - 2} ${tb - 118}h42M${tx - 2} ${tb - 70}h42" stroke="#c49a62" stroke-width="2.5"/>${finestra(tx + 10, tb - 108, 10, 22)}${finestra(tx + 11, tb - 60, 8, 14)}<path d="M${tx + 1} ${tb - 120}A17 17 0 0 1 ${tx + 37} ${tb - 120}Z" fill="url(#gCupola)"/><path d="M${tx + 19} ${tb - 137}v-8M${tx + 16} ${tb - 142}h6" stroke="#c49a62" stroke-width="1.6"/></g>`;
+  for (let x = 40; x < 1360; x += 18 + r() * 16) { const w = 22 + r() * 20, h = 18 + r() * 26; if (x > 560 && x < 690) continue; s += casa(x, fFar(x + w / 2) - 2, w, h, 1); }
+  let mura = ''; for (let x = 120; x < 1290; x += 10) { const y = fFar(x) + 8; mura += `<rect x="${x}" y="${(y - 24).toFixed(1)}" width="10.5" height="26" fill="url(#gMuroL)"/>${(x / 10) % 2 ? `<rect x="${x + 1}" y="${(y - 30).toFixed(1)}" width="8" height="7" fill="#d9b98a"/>` : ''}`; }
+  s += mura + `<path d="M372 ${fFar(390) + 9}V${fFar(390) - 14}A18 18 0 0 1 408 ${fFar(390) - 14}V${fFar(390) + 9}Z" fill="#ffc864" filter="url(#fGlow)"/><path d="M368 ${fFar(390) + 9}V${fFar(390) - 14}A22 22 0 0 1 412 ${fFar(390) - 14}V${fFar(390) + 9}" fill="none" stroke="#a98252" stroke-width="3"/>`;
+  for (let x = 170; x < 1280; x += 110) { const y = fFar(x) - 18; s += `<circle cx="${x}" cy="${y}" r="16" fill="url(#gLuce)" class="tremola" style="animation-delay:-${(x % 17) / 10}s"/><path d="M${x} ${y + 12}v-8" stroke="#3a2414" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="2.4" ry="4" fill="url(#gFuoco)" class="fuoco"/>`; }
+  [210, 300, 470, 520, 760, 820, 890, 1010, 1160, 1250].forEach((x, i) => { s += cipresso(x, fFar(x) - (i % 2 ? 10 : 22), .65 + (i % 3) * .1); });
+  return s;
+}
+function colle(f) { let d = `M0 640L0 ${f(0).toFixed(1)}`; for (let x = 20; x <= 1400; x += 20) d += `L${x} ${f(x).toFixed(1)}`; return d + 'L1400 640Z'; }
+
+const STELLE = (() => { const r = rng(5), a = []; for (let i = 0; i < 420; i++) a.push([r() * 1400, Math.pow(r(), 1.3) * 290, .35 + r() * 1.35, r() < .35, r() < .14]); return a; })();
+const ORO = (() => { const r = rng(23), a = []; for (let i = 0; i < 26; i++) a.push([40 + r() * 1320, 20 + r() * 200]); return a; })();
+
+function base(progCielo) {
+  let s = `<rect width="1400" height="640" fill="url(#gCielo)"/>`;
+  s += `<g filter="url(#fMacchia)" opacity=".55"><ellipse cx="200" cy="80" rx="260" ry="90" fill="#2a3aa0"/><ellipse cx="900" cy="60" rx="300" ry="80" fill="#141a58"/><ellipse cx="1250" cy="160" rx="220" ry="90" fill="#3d3a9a"/><ellipse cx="560" cy="200" rx="260" ry="70" fill="#4a4aa6"/></g>`;
+  s += STELLE.map(([x, y, r, b, d]) => d ? stella(x, y, .32 + r * .12, '#ffe7a0', b ? 'brilla' : '') : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" ${b ? 'class="brilla"' : 'opacity=".85"'}/>`).join('');
+  if (progCielo != null) { const n = Math.round(ORO.length * progCielo); s += ORO.slice(0, n).map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="12" fill="url(#gAlone)" opacity=".75"/>` + stella8(x, y, 14, 'url(#gStella)')).join(''); }
+  return s;
+}
+function cometa(accesa) {
+  if (!accesa) return `<circle cx="705" cy="84" r="22" fill="url(#gAlone)" opacity=".4"/>` + stella8(705, 84, 22, '#d9d2b8');
+  return `<g><circle cx="705" cy="84" r="90" fill="url(#gCometa)" class="pulsa"/>${stella8(705, 84, 62, 'url(#gStella)')}<circle cx="705" cy="84" r="6" fill="#fff"/></g>`;
+}
+function paesaggio() {
+  let s = `<path d="${colle(x => 262 + 30 * Math.sin(x / 230 + 2) - 22 * Math.abs(Math.sin(x / 120)))}" fill="url(#gMonti)" filter="url(#fAcq)"/>`;
+  s += `<rect x="0" y="250" width="1400" height="70" fill="#a08ab8" opacity=".14" filter="url(#fNebbia)"/>`;
+  s += `<path d="${colle(x => fFar(x) - 40)}" fill="url(#gFar)" filter="url(#fAcq)"/>` + citta();
+  return s;
+}
+function collina() {
+  let s = `<path d="${colle(fMid)}" fill="url(#gColle)" filter="url(#fAcq)"/>`;
+  s += muretto(0, 560, fMid, 14, .95) + muretto(850, 1400, fMid, 14, .95) + muretto(0, 520, fMid, 32) + muretto(880, 1400, fMid, 32);
+  [[40, .45], [140, .5], [440, .45], [520, .42], [1040, .5], [1150, .45], [1290, .5], [1380, .42]].forEach(([x, k]) => { s += oliva(x, fMid(x) + 10, k); });
+  [[330, 0], [1220, 0]].forEach(([x]) => { s += cipresso(x, fMid(x) + 8, .9); });
+  s += oliva(232, fMid(232) + 34, 1.05, 77) + oliva(968, fMid(968) + 40, 1.1, 41);
+  return s;
+}
+function terreno() {
+  let s = `<path d="${colle(fTerra)}" fill="url(#gTerra)" filter="url(#fAcq)"/><path d="M640 640C660 580 682 530 686 484L716 484C722 530 768 580 800 640Z" fill="#ecc98e" opacity=".75"/>`;
+  const r = rng(3); for (let i = 0; i < 46; i++) { const x = r() * 1400, y = fTerra(x) + 10 + r() * 90; s += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(1.5 + r() * 4).toFixed(1)}" ry="${(1 + r() * 2).toFixed(1)}" fill="#a0753f" opacity=".6"/>`; }
+  for (let i = 0; i < 30; i++) { const x = r() * 1400, y = fTerra(x) + 8 + r() * 80; s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-4 -8M${x.toFixed(0)} ${y.toFixed(0)}l0 -10M${x.toFixed(0)} ${y.toFixed(0)}l4 -8" stroke="#7d8a44" stroke-width="1.3"/>`; }
+  return s;
+}
+function prato() {
+  let s = `<path d="${colle(fPrato)}" fill="url(#gPrato)" filter="url(#fAcq)"/><path d="M650 640C664 600 674 575 682 560L752 560C760 580 778 610 796 640Z" fill="#f0d29e" opacity=".8"/>`;
+  const r = rng(9);
+  [[16, 632, 26, 18], [210, 640, 30, 20], [620, 640, 22, 14], [830, 640, 28, 18], [930, 636, 18, 12], [1390, 640, 30, 22], [470, 632, 16, 10], [1110, 640, 18, 12]].forEach(([x, y, w, h]) => { s += sasso(x, y, w, h); });
+  for (let i = 0; i < 70; i++) { const x = r() * 1400; if (x > 640 && x < 800) continue; const y = fPrato(x) + 4 + r() * 60; s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}c-2 -6 -6 -9 -8 -10M${x.toFixed(0)} ${y.toFixed(0)}c0 -6 1 -10 0 -13M${x.toFixed(0)} ${y.toFixed(0)}c2 -6 5 -8 8 -9" stroke="${r() < .5 ? '#7d8a44' : '#9aa35a'}" stroke-width="1.4" fill="none"/>`; }
+  s += `<rect x="0" y="600" width="1400" height="40" fill="#5a3a1c" opacity=".18" filter="url(#fNebbia)"/>`;
+  return s;
+}
+function grana() { return `<rect width="1400" height="640" filter="url(#fGrana)" opacity=".55" pointer-events="none"/>`; }
+
+const ARTE = {
+  capanna: () => {
+    const r = rng(5), cx = 705, cy = 486; let arco = '', fieno = '';
+    for (let k = 0; k < 11; k++) { const a1 = Math.PI - k * Math.PI / 11 - .02, a2 = Math.PI - (k + 1) * Math.PI / 11 + .02, P = (a, rx, ry) => (cx + Math.cos(a) * rx).toFixed(1) + ' ' + (cy - Math.sin(a) * ry).toFixed(1); arco += `<path d="M${P(a1, 100, 118)}L${P(a1, 132, 152)}Q${P((a1 + a2) / 2, 136, 157)} ${P(a2, 132, 152)}L${P(a2, 100, 118)}Q${P((a1 + a2) / 2, 98, 116)} ${P(a1, 100, 118)}Z" fill="url(#gRoccia)" stroke="#9c815a" stroke-width="1.4"/><path d="M${P(a1 - .03, 128, 148)}Q${P((a1 + a2) / 2, 131, 151)} ${P(a2 + .03, 128, 148)}" stroke="#fff4dc" stroke-width="2" fill="none" opacity=".6"/>`; }
+    for (let k = 0; k < 60; k++) { const x = 620 + r() * 170, y = 470 + r() * 16; fieno += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(r() * 14 - 7).toFixed(1)} ${(r() * 4 - 2).toFixed(1)}" stroke="${r() < .5 ? '#f2cf7a' : '#c9973e'}" stroke-width="1.2"/>`; }
+    const staccionata = (x) => `<path d="M${x} 486V440M${x + 46} 486V440" stroke="url(#gLegno)" stroke-width="5"/><path d="M${x - 4} 450H${x + 50}M${x - 4} 466H${x + 50}" stroke="#7a5230" stroke-width="4"/>`;
+    return `<ellipse cx="705" cy="470" rx="170" ry="80" fill="url(#gLuce)" class="tremola"/><path d="M605 486A100 118 0 0 1 805 486Z" fill="url(#gInterno)"/>${blocchi(612, 410, 186, 76, 'rgba(0,0,0,0)', '#9a6a36')}<path d="M612 400H798M630 400L660 380M780 400L750 380M700 368V400" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/><path d="M766 432h22v5h-22Z" fill="#8a5a33"/><rect x="773" y="424" width="5" height="8" fill="#f6ecd4"/><ellipse cx="775.5" cy="420" rx="2.6" ry="4.4" fill="url(#gFuoco)" class="fuoco"/><circle cx="775.5" cy="422" r="14" fill="url(#gLuce)" class="tremola"/>${staccionata(616)}${staccionata(748)}<ellipse cx="705" cy="480" rx="96" ry="9" fill="url(#gPaglia)"/>${fieno}${arco}${anfora(586, 490, 1.1)}${anfora(604, 492, .75)}${anfora(826, 490, .95)}`;
+  },
+  /* 9/12: niente montagna. Una roccia piccola, quasi nascosta dal bordo sinistro: si vede solo lo spigolo da cui esce l'acqua.
+     La cascata cade dove andrà la ruota del mulino (116, 498); il mulino sta a destra della ruota e il ruscello gli passa davanti fino al ponte */
+  ruscello: () => {
+    const R = 'M112 548C162 556 222 566 262 576S384 622 424 660';
+    const roccia = `<path d="M-10 568L-10 296C10 290 30 298 44 314C56 328 62 348 68 364L76 380C84 398 82 424 88 448C92 470 90 496 96 520L100 556L96 568Z" fill="url(#gRoccia)" stroke="#9c815a" stroke-width="1.2" stroke-linejoin="round"/><path d="M44 314C56 328 62 348 68 364L76 380C84 398 82 424 88 448C92 470 90 496 96 520L100 556L96 568L70 568C66 540 70 502 64 474C60 450 62 418 54 390C50 368 50 336 44 314Z" fill="#7a5a36" opacity=".28"/><path d="M-10 340L18 334L36 346M-10 400L22 396L48 410M-10 460L26 456L58 472M0 520L34 516L66 530M18 334L14 368L30 386M26 456L20 486" stroke="#9c815a" stroke-width="1.1" fill="none" opacity=".85"/><path d="M-10 296C10 290 30 298 44 314C56 328 62 348 68 364" stroke="#fff4dc" stroke-width="2" fill="none" opacity=".6"/><path d="M66 372C70 366 78 368 79 377C77 382 71 382 67 379Z" fill="#2a1c12"/>${[[30, 300, 9], [58, 350, 6], [12, 420, 7], [44, 500, 6], [88, 556, 9]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .6}" fill="#6f7f3a"/><ellipse cx="${x - 1}" cy="${y - 1.2}" rx="${r * .55}" ry="${r * .3}" fill="#8f9f4c"/>`).join('')}${sasso(76, 574, 12, 8)}`;
+    const acqua = `<path d="M70 374C84 380 94 398 96 424C98 462 100 500 104 538L126 538C122 500 118 460 114 422C112 396 104 378 78 370Z" fill="url(#gAcqua)" opacity=".95"/><path d="M82 380C90 400 96 460 108 536M90 380C98 404 104 460 114 536M98 386C104 410 110 466 120 536" stroke="#e6f3ff" stroke-width="1.4" fill="none" stroke-dasharray="7 9" class="scroscio" opacity=".85"/><ellipse cx="112" cy="546" rx="40" ry="11" fill="#c9a36a" opacity=".8"/><ellipse cx="112" cy="545" rx="34" ry="8" fill="url(#gAcqua)"/><ellipse cx="114" cy="540" rx="17" ry="4.6" fill="#ffffff" opacity=".75" class="schiuma"/>${[[94, 538], [132, 536], [88, 544], [138, 543]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#ffffff" class="brilla" style="animation-delay:${i * .4}s"/>`).join('')}`;
+    return roccia + `<path d="${R}" stroke="#c9a36a" stroke-width="34" fill="none" stroke-linecap="round" opacity=".7"/><path d="${R}" stroke="url(#gAcqua)" stroke-width="24" fill="none" stroke-linecap="round" filter="url(#fAcq)"/><path d="${R}" stroke="#d6ecff" stroke-width="2" fill="none" stroke-dasharray="6 14" class="onda" opacity=".75"/>` + acqua + `<g>${blocchi(262, 572, 82, 12)}<path d="M262 588Q303 548 344 588" stroke="url(#gPietra)" stroke-width="12" fill="none"/><path d="M262 588Q303 552 344 588" stroke="#a98252" stroke-width="1.2" fill="none"/><path d="M270 584Q303 556 336 584" stroke="#d9b98a" stroke-width="3" fill="none"/></g>${[[226, 554], [380, 640]].map(([x, y]) => sasso(x, y + 4, 9, 7)).join('')}`;
+  },
+  mulino: () => `<path d="M116 498H140" stroke="#5b3d22" stroke-width="4"/><g transform="translate(172 534)"><ellipse cy="3" rx="48" ry="5" fill="#000" opacity=".3"/>${blocchi(-36, -58, 72, 58)}<path d="M-44 -56L0 -90L44 -56Z" fill="#b5573a"/>${[0, 1, 2, 3].map(i => `<path d="M${-40 + i * 4} -56L0 ${-88 + i * 2}" stroke="#8a3a24" stroke-width="1"/><path d="M${40 - i * 4} -56L0 ${-88 + i * 2}" stroke="#d47a5a" stroke-width="1"/>`).join('')}<path d="M-44 -56H44" stroke="#8a3a24" stroke-width="2"/>${finestra(6, -24, 12, 24, 1)}${finestra(-24, -46, 8, 12)}${finestra(14, -46, 10, 16)}</g><g transform="translate(116 498)"><g class="ruota"><circle r="27" fill="none" stroke="#6b4a2a" stroke-width="5"/><circle r="20" fill="none" stroke="#8a5a33" stroke-width="2"/><circle r="5" fill="#5b3d22"/>${[0, 30, 60, 90, 120, 150].map(a => `<path d="M0 0L${(27 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(27 * Math.sin(a * Math.PI / 180)).toFixed(1)}M0 0L${(-27 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(-27 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#7a5230" stroke-width="2.4"/>`).join('')}${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="-4.5" y="-33" width="9" height="9" fill="#8a5a33" transform="rotate(${a})"/>`).join('')}</g><ellipse cy="30" rx="24" ry="4" fill="#e6f3ff" opacity=".6"/></g><path d="M96 474C94 492 96 512 100 526M104 472C100 490 102 512 104 526" stroke="#cfe6ff" stroke-width="2" fill="none" stroke-dasharray="5 7" class="scroscio" opacity=".85"/>`,
+  pastori: () => pecora(310, 428, 1.05, false, 'bruca') + pecora(292, 440, 1.25, true, 'dorme') + pecora(348, 438, 1.15, true, 'bela') + pecora(320, 448, 1.2, false, 'bela') + pecora(374, 446, 1.2, false, 'dorme') + fig(410, 446, 1.2, { veste: '#8a6a3a', manto: '#e8dcc0', manica: '#7a5a30', capo: '#b5462f', barba: '#4a3424', bastone: 1 }),
+  pozzo: () => `<g transform="translate(1040 528)"><ellipse cy="3" rx="34" ry="6" fill="#000" opacity=".3"/>${blocchi(-24, -28, 48, 28)}<ellipse cy="-28" rx="24" ry="7" fill="#c7ab80" stroke="#9c815a"/><ellipse cy="-28" rx="18" ry="4.6" fill="#18243f"/><path d="M-21 -28V-62M21 -28V-62" stroke="url(#gLegno)" stroke-width="5"/><path d="M-26 -62H26" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/><path d="M-4 -63h8" stroke="#d9c49a" stroke-width="5"/><g class="secchio"><path d="M0 -60V-42" stroke="#d9c49a" stroke-width="1.2"/><path d="M-6 -42h12l-2 9h-8Z" fill="#8a5a33"/><path d="M-6 -39h12" stroke="#4a3018"/></g></g>${anfora(1002, 534, .9)}${anfora(1014, 536, .65)}` + fig(1092, 530, 1.12, { veste: '#b5486a', manto: '#f0e2c4', capo: '#f0e2c4', flip: 1, extra: `<path d="M-4 -57h8l-1 -3C5 -64 6 -69 4 -72h-8C-6 -69 -5 -64 -3 -60Z" fill="url(#gTerracotta)" transform="translate(0 0)"/>` }),
+  forno: () => `<g transform="translate(520 604)"><ellipse cy="-30" rx="90" ry="56" fill="url(#gLuce)" class="tremola"/><ellipse cy="3" rx="46" ry="6" fill="#000" opacity=".3"/><path d="M-40 0A40 36 0 0 1 40 0Z" fill="url(#gPietra)"/>${[-28, -14, 0, 14, 28].map((a, i) => `<path d="M${a} 0Q${a * .7} -18 ${a * .4} -32" stroke="#a98252" stroke-width="1" fill="none"/>`).join('')}<path d="M-38 -10Q0 -16 38 -10M-30 -22Q0 -28 30 -22" stroke="#a98252" stroke-width="1" fill="none"/><path d="M-14 0A14 16 0 0 1 14 0Z" fill="#2a120a"/><ellipse cy="-5" rx="9" ry="8" fill="url(#gFuoco)" class="fuoco"/><path d="M-34 0h-16M-36 -5h-13" stroke="#6b4a2a" stroke-width="4"/><rect x="-66" y="-16" width="20" height="5" fill="#8a5a33"/><ellipse cx="-61" cy="-19" rx="5.5" ry="3.4" fill="#d79a4a"/><ellipse cx="-51" cy="-19" rx="5.5" ry="3.4" fill="#c98a3a"/></g>` + fig(580, 606, 1.12, { veste: '#efe6d4', grembiule: '#ffffff', capo: '#f6f2e8', cintura: '#c9a06a', flip: 1, barba: '#6b4a2a', extra: `<g class="pala"><path d="M8 -30L36 -2" stroke="#7a5230" stroke-width="2.4"/><ellipse cx="37" cy="-1" rx="7" ry="2.8" fill="#7a5230"/></g>` }),
+  famiglia: () => asino(628, 466, 1.15) + bue(752, 466, .95, true) + `<path d="M616 486V440M662 486V440M748 486V440M794 486V440" stroke="url(#gLegno)" stroke-width="5"/><path d="M612 450H666M612 466H666M744 450H798M744 466H798" stroke="#7a5230" stroke-width="4"/><g transform="translate(706 488) scale(1.35)"><path d="M-20 -16L20 -16L15 0L-15 0Z" fill="url(#gLegno)"/><path d="M-22 -16L22 -16" stroke="#a5794a" stroke-width="2.4"/><path d="M-20 -17c4 -8 8 -4 10 -8c3 5 6 -2 9 3c3 -6 6 0 9 -4c3 5 6 0 10 6" stroke="#f2cf7a" stroke-width="2.2" fill="#e8bd66"/><path d="M-15 0L-21 8M15 0L21 8M-12 -8L12 -8" stroke="#5e3b20" stroke-width="2.6"/></g>` + fig(668, 492, 1.4, { basso: 1, veste: '#c9575e', manto: '#2f5fb0', capo: '#f8f3e8', aureola: 1, capelli: '#6b4a2a', manica: '#c9575e' }) + fig(774, 490, 1.42, { veste: '#4f7a4a', manto: '#a3262f', capo: '#efe4cc', barba: '#6b4a2a', capelli: '#6b4a2a', bastone: 1, aureola: 1, flip: 1 }),
+  gesu: () => `<g class="tremola" style="animation-duration:4s"><path d="M705 104L628 486L782 486Z" fill="url(#gRaggio2)"/><path d="M705 104L676 486L734 486Z" fill="url(#gRaggio2)"/></g><ellipse cx="705" cy="478" rx="90" ry="16" fill="#fff3c0" opacity=".35"/><circle cx="706" cy="463" r="34" fill="url(#gAlone)" class="pulsa"/><ellipse cx="709" cy="464" rx="15" ry="6.4" fill="#fbf6ec"/><path d="M698 464c5 -4 12 -4 21 0M700 467c5 -3 11 -3 18 0" stroke="#e0d4c0" stroke-width=".9" fill="none"/><circle cx="694" cy="462" r="5.4" fill="#f2cfa8"/><circle cx="692.5" cy="461.5" r=".7" fill="#3a2414"/><circle cx="694" cy="462" r="10" fill="none" stroke="#f6d77a" stroke-width="1.2"/>` + pecora(652, 506, .95, false, 'dorme') + pecora(766, 508, .9, true, 'bela') + angeloScritta(598, 344, 'Gloria', 70) + angeloScritta(814, 344, 'in excelsis Deo', 118) + angeloTromba(548, 430, false) + angeloTromba(864, 430, true),
+  zampognari: () => fig(466, 432, 1.1, { veste: '#7b3b2a', manto: '#efe4cc', manica: '#e8dcc0', cappello: '#3a2a1a', barba: '#3a2414', extra: `<ellipse cx="7" cy="-28" rx="8.5" ry="6.5" fill="#8a5a33"/><path d="M9 -27L17 -8M12 -29L22 -13M6 -25L10 -6" stroke="#3a2414" stroke-width="2.2"/>` }) + fig(498, 436, 1.04, { veste: '#3d5a7a', manto: '#e3d6b8', cappello: '#a3262f', extra: `<path d="M2 -40L16 -22" stroke="#3a2414" stroke-width="2.8"/>` }) + [0, 1, 2].map(i => `<text x="${484 + i * 8}" y="${388 - i * 4}" class="nota" style="animation-delay:${i}s" font-size="14" fill="#ffe08a">${i % 2 ? '♫' : '♪'}</text>`).join(''),
+  mercato: () => `<g transform="translate(802 602)"><ellipse cy="3" rx="56" ry="6" fill="#000" opacity=".3"/><path d="M-46 0V-60M46 0V-60" stroke="url(#gLegno)" stroke-width="4"/>${fig(16, -8, 1, { veste: '#3f6f52', manto: '#e9d6a8', capo: '#d9cba8', grembiule: '#f0e6d0' })}<rect x="-44" y="-26" width="88" height="7" fill="#7a5230"/><rect x="-40" y="-19" width="80" height="19" fill="url(#gLegno)"/>${['#e8762c', '#d23a2e', '#97c459', '#e8b830', '#e8762c', '#a33a7a', '#97c459', '#d23a2e'].map((c, i) => `<circle cx="${-35 + i * 10}" cy="-29" r="4.8" fill="${c}"/><circle cx="${-36 + i * 10}" cy="-30.5" r="1.4" fill="#fff" opacity=".5"/>`).join('')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${-50 + i * 12.5}" y="-70" width="12.5" height="12" fill="${i % 2 ? '#f4e9cc' : '#b8323a'}"/><path d="M${-50 + i * 12.5} -58q6.25 7 12.5 0" fill="${i % 2 ? '#f4e9cc' : '#b8323a'}"/>`).join('')}</g>${anfora(744, 604, .9)}<path d="M852 604h14l-2 -12h-10Z" fill="#a5794a"/><circle cx="857" cy="590" r="3" fill="#e8b830"/><circle cx="862" cy="591" r="3" fill="#97c459"/>`,
+  falegname: () => {
+    /* braccio destro + sega dietro al corpo: si muovono insieme (la spalla resta nascosta dal busto) */
+    const sega = `<g class="sega"><path d="M3 -33C9 -33 13 -30 18 -27" stroke="#6b5a3f" stroke-width="5" stroke-linecap="round" fill="none"/><g transform="translate(18 -27) rotate(70)"><path d="M0 -3.2L23 -1.5L23 1.5L0 3.2Z" fill="#c4c9cf" stroke="#7d848b" stroke-width=".5"/><path d="M1 3.1${Array.from({ length: 11 }, (_, i) => `l1 1.1l1 -1.2`).join('')}" stroke="#7d848b" stroke-width=".55" fill="none"/><path d="M2 -1.6H21" stroke="#fff" stroke-width=".7" opacity=".55"/><path d="M-7.5 -4C-9 -1 -9 1 -7.5 4L.8 4L.8 -4Z" fill="#8a5a33" stroke="#5b3d22" stroke-width=".6"/><ellipse cx="-3.8" rx="1.5" ry="2.1" fill="#3a2414"/></g><circle cx="18" cy="-27" r="2.4" fill="#f0c9a0"/></g>`;
+    return fig(1052, 606, 1.15, { veste: '#6b5a3f', grembiule: '#c9a46a', barba: '#8a7a6a', capelli: '#5a4a3a', cintura: '#3a2a1a', unBraccio: 1, dietro: sega }) +
+      `<g transform="translate(1052 616)"><ellipse cx="-4" cy="3" rx="46" ry="5" fill="#000" opacity=".3"/><rect x="-40" y="-22" width="60" height="7" fill="url(#gLegno)"/><path d="M-36 -15V0M16 -15V0" stroke="#5e3b20" stroke-width="4.5"/><rect x="-30" y="-29" width="70" height="7" fill="#d9b07a"/><path d="M-26 -26h62" stroke="#b88a52" stroke-width=".8"/><path d="M26 -29v7" stroke="#8a5a33" stroke-width="1.2"/>${[0, 1, 2, 3].map(i => `<circle cx="${26 + i % 2}" cy="-21" r="${.9 + i % 2 * .3}" fill="#f2d7a8" class="polvere" style="animation-delay:${(i * .27).toFixed(2)}s"/>`).join('')}<path d="M-46 0c3 -3 6 -1 8 -4M-50 -2c2 -1 4 1 6 -1M22 0c2 -3 5 -1 7 -4M30 2c2 -2 4 0 6 -2" stroke="#e8c896" stroke-width="1.6" fill="none"/><ellipse cx="27" cy="1" rx="6" ry="1.6" fill="#f2d7a8" opacity=".8"/></g>`;
+  },
+  laghetto: () => `<g transform="translate(1232 588)"><ellipse rx="138" ry="36" fill="#c9a36a" opacity=".8"/><ellipse rx="128" ry="30" fill="url(#gAcqua)" filter="url(#fAcq)"/>${[[-60, -6], [-20, 8], [30, -10], [70, 6], [-90, 4]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1" fill="#fff" class="brilla"/>`).join('')}<path d="M-80 -4h50M10 10h60M-30 16h30" stroke="#d6ecff" stroke-width="1.4" stroke-dasharray="8 12" class="onda" opacity=".7"/>${[-126, -116, 112, 122].map(x => `<path d="M${x} -2C${x - 2} -20 ${x + 2} -28 ${x} -38M${x + 4} 0C${x + 6} -16 ${x + 4} -24 ${x + 8} -32" stroke="#6f7f3a" stroke-width="2.4" fill="none"/><ellipse cx="${x}" cy="-40" rx="2" ry="5" fill="#7a5230"/>`).join('')}${sasso(-120, 30, 14, 10)}${sasso(96, 34, 12, 8)}</g>` + fig(1360, 592, 1.15, { veste: '#355f99', manto: '#d9c49a', cappello: '#c9a46a', barba: '#d9d2c4', extra: `<g class="canna"><path d="M-4 -32L-74 -58" stroke="#5a3b22" stroke-width="1.9"/><path d="M-74 -58L-76 -12" stroke="#eef4fa" stroke-width=".8"/></g><path d="M8 -6h12l-2 -10h-8Z" fill="#a5794a"/>` }),
+  locanda: () => { const y = fFar(1090) + 8; return `<g transform="translate(1090 ${y}) scale(.8)"><ellipse cy="-20" rx="100" ry="60" fill="url(#gLuce)" class="tremola"/>${blocchi(-48, -82, 96, 84)}<rect x="-52" y="-88" width="104" height="8" fill="#f0d9ac"/><rect x="-38" y="-48" width="60" height="5" fill="#6b4a2a"/><path d="M-38 -48v-12M-26 -48v-12M-14 -48v-12M-2 -48v-12M10 -48v-12M22 -48v-12M-38 -60h60" stroke="#6b4a2a" stroke-width="2"/>${finestra(-12, -24, 24, 26, 1)}${finestra(-34, -78, 12, 18)}${finestra(20, -78, 12, 18)}<path d="M48 -66h20" stroke="#2b1f14" stroke-width="2.4"/><rect x="54" y="-64" width="22" height="15" fill="#7a5230"/><path d="M58 -56h14" stroke="#f2cf63" stroke-width="2"/></g>` + fig(1140, y + 8, .8, { veste: '#8a3a2a', grembiule: '#efe6d4', barba: '#4a3424', capelli: '#3a2414' }); },
+  lanterne: () => { const nuove = appena === 'lanterne'; return `<ellipse cx="700" cy="${fFar(700) - 30}" rx="640" ry="70" fill="url(#gLuce)" opacity=".55" class="tremola" style="animation-duration:5s"/>` + [505, 532, 559, 586, 613, 640].flatMap((y, i) => { const t = (y - 500) / 140, sc = 1 + t * .55; return [[668 - 32 * t, y, sc, i * 2], [748 + 26 * t, y, sc, i * 2 + 1]]; }).concat([[600, 500, .95, 12], [810, 502, .95, 13], [1046, 540, .9, 14], [470, 600, 1, 15], [560, 470, .85, 16]]).map(([x, y, sc, i]) => nuove ? `<g class="accendi" style="animation-delay:${(Math.floor(i / 2) * .35 + .2).toFixed(2)}s">${lucerna(x, y, sc, i)}</g>` : lucerna(x, y, sc, i)).join(''); },
+  cadenti: () => [[360, 60, 0], [250, 120, 2.2], [1240, 70, 4.1]].map(([x, y, d]) => `<path d="M${x} ${y}l46 -20" stroke="url(#gCoda)" stroke-width="2.6" stroke-linecap="round" class="cade" style="animation-delay:${d}s"/>`).join('') + `<path d="M180 60l60 -26" stroke="url(#gCoda)" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>`,
+  dorme: () => `<g transform="translate(520 490)"><ellipse cy="3" rx="28" ry="4.4" fill="#000" opacity=".3"/>${sasso(-4, 0, 22, 16)}<path d="M-12 -14C-2 -16 10 -14 14 -10L16 0L10 0L8 -7C0 -7 -8 -8 -12 -10Z" fill="#8a6a3a"/><path d="M-14 -13C-17 -26 -9 -38 3 -42L9 -36C1 -32 -5 -24 -3 -13Z" fill="#8a6a3a"/><path d="M-12 -15C-14 -26 -8 -35 1 -39L4 -36C-3 -32 -7 -24 -7 -15Z" fill="#efe4cc"/><path d="M17 1L13 -56" stroke="#5b3d22" stroke-width="2.6" stroke-linecap="round"/><path d="M13 -56q-1 -6 -6 -5" stroke="#5b3d22" stroke-width="2.6" fill="none"/><path d="M4 -36C8 -40 12 -42 14 -42" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="-42" r="3" fill="#f0c9a0"/><g transform="rotate(18 9 -49)"><circle cx="9" cy="-49" r="6.4" fill="#f0c9a0"/><path d="M2 -50C2 -58 16 -59 16 -50Z" fill="#b5462f"/><path d="M4 -46Q9 -38 14 -46Z" fill="#8a7a6a"/><path d="M5.5 -49.5q1.8 1 3.4 0M10.5 -49.5q1.8 1 3.4 0" stroke="#3a2a1a" stroke-width=".9" fill="none"/></g><text x="16" y="-62" class="zz" font-family="Nunito" font-weight="800" font-size="12" fill="#ffe08a">z</text><text x="24" y="-70" class="zz" style="animation-delay:1.2s" font-family="Nunito" font-weight="800" font-size="9" fill="#ffe08a">z</text></g>`,
+  magi1: () => st.giorno >= 16 ? magi(1185, fFar(1185) + 24, .46, 'cavallo') : magi(...MAGI.magi1, 'ombra'), /* 2/1 all'orizzonte, 3/1 vicino alle mura */ magi2: () => magi(...MAGI.magi2, 'cavallo'), magi3: () => magi(...MAGI.magi3, 'cavallo'), magi4: () => magi(...MAGI.magi4, 'arrivo')
+};
+
+const TROMBA = `<path d="M3 -42L40 -60" stroke="url(#gOro)" stroke-width="2.4" stroke-linecap="round"/><path d="M36 -61L46 -70L49 -57Z" fill="url(#gOro)"/><path d="M14 -47l2 5" stroke="#c99212" stroke-width="1.4"/><path d="M22 -51c2 6 -6 12 -2 18" stroke="#b8323a" stroke-width="1.6" fill="none"/><rect x="18" y="-52" width="6" height="5" fill="#b8323a" transform="rotate(-25 21 -50)"/>`;
+const angeloTromba = (x, y, flip) => `<g class="galleggia">` + fig(x, y, 1.15, { veste: '#fbf6ec', manto: '#f2cf63', ali: 1, aureola: 1, capelli: '#e8b848', pelle: '#f4d4b0', vola: 1, flip, extra: TROMBA }) + `</g>`;
+
+function angeloScritta(x, y, testo, w) {
+  const h = w / 2;
+  return `<g class="galleggia">` + fig(x, y, 1.15, { veste: '#fbf6ec', manto: '#9fc3e8', ali: 1, aureola: 1, capelli: '#e8b848', pelle: '#f4d4b0', vola: 1 }) + `<path d="M${x - h} ${y - 22}C${x - h / 2} ${y - 34} ${x - h / 4} ${y - 14} ${x} ${y - 26}C${x + h / 4} ${y - 38} ${x + h / 2} ${y - 16} ${x + h} ${y - 28}" stroke="#f2e6c7" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M${x - h - 6} ${y - 20}l-6 8 10 -2M${x + h + 6} ${y - 30}l6 8 -10 -2" stroke="#e3d2a8" stroke-width="6" fill="none"/><text x="${x}" y="${y - 19}" text-anchor="middle" font-family="Italianno,serif" font-size="${testo.length > 8 ? 18 : 22}" fill="#8a2a1a">${testo}</text></g>`;
+}
+
+/* personaggi che camminano (sempre presenti) */
+function passante(percorso, dur, ritardo, corpo) {
+  return `<g><animateMotion dur="${dur}s" begin="-${ritardo}s" repeatCount="indefinite" path="${percorso}" keyPoints="0;1;1;0;0" keyTimes="0;.48;.5;.98;1" calcMode="linear"/><g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;-1 1;1 1" keyTimes="0;.49;.5;.99;1" calcMode="discrete" dur="${dur}s" begin="-${ritardo}s" repeatCount="indefinite"/><g class="cammina">${corpo}</g></g></g>`;
+}
+function passanti() {
+  const lungo = (x1, x2, f, dy) => { let d = `M${x1} ${(f(x1) + dy).toFixed(0)}`; for (let x = x1 + 20; x <= x2; x += 20) d += `L${x} ${(f(x) + dy).toFixed(0)}`; return d; };
+  const pastore = fig(0, 0, .95, { veste: '#7a5a3a', manto: '#e8dcc0', capo: '#4f6f8f', bastone: 1, barba: '#4a3424', fermo: 1 }) + pecora(-26, 2, .9, true) + pecora(-46, 4, .85, true);
+  const donna = fig(0, 0, .95, { veste: '#3f7a6a', manto: '#e9c9a8', capo: '#e9c9a8', fermo: 1, extra: `<path d="M-8 -54h16l-2 -7h-12Z" fill="#a5794a"/><circle cx="-3" cy="-62" r="2.6" fill="#e8762c"/><circle cx="3" cy="-62" r="2.6" fill="#97c459"/>` });
+  const viandanti = fig(0, 0, .5, { veste: '#8a3a2a', manto: '#d9c49a', capo: '#d9c49a', bastone: 1, fermo: 1 }) + fig(-12, 0, .5, { veste: '#4f6f8f', manto: '#c9a46a', capo: '#efe4cc', fermo: 1 });
+  return passante(lungo(880, 1380, fMid, 30), 46, 8, pastore) + passante(lungo(1130, 1390, fTerra, 50), 30, 4, donna) + passante(lungo(150, 370, fFar, 10), 34, 12, viandanti);
+}
+
+
+/* ---------- bottega: tante decorazioni, quante se ne vuole, dove si vuole ---------- */
+const D = (inner, s) => (x, y) => tr(x, y, s || 1, false, inner);
+const CATALOGO = [
+  { cat: 'Natura', id: 'cespuglio', mini: '-34 -42 68 50', nome: 'Cespuglio', costo: 5, art: D(`<ellipse cy="1" rx="14" ry="3" fill="#000" opacity=".3"/><circle cx="-7" cy="-7" r="7" fill="#2b4a2a"/><circle cx="6" cy="-8" r="8" fill="#365a33"/><circle cx="0" cy="-13" r="7" fill="#42693c"/>`) },
+  { cat: 'Natura', id: 'roccia', mini: '-34 -42 68 50', nome: 'Roccia', costo: 5, art: D(`<ellipse cy="1" rx="16" ry="3" fill="#000" opacity=".3"/><path d="M-16 0C-18 -10 -8 -18 2 -16C12 -15 18 -8 16 0Z" fill="#6e6252"/><path d="M-10 -10C-4 -14 4 -14 8 -12" stroke="#8a7d6a" stroke-width="2" fill="none"/>`) },
+  { cat: 'Natura', id: 'covone', mini: '-34 -42 68 50', nome: 'Covone di fieno', costo: 15, art: D(`<ellipse cy="1" rx="16" ry="3" fill="#000" opacity=".3"/><path d="M-14 0C-16 -18 -6 -30 0 -30C6 -30 16 -18 14 0Z" fill="#c79a4c"/><path d="M-8 -4L-4 -24M0 -2V-28M8 -4L4 -24M-14 -8H14" stroke="#8a6a2a" stroke-width="1.2"/>`) },
+  { cat: 'Natura', id: 'cipresso', nome: 'Cipresso', costo: 20, art: (x, y) => cipresso(x, y, .8) },
+  { cat: 'Natura', id: 'ulivo', nome: 'Ulivo', costo: 25, art: (x, y) => ulivo(x, y, .9) },
+  { cat: 'Natura', id: 'palma', nome: 'Palma', costo: 30, art: (x, y) => palma(x, y, .75) },
+  { cat: 'Animali', id: 'gallina', mini: '-34 -42 68 50', nome: 'Gallina', costo: 10, art: D(`<ellipse cy="1" rx="8" ry="2" fill="#000" opacity=".3"/><path d="M-2 -4V0M2 -4V0" stroke="#d99a2a" stroke-width="1.4"/><ellipse cy="-8" rx="8" ry="6" fill="#efe6d4"/><path d="M-8 -10l-4 -5 2 6Z" fill="#d6cbb2"/><circle cx="6" cy="-14" r="3.5" fill="#efe6d4"/><path d="M5 -18q1 -3 3 0" fill="#d23a2e"/><path d="M9 -14l3 1 -3 1Z" fill="#e8a22a"/>`, 1.1) },
+  { cat: 'Animali', id: 'pecora', mini: '-34 -42 68 50', nome: 'Pecorella', costo: 15, art: (x, y) => pecora(x, y, 1.2, false, MODI_PECORA[Math.abs(Math.round(x / 9 + y / 5)) % 3]) },
+  { cat: 'Animali', id: 'oca', mini: '-34 -42 68 50', nome: 'Oca', costo: 15, art: D(`<ellipse cy="1" rx="9" ry="2" fill="#000" opacity=".3"/><ellipse cy="-6" rx="9" ry="5.5" fill="#f4f0e6"/><path d="M5 -8C8 -14 6 -20 9 -23" stroke="#f4f0e6" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M10 -24l4 1 -4 1.5Z" fill="#e8892a"/><circle cx="9" cy="-24" r=".9" fill="#111"/>`, 1.1) },
+  { cat: 'Animali', id: 'capretta', mini: '-34 -42 68 50', nome: 'Capretta', costo: 25, art: D(`<ellipse cy="1" rx="11" ry="2.5" fill="#000" opacity=".3"/><path d="M-7 -6V0M-3 -6V0M4 -6V0M7 -6V0" stroke="#3a2a1a" stroke-width="1.6"/><ellipse cy="-10" rx="10" ry="6" fill="#8a6a4a"/><path d="M7 -12C10 -16 12 -20 14 -20L16 -16C14 -14 12 -10 9 -8Z" fill="#8a6a4a"/><ellipse cx="15" cy="-19" rx="4" ry="3" fill="#7a5a3a"/><path d="M14 -22q-2 -5 -5 -5M16 -22q1 -5 -1 -6" stroke="#d9cba8" stroke-width="1.4" fill="none"/><path d="M15 -16l1 4" stroke="#d9cba8" stroke-width="1.2"/>`, 1.1) },
+  { cat: 'Animali', id: 'cane', mini: '-34 -42 68 50', nome: 'Cane pastore', costo: 30, art: D(`<ellipse cy="1" rx="17" ry="3" fill="#000" opacity=".3"/><path d="M-13 -15C-20 -17 -23 -11 -25 -6" stroke="#7a4a26" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-23 -9C-24 -7 -25 -6 -25 -5" stroke="#f4ede0" stroke-width="3.6" stroke-linecap="round"/><path d="M-10 -10V0M-6 -10V0M7 -10V0M11 -10V0" stroke="#5a3418" stroke-width="2.6"/><path d="M-10 -2V0M-6 -2V0M7 -2V0M11 -2V0" stroke="#f4ede0" stroke-width="2.6"/><ellipse cy="-14" rx="14" ry="6.6" fill="#7a4a26"/><ellipse cx="-4" cy="-16" rx="7" ry="3.4" fill="#2e2018" opacity=".55"/><ellipse cx="6" cy="-11" rx="7.5" ry="4.4" fill="#f4ede0"/><path d="M8 -17L13 -25L19 -21L14 -12Z" fill="#7a4a26"/><path d="M11 -18L15 -24L17 -21L13 -14Z" fill="#f4ede0"/><ellipse cx="17" cy="-25" rx="6.2" ry="5.2" fill="#7a4a26"/><path d="M18 -30C19 -26 21 -24 23 -23" stroke="#f4ede0" stroke-width="2.2" fill="none"/><ellipse cx="23.5" cy="-22.5" rx="5.6" ry="3.2" fill="#f4ede0"/><circle cx="28.4" cy="-23.4" r="1.7" fill="#1a1a1a"/><path d="M24 -20.6q2.4 1.4 4.4 0" stroke="#5a3a2a" stroke-width=".8" fill="none"/><ellipse cx="25.4" cy="-19" rx="1.5" ry="2.1" fill="#e8848a"/><circle cx="19" cy="-26.6" r="1.1" fill="#111"/><circle cx="19.4" cy="-27" r=".35" fill="#fff"/><path d="M13.5 -29C10 -29 9 -23 11 -19C13 -21 14.5 -25 16 -28.5Z" fill="#4a2c14"/><path d="M12 -19.5l6 -3" stroke="#b8323a" stroke-width="2.2"/><circle cx="15.5" cy="-20" r="1.1" fill="#f2cf63"/>`, 1.1) },
+  { cat: 'Luci', id: 'lanterna', mini: '-24 -34 48 40', nome: 'Lucerna', costo: 10, art: (x, y) => lucerna(x, y, 1.6) },
+  { cat: 'Luci', id: 'fiaccola', nome: 'Fiaccola', costo: 15, art: D(`<circle cy="-34" r="20" fill="url(#gLuce)" class="tremola"/><path d="M0 0V-28" stroke="#5a3b22" stroke-width="3"/><path d="M-4 -28h8l-1 -4h-6Z" fill="#3a2414"/><ellipse cy="-37" rx="4.5" ry="7" fill="url(#gFuoco)" class="fuoco"/>`) },
+  { cat: 'Luci', id: 'falo', nome: 'Falò', costo: 40, art: D(`<ellipse cy="-14" rx="44" ry="30" fill="url(#gLuce)" class="tremola"/><ellipse cy="1" rx="18" ry="4" fill="#000" opacity=".35"/><path d="M-16 0L14 -8M-14 -8L16 0M-4 2L2 -10" stroke="#5a3b22" stroke-width="4" stroke-linecap="round"/><ellipse cy="-12" rx="9" ry="14" fill="url(#gFuoco)" class="fuoco"/><ellipse cx="-6" cy="-8" rx="5" ry="8" fill="url(#gFuoco)" class="fuoco"/><ellipse cx="6" cy="-8" rx="5" ry="9" fill="url(#gFuoco)" class="fuoco"/>`) },
+  { cat: 'Paese', id: 'staccionata', mini: '-34 -42 68 50', nome: 'Staccionata', costo: 8, art: D(`<path d="M-22 0V-16M-8 0V-18M6 0V-17M20 0V-16" stroke="#6b4a2a" stroke-width="3"/><path d="M-24 -12H22M-24 -5H22" stroke="#8a5a33" stroke-width="2.5"/>`) },
+  { cat: 'Paese', id: 'ceste', mini: '-34 -42 68 50', nome: 'Ceste di frutta', costo: 12, art: D(`<ellipse cy="1" rx="18" ry="3" fill="#000" opacity=".3"/><path d="M-18 -10h14l-2 10h-10Z" fill="#a5794a"/><path d="M2 -10h14l-2 10h-10Z" fill="#a5794a"/><circle cx="-14" cy="-12" r="3" fill="#e8762c"/><circle cx="-9" cy="-13" r="3" fill="#d23a2e"/><circle cx="6" cy="-12" r="3" fill="#97c459"/><circle cx="11" cy="-13" r="3" fill="#e8b830"/>`) },
+  { cat: 'Paese', id: 'botti', mini: '-34 -42 68 50', nome: 'Botti', costo: 20, art: D(`<ellipse cy="1" rx="18" ry="3" fill="#000" opacity=".3"/><rect x="-18" y="-20" width="16" height="20" rx="5" fill="#7a5230"/><rect x="2" y="-18" width="15" height="18" rx="5" fill="#8a5a33"/><path d="M-18 -14h16M-18 -6h16M2 -13h15M2 -5h15" stroke="#3a2414" stroke-width="1.6"/>`) },
+  { cat: 'Paese', id: 'carretto', nome: 'Carretto', costo: 50, art: D(`<ellipse cy="1" rx="26" ry="3" fill="#000" opacity=".3"/><path d="M-22 -14H18L16 -6H-20Z" fill="#8a5a33"/><path d="M-22 -14V-22M18 -14V-22M-22 -18H18" stroke="#6b4a2a" stroke-width="2"/><ellipse cx="-4" cy="-20" rx="12" ry="4" fill="#c79a4c"/><circle cx="-10" cy="-4" r="7" fill="none" stroke="#4a3018" stroke-width="2.4"/><path d="M-10 -11V3M-17 -4H-3" stroke="#4a3018" stroke-width="1.4"/><path d="M18 -10L34 -6" stroke="#6b4a2a" stroke-width="2.4"/>`) },
+  { cat: 'Paese', id: 'tenda', nome: 'Tenda', costo: 60, art: D(`<ellipse cy="1" rx="30" ry="3.5" fill="#000" opacity=".3"/><path d="M-28 0L0 -34L28 0Z" fill="#b3342e"/><path d="M-19 -11L0 -34L-9 0M19 -11L0 -34L9 0" fill="#f2e6c7" opacity=".9"/><path d="M-6 0L0 -16L6 0Z" fill="#2a120a"/><circle cy="-10" r="10" fill="url(#gLuce)" class="tremola"/>`) },
+  { cat: 'Paese', id: 'fontana', nome: 'Fontana', costo: 90, art: D(`<ellipse cy="1" rx="30" ry="4" fill="#000" opacity=".3"/><path d="M-26 0V-12H26V0Z" fill="url(#gPietra)"/><ellipse cy="-12" rx="26" ry="6" fill="#8a755a"/><ellipse cy="-12" rx="21" ry="4.2" fill="url(#gAcqua)"/><rect x="-3" y="-34" width="6" height="22" fill="url(#gPietra)"/><ellipse cy="-34" rx="9" ry="3" fill="#a68c66"/><path d="M-6 -33Q-14 -28 -12 -14M6 -33Q14 -28 12 -14" stroke="#bfe0ff" stroke-width="1.6" fill="none" stroke-dasharray="3 3" class="onda"/>`) },
+  { cat: 'Paese', id: 'casetta', nome: 'Casetta', costo: 120, art: D(`<ellipse cx="2" cy="2" rx="34" ry="4" fill="#000" opacity=".3"/><rect x="-26" y="-36" width="50" height="38" fill="url(#gPietra)"/><rect x="-29" y="-40" width="56" height="5" fill="#d6c29a"/><path d="M-26 -22H24M-10 -36V-22M10 -22V-8" stroke="#7d6649"/><path d="M-6 2V-14A6 6 0 0 1 6 -14V2Z" fill="#ffcf70" filter="url(#fGlow)"/><rect x="-20" y="-30" width="8" height="8" fill="#ffd27a" filter="url(#fGlow)"/><rect x="12" y="-30" width="8" height="8" fill="#ffd27a" filter="url(#fGlow)"/>`) },
+  { cat: 'Angeli', id: 'angeloG', nome: 'Angelo del «Gloria»', costo: 90, vola: 1, fisso: 1, art: (x, y) => angeloScritta(x, y, 'Gloria', 70) },
+  { cat: 'Angeli', id: 'angeloD', nome: 'Angelo con la tromba', costo: 90, vola: 1, art: (x, y) => angeloTromba(x, y, false) },
+  { cat: 'Angeli', id: 'angeloE', nome: 'Angelo «in excelsis Deo»', costo: 90, vola: 1, fisso: 1, art: (x, y) => angeloScritta(x, y, 'in excelsis Deo', 120) },
+  { cat: 'Persone', id: 'bambino', nome: 'Bambino con l’agnello', costo: 60, art: (x, y) => fig(x, y, .8, { veste: '#c4703a', manto: '#e9dcc0', extra: `<circle cx="0" cy="-24" r="6" fill="#f5f0e5"/><circle cx="5" cy="-25" r="3" fill="#2f2828"/>` }) },
+  { cat: 'Persone', id: 'pastorello', nome: 'Pastorello', costo: 70, art: (x, y) => fig(x, y, 1, { veste: '#5e7a3a', manto: '#d2bf95', capo: '#8a6a3a', bastone: 1 }) },
+  { cat: 'Persone', id: 'donna', nome: 'Donna con la cesta', costo: 70, art: (x, y) => fig(x, y, 1.05, { veste: '#7a3f8a', manto: '#e9c9a8', capo: '#e9c9a8', extra: `<path d="M-8 -50h16l-2 -7h-12Z" fill="#a5794a"/><circle cx="-3" cy="-58" r="2.6" fill="#d23a2e"/><circle cx="3" cy="-58" r="2.6" fill="#e8b830"/>` }) },
+  { cat: 'Persone', id: 'viandante', nome: 'Viandante', costo: 70, art: (x, y) => fig(x, y, 1.05, { veste: '#4f6f8f', manto: '#b89a63', capo: '#6b5a3f', barba: '#6b5a4a', bastone: 1, extra: `<ellipse cx="-10" cy="-30" rx="6" ry="8" fill="#8a6a3a"/>` }) }
+];
+const CAT = Object.fromEntries(CATALOGO.map(c => [c.id, c]));
+CAT.angeloS = { id: 'angeloS', nome: 'Angelo con la tromba', costo: 90, vola: 1, art: (x, y) => angeloTromba(x, y, true) };
+const gira = (d, s) => d.f ? `<g transform="translate(${2 * d.x} 0) scale(-1 1)">${s}</g>` : s;
+const CATEGORIE = [...new Set(CATALOGO.map(c => c.cat))];
+function zOf(x, y) {
+  const t = fTerra(x), p = fPrato(x), cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  if (y < t) return 41 + cl((y - 380) / 100 * 18, 0, 18);
+  if (y < p) return 60.2 + cl((y - t) / (p - t) * 9.5, 0, 9.5);
+  return 70.2 + cl((y - p) / 70 * 24, 0, 24);
+}
+
+document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}</svg>`);
+
+/* ---------- stato ---------- */
+/* I dati veri arrivano dall'app che apre questa pagina (PRESEPE_PONTE): login, script e coda dei salvataggi sono i suoi. */
+let PONTE = null; try { PONTE = window.parent !== window && window.parent.PRESEPE_PONTE || null; } catch (e) { }
+const STELLE_ENIGMA = 60;
+const CIELO = 45000;                                   // stelle di tutta la classe per accendere tutto il cielo
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const VUOTA = () => ({ bimbo: [], grande: [] });
+let dati = { aperto: false, giorno: 0, giocatori: [], classe: { pezzi: {}, deco: [], stelle: 0 }, classifiche: { enigmi: VUOTA(), albero: VUOTA(), stella: VUOTA(), panettone: VUOTA() } };
+let st = { chiave: '', nome: '', livello: 'bimbo', giorno: 0, stelle: 0, punti: 0, risolti: ['capanna'], posati: [], deco: [], dt: 0, record: {} };
+let lettoAlle = 0;
+const aDeco = a => ({ t: a[0], x: a[1], y: a[2], f: !!a[3] }), daDeco = d => d.f ? [d.t, d.x, d.y, 1] : [d.t, d.x, d.y];
+const diChi = id => id === 'capanna' ? 'tutta la 4a' : (dati.classe.pezzi[id] || ['…'])[0];
+function giornoDi(r) { const g = r.prova ? Number(PONTE.ricorda('giorno') || 0) : r.giorno; return Math.max(0, Math.min(19, g)); }
+/* stato di chi gioca = quello dello script + ciò che aspetta ancora nel telefono */
+function prendi(x) {
+  const stesso = st.chiave === x.chiave, att = PONTE.coda.di(x.chiave) || { eventi: [] }, u = (a, b) => [...new Set([...a, ...b])];
+  const n = { chiave: x.chiave, nome: x.nome, legame: x.legame, livello: x.livello, io: x.io, giorno: st.giorno, stelle: x.stelle, punti: x.punti, record: Object.assign({}, x.record), risolti: x.risolti.slice(), posati: x.posati.slice(), deco: x.deco.map(aDeco), dt: x.dt };
+  att.eventi.forEach(e => { if (e.k === 's') n.stelle += e.n; if (e.k === 'e' && !n.risolti.includes(e.p)) { n.risolti.push(e.p); n.stelle += STELLE_ENIGMA; } if (e.k === 'g') n.record[e.gioco] = Math.max(n.record[e.gioco] || 0, e.punti); });
+  if (att.posati) n.posati = u(n.posati, att.posati);
+  if (att.deco) { n.deco = att.deco.map(aDeco); n.dt = att.dt; }
+  if (stesso) { n.posati = u(n.posati, st.posati); if (st.dt >= n.dt) { n.deco = st.deco; n.dt = st.dt; } }
+  if (stesso && mano && mano.sposta == null) n.stelle -= CAT[mano.t].costo;
+  n.stelle = Math.max(0, n.stelle);
+  st = n;
+}
+function adotta(r) {
+  dati = r; st.giorno = giornoDi(r); lettoAlle = Date.now();
+  const k = st.chiave || PONTE.ricorda('chi'), x = r.giocatori.find(g => g.chiave === k) || r.giocatori[0];
+  prendi(x);
+  $('barraProva').hidden = !r.prova; $('tastoPioggia').hidden = !(r.admin && r.aperto);
+  setTimeout(guardaPioggia, 400);
+}
+function scegliChi(k) { const x = dati.giocatori.find(g => g.chiave === k); if (!x) return; annullaMano(); scelto = null; PONTE.ricorda('chi', k); prendi(x); }
+let tInvio = 0;
+function manda(eventi, dopo) {                        // i risultati partono subito, gli spostamenti dopo 10 secondi tutti insieme
+  const ev = (eventi || []).map(e => Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: Date.now() }, dati.prova ? { giorno: st.giorno } : {}, e));
+  PONTE.coda.metti(st.chiave, { eventi: ev, posati: st.posati, deco: st.deco.map(daDeco), dt: st.dt });
+  clearTimeout(tInvio);
+  if (dopo) tInvio = setTimeout(() => PONTE.coda.parti(), dopo); else return PONTE.coda.parti();
+}
+function salva(deco) { if (deco) st.dt = Math.max(Date.now(), st.dt + 1); manda([], 10000); }
+function spesa(n) { manda([{ k: 's', n }], 10000); }
+function annullaMano() { if (mano && mano.sposta == null) st.stelle += CAT[mano.t].costo; mano = null; }
+function esci() { PONTE.chiudi(); }
+window.PRESEPE_ESCI = () => { try { AUDIO.pause(); } catch (e) { } clearTimeout(tInvio); PONTE.coda.parti(); };
+function righeClassifica(l) {
+  return l.map((r, i) => i < 10 || r[3] === st.io ? `<li class="${r[3] === st.io ? 'io' : ''}"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '°'} ${esc(r[0])}${r[1] ? ` <small>(${esc(r[1])})</small>` : ''}</span><span class="n">${fmt(r[2])}</span></li>` : '').join('');
+}
+function gioca(k) {
+  if (suona) AUDIO.pause();
+  PONTE.gioca(k, { nome: st.nome, livello: st.livello, record: st.record[k] || 0, io: st.io }, punti => {
+    st.record[k] = Math.max(st.record[k] || 0, punti); const liv = st.livello;
+    return Promise.resolve(manda([{ k: 'g', gioco: k, punti }])).then(ok => ok ? dati.classifiche[k][liv] : null);
+  });
+}
+function cambiaGiorno(n) { const g = Math.max(0, Math.min(19, st.giorno + n)); PONTE.ricorda('giorno', String(g)); st.giorno = g; scelto = null; annullaMano(); disegna(); pannelli(); }
+function moduloAggiungi() {
+  const t = dati.giocatori.filter(x => x.aggiunto && !x.punti && !x.stelle && !x.posati.length);
+  $('finestra').dataset.livello = 'grande';
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><h3 class="titolo-oro">Chi gioca con voi?</h3><form class="modulo" data-nuovo><label>Nome<input name="nome" maxlength="20" autocomplete="off" required placeholder="Pia"></label><label>Chi è<input name="legame" maxlength="30" autocomplete="off" placeholder="nonna di Sofia"></label><div class="due"><button type="button" class="pill crema" data-livello="bimbo">🧒 Bambino</button><button type="button" class="pill oro scelta" data-livello="grande">🧑 Grande</button></div><p class="errore" id="erroreNuovo" hidden></p><button class="pill azione">+ Aggiungi</button></form>${t.length ? `<div class="sotto">${t.map(x => `<button class="pill crema" data-leva="${esc(x.chiave)}">− ${esc(x.nome)}</button>`).join('')}</div>` : ''}`;
+  $('velo').classList.add('on');
+}
+function aggiungi(f) {
+  const b = f.querySelector('.azione'), er = $('erroreNuovo'); b.disabled = true; er.hidden = true;
+  PONTE.nuovo({ nome: f.nome.value, legame: f.legame.value, livello: $('finestra').dataset.livello }).then(r => { adotta(r); scegliChi(r.nuovo); chiudi(); copertina(); }, e => { b.disabled = false; er.textContent = e.message; er.hidden = false; });
+}
+function levaPersona(k) { PONTE.togli(k).then(r => { if (st.chiave === k) st.chiave = ''; adotta(r); chiudi(); copertina(); }, e => { const er = $('erroreNuovo'); er.textContent = e.message; er.hidden = false; }); }
+function ridisegna() {
+  if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else { disegna(); pannelli(); }
+}
+function avvia() {
+  document.querySelectorAll('.porta').forEach(b => b.disabled = true);
+  if (!PONTE) { $('statoEnigma').textContent = 'Si apre dall’app della 4a'; return; }
+  $('chiLista').innerHTML = '<span>Un momento…</span>';
+  PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
+  PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
+    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.19' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
+  else if (PONTE && lettoAlle && Date.now() - lettoAlle > 600000) PONTE.leggi().then(r => { adotta(r); if (!cor) ridisegna(); }, () => { });
+});
+
+/* ---------- pioggia di stelle: il regalo di Rossana a tutti, si vede una volta per telefono ---------- */
+function guardaPioggia() {
+  if (cor || $('velo').classList.contains('on') || !dati.piogge) return;
+  const viste = (PONTE.ricorda('piogge') || '').split(','), nuove = dati.piogge.filter(p => !viste.includes(p[0]));
+  if (!nuove.length) return;
+  PONTE.ricorda('piogge', dati.piogge.map(p => p[0]).join(','));
+  piovono(nuove.reduce((s, p) => s + p[1], 0));
+}
+function piovono(n) {
+  const v = document.createElement('div'); v.className = 'pioggia'; v.setAttribute('role', 'status');
+  let s = ''; for (let i = 0; i < 90; i++) { const d = 12 + Math.random() * 26; s += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px;animation-duration:${(1.8 + Math.random() * 2.2).toFixed(2)}s;animation-delay:${(Math.random() * 2.6).toFixed(2)}s;--g:${(Math.random() * 720 - 360).toFixed(0)}deg;--v:${(Math.random() * 90 - 60).toFixed(0)}px"><svg viewBox="-13 -13 26 26" aria-hidden="true">${stella(0, 0, 1, ['#ffe08a', '#f2cf63', '#fff6d0'][i % 3])}</svg></i>`; }
+  v.innerHTML = s + `<div class="pioggia-testo"><b class="titolo-oro">Pioggia di stelle!</b><strong>+${fmt(n)} ⭐</strong><span>un regalo per tutti</span></div>`;
+  document.body.appendChild(v); const via = () => v.remove(); v.onclick = via; setTimeout(() => v.classList.add('via'), 5600); setTimeout(via, 6300);
+}
+let pioggiaId = '', pioggiaN = 100;
+function moduloPioggia() {
+  pioggiaId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); pioggiaN = 100;
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><h3 class="titolo-oro">Pioggia di stelle</h3><div class="modulo"><div class="due">${[50, 100, 200].map(n => `<button type="button" class="pill ${n === 100 ? 'oro scelta' : 'crema'}" data-quante="${n}">${n} ⭐</button>`).join('')}</div><label>Oppure quante vuoi<input id="quanteStelle" type="number" inputmode="numeric" min="1" max="1000" placeholder="1–1000"></label><p class="errore" id="errorePioggia" hidden></p><button type="button" class="pill azione" id="faiPiovere" data-piovi>Regala 100 ⭐ a tutti</button></div>`;
+  $('quanteStelle').oninput = e => { pioggiaN = Math.floor(+e.target.value) || 0; scriviPioggia(); };
+  $('velo').classList.add('on');
+}
+function scriviPioggia() {
+  const b = $('faiPiovere'), ok = pioggiaN >= 1 && pioggiaN <= 1000; b.disabled = !ok; b.dataset.sicura = ''; b.textContent = ok ? `Regala ${fmt(pioggiaN)} ⭐ a tutti` : 'Da 1 a 1000';
+  $('finestra').querySelectorAll('[data-quante]').forEach(x => x.className = 'pill ' + (+x.dataset.quante === pioggiaN ? 'oro scelta' : 'crema'));
+}
+function piovi(b) {
+  if (!b.dataset.sicura) { b.dataset.sicura = '1'; b.textContent = `Sicura? Sì, ${fmt(pioggiaN)} ⭐ a tutti`; return; }
+  const er = $('errorePioggia'); b.disabled = true; er.hidden = true;
+  PONTE.pioggia(pioggiaId, pioggiaN).then(r => { chiudi(); adotta(r); ridisegna(); }, e => { b.disabled = false; er.textContent = e.message; er.hidden = false; });   // stesso id: riprovare non regala due volte
+}
+let vista = 'mio', scelto = null, mano = null, appena = null, tagId = null, cat = 'Natura';
+const chi = () => st.livello;
+
+/* ---------- scena ---------- */
+const $ = id => document.getElementById(id);
+const scena = $('scena');
+function pezziVisti(v) {
+  if (v === 'classe') return PEZZI.filter(p => p.g <= st.giorno && (p.id === 'capanna' || dati.classe.pezzi[p.id])).map(p => p.id);
+  return st.posati.filter(id => PZ[id].g <= st.giorno);
+}
+function scenaSvg(v, opz) {
+  opz = opz || {};
+  const visti = pezziVisti(v), ha = id => visti.includes(id);
+  cittaLuci = ha('lanterne'); cittaNuove = cittaLuci && appena === 'lanterne' && !opz.statica;
+  const magiVisti = ['magi4', 'magi3', 'magi2', 'magi1'].find(ha);
+  const L = [[0, base(v === 'classe' ? Math.min(1, dati.classe.stelle / CIELO) : null)], [10, cometa(ha('gesu'))], [20, paesaggio()], [40, collina()], [60, terreno()], [70, prato()], [21, '']];
+  if (!opz.statica) L.push([45.5, passanti()]);
+  visti.forEach(id => { if (/^magi/.test(id) && id !== magiVisti) return; L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
+  const deco = v === 'classe' ? dati.classe.deco.map(aDeco) : st.deco;
+  deco.forEach((d, i) => { const c = CAT[d.t]; if (!c) return; const sp = v === 'mio' && mano && mano.sposta === i; L.push([zOf(d.x, d.y), `<g ${v === 'mio' && !opz.statica ? `data-deco="${i}"` : ''} class="${d === appena ? 'nuovo' : ''}${sp ? ' inmano' : ''}">${gira(d, c.art(d.x, d.y))}</g>`]); });
+  if (v === 'mio' && scelto && !opz.statica) { const [x, y, w, h] = PZ[scelto].box; L.push([97, `<g class="slot" data-pezzo="${scelto}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="rgba(242,207,99,.13)" stroke="#f6d77a" stroke-width="3" stroke-dasharray="10 7"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="15" fill="#e8b830" stroke="#c99212"/><path d="M${x + w / 2 - 6} ${y + h / 2}h12M${x + w / 2} ${y + h / 2 - 6}v12" stroke="#5c3a00" stroke-width="3"/></g>`]); }
+  if (v === 'classe' && !opz.statica) visti.forEach(id => { if (id !== (tagId || visti[visti.length - 1])) return; const [x, y, w] = PZ[id].box, n = esc(diChi(id)), t = PZ[id].nome.replace(/^(Il |La |Le |I |Gli |L’)/, ''); const tx = Math.max(90, Math.min(1310, x + w / 2)), ty = Math.max(24, y - 8), lbl = t.length > 22 ? t.slice(0, 20) + '…' : t, ww = (lbl.length + diChi(id).length) * 6.8 + 40; L.push([98, `<g><rect x="${tx - ww / 2}" y="${ty - 17}" width="${ww}" height="24" rx="12" fill="rgba(10,15,38,.85)" stroke="#c99212"/><text x="${tx}" y="${ty}" text-anchor="middle" font-family="Nunito" font-size="13" fill="#ffe7a3"><tspan font-weight="800">${lbl}</tspan> · ${n}</text></g>`]); });
+  L.push([99.5, grana()]);
+  L.sort((a, b) => a[0] - b[0]);
+  return L.map(l => l[1]).join('');
+}
+function disegna() { disegnaScena(); if (typeof AUDIO !== 'undefined') musica(); }
+function disegnaScena() {
+  scena.innerHTML = scenaSvg(vista);
+  scena.classList.toggle('mano', !!mano);
+  if (appena) { scintille(); appena = null; }
+}
+let ultimoPunto = [700, 400];
+function scintille() {
+  const [x, y] = ultimoPunto; let s = '';
+  for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, d = 40 + Math.random() * 50; s += `<g class="scint" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px">${stella(x, y, .45, i % 2 ? '#fff6d0' : '#f2cf63')}</g>`; }
+  scena.insertAdjacentHTML('beforeend', s);
+}
+function coriandoli(svg) {
+  const C = ['#f2cf63', '#ffffff', '#e8762c', '#b3342e', '#6aa7ff', '#97c459']; let s = '';
+  for (let i = 0; i < 120; i++) s += `<rect x="${(Math.random() * 1400).toFixed(0)}" y="${(-20 - Math.random() * 200).toFixed(0)}" width="7" height="11" fill="${C[i % 6]}" class="coria" style="--dx:${(Math.random() * 120 - 60).toFixed(0)}px;animation-delay:${(Math.random() * 1.2).toFixed(2)}s"/>`;
+  (svg || scena).insertAdjacentHTML('beforeend', s);
+}
+function mostra(x) { const c = $('cornice'), k = scena.clientWidth / 1400; c.scrollTo({ left: x * k - c.clientWidth / 2, behavior: 'smooth' }); }
+let tAvviso; function avviso(t) { const a = $('avviso'); a.firstChild.textContent = t; a.classList.add('on'); clearTimeout(tAvviso); tAvviso = setTimeout(() => a.classList.remove('on'), 2600); }
+function punto(e) { const p = scena.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(scena.getScreenCTM().inverse()); return [q.x, q.y]; }
+
+scena.addEventListener('click', e => {
+  if (vista === 'classe') { const q = e.target.closest('[data-id]'); if (q) { tagId = q.dataset.id; disegna(); } return; }
+  if (!dati.aperto) return;
+  const s = e.target.closest('.slot');
+  if (s && scelto) { const b = PZ[scelto].box; ultimoPunto = [b[0] + b[2] / 2, b[1] + b[3] / 2]; st.posati.push(scelto); appena = scelto; avviso(scelto === 'zampognari' && !muto ? '🎶 Arrivano gli zampognari! Per spegnere la musica tocca 🔊' : '✨ ' + PZ[scelto].nome + ': al suo posto!'); const fatto = PEZZI.every(p => st.posati.includes(p.id)); scelto = null; salva(); disegna(); pannelli(); if (fatto) { coriandoli(); avviso('🎉 Il presepe è completo!'); } return; }
+  if (mano) {
+    const [x, y] = punto(e);
+    if ((!CAT[mano.t].vola && y < fMid(x) + 4) || y > 624 || y < 40) { avviso('Appoggialo sul prato o sulla collina'); return; }
+    let d; if (mano.sposta != null) { d = st.deco[mano.sposta]; d.x = Math.round(x); d.y = Math.round(y); } else { d = { t: mano.t, x: Math.round(x), y: Math.round(y) }; st.deco.push(d); spesa(-CAT[mano.t].costo); }
+    ultimoPunto = [x, y - 10]; appena = d; const nuovo = mano.sposta == null, t = mano.t; mano = null; salva(1); disegna(); pannelli();
+    if (nuovo) avviso('✨ ' + CAT[t].nome + ' nel presepe'); return;
+  }
+  const q = e.target.closest('[data-deco]');
+  if (q) { const i = +q.dataset.deco; mano = { t: st.deco[i].t, sposta: i }; disegna(); pannelli(); avviso('Tocca il nuovo posto'); }
+});
+
+/* ---------- pannelli ---------- */
+const fmt = n => n.toLocaleString('it-IT');
+function dataDi(g) { const d = new Date(INIZIO); d.setDate(d.getDate() + g); return d; }
+function miniArte(id, quadro) { let [x, y, w, h] = PZ[id].box; if (quadro) { const l = Math.max(w, h); x -= (l - w) / 2; y -= (l - h) / 2; w = h = l; } const pad = Math.max(w, h) * .12; return `<svg viewBox="${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}" aria-hidden="true">${ARTE[id]()}</svg>`; }
+function miniDeco(t) { return `<svg viewBox="${CAT[t].mini || (CAT[t].vola ? '-50 -104 100 114' : '-42 -96 84 104')}" aria-hidden="true">${CAT[t].art(0, 0)}</svg>`; }
+function oggiPezzo() { return PEZZI.find(p => p.g === st.giorno); }
+function tipoDi(p) { const E = ENIGMI[p.id]; return E ? (E[chi()] && E[chi()].tipo) || E.tipo : ''; }
+
+function pannelli() {
+  const g = st.giorno, d = dataDi(g);
+  $('data').textContent = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+  $('sottotitolo').textContent = 'Giorno ' + (g + 1) + ' di 20 · ' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('borsa').textContent = $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
+  [['vistaMio', vista === 'mio'], ['vistaClasse', vista === 'classe']].forEach(([id, on]) => { $(id).className = 'pill ' + (on ? 'oro scelta' : 'crema'); });
+  const oggi = oggiPezzo(), ris = st.risolti.includes(oggi.id), pos = st.posati.includes(oggi.id);
+  $('cardOggi').innerHTML = `<h2>${g === 0 ? 'Il primo pezzo' : 'L’enigma del giorno'}</h2><div class="oggi"><div class="medaglia ${ris ? '' : 'chiuso'}">${ris || chi() === 'bimbo' ? miniArte(oggi.id, 1) : '<span class="titolo-oro" style="font-size:56px;line-height:1">?</span>'}</div><div>${ris ? `<p><strong>${oggi.nome}</strong></p><p>${pos ? 'È già nel tuo presepe.' : 'Trovato! Mettilo nel presepe.'}</p>${pos ? '' : `<button class="pill azione" data-metti="${oggi.id}">Mettilo nel presepe</button>`}`
+    : `<p><strong>${tipoDi(oggi)}</strong> · ${chi() === 'bimbo' ? 'livello bambini' : 'livello grandi'}</p><p>Risolvilo e scopri il pezzo di oggi.</p><button class="pill azione" data-enigma="${oggi.id}">🔑 Risolvi l’enigma</button>`}</div></div>`;
+  if (vista === 'classe') {
+    $('titoloPezzi').textContent = 'Chi ha messo i pezzi'; $('mano').innerHTML = '';
+    $('pezzi').innerHTML = '<div class="classifica" style="width:100%"><p class="vuoto">Ogni pezzo lo mette chi risolve per primo l’enigma del giorno. Tocca un pezzo nel presepe per vedere chi l’ha messo.</p><ol style="margin-top:10px">' + pezziVisti('classe').map(id => `<li><span>${PZ[id].nome}</span><span class="n">${esc(diChi(id))}</span></li>`).reverse().join('') + '</ol></div>';
+  } else {
+    $('titoloPezzi').textContent = 'Nelle tue mani';
+    $('mano').innerHTML = mano ? `<div class="mano-box">${miniDeco(mano.t)}<div><p><strong>${CAT[mano.t].nome}</strong> · ${CAT[mano.t].vola ? 'tocca il cielo o il presepe dove vuoi farlo volare' : 'tocca il presepe dove vuoi metterla'}</p><div class="bottoni">${mano.sposta != null && !CAT[mano.t].fisso ? `<button class="pill crema" data-gira>↔ Gira</button>` : ''}${mano.sposta != null ? `<button class="pill crema" data-togli>🗑 Togli (⭐ ${Math.floor(CAT[mano.t].costo / 2)} indietro)</button>` : ''}<button class="pill crema" data-annulla>${mano.sposta != null ? 'Lascia dov’era' : 'Annulla'}</button></div></div></div>` : '';
+    const daMettere = PEZZI.filter(p => p.g <= g && st.risolti.includes(p.id) && !st.posati.includes(p.id));
+    const arretrati = PEZZI.filter(p => p.g < g && !st.risolti.includes(p.id));
+    const h = daMettere.map(p => `<button class="pezzo ${scelto === p.id ? 'sel' : ''}" data-scegli="${p.id}">${miniArte(p.id)}${p.nome}</button>`).join('') + arretrati.map(p => `<button class="pezzo lucchetto" data-enigma="${p.id}">${miniArte(p.id)}🔒 ${dataDi(p.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</button>`).join('');
+    $('pezzi').innerHTML = h || (mano ? '' : '<p class="vuoto">Tocca una decorazione già nel presepe per spostarla. Domani arriva un pezzo nuovo.</p>');
+  }
+  $('schede').innerHTML = CATEGORIE.map(c => `<button class="pill ${c === cat ? 'oro' : 'crema'}" data-cat="${c}">${c}</button>`).join('');
+  $('bottega').innerHTML = CATALOGO.filter(c => c.cat === cat).map(c => { const n = st.deco.filter(d => d.t === c.id).length; return `<button class="merce crema ${st.stelle < c.costo ? 'caro' : ''}" data-compra="${c.id}">${miniDeco(c.id)}${c.nome}<b>⭐ ${c.costo}</b>${n ? `<small>nel presepe: ${n}</small>` : ''}</button>`; }).join('');
+  const tot = dati.classe.stelle;
+  $('barraCielo').style.width = Math.min(100, tot / CIELO * 100) + '%';
+  $('testoCielo').textContent = '⭐ ' + fmt(tot) + ' stelle di tutta la classe su ' + fmt(CIELO) + ': accendono il cielo della Betlemme della 4a.';
+  $('titoloClass').textContent = 'Classifica degli enigmi · ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi');
+  $('classifica').innerHTML = righeClassifica(dati.classifiche.enigmi[chi()]) || '<li><span>Nessuno ha ancora risolto un enigma</span></li>';
+}
+
+/* ---------- copertina e giochini ---------- */
+const GIOCHI = [
+  { k: 'albero', g: 0, nome: 'Addobbiamo l’albero', ico: '🎄', testo: 'Luci, palline e regali contro gli elfi Sgraffigna.' },
+  { k: 'stella', g: 0, nome: 'Missione stella', ico: '⭐', testo: 'Porta la stella alla grotta tra nuvole e vento.' },
+  { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' }
+];
+function pagina(p) {
+  $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini';
+  window.scrollTo(0, 0);
+  if (typeof AUDIO !== 'undefined') musica();
+  if (p === 'copertina') copertina();
+  if (p === 'presepe') { disegna(); pannelli(); setTimeout(() => { const c = $('cornice'); c.scrollLeft = 700 * scena.clientWidth / 1400 - c.clientWidth / 2; }, 60); }
+  if (p === 'giochini') giochini();
+}
+function copertina() {
+  $('sfondo').innerHTML = scenaSvg('classe', { statica: 1 });
+  $('miniPresepe').innerHTML = scenaSvg('mio', { statica: 1 });
+  $('chiLista').innerHTML = dati.giocatori.map(x => `<button class="pill ${x.chiave === st.chiave ? 'oro scelta' : 'crema'}" data-chi="${esc(x.chiave)}">${x.livello === 'bimbo' ? '🧒' : '🧑'} ${esc(x.breve || x.nome)}</button>`).join('') + (dati.aperto ? '<button class="pill crema" data-aggiungi>+ Aggiungi</button>' : '');
+  const o = oggiPezzo();
+  $('statoEnigma').textContent = st.giorno === 0 ? '🌟 Il primo pezzo: la grotta' : st.risolti.includes(o.id) ? '✓ Enigma di oggi risolto' : '🔑 L’enigma di oggi ti aspetta';
+  $('statoGiochi').textContent = GIOCHI.filter(x => x.g <= st.giorno).length + ' giochini · classifiche';
+}
+function giochini() {
+  $('sottoGiochi').textContent = 'Classifiche ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi') + ' · un record per ognuno';
+  $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = dati.classifiche[x.k][chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok && t.length ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('')}${mio ? `<li>Il tuo record · ${fmt(mio)}</li>` : ''}</ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
+}
+
+/* ---------- enigmi ---------- */
+let cor = null;
+function apriEnigma(id) {
+  const p = PZ[id], E = ENIGMI[id]; if (!E) return;
+  if (!dati.aperto || st.risolti.includes(id) || p.g > st.giorno) return;
+  const e = E[chi()];
+  cor = { p, e, tipo: e.tipo || E.tipo, errori: 0, aiuti: 0, scritto: '', usate: [], fisse: [], tolte: [], t0: Date.now() };
+  if (e.k === 'puzzle') cor.tav = mischia(e.mosse);
+  $('velo').classList.add('on'); disegnaEnigma();
+}
+function mischia(n) { const t = [0, 1, 2, 3, 4, 5, 6, 7, 8]; let v = 8, prima = -1; const r = rng(Date.now() % 100000 + 7); for (let i = 0; i < n; i++) { const vic = vicini(v).filter(x => x !== prima); const k = vic[Math.floor(r() * vic.length)]; [t[v], t[k]] = [t[k], t[v]]; prima = v; v = k; } if (t.every((x, i) => x === i)) return mischia(n); return t; }
+function vicini(i) { const r = Math.floor(i / 3), c = i % 3, a = []; if (r > 0) a.push(i - 3); if (r < 2) a.push(i + 3); if (c > 0) a.push(i - 1); if (c < 2) a.push(i + 1); return a; }
+function vite() { return `<span class="vite" aria-label="Errori: ${cor.errori} su 3">${[0, 1, 2].map(i => i < 3 - cor.errori ? '★' : '<i>★</i>').join('')}</span>`; }
+function disegnaEnigma() {
+  const { p, e } = cor, R = p.parola, ar = p.g < st.giorno;
+  let h = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="etichette"><span class="tipo oro">${cor.tipo}</span><span class="tipo crema">${chi() === 'bimbo' ? '🧒 Bambini' : '🧑 Grandi'}</span></div><h3 class="titolo-oro">${ar ? 'Enigma del ' + dataDi(p.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) : 'L’enigma di oggi'}</h3>`;
+  if (e.rebus) h += `<div class="rebus"><svg viewBox="-28 -46 64 52" aria-label="Disegno: un mulo">${asino(0, 0, 1, false).replace(/#8f8780/g, '#7a5a3e').replace(/#7b736c/g, '#6a4c32')}</svg><b>− O</b><b>+ INO</b></div>`;
+  if (e.k === 'ombra') {
+    h += `<div class="ombra" id="ombra" style="${e.spot ? 'clip-path:circle(18% at 50% 50%)' : ''}">${miniArte(p.id, 1)}</div><p class="indizio">${e.spot ? 'L’ombra si allarga piano piano.\nChe pezzo è? Più sei veloce, più punti fai.' : 'Di chi è questa ombra?'}</p>`;
+    h += `<div class="opzioni">${e.opzioni.map(id => `<button class="crema ${cor.tolte.includes(id) ? 'no' : ''}" data-scelta="${id}" ${cor.tolte.includes(id) ? 'disabled' : ''}>${PZ[id].nome}</button>`).join('')}</div>`;
+  } else if (e.k === 'scelta') {
+    h += `<p class="indizio">${e.testo}</p>`;
+    if (e.seq) h += `<div class="sequenza">${e.seq.map(x => `<span class="${x === '?' ? 'q' : ''}">${x}</span>`).join('')}</div>`;
+    h += `<div class="opzioni">${e.opzioni.map((o, i) => `<button class="crema ${cor.tolte.includes(i) ? 'no' : ''}" data-scelta="${i}" ${cor.tolte.includes(i) ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
+  } else if (e.k === 'puzzle') {
+    if (!cor.img) {
+      const [bx, by, bw, bh] = PZ[p.id].box, l = Math.min(560, Math.max(260, Math.max(bw, bh) * 1.6)), x0 = Math.max(0, Math.min(1400 - l, bx + bw / 2 - l / 2)), y0 = Math.max(0, Math.min(640 - l, by + bh - l * .72));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${l} ${l}" width="600" height="600">${DEFS}${base(null)}${cometa(p.g >= 7)}${paesaggio()}${collina()}${terreno()}${prato()}${p.id === 'gesu' || p.id === 'famiglia' ? ARTE.capanna() + ARTE.famiglia() : ''}${ARTE[p.id]()}</svg>`;
+      try { cor.img = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); } catch (er) { cor.img = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+    }
+    const vuota = cor.tav.indexOf(8), mob = vicini(vuota), bimbo = chi() === 'bimbo';
+    h += `<p class="indizio">${e.testo}</p>${e.guida || cor.aiuti ? `<div class="modello" style="background-image:url('${cor.img}')"></div>` : ''}<div class="puzzle">${cor.tav.map((t, i) => t === 8 ? `<button class="vuota" aria-label="Spazio vuoto" data-casella="${i}"></button>` : `<button class="${mob.includes(i) ? 'mobile' : ''}" data-casella="${i}" aria-label="Pezzo ${t + 1}" style="background-image:url('${cor.img}');background-position:${(t % 3) * 50}% ${Math.floor(t / 3) * 50}%">${bimbo ? `<b>${t + 1}</b>` : ''}</button>`).join('')}</div><p class="nota">Tocca una tessera che brilla per farla scorrere nello spazio vuoto · mosse: ${cor.mossa || 0}</p>`;
+  } else {
+    h += `<p class="indizio">${e.testo}</p>`;
+    if (e.cifra) { h += `<div class="cifra">${R.split('').map(c => SIMBOLI[c]).join(' ')}</div><div class="chiave">${e.chiave.split('').map(c => `<span><em>${SIMBOLI[c]}</em>${c}</span>`).join('')}</div>`; }
+    const vis = e.k === 'tessere' ? R.slice(0, cor.aiuti) + cor.scritto : cor.scritto;
+    const nascondi = chi() === 'grande' && e.k === 'parola' && !cor.aiuti;
+    if (!nascondi) h += `<div class="caselle">${R.split('').map((c, i) => i < cor.aiuti ? `<span class="aiuto">${c}</span>` : `<span class="${vis[i] ? 'piena' : ''}">${vis[i] || ''}</span>`).join('')}</div>`;
+    if (e.k === 'tessere') h += `<div class="vassoio"><div class="tessere">${e.tessere.split('').map((c, i) => cor.usate.includes(i) || cor.fisse.includes(i) ? '' : `<button data-tessera="${i}" aria-label="Lettera ${c}">${c}</button>`).join('')}</div></div><div class="sotto">${cor.usate.length ? `<button class="pill crema" data-cancella>⌫ Cancella</button>` : ''}</div>`;
+    else h += `<form class="risposta" data-form><input id="campo" autocomplete="off" autocapitalize="characters" maxlength="${Math.max(R.length, ...(e.alt || []).map(x => x.length)) + 6}" value="${cor.scritto}" aria-label="Risposta" placeholder="${nascondi ? 'La tua risposta' : R.length + ' lettere'}"><button class="azione">Prova</button></form>`;
+  }
+  h += `<div class="sotto">${vite()}${cor.errori >= 3 && e.k !== 'puzzle' ? `<button class="pill oro" data-aiuto>💡 Aiutino · ⭐ 10</button>` : ''}${e.k === 'puzzle' && !e.guida && !cor.aiuti ? `<button class="pill oro" data-aiuto>💡 Mostra il modello · ⭐ 10</button>` : ''}</div>`;
+  if (ar) h += `<p class="nota">Enigma di un giorno passato: vale metà punti.</p>`;
+  $('finestra').innerHTML = h;
+  const c = $('campo'); if (c) { c.focus({ preventScroll: true }); c.addEventListener('input', () => { cor.scritto = c.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, ''); document.querySelectorAll('.caselle span').forEach((el, i) => { if (i >= cor.aiuti) { el.textContent = cor.scritto[i] || ''; el.className = cor.scritto[i] ? 'piena' : ''; } }); }); }
+  if (e.k === 'tessere' && cor.aiuti >= R.length - 1) { }
+  if (e.k === 'ombra' && e.spot) { clearInterval(cor.timer); cor.timer = setInterval(() => { const o = $('ombra'); if (!o || !cor) return clearInterval(cor && cor.timer); const r = Math.min(75, 18 + (Date.now() - cor.t0) / 1000 * 1.6 + cor.aiuti * 15); o.style.clipPath = `circle(${r}% at 50% 50%)`; }, 120); }
+}
+function sbagliato() { cor.errori++; if (cor.errori >= 3 && cor.e.k === 'scelta') { } disegnaEnigma(); const f = $('finestra'); f.classList.remove('scuoti'); void f.offsetWidth; f.classList.add('scuoti'); }
+function prova() { const s = cor.scritto.replace(/[^A-Z]/g, ''); if (s === cor.p.parola || (cor.e.alt || []).includes(s)) return vinto(); sbagliato(); }
+function vinto() {
+  const { p, errori, aiuti, t0 } = cor, sec = (Date.now() - t0) / 1000; clearInterval(cor.timer);
+  let pt = (chi() === 'bimbo' ? 100 : 150) - errori * 15 - aiuti * 30 + Math.max(0, 60 - Math.floor(sec));
+  pt = Math.max(10, pt); if (p.g < st.giorno) pt = Math.round(pt / 2);
+  if (!st.risolti.includes(p.id)) { st.punti += pt; st.stelle += STELLE_ENIGMA; st.risolti.push(p.id); manda([{ k: 'e', p: p.id, err: errori, aiuti, sec: Math.floor(sec) }]); }
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="esito"><span class="tipo oro">Risolto!</span><div class="medaglia">${miniArte(p.id, 1)}</div><h3 class="titolo-oro">${p.nome}</h3><div class="punti">+${pt} punti</div><p class="nota">e ⭐ ${STELLE_ENIGMA} per te · ${errori} errori · ${Math.round(sec)} secondi</p><p><button class="pill azione" data-metti="${p.id}">Mettilo nel presepe</button></p></div>`;
+  pannelli();
+}
+function chiudi() { if (cor) { clearInterval(cor.timer); if (cor.img && cor.img.startsWith('blob:')) URL.revokeObjectURL(cor.img); } $('velo').classList.remove('on'); cor = null; }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) { if (e.target.id === 'velo') chiudi(); return; }
+  const A = b.dataset;
+  if (A.vai) pagina(A.vai);
+  else if (A.chi) { scegliChi(A.chi); copertina(); }
+  else if (A.esci != null) esci();
+  else if (A.aggiungi != null) moduloAggiungi();
+  else if (A.livello) { $('finestra').querySelectorAll('[data-livello]').forEach(x => x.className = 'pill ' + (x === b ? 'oro scelta' : 'crema')); $('finestra').dataset.livello = A.livello; }
+  else if (A.riprova != null) avvia();
+  else if (A.pioggia != null) moduloPioggia();
+  else if (A.quante) { pioggiaN = +A.quante; $('quanteStelle').value = ''; scriviPioggia(); }
+  else if (A.piovi != null) piovi(b);
+  else if (A.leva) levaPersona(A.leva);
+  else if (A.enigma) apriEnigma(A.enigma);
+  else if (A.metti || A.scegli) { const id = A.metti || A.scegli; annullaMano(); chiudi(); vista = 'mio'; scelto = id; mano = null; disegna(); pannelli(); const bx = PZ[id].box; setTimeout(() => mostra(bx[0] + bx[2] / 2), 60); }
+  else if (A.compra) { const c = CAT[A.compra]; if (st.stelle < c.costo) { avviso('Servono ⭐ ' + c.costo + ': gioca a un giochino!'); return; } if (st.deco.length >= 400) { avviso('Il presepe è pieno: togli qualcosa'); return; } annullaMano(); st.stelle -= c.costo; mano = { t: c.id }; scelto = null; vista = 'mio'; disegna(); pannelli(); avviso(c.nome + ': tocca il presepe dove vuoi metterla'); $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (A.cat) { cat = A.cat; pannelli(); }
+  else if (A.gira != null) { const d = st.deco[mano.sposta]; d.f = !d.f; salva(1); disegna(); }
+  else if (A.togli != null) { const ind = Math.floor(CAT[mano.t].costo / 2); st.stelle += ind; st.deco.splice(mano.sposta, 1); mano = null; spesa(ind); salva(1); disegna(); pannelli(); }
+  else if (A.annulla != null) { annullaMano(); disegna(); pannelli(); }
+  else if (A.chiudi != null) chiudi();
+  else if (A.tessera != null) { const i = +A.tessera; cor.usate.push(i); cor.scritto += cor.e.tessere[i]; disegnaEnigma(); const R = cor.p.parola; if (cor.aiuti + cor.scritto.length === R.length) setTimeout(() => { if (R.slice(0, cor.aiuti) + cor.scritto === R) vinto(); else { cor.usate = []; cor.scritto = ''; sbagliato(); } }, 300); }
+  else if (A.cancella != null) { cor.usate.pop(); cor.scritto = cor.scritto.slice(0, -1); disegnaEnigma(); }
+  else if (A.scelta != null) { const e = cor.e, giusta = e.k === 'ombra' ? A.scelta === cor.p.id : +A.scelta === e.giusta; if (giusta) vinto(); else { cor.tolte.push(e.k === 'ombra' ? A.scelta : +A.scelta); sbagliato(); } }
+  else if (A.casella != null) { const i = +A.casella, v = cor.tav.indexOf(8); if (!vicini(v).includes(i)) return; [cor.tav[v], cor.tav[i]] = [cor.tav[i], cor.tav[v]]; cor.mossa = (cor.mossa || 0) + 1; if (cor.tav.every((x, k) => x === k)) { disegnaEnigma(); setTimeout(vinto, 450); } else disegnaEnigma(); }
+  else if (A.aiuto != null) {
+    if (st.stelle < 10 || ((cor.e.k === 'parola' || cor.e.k === 'tessere') && cor.aiuti >= cor.p.parola.length - 1)) return; st.stelle -= 10; spesa(-10); cor.aiuti++;
+    const e = cor.e;
+    if (e.k === 'scelta') { const sb = e.opzioni.map((_, i) => i).filter(i => i !== e.giusta && !cor.tolte.includes(i)); if (sb.length) cor.tolte.push(sb[0]); }
+    if (e.k === 'ombra') { const sb = e.opzioni.filter(x => x !== cor.p.id && !cor.tolte.includes(x)); if (sb.length) cor.tolte.push(sb[0]); }
+    const R = cor.p.parola;
+    if (e.k === 'tessere') { cor.usate = []; cor.scritto = ''; const l = R[cor.aiuti - 1], k = e.tessere.split('').findIndex((c, i) => c === l && !cor.fisse.includes(i)); cor.fisse.push(k); }
+    if (e.k === 'parola') cor.scritto = R.slice(0, cor.aiuti);
+    pannelli(); disegnaEnigma();
+  }
+  else if (A.gioca) gioca(A.gioca);
+});
+document.addEventListener('submit', e => { if (e.target.matches('[data-form]')) { e.preventDefault(); prova(); } if (e.target.matches('[data-nuovo]')) { e.preventDefault(); aggiungi(e.target); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
+$('vistaMio').onclick = () => { vista = 'mio'; disegna(); pannelli(); };
+$('vistaClasse').onclick = () => { annullaMano(); vista = 'classe'; scelto = null; tagId = null; disegna(); pannelli(); };
+$('prima').onclick = () => cambiaGiorno(-1);
+$('dopo').onclick = () => cambiaGiorno(1);
+$('daCapo').onclick = () => PONTE.azzera(st.chiave).then(r => { st.deco = []; st.posati = []; st.dt = 0; scelto = null; mano = null; adotta(r); disegna(); pannelli(); avviso('↺ ' + st.nome + ': da capo'); }, e => avviso(e.message));
+$('regalo').onclick = () => { st.stelle += 200; manda([{ k: 's', n: 200, regalo: 1 }]); pannelli(); avviso('⭐ +200 (solo BETA)'); };
+
+/* ---------- musica del presepe: solo dopo aver messo gli zampognari ---------- */
+const AUDIO = new Audio('musica-presepe.mp3'); AUDIO.loop = true; AUDIO.preload = 'none'; AUDIO.volume = 0;
+let muto = !!PONTE && PONTE.ricorda('muto') === '1';
+let sfuma;
+/* sfuma in circa 1,5 s; su iPhone il volume non si cambia da programma: dopo i passi si ferma comunque */
+function volumeA(v, poi) { clearInterval(sfuma); let passi = 0; sfuma = setInterval(() => { passi++; const d = v - AUDIO.volume; if (Math.abs(d) < .04 || passi > 18) { try { AUDIO.volume = v; } catch (e) { } clearInterval(sfuma); if (poi) poi(); } else AUDIO.volume = Math.max(0, Math.min(1, AUDIO.volume + Math.sign(d) * .04)); }, 80); }
+let suona = false;
+/* la musica c'è solo dopo che gli zampognari sono stati messi nel presepe da chi gioca (anche nella Betlemme della 4a) */
+function musica() {
+  const aperto = !$('paginaPresepe').hidden, ok = aperto && pezziVisti('mio').includes('zampognari');
+  const b = $('musica'); b.hidden = !(ok || (aperto && scena.querySelector('.pecBela'))); b.textContent = muto ? '🔇' : '🔊';
+  b.setAttribute('aria-label', muto ? 'Accendi la musica' : 'Spegni la musica'); b.style.opacity = muto ? '.75' : '1';
+  const on = ok && !muto; if (on === suona) return; suona = on;
+  if (on) { try { AUDIO.volume = 0; } catch (e) { } const pr = AUDIO.play(); if (pr) pr.catch(() => { }); volumeA(.6); }
+  else if (muto) { clearInterval(sfuma); AUDIO.pause(); }
+  else volumeA(0, () => { if (!suona) AUDIO.pause(); });
+}
+$('musica').onclick = () => { muto = !muto; PONTE.ricorda('muto', muto ? '1' : '0'); musica(); const m = pezziVisti('mio').includes('zampognari'); avviso(muto ? (m ? '🔇 Musica spenta' : '🔇 Suoni spenti') : (m ? '🔊 Musica accesa' : '🔊 Suoni accesi')); if (!muto) sblocca(); };
+
+/* ---------- belati: suono fatto dal browser (niente registrazioni), bocca e testa insieme ---------- */
+let AC = null;
+function sblocca() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); } if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+['pointerdown', 'touchend', 'click'].forEach(t => document.addEventListener(t, sblocca, { passive: true }));
+function beee(agnello) {
+  if (!AC || AC.state !== 'running') return;
+  const c = AC, t = c.currentTime, f0 = (agnello ? 560 : 400) * (.92 + Math.random() * .16), d = .95 + Math.random() * .3;
+  const o = c.createOscillator(); o.type = 'sawtooth';
+  o.frequency.setValueAtTime(f0 * 1.12, t); o.frequency.linearRampToValueAtTime(f0, t + .12); o.frequency.linearRampToValueAtTime(f0 * .88, t + d);
+  const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 6; vg.gain.value = f0 * .02; vib.connect(vg); vg.connect(o.frequency);
+  const trem = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); trem.gain.value = .55; lfo.frequency.value = 17 + Math.random() * 6; lg.gain.value = .45; lfo.connect(lg); lg.connect(trem.gain);
+  const env = c.createGain(); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(.32, t + .07); env.gain.setValueAtTime(.32, t + d * .7); env.gain.linearRampToValueAtTime(0, t + d);
+  const f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), lp = c.createBiquadFilter();
+  f1.type = f2.type = 'bandpass'; f1.frequency.value = agnello ? 1100 : 850; f1.Q.value = 4; f2.frequency.value = agnello ? 2700 : 2300; f2.Q.value = 7; lp.type = 'lowpass'; lp.frequency.value = 3800;
+  o.connect(trem); trem.connect(f1); trem.connect(f2); f1.connect(lp); f2.connect(lp); lp.connect(env); env.connect(c.destination);
+  [o, vib, lfo].forEach(n => { n.start(t); n.stop(t + d + .05); });
+}
+(function belato() {
+  setTimeout(belato, 3500 + Math.random() * 4000);
+  if ($('paginaPresepe').hidden || document.hidden) return;
+  const ps = scena.querySelectorAll('.pecBela'); if (!ps.length) return;
+  const p = ps[Math.floor(Math.random() * ps.length)];
+  p.classList.remove('bel'); void p.getBBox(); p.classList.add('bel'); setTimeout(() => p.classList.remove('bel'), 1600);
+  if (!muto) beee(p.dataset.agnello);
+})();
+document.addEventListener('visibilitychange', () => { if (document.hidden) AUDIO.pause(); else if (suona) AUDIO.play().catch(() => { }); });
+
+avvia();
+}
+</script>
+</body>
+</html>
