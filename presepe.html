@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.19 BETA, 15/12/2026: si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.21 BETA, 18/12/2026: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .porta.notte{background:linear-gradient(180deg,rgba(38,48,106,.95),rgba(13,19,48,.95));border:1px solid #c99212;color:var(--ink)}
 .porta.notte strong{color:#ffe29a}
 .giochetti{display:flex;justify-content:center;gap:6px;height:110px;align-items:center;font-size:46px}
+.fz-porta{width:min(640px,100%);display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border-radius:24px;padding:10px 14px 10px 10px;margin:14px 0 0;color:var(--ink);background:linear-gradient(180deg,rgba(94,24,38,.96),rgba(48,10,24,.96));border:2px solid #f2c94c;box-shadow:0 0 26px rgba(242,207,99,.45),0 14px 40px rgba(0,0,0,.55)}
+.fz-porta svg{width:100%;display:block}
+.fz-porta strong{display:block;font:400 clamp(32px,9.4vw,44px)/.95 Italianno,serif;color:#ffe29a}
+.fz-porta span{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-top:4px}
+@media(max-width:359px){.giochetti{font-size:27px;white-space:nowrap}.fz-porta{grid-template-columns:92px minmax(0,1fr);gap:10px}.fz-porta strong{font-size:29px}}
 </style>
 <section class="copertina" id="copertina">
   <svg id="sfondo" viewBox="300 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -83,6 +88,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <button class="porta oro" data-vai="presepe"><svg id="miniPresepe" viewBox="560 300 300 190" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
     <button class="porta notte" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Giochini</strong><span id="statoGiochi"></span></button>
   </div>
+  <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
 
 <style>
@@ -255,6 +261,41 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
   <div class="borsa oro" id="borsa2">⭐ 0</div>
 </header>
 <div class="giochi" id="listaGiochi"></div>
+</div>
+
+<style>
+.fz{max-width:760px;margin:auto;padding:4px max(4vw,14px) 40px;text-align:center}
+.fz>p{color:var(--muto);max-width:34em;margin:4px auto 8px}
+#fzCassa{display:block;width:min(560px,100%);margin:0 auto}
+.fz-sig{cursor:pointer}.fz-sig:hover .fz-bordo{stroke:#fff}
+.fz-sig:focus-visible{outline:none}.fz-sig:focus-visible .fz-bordo{stroke:#fff;stroke-width:6}
+.fz-cop{transition:transform 1.1s cubic-bezier(.3,1.5,.5,1);transform-origin:280px 190px}
+.fz-ap .fz-cop{transform:translateY(-62px) scaleY(.62)}
+.fz-luce{opacity:0;transition:opacity 1.2s .4s}.fz-ap .fz-luce{opacity:1}
+.fz-vola{animation:fzvola 2.6s ease-out infinite;opacity:0}
+@keyframes fzvola{20%{opacity:1}100%{opacity:0;transform:translateY(-130px)}}
+#fzStato{font-weight:800;font-size:18px;color:#ffe29a}
+#fzNomi{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding:0;margin:12px 0;list-style:none}
+#fzNomi li>*{display:block;width:100%;height:100%;min-height:56px;text-align:center;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid var(--linea);font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+#fzNomi li>.fz-ok{background:rgba(242,201,76,.18);border-color:#c99212}
+#fzNomi b{display:block;color:#ffe29a}
+.fz-scelte{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}
+#fzErr{color:#ffc9c9;font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+<div id="paginaForziere" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
+  <div style="flex:1"><h1 class="titolo-oro">Il forziere</h1><div class="giorno" id="fzGiorno"></div></div>
+  <div class="borsa oro" id="borsa3">⭐ 0</div>
+</header>
+<div class="fz">
+  <p>Chi risolve un sigillo lo apre per tutta la classe.</p>
+  <div class="fz-scelte" id="fzScelte"></div>
+  <svg id="fzCassa" viewBox="0 0 560 400" role="group" aria-label="Forziere con cinque sigilli"></svg>
+  <div id="fzStato" aria-live="polite"></div>
+  <ol id="fzNomi"></ol>
+  <div class="fz-scelte" id="fzProva" hidden><span class="prova">solo BETA</span><button class="pill crema" data-richiudi>↺ Richiudi il forziere</button></div>
+</div>
 </div>
 
 <style>
@@ -672,7 +713,7 @@ function zOf(x, y) {
   return 70.2 + cl((y - p) / 70 * 24, 0, 24);
 }
 
-document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}</svg>`);
+document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}<defs><linearGradient id="fzO" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#e9bb3c"/><stop offset="1" stop-color="#a8740c"/></linearGradient><linearGradient id="fzW" x2="0" y2="1"><stop stop-color="#8a5228"/><stop offset="1" stop-color="#43230f"/></linearGradient><radialGradient id="fzL"><stop stop-color="#fff7cf"/><stop offset=".4" stop-color="#f2cf63" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient><radialGradient id="fzR" cx=".35" cy=".3"><stop stop-color="#ff8d7a"/><stop offset="1" stop-color="#8f1420"/></radialGradient></defs></svg>`);
 
 /* ---------- stato ---------- */
 /* I dati veri arrivano dall'app che apre questa pagina (PRESEPE_PONTE): login, script e coda dei salvataggi sono i suoi. */
@@ -704,7 +745,9 @@ function adotta(r) {
   const k = st.chiave || PONTE.ricorda('chi'), x = r.giocatori.find(g => g.chiave === k) || r.giocatori[0];
   prendi(x);
   $('barraProva').hidden = !r.prova; $('tastoPioggia').hidden = !(r.admin && r.aperto);
-  setTimeout(guardaPioggia, 400);
+  if (!dati.forzieri) dati.forzieri = {};
+  guardaInviati();
+  setTimeout(guardaPioggia, 400); setTimeout(guardaForziere, 500);
 }
 function scegliChi(k) { const x = dati.giocatori.find(g => g.chiave === k); if (!x) return; annullaMano(); scelto = null; PONTE.ricorda('chi', k); prendi(x); }
 let tInvio = 0;
@@ -742,7 +785,7 @@ function aggiungi(f) {
 }
 function levaPersona(k) { PONTE.togli(k).then(r => { if (st.chiave === k) st.chiave = ''; adotta(r); chiudi(); copertina(); }, e => { const er = $('erroreNuovo'); er.textContent = e.message; er.hidden = false; }); }
 function ridisegna() {
-  if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else { disegna(); pannelli(); }
+  if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else if (!$('paginaForziere').hidden) forziere(); else { disegna(); pannelli(); }
 }
 function avvia() {
   document.querySelectorAll('.porta').forEach(b => b.disabled = true);
@@ -750,7 +793,7 @@ function avvia() {
   $('chiLista').innerHTML = '<span>Un momento…</span>';
   PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
   PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
-    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.19' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
+    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.21' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
@@ -765,10 +808,10 @@ function guardaPioggia() {
   PONTE.ricorda('piogge', dati.piogge.map(p => p[0]).join(','));
   piovono(nuove.reduce((s, p) => s + p[1], 0));
 }
-function piovono(n) {
+function piovono(n, titolo, sotto) {
   const v = document.createElement('div'); v.className = 'pioggia'; v.setAttribute('role', 'status');
   let s = ''; for (let i = 0; i < 90; i++) { const d = 12 + Math.random() * 26; s += `<i style="left:${(Math.random() * 104 - 2).toFixed(1)}%;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px;animation-duration:${(1.8 + Math.random() * 2.2).toFixed(2)}s;animation-delay:${(Math.random() * 2.6).toFixed(2)}s;--g:${(Math.random() * 720 - 360).toFixed(0)}deg;--v:${(Math.random() * 90 - 60).toFixed(0)}px"><svg viewBox="-13 -13 26 26" aria-hidden="true">${stella(0, 0, 1, ['#ffe08a', '#f2cf63', '#fff6d0'][i % 3])}</svg></i>`; }
-  v.innerHTML = s + `<div class="pioggia-testo"><b class="titolo-oro">Pioggia di stelle!</b><strong>+${fmt(n)} ⭐</strong><span>un regalo per tutti</span></div>`;
+  v.innerHTML = s + `<div class="pioggia-testo"><b class="titolo-oro">${titolo || 'Pioggia di stelle!'}</b><strong>+${fmt(n)} ⭐</strong><span>${sotto || 'un regalo per tutti'}</span></div>`;
   document.body.appendChild(v); const via = () => v.remove(); v.onclick = via; setTimeout(() => v.classList.add('via'), 5600); setTimeout(via, 6300);
 }
 let pioggiaId = '', pioggiaN = 100;
@@ -894,12 +937,13 @@ const GIOCHI = [
   { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' }
 ];
 function pagina(p) {
-  $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini';
+  $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini'; $('paginaForziere').hidden = p !== 'forziere';
   window.scrollTo(0, 0);
   if (typeof AUDIO !== 'undefined') musica();
   if (p === 'copertina') copertina();
   if (p === 'presepe') { disegna(); pannelli(); setTimeout(() => { const c = $('cornice'); c.scrollLeft = 700 * scena.clientWidth / 1400 - c.clientWidth / 2; }, 60); }
   if (p === 'giochini') giochini();
+  if (p === 'forziere') { const l = forzieriUsciti(); fzId = l[l.length - 1].id; forziere(); }
 }
 function copertina() {
   $('sfondo').innerHTML = scenaSvg('classe', { statica: 1 });
@@ -908,11 +952,104 @@ function copertina() {
   const o = oggiPezzo();
   $('statoEnigma').textContent = st.giorno === 0 ? '🌟 Il primo pezzo: la grotta' : st.risolti.includes(o.id) ? '✓ Enigma di oggi risolto' : '🔑 L’enigma di oggi ti aspetta';
   $('statoGiochi').textContent = GIOCHI.filter(x => x.g <= st.giorno).length + ' giochini · classifiche';
+  const fz = forzieriUsciti().pop(); $('portaForziere').hidden = !fz;
+  if (fz) { const n = sigilli(fz.id).filter(Boolean).length; $('fzMini').innerHTML = cassaSvg(sigilli(fz.id), 1); $('statoForziere').textContent = n === 5 ? 'Aperto! 100 ⭐ a tutta la 4a' : (n === 1 ? '1 sigillo aperto' : n + ' sigilli aperti') + ' su 5 · 100 ⭐ per tutti'; }
 }
 function giochini() {
+  $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
   $('sottoGiochi').textContent = 'Classifiche ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi') + ' · un record per ognuno';
   $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = dati.classifiche[x.k][chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok && t.length ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('')}${mio ? `<li>Il tuo record · ${fmt(mio)}</li>` : ''}</ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
 }
+
+/* ---------- il forziere della 4a: 5 sigilli, il primo che risolve apre per tutti ----------
+   Chi ha aperto lo decide lo script (Presepe.gs, PRESEPE_FORZIERI: stesse risposte). Qui si controlla solo se vale la pena mandarla.
+   I sigilli aperti arrivano con i dati comuni: nessuna richiesta in più. */
+const FORZIERI = [
+  { id: 'f1', g: 2, sigilli: [
+    { n: 'I numeri', bimbo: { t: 'Quale numero viene dopo?', seq: ['2', '3', '5', '8', '12', '?'], o: ['15', '16', '17', '18'], r: ['17'] },
+      grande: { t: 'Leggi ad alta voce ogni numero:\nil prossimo dice quello che hai letto.', seq: ['1', '11', '21', '1211', '?'], o: ['1221', '111221', '112211', '121121'], r: ['111221'] } },
+    { n: 'L’indovinello', bimbo: { t: 'Nasco alta e muoio bassa,\npiango ma non sono triste,\ne se soffi me ne vado.', r: ['CANDELA'] },
+      grande: { t: 'La custode\nSta sulla porta giorno e notte e non entra mai.\nHa un buco ma non perde niente,\ne cede solo a chi ha i denti giusti.', r: ['SERRATURA', 'TOPPA'] } },
+    { n: 'Le pecore', bimbo: { t: 'Un pastore ha 17 pecore.\nScappano tutte tranne 9.\nQuante ne restano?', o: ['8', '9', '17', '26'], r: ['9'] },
+      grande: { t: 'Tre fratelli ereditano 17 pecore: al primo la metà, al secondo un terzo, al terzo un nono.\nUn viandante presta la sua, i conti tornano e alla fine se la riprende.\nQuante pecore ha il secondo?', o: ['5', '6', '7', '9'], r: ['6'] } },
+    { n: 'Le lettere', bimbo: { t: 'Rimetti in ordine le lettere:\nbrilla in cielo, e una in particolare la notte di Natale.', seq: ['L', 'A', 'S', 'E', 'T', 'L'], r: ['STELLA'] },
+      grande: { t: 'Sei parole in fila, un posto solo.\n\nSera · Tramonto · Alba\nLuna · Lume · Aurora', r: ['STALLA'] } },
+    { n: 'La domanda', bimbo: { t: 'Chi annuncia ai pastori che è nato Gesù?', o: ['I Re Magi', 'Un angelo', 'Erode', 'Un fornaio'], r: ['ANGELO'] },
+      grande: { t: 'Quale Vangelo racconta dei pastori\nche vegliano di notte con il gregge?', o: ['Matteo', 'Marco', 'Luca', 'Giovanni'], r: ['LUCA'] } }
+  ] }
+];
+let fzId = '', sig = null, inviati = [];                 // sig = sigillo nella finestra; inviati = risposte giuste di cui lo script non ha ancora detto l'esito
+const forzieriUsciti = () => FORZIERI.filter(f => f.g <= st.giorno);
+const sigilli = f => dati.forzieri && dati.forzieri[f] || [null, null, null, null, null];
+const pulita = x => String(x || '').slice(0, 60).toUpperCase().replace(/[‘’]/g, "'").normalize('NFD').replace(/[^A-Z0-9 ']/g, '').trim().replace(/^(UN|UNA|UNO|IL|LO|LA|L|I|GLI|LE)[ ']+/, '').replace(/[^A-Z0-9]/g, '');   // come presepeRisposta4a_
+const inArrivo = (f, s) => ((PONTE.coda.di(st.chiave) || {}).eventi || []).some(e => e.k === 'f' && e.f === f && e.s === s);
+const POSTI = [[150, 272], [215, 300], [280, 310], [345, 300], [410, 272]], STELLINA = 'M0-11 3-3 11-3 5 2 7 10 0 5-7 10-5 2-11-3-3-3Z';
+function cassaSvg(ap, mini) {
+  const tutto = ap.every(Boolean), F = FORZIERI.find(f => f.id === fzId) || FORZIERI[0];
+  const chiodi = [118, 202, 358, 442].map(x => `<rect x="${x - 9}" y="196" width="18" height="158" fill="url(#fzO)"/>` + [212, 274, 338].map(y => `<circle cx="${x}" cy="${y}" r="4" fill="#7a5206"/>`).join('')).join('');
+  return `<ellipse cx="280" cy="366" rx="230" ry="22" fill="#000" opacity=".45"/><g class="${tutto && !mini ? 'fz-ap' : ''}">
+ <g class="fz-luce"><ellipse cx="280" cy="170" rx="270" ry="170" fill="url(#fzL)"/></g><rect x="84" y="150" width="392" height="60" fill="#170b04"/>
+ ${tutto && !mini ? [...Array(16)].map((_, i) => `<path transform="translate(${118 + i * 21.5} ${182 - (i * 37 % 22)}) scale(1.35)" d="${STELLINA}" fill="#ffe08a" stroke="#b27a0c"/>`).join('') + [150, 230, 300, 370, 420].map((x, i) => `<g class="fz-vola" style="animation-delay:${i * .5}s"><path transform="translate(${x} 150)" d="${STELLINA}" fill="#fff2b8"/></g>`).join('') : ''}
+ <g class="fz-cop"><path d="M76 196V130Q76 58 170 58H390Q484 58 484 130V196Z" fill="url(#fzW)" stroke="#2b1508" stroke-width="3"/>${[88, 118, 150].map(y => `<path d="M84 ${y}H476" stroke="#2b1508" stroke-width="2" opacity=".55"/>`).join('')}${[118, 202, 358, 442].map(x => `<rect x="${x - 9}" y="60" width="18" height="136" fill="url(#fzO)"/><circle cx="${x}" cy="88" r="4" fill="#7a5206"/><circle cx="${x}" cy="150" r="4" fill="#7a5206"/>`).join('')}<rect x="74" y="178" width="412" height="20" rx="5" fill="url(#fzO)"/></g>
+ <path d="M80 196H480L468 358H92Z" fill="url(#fzW)" stroke="#2b1508" stroke-width="3"/>${[236, 278, 320].map(y => `<path d="M86 ${y}H474" stroke="#2b1508" stroke-width="2" opacity=".55"/>`).join('')}${chiodi}
+ <rect x="76" y="194" width="408" height="16" rx="5" fill="url(#fzO)"/><path d="M250 190H310V232Q280 256 250 232Z" fill="url(#fzO)" stroke="#7a5206" stroke-width="2"/><circle cx="280" cy="214" r="7" fill="#3a1d08"/><path d="M277 216H283L286 232H274Z" fill="#3a1d08"/></g>`
+  + POSTI.map(([x, y], i) => `<g ${mini ? '' : `class="fz-sig" data-sigillo="${i}" role="button" tabindex="0" aria-label="Sigillo ${i + 1}, ${F.sigilli[i].n}${ap[i] ? ', aperto' : ''}"`}>${mini ? '' : `<circle cx="${x}" cy="${y}" r="34" fill="transparent"/>`}<circle class="fz-bordo" cx="${x}" cy="${y}" r="29" fill="url(#${ap[i] ? 'fzO' : 'fzR'})" stroke="${ap[i] ? '#fff2b8' : '#5a0a12'}" stroke-width="3"/>${ap[i] ? `<path d="M${x - 12} ${y}l9 10 16-19" fill="none" stroke="#5c3a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : mini ? '' : `<text x="${x}" y="${y + 9}" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="26" fill="#ffd9c9">${i + 1}</text>`}</g>`).join('');
+}
+function forziere() {
+  const us = forzieriUsciti(); if (!us.length) return pagina('copertina');
+  const F = us.find(f => f.id === fzId) || us[us.length - 1]; fzId = F.id;
+  const ap = sigilli(F.id), n = ap.filter(Boolean).length, gg = f => dataDi(f.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+  $('fzGiorno').textContent = dataDi(F.g).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi');
+  $('borsa3').textContent = '⭐ ' + fmt(st.stelle);
+  $('fzScelte').innerHTML = us.length > 1 ? us.map(f => `<button class="pill ${f === F ? 'oro scelta' : 'crema'}" data-forziere="${f.id}">${gg(f)}</button>`).join('') : '';
+  $('fzCassa').innerHTML = cassaSvg(ap);
+  $('fzStato').textContent = n === 5 ? 'Forziere aperto! +100 ⭐ a tutta la 4a' : n + ' su 5 aperti' + (dati.aperto ? ' · c’è tempo fino al 6 gennaio' : '');
+  $('fzNomi').innerHTML = F.sigilli.map((s, i) => `<li>${ap[i] ? `<div class="fz-ok"><b>${i + 1} · ${s.n}</b>aperto da ${esc(ap[i][0])} · +30 ⭐</div>` : `<button data-sigillo="${i}" ${dati.aperto ? '' : 'disabled'}><b>${i + 1} · ${s.n}</b>${inArrivo(F.id, i) ? '⏳ risposta in arrivo' : dati.aperto ? 'da risolvere' : 'rimasto chiuso'}</button>`}</li>`).join('');
+  $('fzProva').hidden = !dati.prova;
+}
+function apriSigillo(i) {
+  const F = FORZIERI.find(f => f.id === fzId), S = F && F.sigilli[i]; if (!S || !dati.aperto || F.g > st.giorno || sigilli(F.id)[i] || inArrivo(F.id, i)) return;
+  const e = S[chi()]; sig = { f: F.id, s: i, e, io: st.io };
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="etichette"><span class="tipo oro">Sigillo ${i + 1}</span><span class="tipo crema">${chi() === 'bimbo' ? '🧒 Bambini' : '🧑 Grandi'}</span></div><h3 class="titolo-oro">${S.n}</h3><p class="indizio">${e.t}</p>${e.seq ? `<div class="sequenza">${e.seq.map(x => `<span class="${x === '?' ? 'q' : ''}">${x}</span>`).join('')}</div>` : ''}${e.o ? `<div class="opzioni">${e.o.map(x => `<button class="crema" data-risposta="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : `<form class="risposta" data-sigform><input id="fzCampo" maxlength="40" autocomplete="off" autocapitalize="characters" aria-label="La tua risposta" placeholder="La tua risposta"><button class="azione">Apri</button></form>`}<div id="fzErr" aria-live="polite"></div>`;
+  $('velo').classList.add('on'); const c = $('fzCampo'); if (c) c.focus({ preventScroll: true });
+}
+function rispondi(x) {
+  if (!sig || sig.via) return;
+  if (!pulita(x)) return;
+  if (!sig.e.r.includes(pulita(x))) { $('fzErr').textContent = 'Non è questa: riprova.'; const f = $('finestra'); f.classList.remove('scuoti'); void f.offsetWidth; f.classList.add('scuoti'); return; }
+  const q = { f: sig.f, s: sig.s, io: sig.io }; sig.via = 1; inviati.push(q);
+  esitoSigillo('Giusto!', 'Un momento, rompo il sigillo…');
+  Promise.resolve(manda([{ k: 'f', f: q.f, s: q.s, r: pulita(x) }])).then(ok => {
+    if (!inviati.includes(q)) return;                    // l'esito è già arrivato
+    if (ok) { inviati.splice(inviati.indexOf(q), 1); if (eQui(q)) esitoSigillo('Non ancora', 'Il sigillo non si è aperto: riprova.'); }
+    else if (eQui(q)) esitoSigillo('Giusto!', '⏳ Risposta tenuta nel telefono: la mando appena la linea è libera.');
+    ridisegna();
+  });
+}
+const eQui = q => sig && sig.f === q.f && sig.s === q.s && $('velo').classList.contains('on');
+function esitoSigillo(titolo, testo) { $('finestra').classList.remove('scuoti'); $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><h3 class="titolo-oro">${titolo}</h3><p class="indizio" role="status">${testo}</p><button class="pill oro" data-chiudi>Torna al forziere</button>`; }
+/* lo script ha risposto: il sigillo è mio o l'ha appena aperto un compagno */
+function guardaInviati() {
+  inviati.slice().forEach(q => {
+    const a = sigilli(q.f)[q.s]; if (!a) return;
+    inviati.splice(inviati.indexOf(q), 1);
+    if (!eQui(q) && ($('velo').classList.contains('on') || $('paginaForziere').hidden)) return;   // sta facendo altro: lo vede nel forziere
+    sig = { f: q.f, s: q.s, via: 1 }; $('velo').classList.add('on');
+    if (a[1] === q.io) esitoSigillo('Sigillo aperto!', 'L’hai aperto tu, per tutta la 4a.\n+30 ⭐');
+    else esitoSigillo('Giusto!', `Bravo, ma ${esc(a[0])} è arrivato\nun attimo prima: il sigillo è già aperto.`);
+  });
+}
+/* le 100 stelle a tutta la classe: le conta lo script, qui si vedono cadere una volta per telefono */
+function guardaForziere() {
+  const pieni = forzieriUsciti().filter(f => sigilli(f.id).every(Boolean)).map(f => f.id), visti = (PONTE.ricorda('forzieri') || '').split(','), nuovi = pieni.filter(f => !visti.includes(f));
+  if (!nuovi.length || cor || $('velo').classList.contains('on')) return;
+  if (document.querySelector('.pioggia')) { setTimeout(guardaForziere, 2000); return; }
+  PONTE.ricorda('forzieri', pieni.join(','));
+  piovono(nuovi.length * 100, 'Forziere aperto!', 'a tutta la 4a');
+}
+function richiudi(b) { b.disabled = true; PONTE.richiudi(fzId).then(r => { PONTE.ricorda('forzieri', ''); b.disabled = false; adotta(r); forziere(); }, e => { b.disabled = false; $('fzStato').textContent = e.message; }); }
+$('fzCassa').addEventListener('click', e => { const g = e.target.closest('[data-sigillo]'); if (g) apriSigillo(+g.dataset.sigillo); });
+$('fzCassa').addEventListener('keydown', e => { const g = e.target.closest('[data-sigillo]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); apriSigillo(+g.dataset.sigillo); } });
 
 /* ---------- enigmi ---------- */
 let cor = null;
@@ -972,13 +1109,17 @@ function vinto() {
   $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="esito"><span class="tipo oro">Risolto!</span><div class="medaglia">${miniArte(p.id, 1)}</div><h3 class="titolo-oro">${p.nome}</h3><div class="punti">+${pt} punti</div><p class="nota">e ⭐ ${STELLE_ENIGMA} per te · ${errori} errori · ${Math.round(sec)} secondi</p><p><button class="pill azione" data-metti="${p.id}">Mettilo nel presepe</button></p></div>`;
   pannelli();
 }
-function chiudi() { if (cor) { clearInterval(cor.timer); if (cor.img && cor.img.startsWith('blob:')) URL.revokeObjectURL(cor.img); } $('velo').classList.remove('on'); cor = null; }
+function chiudi() { if (cor) { clearInterval(cor.timer); if (cor.img && cor.img.startsWith('blob:')) URL.revokeObjectURL(cor.img); } $('velo').classList.remove('on'); cor = null; if (sig) { sig = null; ridisegna(); setTimeout(guardaForziere, 300); } }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'velo') chiudi(); return; }
   const A = b.dataset;
   if (A.vai) pagina(A.vai);
   else if (A.chi) { scegliChi(A.chi); copertina(); }
+  else if (A.sigillo != null) apriSigillo(+A.sigillo);
+  else if (A.risposta != null) rispondi(A.risposta);
+  else if (A.forziere) { fzId = A.forziere; forziere(); }
+  else if (A.richiudi != null) richiudi(b);
   else if (A.esci != null) esci();
   else if (A.aggiungi != null) moduloAggiungi();
   else if (A.livello) { $('finestra').querySelectorAll('[data-livello]').forEach(x => x.className = 'pill ' + (x === b ? 'oro scelta' : 'crema')); $('finestra').dataset.livello = A.livello; }
@@ -1011,7 +1152,7 @@ document.addEventListener('click', e => {
   }
   else if (A.gioca) gioca(A.gioca);
 });
-document.addEventListener('submit', e => { if (e.target.matches('[data-form]')) { e.preventDefault(); prova(); } if (e.target.matches('[data-nuovo]')) { e.preventDefault(); aggiungi(e.target); } });
+document.addEventListener('submit', e => { if (e.target.matches('[data-form]')) { e.preventDefault(); prova(); } if (e.target.matches('[data-sigform]')) { e.preventDefault(); rispondi($('fzCampo').value); } if (e.target.matches('[data-nuovo]')) { e.preventDefault(); aggiungi(e.target); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
 $('vistaMio').onclick = () => { vista = 'mio'; disegna(); pannelli(); };
 $('vistaClasse').onclick = () => { annullaMano(); vista = 'classe'; scelto = null; tagId = null; disegna(); pannelli(); };
