@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Presepe Ville · Sala dei giochi</title>
+<!-- SALA DEI GIOCHI, versione 13.24 BETA (20 dicembre 2026, pagina uguale alla 13.22): tavoli, Tombola, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa in famiglia, notte di Natale, calda e preziosa
+   IDEA: il tavolo da gioco della vigilia, panno, carte e fagioli → stelle d'oro
+   PICTURE: il tavolo di ogni gioco riempie lo schermo (tabellone, carte, cartelle)
+   COLOUR and TYPE: notte blu #0e1736, oro #e8b84a, panno verde #1e6b3c (10/12: «un bel tappeto verde»); Cinzel + Alegreya Sans
+   LAYOUT: sala con tre tavoli → schermo del gioco; una colonna sul telefono */
+:root{color-scheme:dark;--bg:#0e1736;--bg2:#16224a;--ink:#f6efdc;--mute:#b9b3a2;--oro:#e8b84a;--oro2:#ffd97a;--panno:#1e6b3c;--panno2:#0f4022;--blu:#3d6fe0;--ok:#7fd1a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24346e 0,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Cinzel,serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:800}
+button:focus-visible{outline:3px solid var(--oro2);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.b-blu{background:var(--blu);color:#fff}.b-oro{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border:1px solid #c99212}.b-ghost{background:transparent;color:var(--ink);border:1.5px solid #ffffff40}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* mercante 14/12 02:30: come la Tombola (carte che escono in alto, una riga per giocatore), sul panno verde */
+.mf{border-radius:22px;padding:10px 10px 8px;color:#fff;border:6px solid #6b3f1d;box-shadow:0 10px 30px #0008;background:radial-gradient(ellipse at 50% 30%,#2f8a4f 0,#1e6b3c 60%,#0d3a1f 100%)}
+.mf .cm{width:40px;height:60px;margin:0;flex:none;border-radius:5px;box-shadow:0 2px 6px #0007}
+.mf .cm.gr{width:64px;height:96px;box-shadow:0 4px 12px #0009}.mf .cm.esce{animation:rotola .7s cubic-bezier(.2,.8,.3,1)}.mf .cm.premio{outline:3px solid #ffd97a}
+.mf .cm.pc{width:34px;height:51px;opacity:.8}.mf .cm.pc:nth-child(4){width:28px;height:42px;opacity:.6}
+.mf .cm.on{outline:3px solid #ffd97a;outline-offset:1px}
+.mf-top{display:flex;align-items:center;gap:6px;min-height:104px;padding:4px 6px;border-radius:14px;background:#0d3a1f90}
+.mf-top.vuoto{flex-direction:column;justify-content:center}.mf-top.vuoto small{color:#d8f3d8}
+.mf-top.asta{gap:10px}.mf-lotto{display:flex;gap:6px}
+.mf-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mf-info b{font-size:20px;color:#ffd97a}.mf-info span{font-size:16px;font-weight:800}.mf-info small{font-size:12px;color:#d8f3d8}
+.mf-conta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#d8f3d8;line-height:1.1}.mf-conta b{font-size:17px;color:#fff;margin-bottom:3px}
+.mf-pausa{min-height:36px;min-width:64px;padding:0 8px;font-size:13px;font-weight:800;background:#0d3a1f;color:#fff;border:1.5px solid #9fe1b070;border-radius:10px}
+.mf-barra{margin:8px 0;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:4px 10px;font-weight:800;line-height:1.2;background:linear-gradient(#1f5c38,#123d26);border:1.5px solid #9fe1b070}
+.mf-barra.news{background:linear-gradient(#e0473b,#a3201b);border-color:#ffb3a8;animation:lampo .5s ease-out}
+.mf-barra.mio{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border-color:#c99212}
+.mf-premi{display:flex;justify-content:center;gap:6px;margin-bottom:8px}.mf-premi>div{display:flex;flex-direction:column;align-items:center;gap:2px}.mf-premi b{font-size:13px;color:#ffd97a}
+.mf-righe{display:flex;flex-direction:column;gap:5px}
+.mf-r{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:12px;background:#0d3a1fb0}
+.mf-r.io{background:linear-gradient(#ffe39a,#e8b84a 60%,#c99212);color:#5c3a00}.mf-r.merc{background:#0e1736b0;border:1px dashed #e8b84a90}
+.mf-chi{flex:none;width:74px;font-size:13px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}.mf-chi .rel{display:block;font-size:11px;font-weight:600;opacity:.85}.mf-chi small{display:block;font-size:11px;font-weight:600;opacity:.85}
+.mf-r.bimbo .mf-chi{color:#bdf0cf}.mf-es{display:inline-block;margin-top:2px;font-size:12px;background:#e8b84a;color:#5c3a00;border-radius:999px;padding:0 6px}.mf-r.io .mf-es{background:#5c3a00;color:#ffe39a}
+.mf-carte{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding:3px 2px;scrollbar-width:none}.mf-carte::-webkit-scrollbar{display:none}
+.mf-cmd{margin:0 0 8px;padding:8px;border-radius:14px;background:#0d3a1fd0}.mf-cmd .log{margin:0 0 6px;color:#fff}.mf-cmd .azioni,.mf-cmd .pills,.mf-cmd .prezzo{margin:0 0 4px}.mf-vuoto{font-size:12px;opacity:.7}
+.mf-t{padding:0;border:0;background:none;border-radius:6px;cursor:pointer;min-height:0}
+
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:#0e1736e8;backdrop-filter:blur(6px);border-bottom:1px solid #e8b84a30}
+.top h1{font-size:19px;color:var(--oro);flex:1}
+.borsa{display:flex;align-items:center;gap:6px;background:#00000040;border:1.5px solid var(--oro);border-radius:999px;padding:4px 12px;font-weight:800;font-size:18px}
+.stella{width:18px;height:18px;flex:none}
+.chi{display:flex;gap:4px;background:#00000040;border-radius:999px;padding:3px}
+.chi button{min-height:36px;padding:0 12px;font-size:14px;background:transparent;color:var(--mute)}
+.chi button.on{background:linear-gradient(#ffe39a,#e8b84a);color:#5c3a00}
+.finto{font-size:13px;color:var(--mute);text-align:center;padding:6px 14px 0}
+
+
+main{max-width:1100px;margin:0 auto;padding:14px max(4vw,14px) 40px}
+.sala h2{font-size:clamp(30px,6vw,46px);color:var(--oro);margin:10px 0 4px}
+.sala .sotto{color:var(--mute);margin:0 0 18px}
+.tavoli{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tav{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 0,#2f8a4f,var(--panno) 55%,var(--panno2));border:2px solid #e8b84a90;box-shadow:0 10px 30px #0008,inset 0 0 0 6px #00000025;display:flex;flex-direction:column;gap:12px}
+.tav h3{font-size:24px;color:var(--oro2)}
+.tav .fig{height:120px;display:flex;align-items:center;justify-content:center}.figc{display:flex;justify-content:center}.figc svg{width:66px;height:99px;margin:0 -6px;filter:drop-shadow(0 4px 6px #0008)}.figc svg:nth-child(1){transform:rotate(-8deg)}.figc svg:nth-child(3),.figc svg:nth-child(2):last-child{transform:rotate(8deg)}
+.sedie{display:flex;flex-wrap:wrap;gap:6px}
+.sedia{font-size:14px;background:#00000040;border-radius:999px;padding:3px 10px}
+.sedia.b{border:1px solid #7fd1a080}.sedia.g{border:1px solid #e8b84a80}
+.tav .quota{font-size:15px;color:#ffe9c2}
+.classi{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cl{background:var(--bg2);border-radius:18px;padding:14px 16px;border:1px solid #ffffff18}
+.cl h3{font-size:17px;color:var(--oro);margin-bottom:6px}
+.cl ol{margin:0;padding-left:22px}.cl li{display:flex;justify-content:space-between;gap:8px}
+.cl li span:last-child{font-weight:800;white-space:nowrap}
+
+
+.gioco h2{font-size:clamp(22px,5vw,34px);color:var(--oro);margin:0}
+body:has(.gioco) .finto{display:none}   /* al tavolo la riga dell'anteprima non serve: tutto deve stare nello schermo */
+.gioco .barra .b-ghost{min-height:38px}
+.piccolo{min-height:34px!important;font-size:13px!important;padding:0 10px!important}
+.barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.barra .sp{flex:1}
+.panno{border-radius:22px;padding:clamp(12px,3vw,22px);background:radial-gradient(ellipse at 50% 0,#2f8a4f,var(--panno) 60%,var(--panno2));border:2px solid #e8b84a90;box-shadow:0 10px 30px #0008}
+.msg{min-height:30px;font-weight:800;color:var(--oro2);text-align:center;font-size:19px;margin:8px 0}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.monte{display:inline-flex;align-items:center;gap:6px;background:#00000050;border:1.5px solid var(--oro);border-radius:999px;padding:4px 14px;font-weight:800}
+/* tombola */
+.tomb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media(max-width:760px){.tomb{grid-template-columns:minmax(0,1fr)}}
+.ultimo{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.palla{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 38px Cinzel,serif;color:#5c3a00;background:radial-gradient(circle at 35% 30%,#fff8d8,#f2cf6e 45%,#b8860b);box-shadow:0 6px 16px #0008}
+.palla.gira{animation:gira .6s ease-out}
+@keyframes gira{from{transform:scale(.3) rotate(-200deg)}to{transform:none}}
+.tab{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.tab div{aspect-ratio:1;display:grid;place-items:center;font-size:13px;font-weight:800;border-radius:6px;background:#00000035;color:#ffffff70}
+.tab div.on{background:linear-gradient(#ffe39a,#e8b84a);color:#5c3a00}
+.cart{background:#f7efd9;border-radius:12px;padding:6px;margin-bottom:10px;box-shadow:0 4px 10px #0006}
+.cart .rg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-bottom:3px}
+.cart .c{aspect-ratio:1/1.05;display:grid;place-items:center;border-radius:5px;font-weight:800;font-size:clamp(13px,3.6vw,18px);color:#3b1d10;background:#fff}
+.cart .c.v{background:#e9dcbb}
+.cart .c.x{background:radial-gradient(circle,#c0392b 0 42%,#fff 44%);color:#fff}
+.cart .tit{display:flex;justify-content:space-between;font-size:13px;color:#7d1f24;font-weight:800;padding:0 4px 4px}
+.premi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.pr{background:#00000040;border-radius:12px;padding:6px 4px;text-align:center;font-size:13px}
+.pr b{display:block;font-size:16px;color:var(--oro2)}
+.pr.vinto{background:#e8b84a30;border:1px solid var(--oro)}
+.log{font-size:14px;color:#ffe9c2;max-height:120px;overflow:auto;margin-top:6px}
+/* carte */
+.mano{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:120px}
+.carta{width:72px;height:126px;border-radius:7px;box-shadow:0 4px 10px #0007;position:relative;flex:none}.carta svg,.cm svg,.mc svg,.mm svg{display:block;width:100%;height:100%}.figc svg{display:block}
+@keyframes entra{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
+.carta.matta{box-shadow:0 0 0 3px var(--oro2),0 4px 10px #0007}
+.posto{background:#00000030;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.posto .tt{display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}
+.posto .pt{color:var(--oro2)}
+.posto.io{border:1.5px solid var(--oro)}
+.posto.banco{background:#0e173690;border:1.5px dashed #e8b84a90}
+.esito{font-size:14px;font-weight:800;border-radius:999px;padding:1px 10px}
+.esito.w{background:#7fd1a030;color:var(--ok)}.esito.l{background:#ff6b6b25;color:#ff9b9b}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.pills.rigo{flex-wrap:nowrap;width:100%;max-width:420px}.pills.rigo button{flex:1 1 0;min-width:0;padding:0 4px;min-height:48px;font-size:18px}.pills.rigo button{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border-color:#c99212}.pills.rigo button:disabled{opacity:.35}
+.pills button{background:#00000040;color:var(--ink);border:1.5px solid #e8b84a70;min-width:52px}
+.pills button.on{background:linear-gradient(#ffe39a,#e8b84a);color:#5c3a00}
+/* mercante */
+.carte-m{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cm{width:72px;height:108px;border-radius:7px;position:relative;box-shadow:0 4px 10px #0007;flex:none}
+.cm.morta{filter:grayscale(1) brightness(.6)}
+.cm.morta::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 47%,#c0392b 47% 53%,transparent 53%)}
+.cm.cop b{position:absolute;inset:0;display:grid;place-items:center}
+.cm.cop b{font:800 15px Cinzel,serif;color:#5c3a00;text-shadow:0 0 3px #fff}
+.offerta{margin:12px auto 0;max-width:460px;background:#0e1736;border:2px solid var(--oro);border-radius:18px;padding:14px;text-align:center}
+.girata{display:flex;align-items:center;gap:14px;justify-content:center;margin:10px 0}
+.conta{font-size:14px;color:#ffe9c2}
+.aperto{display:flex;align-items:center;gap:10px;background:#00000035;border-radius:14px;padding:8px 10px}
+.aperto>div{flex:1}.aperto b{font-size:15px}
+.tav h4{margin:0;font-size:14px;color:#ffe9c2;font-weight:800}
+.inv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.inv button{background:#00000040;color:var(--ink);border:1.5px solid #ffffff40}
+.inv button.on{background:linear-gradient(#ffe39a,#e8b84a);color:#5c3a00;border-color:#c99212}
+.inv small{font-weight:600;opacity:.75;margin-left:4px}
+.att{display:flex;justify-content:space-between;gap:10px;background:#00000035;border-radius:12px;padding:8px 12px;margin:6px auto;max-width:440px;font-weight:800}
+.vuoto{text-align:center;background:#0e1736;border:2px solid var(--oro);border-radius:18px;padding:14px;margin:0 auto 14px;max-width:520px}
+.vuoto h3{color:var(--oro2);font-size:20px}
+.vuoto a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border-radius:999px;padding:0 18px;font-weight:800}
+.domanda{font:800 clamp(20px,4.5vw,26px) Cinzel,serif;text-align:center;color:#fffaf0;margin:6px 0 14px;text-wrap:balance}
+.risp{display:grid;gap:10px;max-width:440px;margin:0 auto}
+.risp button{background:#fffaf0;color:#3b1d10}
+.risp button.giusta{background:#7fd1a0;color:#0e3320}.risp button.sbagliata{background:#ff9b9b;color:#4a0d0d}
+.scena{position:relative;height:clamp(240px,calc(100svh - 410px),460px);max-width:780px;margin:0 auto}
+.scena.bassa{height:clamp(290px,40vh,350px)}.scena.bassa .centro{top:36%}
+.feltro{position:absolute;left:3%;right:3%;top:9%;bottom:3%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#2f8a4f,#1e6b3c 55%,#0d3a1f);box-shadow:0 0 0 9px #7a4a22,0 0 0 12px #3d220f,0 0 0 13px #e8b84a80,0 18px 34px #000b,inset 0 0 50px #000a}
+.centro{position:absolute;left:26%;right:26%;top:44%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.cmsg{font-weight:800;color:var(--oro2);font-size:17px;line-height:1.2;text-wrap:balance}
+.conto{font:800 16px Cinzel,serif;color:#fff;min-height:22px}.conto b{color:var(--oro2)}
+.seat{position:absolute;margin-left:-48px;width:96px;display:flex;flex-direction:column;align-items:center;gap:2px}.seat>*{position:relative;z-index:2}.seat>.minis{z-index:4}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 19px Cinzel,serif;background:radial-gradient(circle at 35% 30%,#2a3a78,#16224a);border:2.5px solid var(--oro);color:var(--oro2);box-shadow:0 4px 10px #0009}
+.seat.bimbo .avatar{border-color:#7fd1a0}
+.seat.banco .avatar{background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b84a 50%,#b8860b);color:#5c3a00}
+.seat.turno .avatar{box-shadow:0 0 0 5px #ffd97a90,0 0 18px #ffd97a;animation:pulsa 1s ease-in-out infinite alternate}
+@keyframes pulsa{to{transform:scale(1.08)}}
+.seat .nome{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:#0e1736d9;border-radius:12px;padding:0 8px;text-align:center;line-height:1.25}
+.rel{display:block;font-size:11px;font-weight:600;color:#ffe9c2;white-space:normal;line-height:1.15;padding-bottom:2px}
+.sedia .rel,.inv .rel,.classi .rel{display:inline;margin-left:4px}
+.seat .sub{font-size:12px;color:#ffe9c2;white-space:nowrap}
+.seat .esito{font-size:12px;white-space:nowrap}
+.minis{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:116px}
+.mc{width:26px;height:45px;box-shadow:-1px 1px 4px #0008;border-radius:3px}
+.mm{width:20px;height:30px;box-shadow:-1px 1px 4px #0008;border-radius:3px}
+.mm.morta{filter:grayscale(1) brightness(.55)}
+.mcart{width:30px;height:20px;border-radius:3px;background:#f7efd9;margin-left:-10px;border:1px solid #c0392b;box-shadow:-1px 1px 3px #0008}
+.mio{position:relative;z-index:3;margin:4px auto 0;max-width:640px;text-align:center}
+.miotit{display:inline-flex;gap:8px;align-items:center;background:#0e1736;border:1.5px solid var(--oro);border-radius:999px;padding:2px 14px;font-weight:800;margin-bottom:8px;max-width:100%}
+.ventaglio{display:flex;justify-content:safe center;flex-wrap:nowrap;gap:6px;padding:6px 8px 10px}
+.ventaglio .carta,.ventaglio .cm{margin:0;flex:0 1 72px;width:auto;height:auto;aspect-ratio:72/126}.ventaglio .cm{flex-basis:76px;aspect-ratio:2/3}
+
+.conlati{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;gap:6px;padding:0 8px}.conlati .ventaglio{padding:4px 0 8px}
+.lato{min-width:0;min-height:96px;padding:0 4px;font-size:18px;border-radius:16px}
+.vuote{height:clamp(70px,10svh,100px);width:160px;border:2px dashed #e8b84a60;border-radius:12px}
+.lotto{display:flex;gap:4px;justify-content:center}
+.cm.pic{width:50px;height:75px;margin:0}
+.premi-m .pm{display:flex;flex-direction:column;align-items:center;gap:2px}.premi-m .pm b{font-size:12px;color:var(--oro);white-space:nowrap}.premi-m{gap:3px}.premi-m .cm.pic{width:32px;height:48px}
+.scena.merc .minis{gap:1px;max-width:104px}.scena.merc .mm{width:14px;height:21px;border-radius:2px}
+.dist{display:flex;gap:6px;justify-content:center}.dist div{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;background:#00000030;border-radius:16px;padding:3px}.dist b{font-size:13px;min-width:34px;text-align:center}.dist button{width:30px;min-height:30px!important;padding:0!important}
+.scegli{background:none;padding:0;border:0;min-height:0;border-radius:10px;margin:0 2px;flex:none}.ventaglio .scegli .cm{margin:0}
+.scegli .cm{margin:0;width:66px;height:99px}
+.scegli.on .cm{transform:translateY(-14px);box-shadow:0 0 0 3px var(--oro2),0 8px 14px #000a}
+.ventaglio:has(.scegli){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:18px 16px 6px}
+.comandi{position:relative;margin-top:2px;padding:4px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px}
+.comandi .log{font-weight:800;color:#ffe9c2;text-align:center}
+.comandi .vuoto{margin-bottom:4px}.comandi .azioni{margin-top:0}
+.big{min-width:130px;min-height:54px;font-size:20px}
+.prezzo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}.prezzo button{min-width:48px;font-size:22px}
+.tabd{max-width:640px;margin:12px auto 0;background:#00000030;border-radius:14px;padding:8px 10px}.tabd summary{cursor:pointer;font-weight:800;color:var(--oro2);min-height:32px}
+.mio .cart{text-align:left}
+.palla{width:64px;height:64px;font-size:28px}
+.premi{max-width:640px;margin:8px auto 0}
+/* tombola 14/12 (02:40 Rossana «No, verde» = fallo verde: panno verde a rombi): grafica dal gioco del video (azzurro a rombi, palline rosse e oro, cartelle rosse), giocatori della classe */
+.tb{position:relative;border-radius:22px;padding:10px 10px 6px;color:#fff;overflow:hidden;border:2px solid #e8b84a90;box-shadow:0 10px 30px #0008;
+  background:repeating-linear-gradient(45deg,#ffffff0a 0 2px,transparent 2px 46px),repeating-linear-gradient(-45deg,#ffffff0a 0 2px,transparent 2px 46px),
+  radial-gradient(ellipse at 50% 28%,#3fa862 0,#2f8a4f 38%,#1e6b3c 72%,#0d3a1f 100%)}
+.tb-b{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font:800 17px Cinzel,serif;color:#7d1f24;
+  background:radial-gradient(circle,#fffaf0 0 47%,#e8b84a 49% 55%,transparent 57%),radial-gradient(circle at 35% 28%,#ff8f80,#d0352b 50%,#7d1f24);box-shadow:0 4px 10px #0008}
+.tb-b.gr{width:68px;height:68px;font-size:30px}
+.tb-b.rotola{animation:rotola .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes rotola{from{transform:translateX(160px) rotate(300deg);opacity:.2}}
+.tb-top{display:flex;align-items:center;gap:8px;min-height:72px}
+.tb-fila{flex:1;display:flex;align-items:center;gap:6px}
+.tb-fila .tb-b:nth-child(3){width:34px;height:34px;font-size:15px}.tb-fila .tb-b:nth-child(4){width:28px;height:28px;font-size:13px;opacity:.85}
+.tb-gioc{font-size:12px;font-weight:800;text-align:center;color:#d8f3d8;line-height:1.1}.tb-gioc b{display:block;font-size:20px;color:#fff}
+.tb-vel{display:block;margin:2px auto 0;min-height:32px;min-width:44px;padding:0;font-size:15px;background:#0d3a1f;color:#fff;border:1.5px solid #9fe1b070}
+.tb-barra{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;min-height:36px;border-radius:10px;padding:2px 10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;
+  background:linear-gradient(#1f5c38,#123d26);border:1.5px solid #9fe1b070;text-align:center;line-height:1.15}
+.tb-barra b{color:#ffd97a}
+.tb-barra.news{background:linear-gradient(#e0473b,#a3201b);border-color:#ffb3a8;text-transform:none;letter-spacing:0;animation:lampo .5s ease-out}
+.tb-barra.mia{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border-color:#c99212}
+@keyframes lampo{from{transform:scale(1.06);filter:brightness(1.6)}}
+.tb-oroc{color:#ffd97a;margin-left:6px;font-size:14px}
+.tb-corpo{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:start}
+.tb-vicini{display:flex;flex-direction:column;gap:4px}
+.tb-v{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:12px;padding:3px 2px 4px;background:#0d3a1fa0}
+.tb-v.io{background:linear-gradient(#ffe39a,#e8b84a 60%,#c99212);color:#5c3a00}
+.tb-vq{font-size:12px;font-weight:800;line-height:1.1;color:#ffd97a}.tb-v.io .tb-vq{color:#7d1f24}
+.tb-v .avatar{width:34px;height:34px;font-size:15px;margin:2px 0}
+.tb-v.bimbo .avatar{border-color:#7fd1a0}
+.tb-vn{font-size:12px;font-weight:800;line-height:1.1;max-width:80px;overflow-wrap:anywhere}.tb-vn .rel{color:inherit;opacity:.8}
+.tb-carts{display:flex;flex-direction:column;gap:8px}
+.tb-c{border-radius:8px;overflow:hidden;box-shadow:0 4px 10px #0007;background:#c9302a}
+.tb-ch{position:relative;text-align:center;font-weight:800;font-size:13px;padding:3px 26px;background:linear-gradient(#e64a3e,#b8271f)}
+.tb-cn{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:11px;background:#7d1f24;border-radius:6px;padding:0 5px}
+.tb-g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;padding:2px;background:#e7d6d6}
+.tb-g span{position:relative;aspect-ratio:1/1.02;display:grid;place-items:center;background:#fff;color:#16367a;font-weight:800;font-size:clamp(12px,3.4vw,18px)}
+.tb-g span i{font-style:normal;position:relative}
+.tb-g span.x{background:#f6c3c0;color:#8c1f1a}
+.tb-g span.nu{animation:lampo .6s ease-out}
+.tb-st{position:absolute;inset:6%;width:88%;height:88%}
+.tb-g span.oro i{color:#5c3a00;text-shadow:0 0 2px #fff}
+.tb-g span.oro.x{background:linear-gradient(#ffe39a,#e8b84a)}.tb-g span.oro.x .tb-st{opacity:.35}
+.tb-guardi{background:#0d3a1fb0;border-radius:14px;padding:18px 10px;text-align:center;font-weight:800;font-size:18px;color:#ffd97a}.tb-guardi small{display:block;font-size:14px;color:#d8f3d8;font-weight:600}
+.tb .premi{margin:8px 0 0}.tb .pr{background:#0d3a1fa0}.tb .pr.vinto{background:#e8b84a40}
+.tb .tabd{background:#0d3a1fa0;margin-top:8px}
+.tb .comandi{padding-top:6px}
+/* attesa */
+.tb-attesa{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 12px 12px;min-height:min(560px,calc(100svh - 150px))}
+.tb-ora{font-weight:800;font-size:16px}.tb-ora b{display:block;font:800 26px Cinzel,serif;margin-top:2px}
+.tb-logo{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.tb-pall{display:flex;gap:8px;margin-bottom:-12px;z-index:1}.tb-pall .tb-b{width:44px;height:44px}
+.tb-scritta{font:800 clamp(40px,12vw,58px) Cinzel,serif;line-height:1;background:linear-gradient(#fff6c8,#f4cc55 48%,#c98a12 52%,#f0c04a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.5px #7d1f24;filter:drop-shadow(0 3px 0 #7d1f24) drop-shadow(0 6px 10px #0008)}
+.tb-sacco{width:74px;height:84px;filter:drop-shadow(0 8px 10px #0009);animation:dondola 2.4s ease-in-out infinite;transform-origin:50% 20%}
+@keyframes dondola{50%{transform:rotate(-7deg)}}
+.tb-sc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tb-dom{font-weight:800}
+.tb-frecce{display:flex;align-items:center;gap:12px}
+.tb-frecce b{min-width:72px;font:800 30px Cinzel,serif;background:#0d3a1f;border:1.5px solid #9fe1b070;border-radius:10px;padding:2px 0}
+.tb-fr{min-width:48px;min-height:48px;padding:0;font-size:22px;color:#7d3a00;background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);border:1px solid #c99212}
+.tb-costo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}
+.tb-uso{font-weight:800;font-size:17px;background:#0d3a1fb0;border-radius:999px;padding:6px 16px}.tb-uso b{color:#ffd97a}
+.tb-dentro{margin-top:auto;width:100%;max-width:520px}
+.tb-mini{font-size:13px;font-weight:800;color:#d8f3d8;margin-bottom:4px}
+.tb-facce{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.tb-facce .avatar{width:32px;height:32px;font-size:14px;animation:entra .4s ease-out}
+.tb-facce .avatar.bimbo{border-color:#7fd1a0}
+.tb-nomi{font-size:12px;color:#d8f3d8;margin-top:4px;line-height:1.3}
+.tb .vuoto{background:#0d3a1f}
+.aperto.classe{background:linear-gradient(90deg,#2f8a4fc0,#1e6b3cc0);border:1.5px solid #9fe1b090}
+
+.note{margin-top:26px;background:var(--bg2);border-radius:18px;padding:16px 18px;border:1px solid #e8b84a40}
+.note h3{font-size:18px;color:var(--oro);margin-bottom:6px}
+.note ul{margin:0;padding-left:20px}.note li{margin:3px 0}
+/* 14/12: sala con tre scelte, punteggi grandi, conto dei 30 secondi */
+.tre{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tre button{min-width:0;padding:0 6px;font-size:15px;min-height:46px}
+.tre .b-ghost.on{background:#00000045;border-color:var(--oro)}
+.tre .nt{display:inline-block;margin-left:5px;min-width:20px;border-radius:10px;background:#e8b84a;color:#5c3a00;font-size:13px;font-weight:800;padding:0 5px}
+.inv button.onl{border-color:#7fe0a0}.inv button.off{opacity:.55;border-style:dashed}.inv button.on{opacity:1}
+.inv .pt,.grp .pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8a93a8;margin-right:6px;vertical-align:middle}.inv .onl .pt,.grp .pt.on{background:#3ddc6e;box-shadow:0 0 6px #3ddc6e}
+.inv button.on .rel{color:#5c3a00;opacity:.85}
+.grp{font-size:13px;font-weight:800;color:#ffe9c2;margin:12px 0 6px;text-align:center}
+.lista{display:flex;flex-direction:column;gap:8px}.classe-t{font-size:14px;color:#ffe9c2}
+.tipo2{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:14px auto 4px}.tipo2 button{min-height:58px;font-size:19px}
+.seat .sub{font-size:14px;font-weight:700}
+.seat .vis{font-size:21px;font-weight:900;line-height:1.15;color:#5c3a00;background:linear-gradient(#ffe39a,#e8b84a 60%,#c99212);border-radius:10px;padding:0 8px;white-space:nowrap;box-shadow:0 2px 6px #0007}
+.seat .vis small{font-size:11px;font-weight:800;margin-right:4px;text-transform:uppercase;letter-spacing:.02em}
+.ass{text-align:center;color:#ffe39a;font-size:14px;margin:0 0 4px}.ass:empty{display:none}.ass b{font-size:18px}
+.ass.via{display:flex;align-items:center;justify-content:center;gap:8px;background:#0e1736d9;border-radius:12px;padding:6px 8px;color:#fff}.ass.via button{min-height:36px;padding:0 12px}
+@media (max-height:760px){.seat{gap:1px}.seat .avatar{width:34px;height:34px;font-size:16px}.mc{width:22px;height:38px}.minis{max-width:96px}.seat .vis{font-size:17px}.seat .vis small{font-size:9px}.seat .sub{font-size:13px}}
+.scena.folla .mc{width:21px;height:36px}   /* 6 al tavolo: carte degli altri un po' più piccole, per non toccarsi */
+.minis.tante{max-width:104px}.minis.tante .mc{width:18px;height:31px}   /* 5 carte o più: restano su una riga */
+.mf-conto{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:6px;margin:0 0 8px}.mf-conto>div{background:#0d3a1fd0;border-radius:12px;padding:5px 6px;text-align:center;display:flex;flex-direction:column;line-height:1.15;border:1.5px solid #ffffff20}
+.mf-conto small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#ffe9c2}.mf-conto b{font-size:20px;color:#fff}.mf-conto i{font-style:normal;font-size:11px;color:#ffe9c2cc;line-height:1.25}
+.mf-conto .su{border-color:#7fe0a0;background:#1e6b3cf0}.mf-conto .su b{color:#b9ffcf}.mf-conto .giu{border-color:#ff8a8a;background:#5a1d1df0}.mf-conto .giu b{color:#ffc2c2}
+.mf-conto.finale>div:last-child{box-shadow:0 0 0 2px var(--oro),0 0 14px #ffd97a90}.mf-conto.finale>div:last-child b{font-size:24px}
+.pills.quanti button{min-width:48px;min-height:48px;font-size:20px;font-weight:800}
+.oppure{text-align:center;font-size:13px;color:#ffe9c2;margin:-4px 0}
+.quanti-big{text-align:center;font-size:18px;color:#ffe9c2;margin:2px 0 4px}.quanti-big b{font-size:40px;color:var(--oro2);font-family:Cinzel,serif}
+.via{text-align:center;font-size:20px;font-weight:800;color:#fff;background:#2f6fe0;border-radius:14px;padding:6px;margin:4px auto 8px;max-width:260px}.via b{font-size:26px}
+.att.io{border:1.5px solid var(--oro)}.att.vuoto{opacity:.55;border:1.5px dashed #ffffff50}
+.su-n{color:var(--oro2);font-size:15px}.aperto.qui{border:1.5px solid var(--oro)}
+.aperto.attendi{border:1.5px solid var(--oro);margin:0 0 14px}.avviso{background:#5a1d1df0;border:1.5px solid #ff8a8a;border-radius:14px;padding:8px 12px;margin:0 0 12px;font-weight:700}
+.conf{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:20px}.conf-box{background:#16224a;border:2px solid var(--oro);border-radius:18px;padding:16px;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:8px}.conf-box>b{font-size:18px}
+/* 13.22: ritocchi per la pagina vera */
+.top h1{font-size:17px}.top .b-ghost{min-height:38px;padding:0 12px}
+.nomeio{font-weight:800;font-size:15px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.invio .comandi button,body.invio .lato,body.invio .azioni button{opacity:.45;pointer-events:none}
+body.invio .top::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:30%;background:var(--oro2);animation:corre 1s linear infinite}
+@keyframes corre{from{left:-30%}to{left:100%}}
+.avviso{text-align:center}.carica{text-align:center;padding:60px 10px;font-size:20px;font-weight:800;color:var(--oro2)}
+.tb-vicini .avatar{flex:none}
+.lista .tre{margin-top:4px}
+@media (max-height:760px){.centro{top:50%;bottom:5%;justify-content:flex-end}.cmsg{font-size:15px}}
+.tb .pr{overflow-wrap:anywhere;line-height:1.2}.att span:last-child{white-space:nowrap}.tb-fine .comandi{padding:0 0 8px}
+@media(max-width:340px){.top h1{display:none}.nomeio{flex:1;max-width:none}.conlati{grid-template-columns:62px minmax(0,1fr) 62px;padding:0}.gioco .barra{gap:6px}.tb-corpo{grid-template-columns:68px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#e8b84a"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<symbol id="st" viewBox="0 0 24 24"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z" fill="url(#go)" stroke="#8a5d0f" stroke-width=".8"/></symbol>
+</defs></svg>
+<header class="top">
+  <button class="b-ghost" data-a="esci" aria-label="Torna a Presepe Ville">🏠</button>
+  <h1>Presepe Ville</h1>
+  <span class="nomeio" id="nomeio"></span>
+  <div class="borsa" aria-label="Le tue stelle"><svg class="stella" viewBox="0 0 24 24"><use href="#st"/></svg><span id="stelle">…</span></div>
+</header>
+<main id="app"><div class="carica">Un momento…</div></main>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ST = '<svg class="stella" viewBox="0 0 24 24"><use href="#st"/></svg>';
+const NOMI = { tombola: 'Tombola', sette: 'Sette e mezzo' }, MINP = { tombola: 2, sette: 2 }, MAXT = 6, MAXP = { grande: 5, bimbo: 3 };
+const DUE = 120000, DIECI = 600000;
+const QUIZ={B:[['Dove nasce Gesù?','Betlemme','Nazareth','Gerusalemme'],['Chi scalda Gesù insieme al bue?','L\'asinello','Il cavallo','La pecora'],['Che cosa seguono i Re Magi?','La stella cometa','La luna','Un angelo'],['Quanti doni portano i Magi?','Tre','Due','Cinque'],['Chi annuncia ai pastori che è nato Gesù?','Un angelo','Il re Erode','Il fornaio'],['Di che colore è il manto di Maria nel presepe?','Blu','Verde','Giallo'],['Quando arrivano i Magi alla grotta?','Il 6 gennaio','Il 25 dicembre','Il 1° gennaio'],['Dove dorme Gesù appena nato?','In una mangiatoia','In una culla d\'oro','In un letto']],
+G:[['Quale Vangelo racconta dei pastori e della mangiatoia?','Luca','Marco','Giovanni'],['A Napoli, la via dei presepi è…','San Gregorio Armeno','Via Toledo','Via Chiaia'],['Da quale profeta viene l\'immagine del bue e dell\'asino?','Isaia','Geremia','Daniele'],['Quale santo si festeggia il 26 dicembre?','Santo Stefano','San Silvestro','San Nicola'],['In che lingua si canta «Gloria in excelsis Deo»?','Latino','Greco','Aramaico'],['Quale re cercava il Bambino?','Erode','Davide','Salomone'],['Chi ordinò il censimento che portò Giuseppe e Maria a Betlemme?','Cesare Augusto','Tiberio','Nerone'],['«Epifania» viene dal greco e vuol dire…','Manifestazione','Viaggio','Dono']]};
+const SACCO=`<svg class="tb-sacco" viewBox="0 0 80 90" aria-hidden="true"><defs><radialGradient id="sac" cx=".4" cy=".45" r=".7"><stop offset="0" stop-color="#e0473b"/><stop offset=".6" stop-color="#a3201b"/><stop offset="1" stop-color="#5e0f0c"/></radialGradient></defs>
+<path d="M28 22Q18 10 26 6Q34 10 40 18Q46 10 54 6Q62 10 52 22Z" fill="#a3201b" stroke="#5e0f0c" stroke-width="1.5"/>
+<path d="M30 24Q6 44 10 66Q14 86 40 86Q66 86 70 66Q74 44 50 24Z" fill="url(#sac)" stroke="#5e0f0c" stroke-width="1.5"/>
+<path d="M27 25Q40 31 53 25" fill="none" stroke="#e8b84a" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="30" r="4" fill="url(#go)"/>
+<path d="M22 50Q24 70 36 78" fill="none" stroke="#ff9b8f" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>`;
+function figTomb(){return `<svg viewBox="0 0 160 110" width="170"><rect x="6" y="20" width="104" height="70" rx="8" fill="#f7efd9"/>${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${12+c*20}" y="${26+r*21}" width="16" height="17" rx="3" fill="${(r+c)%3?'#fff':'#c0392b'}"/>`).join('')).join('')}<circle cx="132" cy="40" r="22" fill="url(#go)"/><text x="132" y="49" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="24" fill="#5c3a00">90</text><circle cx="128" cy="86" r="14" fill="url(#go)" opacity=".8"/></svg>`}
+let PONTE = null; try { PONTE = window.parent !== window && window.parent.PRESEPE_PONTE || null; } catch (e) {}
+const S = { io: '', s: '', pre: '', livello: 'grande', stelle: 0, persone: {}, off: -1e15, scr: 'carica', vedi: null, aperti: [], inviti: [], online: {}, tid: '', T: null, mano: null, avviso: '', invio: 0, nCart: 2 };
+const ora = () => Date.now() + (S.off < -1e14 ? 0 : S.off);
+const sincro = t => { if (t) S.off = Math.max(S.off, t - Date.now()); };            // l'ora buona è quella dello script
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const tipo = g => g === 'bimbo' ? 'bimbo' : '';
+const nomeP = p => p ? esc(p.n) + (p.l ? `<small class="rel">(${esc(p.l)})</small>` : '') : '…';
+const nomeC = p => p ? esc(p.n) + (p.l ? ' (' + esc(p.l) + ')' : '') : '…';
+const scriviStelle = n => { if (n != null) S.stelle = n; $('#stelle').textContent = S.stelle; };
+
+/* ---------- SCRIPT E FIRESTORE ---------- */
+let FS = null, AUTH = null;
+function op(x, zitto) {
+  if (!zitto) { S.invio++; document.body.classList.add('invio'); }
+  const fine = () => { if (!zitto && --S.invio <= 0) { S.invio = 0; document.body.classList.remove('invio'); } };
+  const manda = secondo => PONTE.sala(Object.assign({ s: S.s }, x)).catch(e => {
+    if (e.codice === 'SALA' && !secondo) return entra(true).then(() => manda(true));
+    throw e;
+  });
+  return manda(false).then(r => { fine(); sincro(r.ora); return r; }, e => { fine(); throw e; });
+}
+const dillo = e => { S.avviso = e && e.message || 'Riprova'; if (S.scr === 'sala') sala(); else mostraAvviso(); };
+function mostraAvviso() { if (!S.avviso) return; const d = document.createElement('div'); d.className = 'avviso'; d.style.cssText = 'position:fixed;left:14px;right:14px;top:70px;z-index:60'; d.textContent = S.avviso; S.avviso = ''; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+function carica(nome) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = PONTE.firebase.sdk + nome; s.onload = ok; s.onerror = () => no(new Error('Non riesco a collegarmi: controlla internet')); document.head.appendChild(s); }); }
+function entra(soloSessione) {
+  return PONTE.sala({ op: 'entra', chiave: PONTE.ricorda('chi') }).then(r => {
+    S.io = r.io; S.s = r.s; S.pre = r.pre; S.livello = r.livello; sincro(r.ora); scriviStelle(r.stelle); $('#nomeio').textContent = r.nome;
+    S.persone = {}; r.persone.forEach(p => S.persone[p.u] = p);
+    return soloSessione && FS ? r : collega(r);
+  });
+}
+async function collega(r) {
+  if (!window.firebase) await carica('firebase-app-compat.js');
+  if (!firebase.auth) await carica('firebase-auth-compat.js');
+  if (!firebase.firestore) await carica('firebase-firestore-compat.js');
+  if (!AUTH) {
+    const app = firebase.initializeApp(PONTE.firebase.config, 'sala');
+    AUTH = app.auth(); await AUTH.setPersistence('none'); FS = app.firestore();
+  }
+  if (!AUTH.currentUser || AUTH.currentUser.uid !== r.io) await AUTH.signInWithCustomToken(r.gettone);
+  return r;
+}
+const racc = n => FS.collection(S.pre + n);
+const leggiDoc = d => {
+  const x = d.data(), t = JSON.parse(x.json);
+  (x.comprati || []).forEach(v => { const q = JSON.parse(v); if (t.x && t.x.f === 'cartelle' && !t.x.cart[q.u]) { t.x.cart[q.u] = q.c; t.pers[q.u] = q.p; if (!t.sed.includes(q.u)) t.sed.push(q.u); } });   // Partita della 4a: chi ha appena preso le cartelle
+  return t;
+};
+let stacchi = [];
+function ascoltaSala() {
+  stacchi.forEach(f => f()); stacchi = [];
+  const senti = (q, dove) => stacchi.push(q.onSnapshot(s => { S[dove] = s.docs.map(leggiDoc); S[dove].forEach(t => sincro(t.ora)); if (S.scr === 'sala') sala(); }, e => console.log('Sala, elenco: ' + e.message)));
+  senti(racc('tavoli').where('lista', '==', 'aperti'), 'aperti');
+  senti(racc('tavoli').where('invitati', 'array-contains', S.io), 'inviti');
+}
+let tBat = 0;
+function battito(subito) { if (subito !== true && S.T && S.T.fase === 'gioco' && Date.now() - tBat < 80000) return; tBat = Date.now(); if (FS && S.io && document.visibilityState === 'visible') racc('online').doc(S.io).set({ q: firebase.firestore.FieldValue.serverTimestamp() }).catch(e => console.log('Sala, presenza: ' + e.message)); }
+let staccaT = [];
+function staccaTavolo() { staccaT.forEach(f => f()); staccaT = []; clearTimeout(tSveglia); }
+/** Da qui in poi guardo questo tavolo: ogni cambiamento ridisegna. */
+function segui(id) {
+  staccaTavolo(); S.tid = id; S.T = null; S.mano = null; S.locale = {};
+  const d = racc('tavoli').doc(id);
+  staccaT.push(d.onSnapshot(s => {
+    if (!s.exists || S.tid !== id) return;
+    const t = leggiDoc(s); if (S.T && S.T.v > t.v) return;
+    sincro(t.ora); S.T = t; arrivato();
+  }, () => { if (S.tid === id) { staccaTavolo(); S.tid = ''; S.T = null; aggiornaSala(); } }));   // non sono più a questo tavolo
+  staccaT.push(d.collection('mani').doc(S.io).onSnapshot(s => { if (s.exists && S.tid === id) { S.mano = leggiDoc(s); if (S.T && S.scr === 'tavolo') disegna(); } }, () => {}));
+}
+function arrivato() {
+  const t = S.T, x = t.x;
+  if (x && x.st && x.st[S.io] != null) scriviStelle(x.st[S.io]);
+  if (t.fase === 'chiuso' && !(t.g === 'tombola' && x && x.f === 'fine')) { staccaTavolo(); S.tid = ''; S.T = null; S.avviso = typeof t.msg === 'string' ? t.msg : ''; aggiornaSala(); return; }
+  if (t.fase === 'chiuso') { staccaTavolo(); S.tid = ''; }
+  if (S.scr === 'sala' && t.fase === 'attesa' ){ if (t.scade - ora() > 6000) { sala(); sveglia(); return; } }
+  if (t.fase === 'gioco' && stacchi.length) { stacchi.forEach(f => f()); stacchi = []; }   // mentre gioco non mi serve l'elenco dei tavoli: meno letture
+  S.scr = 'tavolo'; disegna(); sveglia();
+}
+/* SVEGLIA: quando passa la scadenza del tavolo un telefono chiama lo script. Prima il primo seduto, gli altri un po' dopo se non è cambiato niente. */
+let tSveglia = 0;
+function sveglia(ancora) {
+  clearTimeout(tSveglia);
+  const t = S.T; if (!t || !t.scade || !S.tid) return;
+  const fila = t.sed.filter(u => !t.via.includes(u)).concat(t.sed.filter(u => t.via.includes(u))), i = Math.min(6, fila.indexOf(S.io) < 0 ? 6 : fila.indexOf(S.io)), v = t.v;
+  tSveglia = setTimeout(() => {
+    if (!S.T || S.T.v !== v) return;
+    op({ op: 'tic', t: t.id }, true).catch(() => {}).then(() => { if (S.T && S.T.v === v) sveglia(2500); });
+  }, Math.max(0, t.scade - ora()) + 120 + i * 1300 + (ancora || 0));
+}
+const VEGLIATI = {};
+setInterval(() => {                                                         // in sala: i tavoli scaduti senza nessuno che li sveglia
+  if (S.scr !== 'sala' || document.visibilityState !== 'visible') return;
+  S.aperti.forEach(t => { if (t.scade && t.id !== S.tid && ora() - t.scade > 6000 && !(VEGLIATI[t.id] > Date.now())) { VEGLIATI[t.id] = Date.now() + 15000; setTimeout(() => op({ op: 'tic', t: t.id }, true).catch(() => {}), Math.random() * 4000); } });
+}, 2000);
+
+/* ---------- SALA ---------- */
+function aggiornaSala() { sala(); if (S.io) entra(true).then(() => { if (S.scr === 'sala') sala(); }, () => {}); }
+const prossimaClasse = () => { const c = S.aperti.find(t => t.classe && t.scade > ora() + 2500); return c ? c.scade : (Math.floor((ora() + 12000) / 60000) + 1) * 60000; };
+function sala() {
+  if (FS && S.io && !stacchi.length) ascoltaSala();
+  S.scr = 'sala'; document.title = 'Sala dei giochi';
+  const giochi = [
+    { k: 'tombola', q: 'Cartella 2 ⭐ · fino a 3', fig: figTomb() },
+    { k: 'sette', q: 'Puntata 1–' + MAXP[S.livello] + ' ⭐ a mano, al massimo metà delle tue stelle', fig: `<div class="figc">${carta(6)}${carta(19)}</div>` }];
+  const avv = S.avviso; S.avviso = '';
+  const aperti = k => S.aperti.filter(t => t.g === k && !t.classe && t.sed.length);
+  const cl = l => Object.values(S.persone).filter(p => p.g === l && p.s > 0).sort((a, b) => b.s - a.s);
+  const riga = t => { const qui = t.id === S.tid, s = t.sed.length, m = t.n - s; return `<div class="aperto ${qui ? 'qui' : ''}"><div><b>${t.di === S.io ? 'Il tuo tavolo' : 'Tavolo di ' + nomeP(t.pers[t.di])}</b><div class="conta"><b class="su-n">${s} su ${t.n}</b>${m > 0 ? ' · ' + (m === 1 ? 'manca 1' : 'mancano ' + m) : ''}</div><div class="sedie">${t.sed.map(u => `<span class="sedia ${t.pers[u].g === 'bimbo' ? 'b' : 'g'}">${nomeP(t.pers[u])}</span>`).join('')}</div></div>${qui ? '<button class="b-blu" data-a="torna">Ci sei</button>' : m > 0 ? `<button class="b-blu" data-a="siedi" data-v="${t.id}">Entra</button>` : ''}</div>`; };
+  $('#app').innerHTML = `<section class="sala"><h2>Sala dei giochi</h2><p class="sotto">Ognuno dal suo telefono, le stelle sono le fiches.</p>${avv ? `<div class="avviso">${esc(avv)}</div>` : ''}
+  ${S.tid && S.T ? `<div class="aperto attendi"><div><b>Aspetti a ${NOMI[S.T.g]}</b><div class="conta">${S.T.di === S.io ? 'il tuo tavolo' : 'tavolo di ' + nomeC(S.T.pers[S.T.di])} · ${S.T.sed.length} su ${S.T.n}</div></div><button class="b-blu" data-a="torna">Torna al tavolo</button></div>` : ''}
+  ${S.inviti.filter(t => t.id !== S.tid).map(t => `<div class="aperto attendi"><div><b>${nomeC(t.pers[t.di])} ti invita</b><div class="conta">${NOMI[t.g]} · ${t.sed.length} su ${t.n}</div></div><button class="b-blu" data-a="siedi" data-v="${t.id}">Entra</button><button class="b-ghost" data-a="no" data-v="${t.id}" aria-label="No, grazie">✕</button></div>`).join('')}
+  ${senzaStelle(2)}
+  <div class="tavoli">${giochi.map(g => { const l = aperti(g.k); return `<article class="tav"><h3>${NOMI[g.k]}</h3><div class="fig">${g.fig}</div><div class="quota">${g.q}</div>
+  ${g.k === 'tombola' ? `<div class="conta classe-t">Partita della 4a tra <span id="salaT">${mmss(prossimaClasse() - ora())}</span></div>` : ''}
+  <div class="tre"><button class="b-ghost ${S.vedi === g.k ? 'on' : ''}" data-a="vedi" data-v="${g.k}">Tavoli aperti<span class="nt">${l.length + (g.k === 'tombola' ? 1 : 0)}</span></button><button class="b-oro" data-a="crea" data-v="${g.k}">Crea tavolo</button></div>
+  ${S.vedi === g.k ? `<div class="lista">${g.k === 'tombola' ? '<div class="aperto classe"><div><b>Partita della 4a</b><div class="conta">tutta la classe</div></div><button class="b-blu" data-a="classe">Entra</button></div>' : ''}${l.map(riga).join('') || (g.k === 'tombola' ? '' : '<div class="conta">Nessun tavolo aperto</div>')}</div>` : ''}</article>`; }).join('')}</div>
+  <div class="classi">${['bimbo', 'grande'].map(l => `<div class="cl"><h3>Più stelle · ${l === 'bimbo' ? 'Bambini' : 'Grandi'}</h3><ol>${cl(l).slice(0, 8).map(p => `<li><span>${nomeP(p)}</span><span>${p.s} ⭐</span></li>`).join('')}</ol></div>`).join('')}</div></section>`;
+}
+setInterval(() => { const o = $('#salaT'); if (o) o.textContent = mmss(prossimaClasse() - ora()); }, 500);
+function senzaStelle(min) { return S.stelle >= min ? '' : '<div class="vuoto"><h3>Sei senza stelle</h3><p style="margin:4px 0 0">Rifalle con il presepe</p><div class="azioni"><button class="b-oro" data-a="quiz">Quiz del presepe</button><button class="b-ghost" data-a="esci">Enigma del giorno</button></div></div>'; }
+
+/* ---------- CREA TAVOLO ---------- */
+let I = null;
+function crea(k) {
+  S.scr = 'crea'; I = { k, n: Math.max(MINP[k], 4), scelti: new Set(), fase: 'tipo' }; scrollTo(0, 0); drawI();
+}
+function cercaOnline() {                                                   // chi ha la Sala aperta adesso: si legge solo quando serve
+  return racc('online').where('q', '>', new Date(ora() - 100000)).get().then(s => { S.online = {}; s.docs.forEach(d => S.online[d.id] = 1); if (S.scr === 'crea') drawI(); }, () => {});
+}
+function drawI() {
+  const k = I.k, mn = MINP[k]; let corpo;
+  if (I.fase === 'tipo') corpo = `<div class="msg">In quanti si gioca?</div><div class="pills quanti">${[...Array(MAXT - mn + 1)].map((_, j) => mn + j).map(x => `<button data-a="in" data-v="${x}" class="${I.n === x ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="conta" style="text-align:center">Si parte da soli quando siete in ${I.n}</div>
+    <div class="tipo2"><button class="b-blu big" data-a="nasce" data-v="1">Aperto a tutti</button><div class="oppure">oppure</div><button class="b-oro big" data-a="scegli">Solo inviti</button></div>`;
+  else {
+    const g = Object.values(S.persone).filter(p => p.u !== S.io).sort((a, b) => a.n.localeCompare(b.n)), on = g.filter(p => S.online[p.u]), off = g.filter(p => !S.online[p.u]), tot = I.scelti.size + 1;
+    const b = p => `<button data-a="isel" data-v="${p.u}" class="${I.scelti.has(p.u) ? 'on' : ''} ${S.online[p.u] ? 'onl' : 'off'}" ${!I.scelti.has(p.u) && I.scelti.size >= MAXT - 1 ? 'disabled' : ''}><i class="pt"></i>${nomeP(p)}</button>`;
+    corpo = `<div class="msg">Chi inviti? <span class="conta">fino a ${MAXT - 1}</span></div><div class="grp"><i class="pt on"></i>Online · ${on.length}</div><div class="inv">${on.map(b).join('')}</div><div class="grp"><i class="pt"></i>Non collegati</div><div class="inv">${off.map(b).join('')}</div>
+    <div class="azioni">${tot >= mn ? `<button class="b-blu big" data-a="nasce" data-v="0">Crea tavolo · in ${tot}</button>` : ''}<button class="b-ghost" data-a="tipo">Indietro</button></div>`;
+  }
+  $('#app').innerHTML = `<section class="gioco"><div class="barra"><button class="b-ghost" data-a="sala">← Sala</button><h2>${NOMI[k]}</h2></div><div class="panno">${corpo}</div></section>`;
+}
+/* un posto alla volta: prima di entrare altrove si chiede */
+function chiedi(titolo, sotto, si, no, poi) {
+  const v = $('#conf'); if (v) v.remove();
+  const d = document.createElement('div'); d.className = 'conf'; d.id = 'conf';
+  d.innerHTML = `<div class="conf-box"><b>${titolo}</b><div class="conta">${sotto}</div><div class="azioni"><button class="b-oro" data-a="confsi">${si}</button><button class="b-ghost" data-a="confno">${no}</button></div></div>`;
+  document.body.appendChild(d); S.chiedi = poi;
+}
+function lascia() { const id = S.tid; staccaTavolo(); S.tid = ''; S.T = null; return id ? op({ op: 'lascia', t: id }) : Promise.resolve(); }
+function primaLascia(poi) {
+  const t = S.T; if (!S.tid || !t) return poi();
+  if (t.classe && (t.x.f === 'fine' || !t.x.cart[S.io])) { staccaTavolo(); S.tid = ''; S.T = null; return poi(); }   // partita della 4a finita, o la guardavo soltanto
+  if (t.fase === 'attesa') chiedi(`Lasci il posto ${t.di === S.io ? 'al tuo tavolo' : 'al tavolo di ' + nomeC(t.pers[t.di])}?`, `${NOMI[t.g]} · ${t.sed.length} su ${t.n}`, 'Sì, lo lascio', 'No, resto', () => lascia().then(poi, dillo));
+  else chiedi('Ti alzi dal tavolo?', t.g === 'tombola' ? 'Le tue cartelle restano in gioco' : 'La mano in corso la finisce il computer', 'Sì, mi alzo', 'No, resto', () => { [9000, 25000, 60000].forEach(ms => setTimeout(() => { if (S.scr === 'sala') aggiornaSala(); }, ms)); lascia().then(poi, dillo); });   // la mano finisce dopo: il saldo si rilegge
+}
+function siedi(id) { primaLascia(() => op({ op: 'siedi', t: id }).then(() => vaiTavolo(id), e => e.codice === 'POSTO' ? altroPosto(() => siedi(id)) : dillo(e))); }
+/* lo script dice che sono seduto altrove (per esempio dal telefono dell'altro genitore) */
+function altroPosto(poi) { chiedi('Sei già a un altro tavolo', 'Forse da un altro telefono', 'Lo lascio', 'Resto là', () => entra(true).then(r => op({ op: 'lascia', t: r.tavolo })).then(poi, dillo)); }
+function vaiTavolo(id) { S.scr = 'tavolo'; $('#app').innerHTML = '<div class="carica">Un momento…</div>'; scrollTo(0, 0); segui(id); }
+function classe() { primaLascia(() => op({ op: 'classe' }).then(r => { S.nCart = 2; vaiTavolo(r.t); }, dillo)); }
+
+/* ---------- AL TAVOLO ---------- */
+function disegna() {
+  const t = S.T; if (!t) return;
+  if (t.fase === 'attesa') return drawW();
+  if (t.g === 'tombola') return drawT();
+  drawM();
+}
+function testoMsg(m) { if (!m || typeof m === 'string') return esc(m || ''); return m.u === S.io && m.tu ? esc(m.tu) : esc(m.a).replace('{u}', m.u && S.T.pers[m.u] ? esc(S.T.pers[m.u].n) : ''); }
+const schermo = (tit, corpo) => { $('#app').innerHTML = `<section class="gioco"><div class="barra"><button class="b-ghost" data-a="sala">← Sala</button><h2>${tit}</h2></div>${corpo}</section>`; };
+const comandi = h => `<div class="comandi">${h}</div>`;
+function drawW() {
+  const t = S.T, s = t.sed.length, el = ora() - t.creato, att = Object.values(t.inv).filter(x => x === 'att').length, pieno = t.aperto ? s >= t.n : !att;
+  const st = { att: 'invitato…', no: 'ha detto di no', scaduto: 'non ha risposto' };
+  const posti = t.sed.map(u => `<div class="att ${u === S.io ? 'io' : ''}"><span>${u === S.io ? 'Tu' : nomeP(t.pers[u])}${u === t.di ? ' · ha creato il tavolo'.replace('ha creato', u === S.io ? 'hai creato' : 'ha creato') : ''}</span><span>seduto ✓</span></div>`).join('') +
+    (t.aperto ? [...Array(Math.max(0, t.n - s))].map(() => '<div class="att vuoto"><span>posto libero</span><span>…</span></div>').join('') : Object.keys(t.inv).filter(u => t.inv[u] !== 'si').map(u => `<div class="att ${t.inv[u] === 'att' ? '' : 'vuoto'}"><span>${nomeP(t.pers[u])}</span><span>${st[t.inv[u]]}</span></div>`).join(''));
+  schermo(NOMI[t.g], `<div class="panno"><div class="msg">${t.di === S.io ? 'Il tuo tavolo' : 'Tavolo di ' + nomeP(t.pers[t.di])} · ${t.aperto ? 'aperto a tutti' : 'solo inviti'}</div>
+  <div class="quanti-big"><b>${s}</b> su ${t.n}</div>
+  ${pieno ? `<div class="via">Si parte tra <b id="viaT">${Math.max(0, Math.ceil((t.scade - ora()) / 1000))}</b></div>` : `<div class="conta" style="text-align:center">${t.aperto ? (t.n - s === 1 ? 'Manca 1 giocatore' : 'Mancano ' + (t.n - s) + ' giocatori') + ' · si parte da soli' : 'Si parte quando tutti hanno risposto'}</div>`}
+  ${posti}
+  ${pieno ? '' : `<div class="conta" style="text-align:center">${t.aperto ? 'Se non si riempie, si chiude tra ' : 'Chi non risponde libera il posto tra '}<span id="restaT">${mmss(t.scade - ora())}</span></div>`}
+  <div class="azioni">${t.di === S.io && !pieno && el >= DUE && s >= MINP[t.g] ? `<button class="b-blu" data-a="partiamo">Partiamo in ${s}</button>` : ''}${pieno ? '' : '<button class="b-ghost" data-a="lascia">Lascia il posto</button>'}</div></div>`);
+  if (t.di === S.io && !pieno && el < DUE && s >= MINP[t.g]) { clearTimeout(S.tDue); S.tDue = setTimeout(() => { if (S.T === t && S.scr === 'tavolo') drawW(); }, DUE - el + 300); }
+}
+setInterval(() => {                                                        // i conti alla rovescia
+  const t = S.T; if (!t) return; const r = t.scade - ora();
+  let o = $('#viaT'); if (o) o.textContent = Math.max(0, Math.ceil(r / 1000));
+  o = $('#restaT'); if (o) o.textContent = mmss(r);
+  o = $('#tbOra'); if (o) o.textContent = mmss(r);
+  o = $('#assT'); if (o) o.innerHTML = r <= 20000 ? `⏱ <b>${Math.max(0, Math.ceil(r / 1000))}</b> s, poi gioca il computer al posto tuo` : '';
+}, 250);
+
+/* ---------- CARTE ---------- */
+const SEMI = ['denari', 'coppe', 'spade', 'bastoni'];
+const img = (f, r) => `<svg viewBox="0 0 60 105" style="border-radius:4px;background:#fff" ${r ? `role="img" aria-label="${r}"` : 'aria-hidden="true"'}><image href="carte/${f}.jpg" width="60" height="105" preserveAspectRatio="xMidYMid slice"/></svg>`;
+const NV = ['', 'asso', '2', '3', '4', '5', '6', '7', 'fante', 'cavallo', 're'];
+function carta(c) { return c < 0 ? img('dorso', 'carta coperta') : img(SEMI[Math.floor(c / 10)] + '-' + (c % 10 + 1), NV[c % 10 + 1] + ' di ' + SEMI[Math.floor(c / 10)]); }
+const grande = c => `<div class="carta ${c === 9 ? 'matta' : ''}">${carta(c)}</div>`, mini = c => `<span class="mc">${carta(c)}</span>`;
+const val = c => c % 10 + 1 <= 7 ? c % 10 + 1 : .5;
+function punti(m) { let s = 0, mt = false; m.forEach(c => { if (c === 9) mt = true; else s += val(c); }); if (!mt) return s; let b = s + .5; for (let k = 1; k <= 7; k++) if (s + k <= 7.5) b = Math.max(b, s + k); return b; }
+const fmt = p => p % 1 ? (Math.floor(p) || '') + '½' : String(p);
+const vista = m => { const r = m.filter(c => c >= 0), s = r.filter(c => c !== 9); return r.length ? (s.length ? fmt(s.reduce((a, c) => a + val(c), 0)) : '') + (r.includes(9) ? (s.length ? ' + ' : '') + 'matta' : '') : ''; };
+
+/* ---------- SETTE E MEZZO ---------- */
+function scena(seats, centro) {
+  const n = seats.length, basso = innerHeight < 760, a0 = basso ? -162 : -172, sp = basso ? 144 : 164;
+  return `<div class="scena ${n >= 5 ? 'folla' : ''}"><div class="feltro"></div><div class="centro">${centro}</div>${seats.map((s, i) => {
+    const r = (n === 1 ? -90 : a0 + sp * i / (n - 1)) * Math.PI / 180, x = Math.min(87, Math.max(13, 50 + 47 * Math.cos(r))), y = 2 + 46 * (1 + Math.sin(r));
+    return `<div class="seat ${tipo(s.g)} ${s.cls || ''}" style="left:${x}%;top:${y}%"><div class="avatar">${s.av || esc(s.p.n[0])}</div><div class="nome">${nomeP(s.p)}</div>${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.es && s.vis ? `<span class="esito ${s.es[0]}">${s.es[1]}</span>` : ''}${s.vis ? `<div class="vis">${s.vis}</div>` : ''}${s.carte && s.carte.length ? `<div class="minis ${s.carte.length >= 5 ? 'tante' : ''}">${s.carte.map(mini).join('')}</div>` : ''}${s.es && !s.vis ? `<span class="esito ${s.es[0]}">${s.es[1]}</span>` : ''}</div>`; }).join('')}</div>`;
+}
+const davanti = (lab, html, es, lati) => `<div class="mio"><div class="miotit"><span>${lab}</span>${es ? `<span class="esito ${es[0]}">${es[1]}</span>` : ''}</div>${lati ? `<div class="conlati">${lati[0]}<div class="ventaglio">${html}</div>${lati[1]}</div>` : `<div class="ventaglio">${html}</div>`}</div>`;
+const esito = e => e ? [e[0] >= 0 ? 'w' : 'l', (e[0] >= 0 ? '+' : '−') + Math.abs(e[0]) + ' ⭐' + (e[1] ? ' reale' : '')] : null;
+let tPasso = 0;
+function drawM() {
+  clearTimeout(tPasso);
+  const t = S.T, x = t.x, io = S.io, P = t.pers, bIo = x.banco === io, i = t.sed.indexOf(io), altri = t.sed.slice(i + 1).concat(t.sed.slice(0, Math.max(0, i)));
+  const sg = x.sg, inMano = ['punta', 'tu', 'banco', 'fine'].includes(x.f);
+  let msg = testoMsg(t.msg), seats, mia, lati = null, cmd = '';
+  const tocca = t.sed.includes(io) && (x.turno === io || x.f === 'punta' && x.ord.includes(io) && !x.p[io]);
+  if (sg) {                                                                // sorteggio del primo banco
+    const k = x.f === 'sorteggio' ? Math.max(0, Math.min(sg.seq.length, Math.floor((ora() - sg.t0) / 420) + 1)) : sg.seq.length, ult = {};
+    sg.seq.slice(0, k).forEach(q => ult[q[0]] = q[1]);
+    if (x.f === 'sorteggio' && k < sg.seq.length) tPasso = setTimeout(() => S.T === t && S.scr === 'tavolo' && drawM(), Math.max(60, sg.t0 + k * 420 - ora()));
+    const preso = k === sg.seq.length;
+    if (x.f === 'sorteggio' && preso) msg = sg.chi === io ? 'Il re di denari è tuo!' : esc(P[sg.chi].n) + ' prende il re di denari';
+    seats = altri.map(u => ({ p: P[u], g: P[u].g, cls: preso && sg.chi === u ? 'turno' : '', sub: sg.fuori.includes(u) ? 'fuori' : '', carte: ult[u] != null ? [ult[u]] : [] }));
+    mia = davanti('Tu' + (sg.fuori.includes(io) ? ' · fuori' : ''), ult[io] != null ? grande(ult[io]) : '<div class="vuote"></div>');
+  } else {
+    // a fine mano le carte del banco-computer si scoprono una alla volta, poi i risultati
+    const tot = x.b.length, kb = x.f === 'fine' && !x.banco ? Math.min(tot, 1 + Math.floor((ora() - x.t0) / 800)) : tot, fin = x.f === 'fine' && kb >= tot;
+    if (x.f === 'fine' && !fin) { msg = 'Il banco scopre'; tPasso = setTimeout(() => S.T === t && S.scr === 'tavolo' && drawM(), Math.max(60, x.t0 + kb * 800 - ora())); }
+    const b = x.b.slice(0, kb), scop = m => m.length && m[0] >= 0;
+    const visto = m => scop(m) ? (punti(m) > 7.5 ? '<small>sballato</small>' : '<small>totale</small>' + fmt(punti(m))) : vista(m) ? '<small>scoperte</small>' + vista(m) : '';
+    const seat = u => {
+      if (u === x.banco) return { p: P[u], g: P[u].g, cls: 'banco ' + (x.turno === u ? 'turno' : ''), sub: inMano ? 'Banco' : 'Banco · ' + (x.st[u] || 0) + ' ⭐', vis: inMano ? visto(b) : '', carte: inMano ? b : [], es: fin ? esito([x.esB]) : null };
+      const gioca = inMano && x.m[u], m = gioca ? (x.f === 'fine' && !fin && punti(x.m[u]) < 7.5 ? [-1].concat(x.m[u].slice(1)) : x.m[u]) : [];
+      return { p: P[u], g: P[u].g, cls: x.turno === u ? 'turno' : '', sub: !inMano ? (x.st[u] || 0) + ' ⭐' : !gioca ? 'guarda' : fin ? '' : x.p[u] ? 'punta ' + x.p[u] + ' ⭐' : 'punta…', vis: gioca ? visto(m) : '', carte: m, es: fin && gioca ? esito(x.es[u]) : null };
+    };
+    seats = altri.map(seat);
+    if (!x.banco) seats.splice(Math.floor(seats.length / 2), 0, { p: { n: 'Il computer' }, av: '★', cls: 'banco', sub: 'Banco', vis: inMano ? visto(b) : '', carte: inMano ? b : [], es: fin ? esito([x.esB]) : null });
+    const apri = m => m[0] < 0 && S.mano && S.mano.mano === x.mano ? [S.mano.c].concat(m.slice(1)) : m;
+    const dl = [`<button class="b-blu lato" data-a="m" data-v="carta">Carta</button>`, `<button class="b-oro lato" data-a="m" data-v="sto">Sto</button>`];
+    const val7 = m => m[0] < 0 ? '…' : punti(m) > 7.5 ? 'sballato' : fmt(punti(m));
+    if (bIo && inMano) { const m = apri(x.b); if (x.f === 'banco') lati = dl; mia = davanti('Banco · tu · ' + val7(m), m.map(c => c < 0 ? `<div class="carta">${carta(-1)}</div>` : grande(c)).join(''), fin ? esito([x.esB]) : null, lati); }
+    else if (inMano && x.m[io]) {
+      const m = apri(x.m[io]); if (x.f === 'tu' && x.turno === io) lati = dl;
+      mia = davanti(`Tu · ${val7(m)}${x.p[io] ? ' · ' + x.p[io] + ' ⭐' : x.tetto[io] ? ' · puntata fino a ' + x.tetto[io] + ' ⭐' : ''}`, m.map(c => c < 0 ? `<div class="carta">${carta(-1)}</div>` : grande(c)).join(''), fin ? esito(x.es[io]) : null, lati);
+    } else mia = davanti(bIo ? 'Banco · tu' : 'Tu', '<div class="vuote"></div>');
+    if (x.f === 'punta') {
+      if (x.ord.includes(io) && !x.p[io]) cmd = `<div class="pills rigo">${[...Array(MAXP[S.livello])].map((_, j) => `<button class="b-oro" data-a="punta" data-v="${j + 1}" ${j + 1 > x.tetto[io] ? 'disabled' : ''}>${j + 1} ⭐</button>`).join('')}</div>`;
+      else { msg = 'Gli altri guardano la carta e puntano'; if (!bIo && !x.ord.includes(io)) cmd = senzaStelle(2) + '<div class="log">Questa mano la guardi</div>'; }
+    } else if (x.f === 'dai') {
+      if (!bIo) cmd = senzaStelle(2) + '<div class="log">Aspetta le carte dal banco</div>';
+      else cmd = S.cedi ? `<div class="log">A chi cedi il banco?</div><div class="inv">${altri.map(u => `<button data-a="cedi" data-v="${u}" ${(x.st[u] || 0) < 2 ? 'disabled' : ''}>${nomeP(P[u])}</button>`).join('')}<button data-a="cedi" data-v="">Al computer</button></div><button class="b-ghost" data-a="cedimenu">Annulla</button>` :
+        '<div class="azioni"><button class="b-blu" data-a="m" data-v="dai">Dai le carte</button><button class="b-ghost" data-a="cedimenu">Cedi il banco</button></div>';
+    } else if (x.f === 'fine' && x.rec === io && fin) { msg = 'Sette e mezzo reale! Vuoi il banco?'; cmd = '<div class="azioni"><button class="b-oro big" data-a="m" data-v="si">Prendo il banco</button><button class="b-ghost" data-a="m" data-v="no">Lascio stare</button></div>'; }
+    else if (x.f === 'fine' && x.rec && fin) msg += ' · ' + esc(P[x.rec].n) + ' ha il sette e mezzo reale';
+    else if ((x.f === 'tu' || x.f === 'banco') && x.turno !== io) cmd = '<div class="log">Aspetta il tuo turno</div>';
+  }
+  if ((x.f === 'sgscelta' || x.f === 'offerta') && x.turno === io) cmd = '<div class="azioni"><button class="b-oro big" data-a="m" data-v="si">Prendo il banco</button><button class="b-ghost" data-a="m" data-v="no">No, grazie</button></div>';
+  if (x.f !== 'dai') S.cedi = false;
+  const ass = t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : tocca ? '<div class="ass" id="assT"></div>' : '';
+  schermo('Sette e mezzo', scena(seats, `<div class="cmsg">${msg}</div>`) + mia + comandi(ass + cmd));
+}
+
+/* ---------- TOMBOLA ---------- */
+const PREMI = [[2, 'Ambo'], [3, 'Terno'], [4, 'Quaterna'], [5, 'Cinquina'], [15, 'Tombola']], QUOTE = [.10, .15, .20, .25, .30];
+const logoT = '<div class="tb-logo" aria-label="Tombola"><div class="tb-pall"><span class="tb-b">25</span><span class="tb-b">12</span></div><div class="tb-scritta">Tombola</div></div>';
+const manca = (c, k, us) => { const r = [0, 0, 0]; c.g.forEach((n, i) => { if (n && us.has(n)) r[Math.floor(i / 9)]++; }); return k === 15 ? 15 - r[0] - r[1] - r[2] : Math.max(0, k - Math.max(...r)); };
+function faccia(u, lab) { const p = S.T.pers[u], me = u === S.io; return `<div class="tb-v ${me ? 'io' : ''} ${tipo(p.g)}"><div class="tb-vq">${lab}</div><div class="avatar">${me ? 'T' : esc(p.n[0])}</div><div class="tb-vn">${me ? 'Tu' : nomeP(p)}</div></div>`; }
+function drawT() {
+  clearTimeout(tPasso);
+  const t = S.T, x = t.x, io = S.io, tit = t.classe ? 'Tombola della 4a' : 'Tombola';
+  if (x.f === 'cartelle') {
+    const max = Math.min(3, Math.floor(S.stelle / 2)), mie = x.cart[io], dentro = Object.keys(x.cart); S.nCart = Math.max(1, Math.min(S.nCart, max || 1));
+    const scelta = mie ? `<div class="tb-uso">Sei dentro · cartelle in uso: <b>${mie.length}</b></div>` : max < 1 ? senzaStelle(2) :
+      `<div class="tb-sc"><div class="tb-dom">Quante cartelle porti?</div><div class="tb-frecce"><button class="tb-fr" data-a="tn" data-v="-1" aria-label="Meno" ${S.nCart <= 1 ? 'disabled' : ''}>◀</button><b>${S.nCart}</b><button class="tb-fr" data-a="tn" data-v="1" aria-label="Più" ${S.nCart >= max ? 'disabled' : ''}>▶</button></div><div class="tb-costo">${ST} ${S.nCart * 2}</div><div class="azioni" style="margin:0"><button class="b-blu big" data-a="tgioca">Gioca</button></div></div>`;
+    schermo(tit, `<div class="tb tb-attesa"><div class="tb-ora">${t.msg ? testoMsg(t.msg) : 'La partita inizierà'} tra <b>⏱ <span id="tbOra">${mmss(t.scade - ora())}</span></b></div>${logoT}${SACCO}${scelta}
+      <div class="tb-dentro"><div class="tb-mini">${t.classe ? 'Della 4a' : 'Al tavolo'} già dentro · ${dentro.length}</div><div class="tb-facce">${dentro.map(u => `<span class="avatar ${tipo(t.pers[u].g)}">${esc(t.pers[u].n[0])}</span>`).join('')}</div><div class="tb-nomi">${dentro.map(u => nomeC(t.pers[u])).join(' · ')}</div></div></div>`);
+    return;
+  }
+  const tot = x.estr.length, k = x.f === 'fine' ? tot : Math.max(0, Math.min(tot, Math.floor((ora() - x.t0) / 2000) + 1)), fine = k >= tot;
+  const usciti = x.estr.slice(0, k), us = new Set(usciti), vinti = x.vinti.filter(v => v[0] <= k), p = PREMI[vinti.length], ult = usciti.slice(-4).reverse(), chi = Object.keys(x.cart), mie = x.cart[io] || [];
+  if (!fine) tPasso = setTimeout(() => S.T === t && S.scr === 'tavolo' && drawT(), Math.max(80, x.t0 + k * 2000 - ora()));
+  const quota = i => Math.max(1, Math.round(x.monte * QUOTE[i])), nome = s => PREMI.find(q => q[0] === s)[1];
+  const ori = mie.filter(c => us.has(c.o)).length, uv = vinti[vinti.length - 1];
+  let barra;
+  if (uv && k - uv[0] < 3 || fine) {
+    const mio = uv[2].includes(io), alt = uv[2].filter(u => u !== io).map(u => esc(t.pers[u].n));
+    barra = `<div class="tb-barra news ${mio ? 'mia' : ''}">${mio ? `Hai fatto ${nome(uv[1])}! +${uv[3]} ⭐${alt.length ? ' (con ' + alt.join(', ') + ')' : ''}` : `${alt.join(' e ')} ${alt.length > 1 ? 'hanno' : 'ha'} fatto ${nome(uv[1])}!`}</div>`;
+  } else barra = `<div class="tb-barra"><b>${p[1]}:</b> ${ST} ${quota(vinti.length)}<span class="tb-oroc">${ori ? '★ +' + ori : ''}</span></div>`;
+  const vicini = fine ? x.vinti.flatMap(v => v[2].map(u => faccia(u, nome(v[1])))).slice(-5).reverse().join('') :
+    chi.map(u => [u, Math.min(...x.cart[u].map(c => manca(c, p[0], us)))]).sort((a, b) => a[1] - b[1] || (b[0] === io) - (a[0] === io)).slice(0, 5).map(q => faccia(q[0], q[1] + ' per ' + p[1])).join('');
+  const cart = mie.map((c, i) => `<div class="tb-c"><div class="tb-ch"><span class="tb-cn">${i + 1}</span>${fine ? 'Fine' : manca(c, p[0], us) + ' per ' + p[1]}</div><div class="tb-g">${c.g.map(n => n ? `<span class="${us.has(n) ? 'x' : ''} ${n === c.o ? 'oro' : ''} ${n === ult[0] ? 'nu' : ''}">${n === c.o ? '<svg class="tb-st" viewBox="0 0 24 24"><use href="#st"/></svg>' : ''}<i>${n}</i></span>` : '<span></span>').join('')}</div></div>`).join('') || '<div class="tb-guardi">Guardi la partita<small>alla prossima prendi le cartelle</small></div>';
+  const mv = vinti.filter(v => v[2].includes(io)), anima = S.locale.k !== k; S.locale.k = k;
+  const spesa = mie.length * 2, bilancio = mv.reduce((s, v) => s + v[3], 0) + ori - spesa;
+  const sotto = comandi((mv.length || ori ? `<div class="log">🎉 ${mv.length ? 'Hai fatto ' + mv.map(v => nome(v[1])).join(', ') : ''}${ori ? `${mv.length ? ' · ' : ''}caselle d'oro +${ori} ⭐` : ''}</div>` : '') + (fine ? (mie.length ? `<div class="log">In tutto ${bilancio >= 0 ? '+' : '−'}${Math.abs(bilancio)} ⭐</div>` : '') + (t.classe ? '<button class="b-blu" data-a="ancora">Prossima partita</button>' : '<div class="log">Tra poco si rigioca</div>') : ''));
+  schermo(tit, `<div class="tb"><div class="tb-top"><div class="tb-fila">${ult.length ? ult.map((n, i) => `<span class="tb-b ${i ? '' : 'gr'} ${!i && anima && !fine ? 'rotola' : ''}">${n}</span>`).join('') : '<span class="tb-b gr">?</span>'}</div><div class="tb-gioc">Giocatori<b>${chi.length}</b></div></div>
+    ${barra}${fine ? `<div class="tb-fine">${sotto}</div>` : ''}<div class="tb-corpo"><aside class="tb-vicini">${vicini}</aside><div class="tb-carts">${cart}</div></div>
+    <div class="premi">${PREMI.map((q, i) => { const v = vinti[i]; return `<div class="pr ${v ? 'vinto' : ''}">${q[1]}<b>${v ? v[3] : quota(i)} ⭐</b>${v ? v[2].map(u => u === io ? 'Tu' : esc(t.pers[u].n)).join(', ') : ''}</div>`; }).join('')}</div>
+    <details class="tabd" ${S.tab ? 'open' : ''}><summary>Tabellone · ${k} usciti</summary><div class="tab">${[...Array(90)].map((_, i) => `<div class="${us.has(i + 1) ? 'on' : ''}">${i + 1}</div>`).join('')}</div></details>
+    ${fine ? '' : sotto}</div>`);
+}
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.tabd')) S.tab = e.target.open; }, true);
+
+/* ---------- QUIZ DEL PRESEPE: 5 stelle per risposta giusta, senza limite ---------- */
+let Q = null;
+const mescola = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function quiz() { S.scr = 'quiz'; Q = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), i: 0, ok: 0, r: null, d: mescola([...QUIZ[S.livello === 'bimbo' ? 'B' : 'G']]).slice(0, 3).map(q => ({ t: q[0], g: q[1], o: mescola(q.slice(1)) })) }; drawQ(); }
+function drawQ() {
+  const q = Q.d[Q.i];
+  schermo('Quiz del presepe', `<div class="panno">${!q ? `<div class="msg">${Q.ok ? '+' + Q.ok * 5 + ' ⭐' : 'Nessuna stella questa volta'}</div><div class="azioni"><button class="b-oro" data-a="quiz">Altre domande</button><button class="b-blu" data-a="sala">Alla sala dei giochi</button></div>` :
+    `<div class="conta" style="text-align:center">Domanda ${Q.i + 1} di 3 · 5 ⭐</div><div class="domanda">${esc(q.t)}</div><div class="risp">${q.o.map((o, j) => `<button data-a="qr" data-v="${j}" class="${Q.r === null ? '' : o === q.g ? 'giusta' : j === Q.r ? 'sbagliata' : ''}" ${Q.r === null ? '' : 'disabled'}>${esc(o)}</button>`).join('')}</div>
+    ${Q.r !== null ? `<div class="msg">${q.o[Q.r] === q.g ? 'Giusto! +5 ⭐' : 'Era «' + esc(q.g) + '»'}</div><div class="azioni"><button class="b-blu" data-a="qavanti">Avanti</button></div>` : ''}`}</div>`);
+}
+function mandaQuiz(id, n, i) { op({ op: 'quiz', id, giuste: n }, true).then(r => scriviStelle(r.stelle), e => { if (i < 4) setTimeout(() => mandaQuiz(id, n, i + 1), 2000 * (i + 1)); else dillo(e); }); }
+
+/* ---------- TOCCHI ---------- */
+const mossa = (m, x) => op({ op: 'mossa', t: S.tid, m, x }).catch(dillo);
+const FAI = {
+  esci() { const via = () => location.replace('presepe.html' + location.search); if (S.tid) primaLascia(via); else via(); },
+  sala() { if (S.scr === 'tavolo' && S.tid && S.T && S.T.fase !== 'attesa') { return primaLascia(aggiornaSala); } if (S.scr === 'tavolo' && !S.tid) { S.T = null; return aggiornaSala(); } sala(); },
+  vedi(v) { S.vedi = S.vedi === v ? null : v; sala(); },
+  crea(v) { primaLascia(() => crea(v)); }, in(v) { I.n = +v; drawI(); }, tipo() { I.fase = 'tipo'; drawI(); },
+  scegli() { I.fase = 'scegli'; drawI(); cercaOnline(); }, isel(v) { I.scelti.has(v) ? I.scelti.delete(v) : I.scelti.add(v); drawI(); },
+  nasce(v) { const q = () => op({ op: 'crea', g: I.k, aperto: v === '1', n: I.n, inv: [...I.scelti] }).then(r => vaiTavolo(r.t), e => e.codice === 'POSTO' ? altroPosto(q) : dillo(e)); q(); },
+  siedi, classe, quiz, ancora() { S.T = null; classe(); },
+  no(v) { op({ op: 'no', t: v }).catch(dillo); }, torna() { S.scr = 'tavolo'; disegna(); }, lascia() { primaLascia(aggiornaSala); },
+  partiamo() { op({ op: 'partiamo', t: S.tid }).catch(dillo); },
+  confsi() { const f = S.chiedi; S.chiedi = null; $('#conf').remove(); if (f) f(); }, confno() { S.chiedi = null; $('#conf').remove(); },
+  tn(v) { S.nCart += +v; drawT(); },
+  tgioca() { const q = () => op({ op: 'cartelle', t: S.tid, n: S.nCart, classe: !!S.T.classe }).catch(e => e.codice === 'POSTO' ? altroPosto(q) : dillo(e)); q(); },
+  m(v) { mossa(v); }, punta(v) { mossa('punta', +v); }, cedimenu() { S.cedi = !S.cedi; drawM(); }, cedi(v) { S.cedi = false; mossa('cedi', v); },
+  cisono() { op({ op: 'cisono', t: S.tid }).catch(dillo); },
+  qr(v) { const q = Q.d[Q.i]; Q.r = +v; if (q.o[Q.r] === q.g) Q.ok++; drawQ(); }, qavanti() { Q.i++; Q.r = null; if (Q.i >= Q.d.length && Q.ok) mandaQuiz(Q.id, Q.ok, 0); drawQ(); },
+  riprova() { avvia(); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && FAI[b.dataset.a]) FAI[b.dataset.a](b.dataset.v); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { battito(true); if (S.T) { if (S.scr === 'tavolo') disegna(); sveglia(); } } });
+let pTemp = 0; addEventListener('resize', () => { clearTimeout(pTemp); pTemp = setTimeout(() => { if (S.scr === 'tavolo' && S.T) disegna(); }, 200); });
+window.PRESEPE_ESCI = () => { staccaTavolo(); stacchi.forEach(f => f()); };
+
+async function avvia() {
+  $('#app').innerHTML = '<div class="carica">Un momento…</div>';
+  if (!PONTE || !PONTE.sala) { $('#app').innerHTML = '<div class="carica">La Sala si apre dall’app della 4a</div>'; return; }
+  try {
+    await PONTE.coda.parti();                                              // prima i risultati del presepe rimasti nel telefono: il saldo dev'essere giusto
+    const r = await entra();
+    battito(true); clearInterval(S.tB); S.tB = setInterval(battito, 45000);
+    if (r.tavolo) vaiTavolo(r.tavolo); else sala();
+  } catch (e) {
+    console.log('Sala: ' + (e.codice || e.code || '') + ' ' + e.message);
+    $('#app').innerHTML = `<div class="carica">${esc(e.codice ? e.message : 'Non riesco a collegarmi alla Sala')}<div class="conta">${esc(e.code || '')}</div><div class="azioni"><button class="b-oro" data-a="riprova">Riprova</button></div></div>`;
+  }
+}
+avvia();
+})();
+</script>
+</body>
+</html>

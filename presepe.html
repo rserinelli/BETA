@@ -88,6 +88,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="porte">
     <button class="porta oro" data-vai="presepe"><svg id="miniPresepe" viewBox="560 300 300 190" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
     <button class="porta notte" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Giochini</strong><span id="statoGiochi"></span></button>
+    <button class="porta notte" data-sala id="portaSala" style="grid-column:1/-1;min-height:0" hidden><div class="giochetti">🎱🃏</div><strong>Sala dei giochi</strong><span>Tombola · Sette e mezzo</span></button>
   </div>
   <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
@@ -844,7 +845,7 @@ function avvia() {
   $('chiLista').innerHTML = '<span>Un momento…</span>';
   PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
   PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
-    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.23' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
+    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.24' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
@@ -1009,6 +1010,7 @@ let tTocco = 0;
 function dopoIlTocco(f) { clearTimeout(tTocco); requestAnimationFrame(() => { clearTimeout(tTocco); tTocco = setTimeout(() => { if (!$('copertina').hidden) f(); }, 180); }); }
 function chiScelto() { document.querySelectorAll('#chiLista [data-chi]').forEach(b => { b.className = 'pill ' + (b.dataset.chi === st.chiave ? 'oro scelta' : 'crema'); }); }
 function copertina() {
+  $('portaSala').hidden = !(PONTE && PONTE.sala && dati.aperto);
   metti('sfondo', JSON.stringify([st.giorno, dati.classe, st.risolti.includes('cadenti') && st.io]), () => scenaSvg('classe', { statica: 1 }));
   metti('miniPresepe', JSON.stringify([st.giorno, st.posati, st.deco, st.io]), () => scenaSvg('mio', { statica: 1, mini: 1 }));
   $('chiLista').innerHTML = dati.giocatori.map(x => `<button class="pill ${x.chiave === st.chiave ? 'oro scelta' : 'crema'}" data-chi="${esc(x.chiave)}">${x.livello === 'bimbo' ? '🧒' : '🧑'} ${esc(x.breve || x.nome)}</button>`).join('') + (dati.aperto ? '<button class="pill crema" data-aggiungi>+ Aggiungi</button>' : '');
@@ -1181,6 +1183,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'velo') chiudi(); return; }
   const A = b.dataset;
   if (A.vai) pagina(A.vai);
+  else if (A.sala != null) { PONTE.ricorda('chi', st.chiave); clearTimeout(tInvio); location.replace('sala.html' + location.search); }
   else if (A.chi) { scegliChi(A.chi); chiScelto(); dopoIlTocco(copertina); }
   else if (A.sigillo != null) apriSigillo(+A.sigillo);
   else if (A.risposta != null) rispondi(A.risposta);
