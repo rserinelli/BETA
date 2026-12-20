@@ -72,6 +72,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .porta.oro strong{color:#4a2c00}
 .porta.notte{background:linear-gradient(180deg,rgba(38,48,106,.95),rgba(13,19,48,.95));border:1px solid #c99212;color:var(--ink)}
 .porta.notte strong{color:#ffe29a}
+/* 13.28: l'icona di Rossana (20/12) appoggiata sulla tovaglia verde */
+.tovaglia{width:100%;max-width:230px;padding:8px 10px;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#2f8a4f,#1e6b3c 60%,#0f4022);border:1.5px solid #e8b84a90;display:grid;place-items:center}.tovaglia img{width:100%;max-width:190px;height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .giochetti{display:flex;justify-content:center;gap:6px;height:46px;align-items:center;font-size:clamp(28px,8.6vw,44px);white-space:nowrap}
 .fz-porta{width:min(640px,100%);display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border-radius:24px;padding:8px 14px 8px 10px;margin:12px 0 0;color:var(--ink);background:linear-gradient(180deg,rgba(94,24,38,.96),rgba(48,10,24,.96));border:2px solid #f2c94c;box-shadow:0 0 26px rgba(242,207,99,.45),0 14px 40px rgba(0,0,0,.55)}
 .fz-porta svg{width:100%;max-height:84px;display:block}
@@ -89,7 +91,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="porte">
     <button class="porta oro larga" data-vai="presepe"><svg id="miniPresepe" viewBox="440 268 530 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
     <button class="porta notte" id="portaArcade" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Arcade</strong><span id="statoGiochi"></span></button>
-    <button class="porta notte" data-sala id="portaSala" hidden><div class="giochetti">🎱🃏</div><strong>Giochi di società</strong><span>Tombola · Sette e mezzo</span></button>
+    <button class="porta notte" data-sala id="portaSala" hidden><div class="tovaglia"><img src="giochi/icona-giochi.webp" width="600" height="233" alt=""></div><strong>Giochi di società</strong><span>Tombola · Mercante · Sette e mezzo</span></button>
   </div>
   <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
@@ -848,7 +850,7 @@ function avvia() {
   $('chiLista').innerHTML = '<span>Un momento…</span>';
   PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
   PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
-    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.25' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
+    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.28' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
