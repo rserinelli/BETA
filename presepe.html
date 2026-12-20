@@ -33,13 +33,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 <body>
 
 <style>
-.copertina{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:32px 16px 40px;overflow:hidden}
+.copertina{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:34px 14px 34px;overflow:hidden}
 .copertina>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .copertina::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,32,.55),rgba(5,9,32,.15) 40%,rgba(5,9,32,.85));z-index:0}
 .copertina>*:not(svg){position:relative;z-index:1}
-.copertina h1{margin:0;font-size:clamp(84px,22vw,170px);line-height:.85;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
-.copertina .date{margin:6px 0 18px;font:600 15px Cinzel,serif;letter-spacing:.12em;color:#ffe7a3;text-shadow:0 2px 8px #000}
-.chi{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.copertina h1{margin:0;font-size:clamp(66px,23.5vw,150px);line-height:.95;white-space:nowrap;padding:0 .12em;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+.copertina .date{margin:2px 0 10px;font:600 15px Cinzel,serif;letter-spacing:.12em;color:#ffe7a3;text-shadow:0 2px 8px #000}
+.chi{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .chi b{font-size:14px;color:#ffe7a3;font-weight:600;text-shadow:0 2px 6px #000}
 .copertina>.esci{position:absolute;top:12px;right:12px;z-index:3}
 .copertina svg *{animation:none!important}   /* 13.23: in copertina il disegno sta fermo, così i tasti rispondono subito */
@@ -63,20 +63,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .modulo .due{display:flex;gap:8px}
 .modulo .due button{flex:1}
 .errore{color:#ffc9c9;font-weight:700;font-size:14px;margin:0}
-.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(640px,100%)}
-.porta{border-radius:24px;padding:16px 12px 18px;display:grid;justify-items:center;gap:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);min-height:200px}
+.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(640px,100%)}
+.porta.larga{grid-column:1/-1}.porta.larga svg{max-width:none;height:clamp(96px,15vh,170px)}.porta.larga{padding:10px 10px 12px;gap:2px}.porta.larga strong{font-size:clamp(40px,11vw,54px)}
+.porta{border-radius:24px;padding:16px 12px 18px;display:grid;justify-items:center;align-content:center;gap:4px;box-shadow:0 14px 40px rgba(0,0,0,.55);min-height:0}
 .porta svg{width:100%;max-width:200px;height:110px;border-radius:16px;background:radial-gradient(circle,#26306a,#0d1330)}
-.porta strong{font:400 44px/1 Italianno,serif}
+.porta strong{font:400 clamp(27px,7.6vw,46px)/1 Italianno,serif}
 .porta span{font-size:14px;font-weight:600}
 .porta.oro strong{color:#4a2c00}
 .porta.notte{background:linear-gradient(180deg,rgba(38,48,106,.95),rgba(13,19,48,.95));border:1px solid #c99212;color:var(--ink)}
 .porta.notte strong{color:#ffe29a}
-.giochetti{display:flex;justify-content:center;gap:6px;height:110px;align-items:center;font-size:46px}
-.fz-porta{width:min(640px,100%);display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border-radius:24px;padding:10px 14px 10px 10px;margin:14px 0 0;color:var(--ink);background:linear-gradient(180deg,rgba(94,24,38,.96),rgba(48,10,24,.96));border:2px solid #f2c94c;box-shadow:0 0 26px rgba(242,207,99,.45),0 14px 40px rgba(0,0,0,.55)}
-.fz-porta svg{width:100%;display:block}
+.giochetti{display:flex;justify-content:center;gap:6px;height:46px;align-items:center;font-size:clamp(28px,8.6vw,44px);white-space:nowrap}
+.fz-porta{width:min(640px,100%);display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border-radius:24px;padding:8px 14px 8px 10px;margin:12px 0 0;color:var(--ink);background:linear-gradient(180deg,rgba(94,24,38,.96),rgba(48,10,24,.96));border:2px solid #f2c94c;box-shadow:0 0 26px rgba(242,207,99,.45),0 14px 40px rgba(0,0,0,.55)}
+.fz-porta svg{width:100%;max-height:84px;display:block}
 .fz-porta strong{display:block;font:400 clamp(32px,9.4vw,44px)/.95 Italianno,serif;color:#ffe29a}
 .fz-porta span{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-top:4px}
-@media(max-width:359px){.giochetti{font-size:27px;white-space:nowrap}.fz-porta{grid-template-columns:92px minmax(0,1fr);gap:10px}.fz-porta strong{font-size:29px}}
+@media(max-width:359px){.fz-porta{grid-template-columns:92px minmax(0,1fr);gap:10px}.fz-porta strong{font-size:29px}}
 </style>
 <section class="copertina" id="copertina">
   <svg id="sfondo" viewBox="300 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -84,11 +85,11 @@ button{font:inherit;cursor:pointer;color:inherit}
   <h1 class="titolo-oro">Presepe Ville</h1>
   <div class="date">18 dicembre · 6 gennaio</div>
   <div class="chi"><b>Chi gioca?</b><span id="chiLista" class="chi-lista"></span></div>
-  <button class="pill oro" id="tastoPioggia" data-pioggia hidden style="margin:-8px 0 18px">🌠 Pioggia di stelle</button>
+  <button class="pill oro" id="tastoPioggia" data-pioggia hidden style="margin:0 0 12px">🌠 Pioggia di stelle</button>
   <div class="porte">
-    <button class="porta oro" data-vai="presepe"><svg id="miniPresepe" viewBox="560 300 300 190" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
-    <button class="porta notte" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Giochini</strong><span id="statoGiochi"></span></button>
-    <button class="porta notte" data-sala id="portaSala" style="grid-column:1/-1;min-height:0" hidden><div class="giochetti">🎱🃏</div><strong>Sala dei giochi</strong><span>Tombola · Sette e mezzo</span></button>
+    <button class="porta oro larga" data-vai="presepe"><svg id="miniPresepe" viewBox="440 268 530 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
+    <button class="porta notte" id="portaArcade" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Arcade</strong><span id="statoGiochi"></span></button>
+    <button class="porta notte" data-sala id="portaSala" hidden><div class="giochetti">🎱🃏</div><strong>Giochi di società</strong><span>Tombola · Sette e mezzo</span></button>
   </div>
   <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
@@ -262,7 +263,7 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
 <div id="paginaGiochi" hidden>
 <header class="testa">
   <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
-  <div style="flex:1"><h1 class="titolo-oro">Giochini</h1><div class="giorno" id="sottoGiochi"></div></div>
+  <div style="flex:1"><h1 class="titolo-oro">Arcade</h1><div class="giorno" id="sottoGiochi"></div></div>
   <div class="borsa oro" id="borsa2">⭐ 0</div>
 </header>
 <div class="giochi" id="listaGiochi"></div>
@@ -397,7 +398,9 @@ const PEZZI = [
 ];
 PEZZI.forEach(p => { const m = MAGI[p.id]; if (!m) return; if (p.id === 'magi4') { p.box = [m[0] - 40, m[1] - 100, 230, 112]; return; } const [x, s, d, y] = m, b = y || 262 + 30 * Math.sin(x / 230 + 2) - 22 * Math.abs(Math.sin(x / 120)); p.box = [x - d - 34 * s, b - 80 * s, d * 2 + 68 * s, 88 * s]; });
 const PZ = Object.fromEntries(PEZZI.map(p => [p.id, p]));
-const boxDi = id => id === 'magi1' && st.giorno >= 16 ? [MAGI.mura[0] - 88, 182, 176, 56] : PZ[id].box;   // dal 3/1 i Magi sono già dietro alla città
+/* 13.25 (Rossana 20/12): i Magi camminano da soli con il calendario. Basta averne messo uno; il 6 gennaio sono alla grotta per tutti. */
+const magiOggi = () => st.giorno >= 19 ? 'magi4' : st.giorno >= 18 ? 'magi3' : st.giorno >= 17 ? 'magi2' : 'magi1';
+const boxDi = id => /^magi/.test(id) && magiOggi() !== 'magi1' ? PZ[magiOggi()].box : id === 'magi1' && st.giorno >= 16 ? [MAGI.mura[0] - 88, 182, 176, 56] : PZ[id].box;   // dal 3/1 i Magi sono già dietro alla città
 
 /* ---------- enigmi: un tipo diverso quasi ogni giorno, solo 3 anagrammi ---------- */
 const SIMBOLI = { A: '★', C: '☾', E: '❄', I: '♥', L: '✿', M: '☀', O: '♠', R: '✚', T: '♦', N: '♣', S: '♪', P: '▲', D: '●', U: '✦' };
@@ -845,7 +848,7 @@ function avvia() {
   $('chiLista').innerHTML = '<span>Un momento…</span>';
   PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
   PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
-    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.24' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
+    e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.25' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
@@ -896,10 +899,11 @@ function scenaSvg(v, opz) {
   opz = opz || {}; vistaOra = v;
   const visti = pezziVisti(v), ha = id => visti.includes(id);
   cittaLuci = ha('lanterne'); cittaNuove = cittaLuci && appena === 'lanterne' && !opz.statica;
-  const magiVisti = ['magi4', 'magi3', 'magi2', 'magi1'].find(ha);
+  const magi = st.giorno >= 19 || visti.some(id => /^magi/.test(id)) ? magiOggi() : '', suoi = visti.filter(id => /^magi/.test(id)).pop();
   const L = opz.mini ? [[10, cometa(ha('gesu'))], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()]] : [[0, base(v === 'classe' ? Math.min(1, dati.classe.stelle / CIELO) : null)], [10, cometa(ha('gesu'))], [20, monti()], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()], [21, '']];
   if (!opz.statica) L.push([45.5, passanti()]);
-  visti.forEach(id => { if (/^magi/.test(id) && id !== magiVisti) return; L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
+  visti.forEach(id => { if (!/^magi/.test(id)) L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
+  if (magi) L.push([PZ[magi].z, `<g ${suoi ? `data-id="${suoi}"` : ''} class="${/^magi/.test(appena) ? 'nuovo' : ''}">${ARTE[magi]()}</g>`]);
   const deco = v === 'classe' ? dati.classe.deco.map(aDeco) : st.deco;
   deco.forEach((d, i) => { const c = CAT[d.t]; if (!c) return; const sp = v === 'mio' && mano && mano.sposta === i; L.push([zOf(d.x, d.y), `<g ${v === 'mio' && !opz.statica ? `data-deco="${i}"` : ''} class="${d === appena ? 'nuovo' : ''}${sp ? ' inmano' : ''}">${gira(d, c.art(d.x, d.y))}</g>`]); });
   if (v === 'mio' && scelto && !opz.statica) { const [x, y, w, h] = boxDi(scelto); L.push([97, `<g class="slot" data-pezzo="${scelto}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="rgba(242,207,99,.13)" stroke="#f6d77a" stroke-width="3" stroke-dasharray="10 7"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="15" fill="#e8b830" stroke="#c99212"/><path d="M${x + w / 2 - 6} ${y + h / 2}h12M${x + w / 2} ${y + h / 2 - 6}v12" stroke="#5c3a00" stroke-width="3"/></g>`]); }
@@ -1010,7 +1014,7 @@ let tTocco = 0;
 function dopoIlTocco(f) { clearTimeout(tTocco); requestAnimationFrame(() => { clearTimeout(tTocco); tTocco = setTimeout(() => { if (!$('copertina').hidden) f(); }, 180); }); }
 function chiScelto() { document.querySelectorAll('#chiLista [data-chi]').forEach(b => { b.className = 'pill ' + (b.dataset.chi === st.chiave ? 'oro scelta' : 'crema'); }); }
 function copertina() {
-  $('portaSala').hidden = !(PONTE && PONTE.sala && dati.aperto);
+  $('portaSala').hidden = !(PONTE && PONTE.sala && dati.aperto); $('portaArcade').classList.toggle('larga', $('portaSala').hidden);
   metti('sfondo', JSON.stringify([st.giorno, dati.classe, st.risolti.includes('cadenti') && st.io]), () => scenaSvg('classe', { statica: 1 }));
   metti('miniPresepe', JSON.stringify([st.giorno, st.posati, st.deco, st.io]), () => scenaSvg('mio', { statica: 1, mini: 1 }));
   $('chiLista').innerHTML = dati.giocatori.map(x => `<button class="pill ${x.chiave === st.chiave ? 'oro scelta' : 'crema'}" data-chi="${esc(x.chiave)}">${x.livello === 'bimbo' ? '🧒' : '🧑'} ${esc(x.breve || x.nome)}</button>`).join('') + (dati.aperto ? '<button class="pill crema" data-aggiungi>+ Aggiungi</button>' : '');

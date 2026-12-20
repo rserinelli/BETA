@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Presepe Ville · Sala dei giochi</title>
-<!-- SALA DEI GIOCHI, versione 13.24 BETA (20 dicembre 2026, pagina uguale alla 13.22): tavoli, Tombola, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<title>Presepe Ville · Giochi di società</title>
+<!-- SALA DEI GIOCHI, versione 13.25 BETA (20 dicembre 2026: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -311,6 +311,8 @@ body.invio .top::after{content:"";position:absolute;left:0;bottom:-2px;height:3p
 @media (max-height:760px){.centro{top:50%;bottom:5%;justify-content:flex-end}.cmsg{font-size:15px}}
 .tb .pr{overflow-wrap:anywhere;line-height:1.2}.att span:last-child{white-space:nowrap}.tb-fine .comandi{padding:0 0 8px}
 @media(max-width:340px){.top h1{display:none}.nomeio{flex:1;max-width:none}.conlati{grid-template-columns:62px minmax(0,1fr) 62px;padding:0}.gioco .barra{gap:6px}.tb-corpo{grid-template-columns:68px minmax(0,1fr)}}
+.tb-salti{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.tb-salti button{min-width:44px;min-height:40px;padding:0 10px;border-radius:20px;font-weight:800;background:#0d3a1f;color:#ffe7a3;border:1.5px solid #9fe1b070}.tb-salti button.on{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border-color:#c99212}
+.prova-b{border:1.5px dashed #ffb3c4!important;color:#ffd5de!important;background:none!important}
 </style>
 </head>
 <body>
@@ -384,9 +386,17 @@ async function collega(r) {
   return r;
 }
 const racc = n => FS.collection(S.pre + n);
+/* una cartella = 16 lettere: 5 numeri per riga e la casella d'oro (o «~»). Stessa scrittura in Sala.gs (tombolaScrivi_). */
+const leggiCart = c => {
+  if (typeof c !== 'string') return c;
+  const n = x => { const k = x.charCodeAt(0); return k === 126 ? 0 : k - 34 - (k > 92 ? 1 : 0); }, out = [];
+  for (let i = 0; i + 16 <= c.length; i += 16) { const g = Array(27).fill(0); for (let j = 0; j < 15; j++) { const v = n(c[i + j]); g[Math.floor(j / 5) * 9 + Math.min(8, Math.floor(v / 10))] = v; } out.push({ g, o: n(c[i + 15]), i: out.length }); }
+  return out;
+};
 const leggiDoc = d => {
   const x = d.data(), t = JSON.parse(x.json);
   (x.comprati || []).forEach(v => { const q = JSON.parse(v); if (t.x && t.x.f === 'cartelle' && !t.x.cart[q.u]) { t.x.cart[q.u] = q.c; t.pers[q.u] = q.p; if (!t.sed.includes(q.u)) t.sed.push(q.u); } });   // Partita della 4a: chi ha appena preso le cartelle
+  if (t.x && t.x.cart) Object.keys(t.x.cart).forEach(u => { t.x.cart[u] = leggiCart(t.x.cart[u]); });
   return t;
 };
 let stacchi = [];
@@ -442,15 +452,15 @@ function aggiornaSala() { sala(); if (S.io) entra(true).then(() => { if (S.scr =
 const prossimaClasse = () => { const c = S.aperti.find(t => t.classe && t.scade > ora() + 2500); return c ? c.scade : (Math.floor((ora() + 12000) / 60000) + 1) * 60000; };
 function sala() {
   if (FS && S.io && !stacchi.length) ascoltaSala();
-  S.scr = 'sala'; document.title = 'Sala dei giochi';
+  S.scr = 'sala'; document.title = 'Giochi di società';
   const giochi = [
-    { k: 'tombola', q: 'Cartella 2 ⭐ · fino a 3', fig: figTomb() },
+    { k: 'tombola', q: 'Cartella 2 ⭐ · quante ne vuoi', fig: figTomb() },
     { k: 'sette', q: 'Puntata 1–' + MAXP[S.livello] + ' ⭐ a mano, al massimo metà delle tue stelle', fig: `<div class="figc">${carta(6)}${carta(19)}</div>` }];
   const avv = S.avviso; S.avviso = '';
   const aperti = k => S.aperti.filter(t => t.g === k && !t.classe && t.sed.length);
   const cl = l => Object.values(S.persone).filter(p => p.g === l && p.s > 0).sort((a, b) => b.s - a.s);
   const riga = t => { const qui = t.id === S.tid, s = t.sed.length, m = t.n - s; return `<div class="aperto ${qui ? 'qui' : ''}"><div><b>${t.di === S.io ? 'Il tuo tavolo' : 'Tavolo di ' + nomeP(t.pers[t.di])}</b><div class="conta"><b class="su-n">${s} su ${t.n}</b>${m > 0 ? ' · ' + (m === 1 ? 'manca 1' : 'mancano ' + m) : ''}</div><div class="sedie">${t.sed.map(u => `<span class="sedia ${t.pers[u].g === 'bimbo' ? 'b' : 'g'}">${nomeP(t.pers[u])}</span>`).join('')}</div></div>${qui ? '<button class="b-blu" data-a="torna">Ci sei</button>' : m > 0 ? `<button class="b-blu" data-a="siedi" data-v="${t.id}">Entra</button>` : ''}</div>`; };
-  $('#app').innerHTML = `<section class="sala"><h2>Sala dei giochi</h2><p class="sotto">Ognuno dal suo telefono, le stelle sono le fiches.</p>${avv ? `<div class="avviso">${esc(avv)}</div>` : ''}
+  $('#app').innerHTML = `<section class="sala"><h2>Giochi di società</h2><p class="sotto">Ognuno dal suo telefono, le stelle sono le fiches.</p>${avv ? `<div class="avviso">${esc(avv)}</div>` : ''}
   ${S.tid && S.T ? `<div class="aperto attendi"><div><b>Aspetti a ${NOMI[S.T.g]}</b><div class="conta">${S.T.di === S.io ? 'il tuo tavolo' : 'tavolo di ' + nomeC(S.T.pers[S.T.di])} · ${S.T.sed.length} su ${S.T.n}</div></div><button class="b-blu" data-a="torna">Torna al tavolo</button></div>` : ''}
   ${S.inviti.filter(t => t.id !== S.tid).map(t => `<div class="aperto attendi"><div><b>${nomeC(t.pers[t.di])} ti invita</b><div class="conta">${NOMI[t.g]} · ${t.sed.length} su ${t.n}</div></div><button class="b-blu" data-a="siedi" data-v="${t.id}">Entra</button><button class="b-ghost" data-a="no" data-v="${t.id}" aria-label="No, grazie">✕</button></div>`).join('')}
   ${senzaStelle(2)}
@@ -524,7 +534,7 @@ function drawW() {
   ${pieno ? `<div class="via">Si parte tra <b id="viaT">${Math.max(0, Math.ceil((t.scade - ora()) / 1000))}</b></div>` : `<div class="conta" style="text-align:center">${t.aperto ? (t.n - s === 1 ? 'Manca 1 giocatore' : 'Mancano ' + (t.n - s) + ' giocatori') + ' · si parte da soli' : 'Si parte quando tutti hanno risposto'}</div>`}
   ${posti}
   ${pieno ? '' : `<div class="conta" style="text-align:center">${t.aperto ? 'Se non si riempie, si chiude tra ' : 'Chi non risponde libera il posto tra '}<span id="restaT">${mmss(t.scade - ora())}</span></div>`}
-  <div class="azioni">${t.di === S.io && !pieno && el >= DUE && s >= MINP[t.g] ? `<button class="b-blu" data-a="partiamo">Partiamo in ${s}</button>` : ''}${pieno ? '' : '<button class="b-ghost" data-a="lascia">Lascia il posto</button>'}</div></div>`);
+  <div class="azioni">${t.di === S.io && !pieno && el >= DUE && s >= MINP[t.g] ? `<button class="b-blu" data-a="partiamo">Partiamo in ${s}</button>` : ''}${pieno ? '' : '<button class="b-ghost" data-a="lascia">Lascia il posto</button>'}${PONTE.prova && t.aperto && !pieno ? '<button class="b-ghost prova-b" data-a="finti">Prova: riempi con giocatori finti</button>' : ''}</div></div>`);
   if (t.di === S.io && !pieno && el < DUE && s >= MINP[t.g]) { clearTimeout(S.tDue); S.tDue = setTimeout(() => { if (S.T === t && S.scr === 'tavolo') drawW(); }, DUE - el + 300); }
 }
 setInterval(() => {                                                        // i conti alla rovescia
@@ -537,9 +547,9 @@ setInterval(() => {                                                        // i 
 
 /* ---------- CARTE ---------- */
 const SEMI = ['denari', 'coppe', 'spade', 'bastoni'];
-const img = (f, r) => `<svg viewBox="0 0 60 105" style="border-radius:4px;background:#fff" ${r ? `role="img" aria-label="${r}"` : 'aria-hidden="true"'}><image href="carte/${f}.jpg" width="60" height="105" preserveAspectRatio="xMidYMid slice"/></svg>`;
+const img = (i, r) => `<svg viewBox="0 0 60 105" style="border-radius:4px;background:#fff" ${r ? `role="img" aria-label="${r}"` : 'aria-hidden="true"'}><svg width="60" height="105" viewBox="${i % 10 * 150 + 1} ${Math.floor(i / 10) * 262 + 1} 148 260" preserveAspectRatio="none"><image href="carte-sala.jpg" width="1500" height="1310"/></svg></svg>`;   // tutte le carte in un file solo: 0–39 le carte, 40 il dorso
 const NV = ['', 'asso', '2', '3', '4', '5', '6', '7', 'fante', 'cavallo', 're'];
-function carta(c) { return c < 0 ? img('dorso', 'carta coperta') : img(SEMI[Math.floor(c / 10)] + '-' + (c % 10 + 1), NV[c % 10 + 1] + ' di ' + SEMI[Math.floor(c / 10)]); }
+function carta(c) { return c < 0 ? img(40, 'carta coperta') : img(c, NV[c % 10 + 1] + ' di ' + SEMI[Math.floor(c / 10)]); }
 const grande = c => `<div class="carta ${c === 9 ? 'matta' : ''}">${carta(c)}</div>`, mini = c => `<span class="mc">${carta(c)}</span>`;
 const val = c => c % 10 + 1 <= 7 ? c % 10 + 1 : .5;
 function punti(m) { let s = 0, mt = false; m.forEach(c => { if (c === 9) mt = true; else s += val(c); }); if (!mt) return s; let b = s + .5; for (let k = 1; k <= 7; k++) if (s + k <= 7.5) b = Math.max(b, s + k); return b; }
@@ -617,11 +627,11 @@ function drawT() {
   clearTimeout(tPasso);
   const t = S.T, x = t.x, io = S.io, tit = t.classe ? 'Tombola della 4a' : 'Tombola';
   if (x.f === 'cartelle') {
-    const max = Math.min(3, Math.floor(S.stelle / 2)), mie = x.cart[io], dentro = Object.keys(x.cart); S.nCart = Math.max(1, Math.min(S.nCart, max || 1));
+    const max = Math.min(1000, Math.floor(S.stelle / 2)), mie = x.cart[io], dentro = Object.keys(x.cart); S.nCart = Math.max(1, Math.min(S.nCart, max || 1));
     const scelta = mie ? `<div class="tb-uso">Sei dentro · cartelle in uso: <b>${mie.length}</b></div>` : max < 1 ? senzaStelle(2) :
-      `<div class="tb-sc"><div class="tb-dom">Quante cartelle porti?</div><div class="tb-frecce"><button class="tb-fr" data-a="tn" data-v="-1" aria-label="Meno" ${S.nCart <= 1 ? 'disabled' : ''}>◀</button><b>${S.nCart}</b><button class="tb-fr" data-a="tn" data-v="1" aria-label="Più" ${S.nCart >= max ? 'disabled' : ''}>▶</button></div><div class="tb-costo">${ST} ${S.nCart * 2}</div><div class="azioni" style="margin:0"><button class="b-blu big" data-a="tgioca">Gioca</button></div></div>`;
+      `<div class="tb-sc"><div class="tb-dom">Quante cartelle porti?</div><div class="tb-frecce"><button class="tb-fr" data-a="tn" data-v="-1" aria-label="Meno" ${S.nCart <= 1 ? 'disabled' : ''}>◀</button><b>${S.nCart}</b><button class="tb-fr" data-a="tn" data-v="1" aria-label="Più" ${S.nCart >= max ? 'disabled' : ''}>▶</button></div><div class="tb-salti">${[1, 5, 10, 20, 50, 100, 200, 500].filter(n => n <= max).map(n => `<button class="${n === S.nCart ? 'on' : ''}" data-a="tq" data-v="${n}">${n}</button>`).join('')}</div><div class="tb-costo">${ST} ${S.nCart * 2}</div><div class="azioni" style="margin:0"><button class="b-blu big" data-a="tgioca">Gioca</button></div></div>`;
     schermo(tit, `<div class="tb tb-attesa"><div class="tb-ora">${t.msg ? testoMsg(t.msg) : 'La partita inizierà'} tra <b>⏱ <span id="tbOra">${mmss(t.scade - ora())}</span></b></div>${logoT}${SACCO}${scelta}
-      <div class="tb-dentro"><div class="tb-mini">${t.classe ? 'Della 4a' : 'Al tavolo'} già dentro · ${dentro.length}</div><div class="tb-facce">${dentro.map(u => `<span class="avatar ${tipo(t.pers[u].g)}">${esc(t.pers[u].n[0])}</span>`).join('')}</div><div class="tb-nomi">${dentro.map(u => nomeC(t.pers[u])).join(' · ')}</div></div></div>`);
+      <div class="tb-dentro"><div class="tb-mini">${t.classe ? 'Della 4a' : 'Al tavolo'} già dentro · ${dentro.length}</div><div class="tb-facce">${dentro.map(u => `<span class="avatar ${tipo(t.pers[u].g)}">${esc(t.pers[u].n[0])}</span>`).join('')}</div><div class="tb-nomi">${dentro.map(u => nomeC(t.pers[u])).join(' · ')}</div></div>${PONTE.prova && t.classe && mie && dentro.length < 2 ? '<button class="b-ghost prova-b" data-a="finti">Prova: aggiungi giocatori finti</button>' : ''}</div>`);
     return;
   }
   const tot = x.estr.length, k = x.f === 'fine' ? tot : Math.max(0, Math.min(tot, Math.floor((ora() - x.t0) / 2000) + 1)), fine = k >= tot;
@@ -636,7 +646,8 @@ function drawT() {
   } else barra = `<div class="tb-barra"><b>${p[1]}:</b> ${ST} ${quota(vinti.length)}<span class="tb-oroc">${ori ? '★ +' + ori : ''}</span></div>`;
   const vicini = fine ? x.vinti.flatMap(v => v[2].map(u => faccia(u, nome(v[1])))).slice(-5).reverse().join('') :
     chi.map(u => [u, Math.min(...x.cart[u].map(c => manca(c, p[0], us)))]).sort((a, b) => a[1] - b[1] || (b[0] === io) - (a[0] === io)).slice(0, 5).map(q => faccia(q[0], q[1] + ' per ' + p[1])).join('');
-  const cart = mie.map((c, i) => `<div class="tb-c"><div class="tb-ch"><span class="tb-cn">${i + 1}</span>${fine ? 'Fine' : manca(c, p[0], us) + ' per ' + p[1]}</div><div class="tb-g">${c.g.map(n => n ? `<span class="${us.has(n) ? 'x' : ''} ${n === c.o ? 'oro' : ''} ${n === ult[0] ? 'nu' : ''}">${n === c.o ? '<svg class="tb-st" viewBox="0 0 24 24"><use href="#st"/></svg>' : ''}<i>${n}</i></span>` : '<span></span>').join('')}</div></div>`).join('') || '<div class="tb-guardi">Guardi la partita<small>alla prossima prendi le cartelle</small></div>';
+  const viste = mie.length <= 6 || S.tutte ? mie : mie.map(c => [manca(c, p[0], us), c]).sort((a, b) => a[0] - b[0] || a[1].i - b[1].i).slice(0, 6).map(q => q[1]);
+  const cart = viste.map(c => `<div class="tb-c"><div class="tb-ch"><span class="tb-cn">${c.i + 1}</span>${fine ? 'Fine' : manca(c, p[0], us) + ' per ' + p[1]}</div><div class="tb-g">${c.g.map(n => n ? `<span class="${us.has(n) ? 'x' : ''} ${n === c.o ? 'oro' : ''} ${n === ult[0] ? 'nu' : ''}">${n === c.o ? '<svg class="tb-st" viewBox="0 0 24 24"><use href="#st"/></svg>' : ''}<i>${n}</i></span>` : '<span></span>').join('')}</div></div>`).join('') + (mie.length > 6 ? `<button class="b-ghost" data-a="tutte">${S.tutte ? 'Solo le 6 più vicine' : 'Le 6 più vicine · vedi tutte (' + mie.length + ')'}</button>` : '') || '<div class="tb-guardi">Guardi la partita<small>alla prossima prendi le cartelle</small></div>';
   const mv = vinti.filter(v => v[2].includes(io)), anima = S.locale.k !== k; S.locale.k = k;
   const spesa = mie.length * 2, bilancio = mv.reduce((s, v) => s + v[3], 0) + ori - spesa;
   const sotto = comandi((mv.length || ori ? `<div class="log">🎉 ${mv.length ? 'Hai fatto ' + mv.map(v => nome(v[1])).join(', ') : ''}${ori ? `${mv.length ? ' · ' : ''}caselle d'oro +${ori} ⭐` : ''}</div>` : '') + (fine ? (mie.length ? `<div class="log">In tutto ${bilancio >= 0 ? '+' : '−'}${Math.abs(bilancio)} ⭐</div>` : '') + (t.classe ? '<button class="b-blu" data-a="ancora">Prossima partita</button>' : '<div class="log">Tra poco si rigioca</div>') : ''));
@@ -654,7 +665,7 @@ const mescola = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 function quiz() { S.scr = 'quiz'; Q = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), i: 0, ok: 0, r: null, d: mescola([...QUIZ[S.livello === 'bimbo' ? 'B' : 'G']]).slice(0, 3).map(q => ({ t: q[0], g: q[1], o: mescola(q.slice(1)) })) }; drawQ(); }
 function drawQ() {
   const q = Q.d[Q.i];
-  schermo('Quiz del presepe', `<div class="panno">${!q ? `<div class="msg">${Q.ok ? '+' + Q.ok * 5 + ' ⭐' : 'Nessuna stella questa volta'}</div><div class="azioni"><button class="b-oro" data-a="quiz">Altre domande</button><button class="b-blu" data-a="sala">Alla sala dei giochi</button></div>` :
+  schermo('Quiz del presepe', `<div class="panno">${!q ? `<div class="msg">${Q.ok ? '+' + Q.ok * 5 + ' ⭐' : 'Nessuna stella questa volta'}</div><div class="azioni"><button class="b-oro" data-a="quiz">Altre domande</button><button class="b-blu" data-a="sala">Ai giochi di società</button></div>` :
     `<div class="conta" style="text-align:center">Domanda ${Q.i + 1} di 3 · 5 ⭐</div><div class="domanda">${esc(q.t)}</div><div class="risp">${q.o.map((o, j) => `<button data-a="qr" data-v="${j}" class="${Q.r === null ? '' : o === q.g ? 'giusta' : j === Q.r ? 'sbagliata' : ''}" ${Q.r === null ? '' : 'disabled'}>${esc(o)}</button>`).join('')}</div>
     ${Q.r !== null ? `<div class="msg">${q.o[Q.r] === q.g ? 'Giusto! +5 ⭐' : 'Era «' + esc(q.g) + '»'}</div><div class="azioni"><button class="b-blu" data-a="qavanti">Avanti</button></div>` : ''}`}</div>`);
 }
@@ -673,7 +684,8 @@ const FAI = {
   no(v) { op({ op: 'no', t: v }).catch(dillo); }, torna() { S.scr = 'tavolo'; disegna(); }, lascia() { primaLascia(aggiornaSala); },
   partiamo() { op({ op: 'partiamo', t: S.tid }).catch(dillo); },
   confsi() { const f = S.chiedi; S.chiedi = null; $('#conf').remove(); if (f) f(); }, confno() { S.chiedi = null; $('#conf').remove(); },
-  tn(v) { S.nCart += +v; drawT(); },
+  tn(v) { S.nCart += +v; drawT(); }, tq(v) { S.nCart = +v; drawT(); }, tutte() { S.tutte = !S.tutte; drawT(); },
+  finti() { op({ op: 'finti', t: S.tid }).catch(dillo); },
   tgioca() { const q = () => op({ op: 'cartelle', t: S.tid, n: S.nCart, classe: !!S.T.classe }).catch(e => e.codice === 'POSTO' ? altroPosto(q) : dillo(e)); q(); },
   m(v) { mossa(v); }, punta(v) { mossa('punta', +v); }, cedimenu() { S.cedi = !S.cedi; drawM(); }, cedi(v) { S.cedi = false; mossa('cedi', v); },
   cisono() { op({ op: 'cisono', t: S.tid }).catch(dillo); },
