@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 13.26 BETA · 20 dicembre 2026 (Rossana): IMMAGINI IN CARTELLE (img/sezioni, img/libri, img/materie, giochi, video), nessun'altra modifica; script invariato (13.25). -->
 <!-- pagina 13.17 · 15 dicembre 2026 (Rossana, stessa tela, schermate 7–9): SONDAGGI, «Risultati su WhatsApp» per la classe o per la maestra, con i nomi sotto ogni risposta (solo nei pubblici; negli altri solo i numeri); «Cambia le parole» per il messaggio alla maestra, ricordate sul telefono per quel sondaggio. «Mostra tutti insieme» → «Mostra risultati», pillola d'oro con il lampo quando si arriva a vederla. Solo pagina: lo script resta il 13.16. -->
 <!-- pagina 13.16 · 15 dicembre 2026 (Rossana, tela «Sondaggi: voto inserito o cambiato da Rossana»): SONDAGGI, «VOTA PER UNA FAMIGLIA» nelle Azioni (e la matita in Chi manca): l'elenco delle famiglie, la stessa schermata del genitore con tutte le sue voci, nota facoltativa, Ritira il voto; vale per tutti i sondaggi pubblici e riservati, aperti e chiusi; negli anonimi no (e sparisce anche la matita in Chi manca): vota solo la famiglia. Nei Risultati la traccia delle modifiche con «−» per tornare al voto di prima; la famiglia vede chi ha cambiato il suo voto. Va con lo script 13.16. -->
 <!-- pagina 13.15 · 8 dicembre 2026 (Rossana): giochino dell'albero, il punteggio non si perde più (si riprova da solo, se serve resta nel telefono e parte dopo); a fine partita «questa partita / il tuo record». Script invariato (13.12). -->
@@ -3605,7 +3606,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
         <span class="btn-video-play" aria-hidden="true">▶</span>
         <span class="btn-video-testo">Guarda il video<small>meno di un minuto, con la voce</small></span>
       </button>
-      <video id="guidaVideo" class="guida-video" controls playsinline preload="none" poster="guida-iphone.jpg" hidden></video>
+      <video id="guidaVideo" class="guida-video" controls playsinline preload="none" poster="video/guida-iphone.jpg" hidden></video>
     </div>
     <ol id="guidaPassi" class="guida-passi"></ol>
     <p id="guidaNota" class="guida-nota"></p>
@@ -3883,6 +3884,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     aggiungi: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>',
     scarica: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>'
   };
+  var DIR_SEZIONI = 'img/sezioni/';   // v13.26 BETA: immagini in cartelle (img/sezioni, img/libri, img/materie, giochi, video)
   var VIDEO_GUIDA = 'video/guida-iphone.mp4';
   try {
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.__ANTEPRIMA__) navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -3969,7 +3971,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.25', VALUTAZIONI_BETA = true, SCRIPT_NECESSARIO = '13.25';   // v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.26', VALUTAZIONI_BETA = true, SCRIPT_NECESSARIO = '13.25';   // v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4091,7 +4093,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   }
   function precaricaIll() {
     if (!precarica.ill) precarica.ill = ['documenti', 'sondaggi', 'megafono', 'cassa', 'calendario', 'libri', 'orario', 'colloqui', 'afterschool', 'divise', 'teatro', 'home']
-      .map(function (n) { var i = new Image(); i.decoding = 'async'; i.src = n + '.webp'; return i; });   // tenute qui finché la Home le usa
+      .map(function (n) { var i = new Image(); i.decoding = 'async'; i.src = DIR_SEZIONI + n + '.webp'; return i; });   // tenute qui finché la Home le usa
   }
   function prendiPrima() {
     var x = PRIMA; PRIMA = null;
@@ -5296,7 +5298,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   var ILL_TESTA = { comunicazioni: 'documenti' };                      // v12.31: nella pagina la stessa illustrazione del riquadro della Home (Documenti = documenti.webp)
   function nomeIll(p) { return p && (p.ill || ILLUSTRAZIONI[p.id]) || ''; }
   function imgIll(nome, classe) {
-    var i = el('img', { classe: 'ill' + (classe ? ' ' + classe : ''), src: nome + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async' });
+    var i = el('img', { classe: 'ill' + (classe ? ' ' + classe : ''), src: DIR_SEZIONI + nome + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async' });
     i.addEventListener('error', function () { i.style.visibility = 'hidden'; });
     return i;
   }
@@ -5308,7 +5310,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   function iconaPagina(p) {
     if (p.id === 'home') {                                             // v11.2 (n. 38): casetta disegnata da Rossana (home.webp); se manca, la casetta di prima
       var c = el('span', { classe: 'ic' });
-      var ic = el('img', { classe: 'ill', src: (p.ill || ILLUSTRAZIONI.home) + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async' });
+      var ic = el('img', { classe: 'ill', src: DIR_SEZIONI + (p.ill || ILLUSTRAZIONI.home) + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async' });
       ic.addEventListener('error', function () { c.innerHTML = SVG_CASA; });
       c.appendChild(ic);
       return c;
@@ -12939,7 +12941,7 @@ return {apri:function(){HOST.style.display='block';document.documentElement.styl
   }
   function copertina(l, kit) {
     var c = el('div', { classe: 'lb-cop' + (kit ? ' kit' : ''), 'aria-hidden': 'true' });
-    var foto = l.foto || (COLORI_COPERTINA[l.id] ? 'cop-' + l.id + '.webp' : '');
+    var foto = l.foto || (COLORI_COPERTINA[l.id] ? 'img/libri/cop-' + l.id + '.webp' : '');
     if (!foto) { copertinaDisegnata(c, l); return c; }
     c.classList.add('foto');
     c.style.background = coloreLibro(l);
@@ -13138,7 +13140,7 @@ return {apri:function(){HOST.style.display='block';document.documentElement.styl
           kitMesso = true;
           return el('div', { classe: 'lb-cella' }, [el('div', { classe: 'lb-gruppo', testo: 'Altro' }),
             colLibro(el('button', { type: 'button', classe: 'lb-vol', onclick: function () { LB.kit = true; disegnaScaffale(); } }, [
-              copertina({ id: 'kit', nome: 'Kit docente', simbolo: '🧰', colore: '#4a5568', foto: COLORI_COPERTINA.gmat ? 'cop-gmat.webp' : '' }, true),
+              copertina({ id: 'kit', nome: 'Kit docente', simbolo: '🧰', colore: '#4a5568', foto: COLORI_COPERTINA.gmat ? 'img/libri/cop-gmat.webp' : '' }, true),
               testoLibro('Kit docente', kitLibri.length + ' libri ›')]), { colore: '#4a5568' })]);
         }
         mostra.forEach(function (l) {
@@ -13620,7 +13622,7 @@ return {apri:function(){HOST.style.display='block';document.documentElement.styl
     function trova(id) { return materie.filter(function (m) { return m.id === id; })[0] || null; }
     function ore(id) { var n = 0; righe.forEach(function (r) { (r.materie || []).forEach(function (x) { if (x === id) n++; }); }); return n; }
     function colori(n, m) { n.style.setProperty('--sf', m ? m.sfondo : '#FFFFFF'); n.style.setProperty('--tx', m ? m.testo : '#5A6B80'); return n; }
-    function srcIcona(m) { return m.tua ? (S.icone[m.tua] || S.nuove[m.tua] || '') : 'mat-' + m.img + '.png'; }
+    function srcIcona(m) { return m.tua ? (S.icone[m.tua] || S.nuove[m.tua] || '') : 'img/materie/mat-' + m.img + '.png'; }
     function icona(m, classe) {
       var s = el('span', { classe: classe || 'om-ic', 'aria-hidden': 'true' });
       var src = srcIcona(m);
@@ -13692,7 +13694,7 @@ return {apri:function(){HOST.style.display='block';document.documentElement.styl
           return el('span', { classe: 'om-colore' }, [c, codice]);
         };
         var griglia = el('div', { classe: 'om-icone' });
-        var tutte = ICONE_ORARIO.map(function (id) { return { id: id, src: 'mat-' + id + '.png', pronta: true }; });
+        var tutte = ICONE_ORARIO.map(function (id) { return { id: id, src: 'img/materie/mat-' + id + '.png', pronta: true }; });
         var tue = tueIcone();
         Object.keys(tue).forEach(function (id) { tutte.push({ id: id, src: tue[id] }); });
         tutte.forEach(function (ic) {
@@ -16533,7 +16535,7 @@ return {apri:function(){HOST.style.display='block';document.documentElement.styl
       function iconaMateria(m) {
         var s = el('span', { classe: 'ic', 'aria-hidden': 'true' });
         if (m.img || (m.tua && icone[m.tua])) {
-          var i = el('img', { src: m.tua && icone[m.tua] ? icone[m.tua] : 'mat-' + m.img + '.png', alt: '', decoding: 'async' });   // v11.23: anche le icone caricate
+          var i = el('img', { src: m.tua && icone[m.tua] ? icone[m.tua] : 'img/materie/mat-' + m.img + '.png', alt: '', decoding: 'async' });   // v11.23: anche le icone caricate
           i.addEventListener('error', function () { s.innerHTML = ''; s.textContent = m.icona || '📘'; });
           s.appendChild(i);
         } else s.textContent = m.icona || '📘';

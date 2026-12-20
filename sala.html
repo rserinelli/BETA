@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Presepe Ville · Giochi di società</title>
-<!-- SALA DEI GIOCHI, versione 13.25 BETA (20 dicembre 2026: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<!-- SALA DEI GIOCHI, versione 13.26 BETA (20 dicembre 2026: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ main{max-width:1100px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .tavoli{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .tav{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 0,#2f8a4f,var(--panno) 55%,var(--panno2));border:2px solid #e8b84a90;box-shadow:0 10px 30px #0008,inset 0 0 0 6px #00000025;display:flex;flex-direction:column;gap:12px}
 .tav h3{font-size:24px;color:var(--oro2)}
-.tav .fig{height:120px;display:flex;align-items:center;justify-content:center}.figc{display:flex;justify-content:center}.figc svg{width:66px;height:99px;margin:0 -6px;filter:drop-shadow(0 4px 6px #0008)}.figc svg:nth-child(1){transform:rotate(-8deg)}.figc svg:nth-child(3),.figc svg:nth-child(2):last-child{transform:rotate(8deg)}
+.tav .fig{height:120px;display:flex;align-items:center;justify-content:center}.figc{display:flex;justify-content:center}.figc>svg{width:56px;height:98px;margin:0 2px;filter:drop-shadow(0 4px 6px #0008)}.figc>svg:nth-child(1){transform:translateY(4px) rotate(-20deg)}.figc>svg:nth-child(2){transform:rotate(8deg)}
 .sedie{display:flex;flex-wrap:wrap;gap:6px}
 .sedia{font-size:14px;background:#00000040;border-radius:999px;padding:3px 10px}
 .sedia.b{border:1px solid #7fd1a080}.sedia.g{border:1px solid #e8b84a80}
@@ -110,7 +110,7 @@ body:has(.gioco) .finto{display:none}   /* al tavolo la riga dell'anteprima non 
 .log{font-size:14px;color:#ffe9c2;max-height:120px;overflow:auto;margin-top:6px}
 /* carte */
 .mano{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:120px}
-.carta{width:72px;height:126px;border-radius:7px;box-shadow:0 4px 10px #0007;position:relative;flex:none}.carta svg,.cm svg,.mc svg,.mm svg{display:block;width:100%;height:100%}.figc svg{display:block}
+.carta{width:72px;height:126px;border-radius:7px;box-shadow:0 4px 10px #0007;position:relative;flex:none}.carta svg,.cm svg,.mc svg,.mm svg{display:block;width:100%;height:100%}.figc>svg{display:block}
 @keyframes entra{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
 .carta.matta{box-shadow:0 0 0 3px var(--oro2),0 4px 10px #0007}
 .posto{background:#00000030;border-radius:16px;padding:10px 12px;margin-bottom:10px}
@@ -455,7 +455,7 @@ function sala() {
   S.scr = 'sala'; document.title = 'Giochi di società';
   const giochi = [
     { k: 'tombola', q: 'Cartella 2 ⭐ · quante ne vuoi', fig: figTomb() },
-    { k: 'sette', q: 'Puntata 1–' + MAXP[S.livello] + ' ⭐ a mano, al massimo metà delle tue stelle', fig: `<div class="figc">${carta(6)}${carta(19)}</div>` }];
+    { k: 'sette', q: 'Puntata 1–' + MAXP[S.livello] + ' ⭐ a mano, al massimo metà delle tue stelle', fig: `<div class="figc">${carta(6)}${carta(9)}</div>` }];
   const avv = S.avviso; S.avviso = '';
   const aperti = k => S.aperti.filter(t => t.g === k && !t.classe && t.sed.length);
   const cl = l => Object.values(S.persone).filter(p => p.g === l && p.s > 0).sort((a, b) => b.s - a.s);
@@ -547,7 +547,7 @@ setInterval(() => {                                                        // i 
 
 /* ---------- CARTE ---------- */
 const SEMI = ['denari', 'coppe', 'spade', 'bastoni'];
-const img = (i, r) => `<svg viewBox="0 0 60 105" style="border-radius:4px;background:#fff" ${r ? `role="img" aria-label="${r}"` : 'aria-hidden="true"'}><svg width="60" height="105" viewBox="${i % 10 * 150 + 1} ${Math.floor(i / 10) * 262 + 1} 148 260" preserveAspectRatio="none"><image href="carte-sala.jpg" width="1500" height="1310"/></svg></svg>`;   // tutte le carte in un file solo: 0–39 le carte, 40 il dorso
+const img = (i, r) => `<svg viewBox="0 0 60 105" style="border-radius:4px;background:#fff" ${r ? `role="img" aria-label="${r}"` : 'aria-hidden="true"'}><svg width="60" height="105" viewBox="${i % 10 * 150 + 1} ${Math.floor(i / 10) * 262 + 1} 148 260" preserveAspectRatio="none"><image href="giochi/carte-sala.jpg" width="1500" height="1310"/></svg></svg>`;   // tutte le carte in un file solo: 0–39 le carte, 40 il dorso
 const NV = ['', 'asso', '2', '3', '4', '5', '6', '7', 'fante', 'cavallo', 're'];
 function carta(c) { return c < 0 ? img(40, 'carta coperta') : img(c, NV[c % 10 + 1] + ' di ' + SEMI[Math.floor(c / 10)]); }
 const grande = c => `<div class="carta ${c === 9 ? 'matta' : ''}">${carta(c)}</div>`, mini = c => `<span class="mc">${carta(c)}</span>`;

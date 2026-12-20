@@ -1235,7 +1235,7 @@ $('daCapo').onclick = () => PONTE.azzera(st.chiave).then(r => { st.deco = []; st
 $('regalo').onclick = () => { st.stelle += 200; manda([{ k: 's', n: 200, regalo: 1 }]); pannelli(); avviso('⭐ +200 (solo BETA)'); };
 
 /* ---------- musica del presepe: solo dopo aver messo gli zampognari ---------- */
-const AUDIO = new Audio('musica-presepe.mp3'); AUDIO.loop = true; AUDIO.preload = 'none'; AUDIO.volume = 0;
+const AUDIO = new Audio('giochi/musica-presepe.mp3'); AUDIO.loop = true; AUDIO.preload = 'none'; AUDIO.volume = 0;
 let muto = !!PONTE && PONTE.ricorda('muto') === '1';
 let sfuma;
 /* sfuma in circa 1,5 s; su iPhone il volume non si cambia da programma: dopo i passi si ferma comunque */
