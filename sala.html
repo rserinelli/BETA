@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Presepe Ville · Giochi di società</title>
-<!-- SALA DEI GIOCHI, versione 13.28 BETA (20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<!-- SALA DEI GIOCHI, versione 13.43 (LA FUNZIONE DI GIOCO: se lo script dice dove sta (r.fn), le mosse vanno dritte alla funzione su Firebase, molto più in fretta; se non risponde, allo script come prima. Prima 13.41: SETTE E MEZZO PIÙ PRONTO: la tua mossa si vede subito, un tocco arrivato tardi ti rimette in gioco invece di sparire, si aspetta il margine prima di svegliare lo script. Prima 13.30, INVITI: mai mentre si gioca; tra una mano e l'altra una scritta sulla tovaglia; grandi a fine partita; 5 minuti a chi sta giocando; la pagina si vede subito. Prima: INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -200,14 +200,17 @@ body:has(.gioco) .finto{display:none}   /* al tavolo la riga dell'anteprima non 
 .tb{position:relative;border-radius:22px;padding:10px 10px 6px;color:#fff;overflow:hidden;border:2px solid #e8b84a90;box-shadow:0 10px 30px #0008;
   background:repeating-linear-gradient(45deg,#ffffff0a 0 2px,transparent 2px 46px),repeating-linear-gradient(-45deg,#ffffff0a 0 2px,transparent 2px 46px),
   radial-gradient(ellipse at 50% 28%,#3fa862 0,#2f8a4f 38%,#1e6b3c 72%,#0d3a1f 100%)}
-.tb-b{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font:800 17px Cinzel,serif;color:#7d1f24;
-  background:radial-gradient(circle,#fffaf0 0 47%,#e8b84a 49% 55%,transparent 57%),radial-gradient(circle at 35% 28%,#ff8f80,#d0352b 50%,#7d1f24);box-shadow:0 4px 10px #0008}
-.tb-b.gr{width:68px;height:68px;font-size:30px}
+/* 20/12 (Rossana, foto dei tasselli veri): dischetti di legno chiaro visti un po' dall'alto, anello e numero rossi */
+.tb-b{--sp:4px;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font:900 23px/1 'Times New Roman',Tinos,'Liberation Serif',serif;font-variant-numeric:lining-nums;letter-spacing:-.04em;color:#c01f1c;
+  background:radial-gradient(circle closest-side,transparent 0 73%,#c9231f 75% 88%,transparent 90%),repeating-linear-gradient(97deg,#b9802c12 0 1px,transparent 1px 5px),radial-gradient(circle at 38% 30%,#fff6d6,#f6e0a4 62%,#e9c97f);
+  box-shadow:0 0 0 1px #d3a95a,0 1px 0 1px #e3bd72,0 2px 0 1px #c99a4b,0 3px 0 1px #deb568,0 var(--sp) 0 1px #b98638,0 calc(var(--sp) + 4px) 7px 1px #0008}
+.tb-b.gr{--sp:7px;width:68px;height:68px;font-size:44px;box-shadow:0 0 0 1px #d3a95a,0 1px 0 1px #e3bd72,0 2px 0 1px #c99a4b,0 3px 0 1px #e3bd72,0 4px 0 1px #c99a4b,0 5px 0 1px #deb568,0 6px 0 1px #c08f40,0 7px 0 1px #b07c30,0 12px 10px 1px #0008}
+.tb-fila .tb-b:nth-child(2){transform:rotate(-9deg)}.tb-fila .tb-b:nth-child(3){transform:rotate(8deg)}.tb-fila .tb-b:nth-child(4){transform:rotate(-6deg)}.tb-pall .tb-b:first-child{transform:rotate(-10deg)}.tb-pall .tb-b:last-child{transform:rotate(9deg)}
 .tb-b.rotola{animation:rotola .7s cubic-bezier(.2,.8,.3,1)}
 @keyframes rotola{from{transform:translateX(160px) rotate(300deg);opacity:.2}}
-.tb-top{display:flex;align-items:center;gap:8px;min-height:72px}
+.tb-top{display:flex;align-items:center;gap:8px;min-height:86px;padding-bottom:6px}
 .tb-fila{flex:1;display:flex;align-items:center;gap:6px}
-.tb-fila .tb-b:nth-child(3){width:34px;height:34px;font-size:15px}.tb-fila .tb-b:nth-child(4){width:28px;height:28px;font-size:13px;opacity:.85}
+.tb-fila .tb-b:nth-child(3){width:36px;height:36px;font-size:21px}.tb-fila .tb-b:nth-child(4){width:32px;height:32px;font-size:18px}
 .tb-gioc{font-size:12px;font-weight:800;text-align:center;color:#d8f3d8;line-height:1.1}.tb-gioc b{display:block;font-size:20px;color:#fff}
 .tb-vel{display:block;margin:2px auto 0;min-height:32px;min-width:44px;padding:0;font-size:15px;background:#0d3a1f;color:#fff;border:1.5px solid #9fe1b070}
 .tb-barra{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;min-height:36px;border-radius:10px;padding:2px 10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;
@@ -240,7 +243,24 @@ body:has(.gioco) .finto{display:none}   /* al tavolo la riga dell'anteprima non 
 .tb-guardi{background:#0d3a1fb0;border-radius:14px;padding:18px 10px;text-align:center;font-weight:800;font-size:18px;color:#ffd97a}.tb-guardi small{display:block;font-size:14px;color:#d8f3d8;font-weight:600}
 .tb .premi{margin:0 0 8px;gap:3px}.tb .pr{font-size:12px;padding:6px 1px}.tb .pr{background:#0d3a1fa0}.tb .pr.vinto{background:#e8b84a40}
 .tb .tabd{background:#0d3a1fa0;margin-top:8px}
+.tb .tab div{border-radius:50%}.tb .tab div.on{font:900 clamp(13px,3.9vw,20px)/1 'Times New Roman',Tinos,'Liberation Serif',serif;letter-spacing:-.04em;color:#c01f1c;background:radial-gradient(circle closest-side,transparent 0 78%,#c9231f 80% 91%,transparent 93%),radial-gradient(circle at 38% 30%,#fff6d6,#f6e0a4 62%,#e9c97f);box-shadow:0 2px 0 #b98638}
 .tb .comandi{padding-top:6px}
+/* inviti 13.30 (Rossana 20/12, 18:02): grandi e lampeggianti, sopra a tutto. Un lampo al secondo (mai più di 3: dà fastidio agli occhi) */
+#invitoBig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:#060b1fd9}
+#invitoBig[hidden]{display:none}
+.ig{position:relative;width:100%;max-width:420px;text-align:center;border-radius:28px;padding:20px 16px 18px;color:#4a2c00;background:linear-gradient(#fff3c4,#ffd766 45%,#eeb02f);border:5px solid #fff;animation:igEntra .45s cubic-bezier(.2,1.5,.4,1),igLampo 1s ease-in-out .45s infinite}
+@keyframes igEntra{from{transform:scale(.5);opacity:0}}
+@keyframes igLampo{0%,100%{box-shadow:0 0 0 0 #ffd766,0 0 24px 4px #ffd76680;border-color:#fff}50%{box-shadow:0 0 0 14px #ffd76655,0 0 80px 26px #ffd766;border-color:#e0332b;filter:brightness(1.12)}}
+.ig-camp{font-size:58px;line-height:1;display:inline-block;animation:igCamp 1s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes igCamp{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.ig-chi{font:800 clamp(28px,9vw,38px)/1.1 Cinzel,serif;color:#a51d18;margin:4px 0 2px;overflow-wrap:anywhere}.ig-chi .rel{color:inherit;opacity:.75;font-size:.6em}
+.ig-a{font-weight:800;font-size:19px}.ig-g{font-weight:900;font-size:clamp(24px,7.4vw,32px);line-height:1.15;margin:2px 0 8px}
+.ig-t{display:inline-block;font-weight:800;font-size:16px;background:#4a2c00;color:#ffe9a8;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.ig button{display:block;width:100%}
+.ig .si{min-height:72px;font-size:30px;font-weight:900;border-radius:22px;background:linear-gradient(#5b8cf5,#2d5fd2);color:#fff;border:2px solid #fff;box-shadow:0 6px 0 #1c418f}
+.ig .no{margin-top:16px;min-height:48px;font-size:17px;font-weight:800;background:#ffffff80;color:#4a2c00;border:1.5px solid #4a2c0060}
+.inv-t{font-weight:800;font-size:13px;line-height:1.15;color:#fff;background:#060b1f8c;border-radius:10px;padding:4px 8px;pointer-events:none;overflow-wrap:anywhere}
+.ig-altri{margin-top:10px;font-weight:800;font-size:14px}
 /* attesa */
 .tb-attesa{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 12px 12px;min-height:min(560px,calc(100svh - 150px))}
 .tb-ora{font-weight:800;font-size:16px}.tb-ora b{display:block;font:800 26px Cinzel,serif;margin-top:2px}
@@ -309,7 +329,7 @@ body.invio .top::after{content:"";position:absolute;left:0;bottom:-2px;height:3p
 .tb-vicini .avatar{flex:none}
 .lista .tre{margin-top:4px}
 @media (max-height:760px){.centro{top:50%;bottom:5%;justify-content:flex-end}.cmsg{font-size:15px}}
-.tb .pr{overflow-wrap:anywhere;line-height:1.2}.att span:last-child{white-space:nowrap}.tb-fine .comandi{padding:0 0 8px}
+.tb .pr{overflow-wrap:anywhere;line-height:1.2}.att span:last-child{text-align:right}.tb-fine .comandi{padding:0 0 8px}
 @media(max-width:340px){.top h1{display:none}.nomeio{flex:1;max-width:none}.conlati{grid-template-columns:62px minmax(0,1fr) 62px;padding:0}.gioco .barra{gap:6px}.tb-corpo{grid-template-columns:68px minmax(0,1fr)}}
 .tb-salti{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.tb-salti button{min-width:44px;min-height:40px;padding:0 10px;border-radius:20px;font-weight:800;background:#0d3a1f;color:#ffe7a3;border:1.5px solid #9fe1b070}.tb-salti button.on{background:linear-gradient(#ffe39a,#e8b84a 55%,#c99212);color:#5c3a00;border-color:#c99212}
 .figm{display:flex;justify-content:center}.figm>svg{width:62px;height:93px;margin:0 -5px;filter:drop-shadow(0 4px 6px #0008)}.figm>svg:nth-child(1){transform:translateY(5px) rotate(-9deg)}.figm>svg:nth-child(3){transform:translateY(5px) rotate(9deg)}
@@ -338,7 +358,7 @@ const $ = s => document.querySelector(s);
 const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ST = '<svg class="stella" viewBox="0 0 24 24"><use href="#st"/></svg>';
 const NOMI = { tombola: 'Tombola', mercante: 'Mercante in Fiera', sette: 'Sette e mezzo' }, MINP = { tombola: 2, mercante: 3, sette: 2 }, MAXT = 6, MAXP = { grande: 5, bimbo: 3 };
-const DUE = 120000, DIECI = 600000;
+const DUE = 120000, CINQUE = 300000, DIECI = 600000;
 const QUIZ={B:[['Dove nasce Gesù?','Betlemme','Nazareth','Gerusalemme'],['Chi scalda Gesù insieme al bue?','L\'asinello','Il cavallo','La pecora'],['Che cosa seguono i Re Magi?','La stella cometa','La luna','Un angelo'],['Quanti doni portano i Magi?','Tre','Due','Cinque'],['Chi annuncia ai pastori che è nato Gesù?','Un angelo','Il re Erode','Il fornaio'],['Di che colore è il manto di Maria nel presepe?','Blu','Verde','Giallo'],['Quando arrivano i Magi alla grotta?','Il 6 gennaio','Il 25 dicembre','Il 1° gennaio'],['Dove dorme Gesù appena nato?','In una mangiatoia','In una culla d\'oro','In un letto']],
 G:[['Quale Vangelo racconta dei pastori e della mangiatoia?','Luca','Marco','Giovanni'],['A Napoli, la via dei presepi è…','San Gregorio Armeno','Via Toledo','Via Chiaia'],['Da quale profeta viene l\'immagine del bue e dell\'asino?','Isaia','Geremia','Daniele'],['Quale santo si festeggia il 26 dicembre?','Santo Stefano','San Silvestro','San Nicola'],['In che lingua si canta «Gloria in excelsis Deo»?','Latino','Greco','Aramaico'],['Quale re cercava il Bambino?','Erode','Davide','Salomone'],['Chi ordinò il censimento che portò Giuseppe e Maria a Betlemme?','Cesare Augusto','Tiberio','Nerone'],['«Epifania» viene dal greco e vuol dire…','Manifestazione','Viaggio','Dono']]};
 const SACCO=`<svg class="tb-sacco" viewBox="0 0 80 90" aria-hidden="true"><defs><radialGradient id="sac" cx=".4" cy=".45" r=".7"><stop offset="0" stop-color="#e0473b"/><stop offset=".6" stop-color="#a3201b"/><stop offset="1" stop-color="#5e0f0c"/></radialGradient></defs>
@@ -359,6 +379,16 @@ const scriviStelle = n => { if (n != null) S.stelle = n; $('#stelle').textConten
 
 /* ---------- SCRIPT E FIRESTORE ---------- */
 let FS = null, AUTH = null;
+/* 13.43: LA FUNZIONE DI GIOCO. Queste richieste vanno alla funzione su Firebase; se risponde «SCRIPT» (inviti, crea…) o non risponde, allo script.
+   Una mossa che non ha avuto risposta NON si rimanda allo script: potrebbe essere già arrivata (una carta in più!). Le altre si possono rifare. */
+const FN_OPS = { tic: 1, lascia: 1, partiamo: 1, cisono: 1, mossa: 1, siedi: 1, cartelle: 1, classe: 1, finti: 1 };
+const FN_RIFAI = { tic: 1, lascia: 1, partiamo: 1, cisono: 1, siedi: 1, cartelle: 1, classe: 1, finti: 1 };
+async function funzione(x, nuovo) {
+  const tok = await AUTH.currentUser.getIdToken(!!nuovo), c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+  try { return await (await fetch(S.fn, { method: 'POST', body: JSON.stringify(Object.assign({ tok }, x)), signal: c.signal })).json(); }   // testo semplice: nessuna domanda in più prima della richiesta
+  finally { clearTimeout(t); }
+}
+const sbaglio = r => { const e = new Error(r.messaggio || 'Operazione non riuscita'); e.codice = r.errore; return e; };
 function op(x, zitto) {
   if (!zitto) { S.invio++; document.body.classList.add('invio'); }
   const fine = () => { if (!zitto && --S.invio <= 0) { S.invio = 0; document.body.classList.remove('invio'); } };
@@ -366,27 +396,39 @@ function op(x, zitto) {
     if (e.codice === 'SALA' && !secondo) return entra(true).then(() => manda(true));
     throw e;
   });
-  return manda(false).then(r => { fine(); sincro(r.ora); return r; }, e => { fine(); throw e; });
+  const usa = S.fn && FN_OPS[x.op] && AUTH && AUTH.currentUser && !(Date.now() - (S.fnKo || 0) < 60000);
+  const viaFn = () => funzione(x)
+    .then(r => r.errore === 'SALA' ? entra(true).then(e => AUTH.signInWithCustomToken(e.gettone)).then(() => funzione(x, true)) : r)   // gettone scaduto o vecchio
+    .then(r => { if (r.errore === 'SCRIPT') return manda(false); if (r.errore === 'SERVER' && FN_RIFAI[x.op]) { S.fnKo = Date.now(); return manda(false); } if (r.errore) throw sbaglio(r); return r; },
+      e => { if (e.codice) throw e; S.fnKo = Date.now(); console.log('Sala, funzione: ' + e.message); if (FN_RIFAI[x.op]) return manda(false); throw sbaglio({ errore: 'RETE', messaggio: 'La rete è lenta: riprova' }); });
+  return (usa ? viaFn() : manda(false)).then(r => { fine(); sincro(r.ora); return r; }, e => { fine(); throw e; });
 }
 const dillo = e => { S.avviso = e && e.message || 'Riprova'; if (S.scr === 'sala') sala(); else mostraAvviso(); };
 function mostraAvviso() { if (!S.avviso) return; const d = document.createElement('div'); d.className = 'avviso'; d.style.cssText = 'position:fixed;left:14px;right:14px;top:70px;z-index:60'; d.textContent = S.avviso; S.avviso = ''; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
 function carica(nome) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = PONTE.firebase.sdk + nome; s.onload = ok; s.onerror = () => no(new Error('Non riesco a collegarmi: controlla internet')); document.head.appendChild(s); }); }
+let SDK = null;                                                              // 13.30: si scarica mentre lo script risponde
+function sdk() {
+  return SDK = SDK || (async () => {
+    if (!window.firebase) await carica('firebase-app-compat.js');
+    if (!firebase.auth) await carica('firebase-auth-compat.js');
+    if (!firebase.firestore) await carica('firebase-firestore-compat.js');
+  })().catch(e => { SDK = null; throw e; });
+}
 function entra(soloSessione) {
   return PONTE.sala({ op: 'entra', chiave: PONTE.ricorda('chi') }).then(r => {
-    S.io = r.io; S.s = r.s; S.pre = r.pre; S.livello = r.livello; S.giochi = r.giochi || ['tombola', 'sette']; sincro(r.ora); scriviStelle(r.stelle); $('#nomeio').textContent = r.nome;
+    S.io = r.io; S.s = r.s; S.pre = r.pre; S.fn = r.fn || ''; S.livello = r.livello; S.giochi = r.giochi || ['tombola', 'sette']; sincro(r.ora); scriviStelle(r.stelle); $('#nomeio').textContent = r.nome;
     S.persone = {}; r.persone.forEach(p => S.persone[p.u] = p);
     return soloSessione && FS ? r : collega(r);
   });
 }
 async function collega(r) {
-  if (!window.firebase) await carica('firebase-app-compat.js');
-  if (!firebase.auth) await carica('firebase-auth-compat.js');
-  if (!firebase.firestore) await carica('firebase-firestore-compat.js');
+  await sdk();
   if (!AUTH) {
     const app = firebase.initializeApp(PONTE.firebase.config, 'sala');
     AUTH = app.auth(); await AUTH.setPersistence('none'); FS = app.firestore();
   }
   if (!AUTH.currentUser || AUTH.currentUser.uid !== r.io) await AUTH.signInWithCustomToken(r.gettone);
+  try { await racc('tavoli').where('lista', '==', 'aperti').get(); } catch (e) { if (e.code === 'permission-denied') { const x = new Error('I Giochi di società aprono tra poco'); x.codice = 'REGOLE'; throw x; } }   // 13.29: regole di Firestore non ancora pronte
   return r;
 }
 const racc = n => FS.collection(S.pre + n);
@@ -408,7 +450,16 @@ function ascoltaSala() {
   stacchi.forEach(f => f()); stacchi = [];
   const senti = (q, dove) => stacchi.push(q.onSnapshot(s => { S[dove] = s.docs.map(leggiDoc); S[dove].forEach(t => sincro(t.ora)); if (S.scr === 'sala') sala(); }, e => console.log('Sala, elenco: ' + e.message)));
   senti(racc('tavoli').where('lista', '==', 'aperti'), 'aperti');
-  senti(racc('tavoli').where('invitati', 'array-contains', S.io), 'inviti');
+  ascoltaInviti();
+}
+/* 13.30: gli inviti si ascoltano anche al tavolo (l'elenco no), ma mentre si gioca non si mostrano */
+let staccaInv = null;
+function ascoltaInviti() {
+  if (staccaInv || !FS || !S.io) return;
+  staccaInv = racc('tavoli').where('invitati', 'array-contains', S.io).onSnapshot(s => {
+    S.inviti = s.docs.map(leggiDoc); S.inviti.forEach(t => sincro(t.ora));
+    if (S.scr === 'sala') sala(); else if (S.scr === 'tavolo' && S.T && S.T.fase === 'gioco' && momento() === 'mani') disegna();
+  }, e => { staccaInv = null; console.log('Sala, inviti: ' + e.message); });
 }
 let tBat = 0;
 function battito(subito) { if (subito !== true && S.T && S.T.fase === 'gioco' && Date.now() - tBat < 80000) return; tBat = Date.now(); if (FS && S.io && document.visibilityState === 'visible') racc('online').doc(S.io).set({ q: firebase.firestore.FieldValue.serverTimestamp() }).catch(e => console.log('Sala, presenza: ' + e.message)); }
@@ -421,7 +472,7 @@ function segui(id) {
   staccaT.push(d.onSnapshot(s => {
     if (!s.exists || S.tid !== id) return;
     const t = leggiDoc(s); if (S.T && S.T.v > t.v) return;
-    sincro(t.ora); S.T = t; arrivato();
+    sincro(t.ora); if (S.att && t.v !== S.att.v) S.att = null; S.T = t; arrivato();
   }, () => { if (S.tid === id) { staccaTavolo(); S.tid = ''; S.T = null; aggiornaSala(); } }));   // non sono più a questo tavolo
   staccaT.push(d.collection('mani').doc(S.io).onSnapshot(s => { if (s.exists && S.tid === id) { S.mano = leggiDoc(s); if (S.T && S.scr === 'tavolo') disegna(); } }, () => {}));
 }
@@ -432,7 +483,7 @@ function arrivato() {
   if (t.fase === 'chiuso') { staccaTavolo(); S.tid = ''; }
   if (S.scr === 'sala' && t.fase === 'attesa' ){ if (t.scade - ora() > 6000) { sala(); sveglia(); return; } }
   if (t.fase === 'gioco' && stacchi.length) { stacchi.forEach(f => f()); stacchi = []; }   // mentre gioco non mi serve l'elenco dei tavoli: meno letture
-  S.scr = 'tavolo'; disegna(); sveglia();
+  ascoltaInviti(); S.scr = 'tavolo'; disegna(); sveglia();
 }
 /* SVEGLIA: quando passa la scadenza del tavolo un telefono chiama lo script. Prima il primo seduto, gli altri un po' dopo se non è cambiato niente. */
 let tSveglia = 0;
@@ -443,7 +494,7 @@ function sveglia(ancora) {
   tSveglia = setTimeout(() => {
     if (!S.T || S.T.v !== v) return;
     op({ op: 'tic', t: t.id }, true).catch(() => {}).then(() => { if (S.T && S.T.v === v) sveglia(2500); });
-  }, Math.max(0, t.scade - ora()) + 120 + i * 1300 + (ancora || 0));
+  }, Math.max(0, t.scade + (t.gz || 0) - ora()) + 120 + i * 1300 + (ancora || 0));
 }
 const VEGLIATI = {};
 setInterval(() => {                                                         // in sala: i tavoli scaduti senza nessuno che li sveglia
@@ -452,6 +503,42 @@ setInterval(() => {                                                         // i
 }, 2000);
 
 /* ---------- SALA ---------- */
+/* INVITI (Rossana 20/12, 18:43): mentre gioco niente; tra una mano e l'altra una scritta sulla tovaglia, che non si tocca; l'invito grande solo
+   a fine partita o fuori dal tavolo. Chi sta giocando lo dice allo script («finisco») e il suo invito dura 5 minuti invece di 2. */
+const INVITATO = {}, AVVISATI = {}, TENUTI = {}; let invitoFirma = '';
+const finoA = t => t.creato + ((t.occ || {})[S.io] ? CINQUE : DUE);
+const invitiVivi = () => S.inviti.filter(t => t.id !== S.tid && !(INVITATO[t.id] > Date.now()) && finoA(t) - ora() > 1000).sort((a, b) => b.creato - a.creato);
+/** 'libero' = invito grande · 'mani' = tra una mano e l'altra · 'gioco' = niente */
+function momento() {
+  if (S.scr === 'sala' || S.scr === 'crea') return 'libero';
+  const t = S.T, x = t && t.x;
+  if (S.scr !== 'tavolo' || !t) return 'gioco';                               // anche il quiz si finisce in pace
+  if (t.fase === 'attesa') return 'libero';
+  if (!x) return 'gioco';
+  if (t.g === 'sette') return ['punta', 'tu', 'banco'].includes(x.f) || x.f === 'fine' && !x.banco && ora() < x.t0 + (x.b.length - 1) * 800 ? 'gioco' : 'mani';
+  if (t.g === 'tombola') return x.f === 'cartelle' ? 'mani' : x.f === 'fine' || ora() >= x.t0 + (x.estr.length - 1) * 2000 ? 'libero' : 'gioco';
+  return x.f === 'merc' ? 'mani' : x.f === 'fine' && ora() >= x.t0 + x.vince.length * MF.scopri + 2500 ? 'libero' : 'gioco';   // prima si guarda chi ha vinto
+}
+const suTovaglia = () => { const t = momento() === 'mani' && invitiVivi()[0]; return t ? `<div class="inv-t">🔔 ${nomeC(t.pers[t.di])} ti aspetta a ${NOMI[t.g]}</div>` : ''; };
+function mostraInvito() {
+  let q = $('#invitoBig'); if (!q) { q = document.createElement('div'); q.id = 'invitoBig'; q.hidden = true; q.setAttribute('role', 'alertdialog'); q.setAttribute('aria-label', 'Invito a un tavolo'); document.body.appendChild(q); }
+  const libero = momento() === 'libero', vivi = invitiVivi(), l = libero && !$('#conf') ? vivi : [], t = l[0];
+  if (!libero) vivi.forEach(v => {
+    TENUTI[v.id] = `${v.pers[v.di].n} ti aveva invitato a ${NOMI[v.g]}`;
+    if (!AVVISATI[v.id] && !(v.occ || {})[S.io]) { AVVISATI[v.id] = 1; op({ op: 'finisco', t: v.id }, true).catch(() => {}); }
+  });
+  else Object.keys(TENUTI).forEach(id => { const c = vivi.some(v => v.id === id); if (!c && id !== S.tid && !INVITATO[id]) { S.avviso = TENUTI[id]; mostraAvviso(); } delete TENUTI[id]; });   // scaduto, partito o chiuso mentre giocavo
+  if (!t) { q.hidden = true; invitoFirma = ''; return; }
+  const firma = t.id + '|' + l.length + '|' + t.sed.length;
+  if (firma !== invitoFirma) {
+    if (invitoFirma.split('|')[0] !== t.id) try { navigator.vibrate && navigator.vibrate([250, 120, 250, 120, 250]); } catch (e) {}
+    invitoFirma = firma;
+    q.innerHTML = `<div class="ig"><div class="ig-camp" aria-hidden="true">🔔</div><div class="ig-chi">${nomeC(t.pers[t.di])}</div><div class="ig-a">ti invita a giocare a</div><div class="ig-g">${NOMI[t.g]}</div><div class="ig-t">${t.sed.length} su ${t.n} · ⏱ <span id="igT"></span></div><button class="si" data-a="siedi" data-v="${t.id}">Entra!</button><button class="no" data-a="no" data-v="${t.id}">No, grazie</button>${l.length > 1 ? `<div class="ig-altri">${l.length === 2 ? 'C\'è un altro invito' : 'Ci sono altri ' + (l.length - 1) + ' inviti'}</div>` : ''}</div>`;
+  }
+  $('#igT').textContent = mmss(finoA(t) - ora()); q.hidden = false;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#invitoBig button'); if (b) { INVITATO[b.dataset.v] = Date.now() + 8000; setTimeout(mostraInvito, 0); } });   // risposta data: si chiude subito; se non è andata a buon fine torna dopo 8 secondi
+setInterval(mostraInvito, 500);
 function aggiornaSala() { sala(); if (S.io) entra(true).then(() => { if (S.scr === 'sala') sala(); }, () => {}); }
 const prossimaClasse = () => { const c = S.aperti.find(t => t.classe && t.scade > ora() + 2500); return c ? c.scade : (Math.floor((ora() + 12000) / 60000) + 1) * 60000; };
 function sala() {
@@ -476,7 +563,7 @@ function sala() {
   <div class="classi">${['bimbo', 'grande'].map(l => `<div class="cl"><h3>Più stelle · ${l === 'bimbo' ? 'Bambini' : 'Grandi'}</h3><ol>${cl(l).slice(0, 8).map(p => `<li><span>${nomeP(p)}</span><span>${p.s} ⭐</span></li>`).join('')}</ol></div>`).join('')}</div></section>`;
 }
 setInterval(() => { const o = $('#salaT'); if (o) o.textContent = mmss(prossimaClasse() - ora()); }, 500);
-function senzaStelle(min) { return S.stelle >= min ? '' : '<div class="vuoto"><h3>Sei senza stelle</h3><p style="margin:4px 0 0">Rifalle con il presepe</p><div class="azioni"><button class="b-oro" data-a="quiz">Quiz del presepe</button><button class="b-ghost" data-a="esci">Enigma del giorno</button></div></div>'; }
+function senzaStelle(min) { return !S.io || S.stelle >= min ? '' : '<div class="vuoto"><h3>Sei senza stelle</h3><p style="margin:4px 0 0">Rifalle con il presepe</p><div class="azioni"><button class="b-oro" data-a="quiz">Quiz del presepe</button><button class="b-ghost" data-a="esci">Enigma del giorno</button></div></div>'; }
 
 /* ---------- CREA TAVOLO ---------- */
 let I = null;
@@ -510,6 +597,7 @@ function lascia() { const id = S.tid; staccaTavolo(); S.tid = ''; S.T = null; re
 function primaLascia(poi) {
   const t = S.T; if (!S.tid || !t) return poi();
   if (t.g === 'mercante' && t.fase === 'gioco' && ['fine', 'merc'].includes(t.x.f)) return lascia().then(poi, dillo);   // niente da perdere: ci si alza e basta
+  if (t.g === 'tombola' && !t.classe && t.fase === 'gioco' && t.x.f === 'fine') return lascia().then(poi, dillo);   // 13.30: partita finita, niente da perdere
   if (t.classe && (t.x.f === 'fine' || !t.x.cart[S.io])) { staccaTavolo(); S.tid = ''; S.T = null; return poi(); }   // partita della 4a finita, o la guardavo soltanto
   if (t.fase === 'attesa') chiedi(`Lasci il posto ${t.di === S.io ? 'al tuo tavolo' : 'al tavolo di ' + nomeC(t.pers[t.di])}?`, `${NOMI[t.g]} · ${t.sed.length} su ${t.n}`, 'Sì, lo lascio', 'No, resto', () => lascia().then(poi, dillo));
   else chiedi('Ti alzi dal tavolo?', t.g === 'tombola' ? 'Le tue cartelle restano in gioco' : t.g === 'mercante' ? 'Le tue carte restano in gioco' : 'La mano in corso la finisce il computer', 'Sì, mi alzo', 'No, resto', () => { [9000, 25000, 60000].forEach(ms => setTimeout(() => { if (S.scr === 'sala') aggiornaSala(); }, ms)); lascia().then(poi, dillo); });   // la mano finisce dopo: il saldo si rilegge
@@ -533,9 +621,9 @@ const schermo = (tit, corpo) => { $('#app').innerHTML = `<section class="gioco">
 const comandi = h => `<div class="comandi">${h}</div>`;
 function drawW() {
   const t = S.T, s = t.sed.length, el = ora() - t.creato, att = Object.values(t.inv).filter(x => x === 'att').length, pieno = t.aperto ? s >= t.n : !att;
-  const st = { att: 'invitato…', no: 'ha detto di no', scaduto: 'non ha risposto' };
+  const st = { att: 'invitato…', occ: 'sta finendo una partita', no: 'ha detto di no', scaduto: 'non ha risposto' };
   const posti = t.sed.map(u => `<div class="att ${u === S.io ? 'io' : ''}"><span>${u === S.io ? 'Tu' : nomeP(t.pers[u])}${u === t.di ? ' · ha creato il tavolo'.replace('ha creato', u === S.io ? 'hai creato' : 'ha creato') : ''}</span><span>seduto ✓</span></div>`).join('') +
-    (t.aperto ? [...Array(Math.max(0, t.n - s))].map(() => '<div class="att vuoto"><span>posto libero</span><span>…</span></div>').join('') : Object.keys(t.inv).filter(u => t.inv[u] !== 'si').map(u => `<div class="att ${t.inv[u] === 'att' ? '' : 'vuoto'}"><span>${nomeP(t.pers[u])}</span><span>${st[t.inv[u]]}</span></div>`).join(''));
+    (t.aperto ? [...Array(Math.max(0, t.n - s))].map(() => '<div class="att vuoto"><span>posto libero</span><span>…</span></div>').join('') : Object.keys(t.inv).filter(u => t.inv[u] !== 'si').map(u => `<div class="att ${t.inv[u] === 'att' ? '' : 'vuoto'}"><span>${nomeP(t.pers[u])}</span><span>${st[t.inv[u] === 'att' && (t.occ || {})[u] ? 'occ' : t.inv[u]]}</span></div>`).join(''));
   schermo(NOMI[t.g], `<div class="panno"><div class="msg">${t.di === S.io ? 'Il tuo tavolo' : 'Tavolo di ' + nomeP(t.pers[t.di])} · ${t.aperto ? 'aperto a tutti' : 'solo inviti'}</div>
   <div class="quanti-big"><b>${s}</b> su ${t.n}</div>
   ${pieno ? `<div class="via">Si parte tra <b id="viaT">${Math.max(0, Math.ceil((t.scade - ora()) / 1000))}</b></div>` : `<div class="conta" style="text-align:center">${t.aperto ? (t.n - s === 1 ? 'Manca 1 giocatore' : 'Mancano ' + (t.n - s) + ' giocatori') + ' · si parte da soli' : 'Si parte quando tutti hanno risposto'}</div>`}
@@ -575,7 +663,11 @@ const esito = e => e ? [e[0] >= 0 ? 'w' : 'l', (e[0] >= 0 ? '+' : '−') + Math.
 let tPasso = 0;
 function drawM() {
   clearTimeout(tPasso);
-  const t = S.T, x = t.x, io = S.io, P = t.pers, bIo = x.banco === io, i = t.sed.indexOf(io), altri = t.sed.slice(i + 1).concat(t.sed.slice(0, Math.max(0, i)));
+  const t = S.T, io = S.io, att = S.att && S.att.v === t.v ? S.att : null;
+  let x = t.x;
+  if (att && att.m === 'punta') x = Object.assign({}, x, { p: Object.assign({}, x.p, { [io]: att.x }) });   // 13.41: la puntata si vede subito
+  if (att && att.m === 'carta') x = x.banco === io ? Object.assign({}, x, { b: x.b.concat([-1]) }) : Object.assign({}, x, { m: Object.assign({}, x.m, { [io]: (x.m[io] || []).concat([-1]) }) });   // la carta arriva coperta
+  const P = t.pers, bIo = x.banco === io, i = t.sed.indexOf(io), altri = t.sed.slice(i + 1).concat(t.sed.slice(0, Math.max(0, i)));
   const sg = x.sg, inMano = ['punta', 'tu', 'banco', 'fine'].includes(x.f);
   let msg = testoMsg(t.msg), seats, mia, lati = null, cmd = '';
   const tocca = t.sed.includes(io) && (x.turno === io || x.f === 'punta' && x.ord.includes(io) && !x.p[io]);
@@ -601,8 +693,8 @@ function drawM() {
     seats = altri.map(seat);
     if (!x.banco) seats.splice(Math.floor(seats.length / 2), 0, { p: { n: 'Il computer' }, av: '★', cls: 'banco', sub: 'Banco', vis: inMano ? visto(b) : '', carte: inMano ? b : [], es: fin ? esito([x.esB]) : null });
     const apri = m => m[0] < 0 && S.mano && S.mano.mano === x.mano ? [S.mano.c].concat(m.slice(1)) : m;
-    const dl = [`<button class="b-blu lato" data-a="m" data-v="carta">Carta</button>`, `<button class="b-oro lato" data-a="m" data-v="sto">Sto</button>`];
-    const val7 = m => m[0] < 0 ? '…' : punti(m) > 7.5 ? 'sballato' : fmt(punti(m));
+    const dl = att ? null : [`<button class="b-blu lato" data-a="m" data-v="carta">Carta</button>`, `<button class="b-oro lato" data-a="m" data-v="sto">Sto</button>`];
+    const val7 = m => { if (m[0] < 0) return '…'; m = m.filter(c => c >= 0); return punti(m) > 7.5 ? 'sballato' : fmt(punti(m)); };
     if (bIo && inMano) { const m = apri(x.b); if (x.f === 'banco') lati = dl; mia = davanti('Banco · tu · ' + val7(m), m.map(c => c < 0 ? `<div class="carta">${carta(-1)}</div>` : grande(c)).join(''), fin ? esito([x.esB]) : null, lati); }
     else if (inMano && x.m[io]) {
       const m = apri(x.m[io]); if (x.f === 'tu' && x.turno === io) lati = dl;
@@ -621,8 +713,9 @@ function drawM() {
   }
   if ((x.f === 'sgscelta' || x.f === 'offerta') && x.turno === io) cmd = '<div class="azioni"><button class="b-oro big" data-a="m" data-v="si">Prendo il banco</button><button class="b-ghost" data-a="m" data-v="no">No, grazie</button></div>';
   if (x.f !== 'dai') S.cedi = false;
-  const ass = t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : tocca ? '<div class="ass" id="assT"></div>' : '';
-  schermo('Sette e mezzo', scena(seats, `<div class="cmsg">${msg}</div>`) + mia + comandi(ass + cmd));
+  if (att) { lati = null; cmd = ''; msg = att.m === 'punta' ? 'Puntata fatta: gli altri stanno puntando' : att.m === 'carta' ? 'Arriva la carta…' : att.m === 'sto' ? 'Stai: tocca agli altri' : msg; }
+  const ass = att ? '' : t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : tocca ? '<div class="ass" id="assT"></div>' : '';
+  schermo('Sette e mezzo', scena(seats, `<div class="cmsg">${msg}</div>${suTovaglia()}`) + mia + comandi(ass + cmd));
 }
 
 /* ---------- TOMBOLA ---------- */
@@ -637,7 +730,7 @@ function drawT() {
     const max = Math.min(1000, Math.floor(S.stelle / 2)), mie = x.cart[io], dentro = Object.keys(x.cart); S.nCart = Math.max(1, Math.min(S.nCart, max || 1));
     const scelta = mie ? `<div class="tb-uso">Sei dentro · cartelle in uso: <b>${mie.length}</b></div>` : max < 1 ? senzaStelle(2) :
       `<div class="tb-sc"><div class="tb-dom">Quante cartelle porti?</div><div class="tb-frecce"><button class="tb-fr" data-a="tn" data-v="-1" aria-label="Meno" ${S.nCart <= 1 ? 'disabled' : ''}>◀</button><b>${S.nCart}</b><button class="tb-fr" data-a="tn" data-v="1" aria-label="Più" ${S.nCart >= max ? 'disabled' : ''}>▶</button></div><div class="tb-salti">${[1, 5, 10, 20, 50, 100, 200, 500].filter(n => n <= max).map(n => `<button class="${n === S.nCart ? 'on' : ''}" data-a="tq" data-v="${n}">${n}</button>`).join('')}</div><div class="tb-costo">${ST} ${S.nCart * 2}</div><div class="azioni" style="margin:0"><button class="b-blu big" data-a="tgioca">Gioca</button></div></div>`;
-    schermo(tit, `<div class="tb tb-attesa"><div class="tb-ora">${t.msg ? testoMsg(t.msg) : 'La partita inizierà'} tra <b>⏱ <span id="tbOra">${mmss(t.scade - ora())}</span></b></div>${logoT}${SACCO}${scelta}
+    schermo(tit, `<div class="tb tb-attesa"><div class="tb-ora">${t.msg ? testoMsg(t.msg) : 'La partita inizierà'} tra <b>⏱ <span id="tbOra">${mmss(t.scade - ora())}</span></b></div>${suTovaglia()}${logoT}${SACCO}${scelta}
       <div class="tb-dentro"><div class="tb-mini">${t.classe ? 'Della 4a' : 'Al tavolo'} già dentro · ${dentro.length}</div><div class="tb-facce">${dentro.map(u => `<span class="avatar ${tipo(t.pers[u].g)}">${esc(t.pers[u].n[0])}</span>`).join('')}</div><div class="tb-nomi">${dentro.map(u => nomeC(t.pers[u])).join(' · ')}</div></div>${PONTE.prova && t.classe && mie && dentro.length < 2 ? '<button class="b-ghost prova-b" data-a="finti">Prova: aggiungi giocatori finti</button>' : ''}</div>`);
     return;
   }
@@ -762,7 +855,7 @@ function drawF() {
   else if (ferma) cmd = `<div class="log">${mercIo ? 'Tocca una tua carta invenduta per metterla all\'asta' : gioco ? 'Tocca una carta di un altro per comprarla, una tua per metterla all\'asta' : senzaStelle(MF.quota) + 'Questa fiera la guardi'}</div>`;
   const ass = t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : x.turno === io ? '<div class="ass" id="assT"></div>' : '';
   const scorsi = {}; document.querySelectorAll('.mf-carte[data-r]').forEach(e => scorsi[e.dataset.r] = e.scrollLeft);
-  schermo('Mercante in Fiera', `<div class="mf">${top}<div class="mf-barra ${tono}">${barra}</div>${soldiH}${ass || cmd ? `<div class="mf-cmd">${ass}${cmd}</div>` : ''}${premi}<div class="mf-righe">${righe}</div></div>`);
+  schermo('Mercante in Fiera', `<div class="mf">${top}<div class="mf-barra ${tono}">${barra}</div>${x.f === 'merc' && suTovaglia() ? `<div style="text-align:center">${suTovaglia()}</div>` : ''}${soldiH}${ass || cmd ? `<div class="mf-cmd">${ass}${cmd}</div>` : ''}${premi}<div class="mf-righe">${righe}</div></div>`);
   document.querySelectorAll('.mf-carte[data-r]').forEach(e => { if (scorsi[e.dataset.r]) e.scrollLeft = scorsi[e.dataset.r]; });
 }
 /* la trattativa a turni: Accetto · Rifiuto · Rilancio · Basta trattare */
@@ -787,7 +880,16 @@ function drawQ() {
 function mandaQuiz(id, n, i) { op({ op: 'quiz', id, giuste: n }, true).then(r => scriviStelle(r.stelle), e => { if (i < 4) setTimeout(() => mandaQuiz(id, n, i + 1), 2000 * (i + 1)); else dillo(e); }); }
 
 /* ---------- TOCCHI ---------- */
-const mossa = (m, x) => op({ op: 'mossa', t: S.tid, m, x }).catch(dillo);
+/* 13.41: nel Sette e mezzo la mossa si vede subito sul tuo schermo; se arriva tardi lo script ti rimette in gioco e te lo dice */
+const mossa = (m, x) => {
+  const t = S.T, sette = t && t.g === 'sette';
+  if (sette) { S.att = { v: t.v, m, x }; drawM(); }
+  return op({ op: 'mossa', t: S.tid, m, x }).then(r => {
+    if (r && r.tardi) { S.avviso = 'Il computer aveva già giocato per te: ora sei di nuovo in gioco'; mostraAvviso(); }
+    const via = () => { if (sette && S.att && S.att.v === t.v && S.T === t) { S.att = null; if (S.scr === 'tavolo') drawM(); } };   // si torna a quello che dice il tavolo
+    if (r && r.fermo) via(); else setTimeout(via, 8000);           // fatta: di solito il tavolo nuovo arriva prima; se no, si ricontrolla tra 8 s
+  }, e => { if (sette && S.att) { S.att = null; if (S.T && S.scr === 'tavolo') drawM(); } dillo(e); });
+};
 const FAI = {
   esci() { const via = () => location.replace('presepe.html' + location.search); if (S.tid) primaLascia(via); else via(); },
   sala() { if (S.scr === 'tavolo' && S.tid && S.T && S.T.fase !== 'attesa') { return primaLascia(aggiornaSala); } if (S.scr === 'tavolo' && !S.tid) { S.T = null; return aggiornaSala(); } sala(); },
@@ -813,20 +915,29 @@ const FAI = {
   qr(v) { const q = Q.d[Q.i]; Q.r = +v; if (q.o[Q.r] === q.g) Q.ok++; drawQ(); }, qavanti() { Q.i++; Q.r = null; if (Q.i >= Q.d.length && Q.ok) mandaQuiz(Q.id, Q.ok, 0); drawQ(); },
   riprova() { avvia(); }
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && FAI[b.dataset.a]) FAI[b.dataset.a](b.dataset.v); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !FAI[b.dataset.a]) return;
+  if (!S.io && !['esci', 'vedi', 'riprova'].includes(b.dataset.a)) { S.dopo = [b.dataset.a, b.dataset.v]; document.body.classList.add('invio'); return; }   // 13.30: tocco arrivato prima dello script: si fa appena risponde
+  FAI[b.dataset.a](b.dataset.v); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { battito(true); if (S.T) { if (S.scr === 'tavolo') disegna(); sveglia(); } } });
 let pTemp = 0; addEventListener('resize', () => { clearTimeout(pTemp); pTemp = setTimeout(() => { if (S.scr === 'tavolo' && S.T) disegna(); }, 200); });
-window.PRESEPE_ESCI = () => { staccaTavolo(); stacchi.forEach(f => f()); };
+window.PRESEPE_ESCI = () => { staccaTavolo(); stacchi.forEach(f => f()); if (staccaInv) staccaInv(); };
 
 async function avvia() {
   $('#app').innerHTML = '<div class="carica">Un momento…</div>';
   if (!PONTE || !PONTE.sala) { $('#app').innerHTML = '<div class="carica">La Sala si apre dall’app della 4a</div>'; return; }
+  const invito = PONTE.ricorda('siedi'); PONTE.ricorda('siedi', '');          // 13.30: «Entra!» toccato fuori dalla Sala
+  if (!invito) { S.giochi = S.giochi || ['tombola', 'mercante', 'sette']; sala(); }   // la pagina si vede subito, i tavoli arrivano appena lo script risponde
+  sdk().catch(() => {});
   try {
     await PONTE.coda.parti();                                              // prima i risultati del presepe rimasti nel telefono: il saldo dev'essere giusto
     const r = await entra();
     battito(true); clearInterval(S.tB); S.tB = setInterval(battito, 45000);
-    if (r.tavolo) vaiTavolo(r.tavolo); else sala();
+    const d = S.dopo; S.dopo = null; document.body.classList.remove('invio');
+    if (r.tavolo && r.tavolo !== invito && invito) { sala(); siedi(invito); }   // seduto altrove: si chiede
+    else if (r.tavolo) vaiTavolo(r.tavolo);
+    else { if (S.scr === 'sala' || S.scr === 'carica') sala(); if (invito) siedi(invito); else if (d) FAI[d[0]](d[1]); }
   } catch (e) {
+    S.scr = 'carica'; S.dopo = null; document.body.classList.remove('invio');
     console.log('Sala: ' + (e.codice || e.code || '') + ' ' + e.message);
     $('#app').innerHTML = `<div class="carica">${esc(e.codice ? e.message : 'Non riesco a collegarmi alla Sala')}<div class="conta">${esc(e.code || '')}</div><div class="azioni"><button class="b-oro" data-a="riprova">Riprova</button></div></div>`;
   }
