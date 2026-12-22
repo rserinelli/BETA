@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Presepe Ville · Giochi di società</title>
-<!-- SALA DEI GIOCHI, versione 13.44 BETA (IL TAVOLO ARRIVA CON LA RISPOSTA: la pagina usa subito il tavolo che manda la funzione, senza aspettare l'ascolto di Firestore; dopo una mossa accettata non si torna mai al tavolo vecchio (la carta in arrivo resta «…» finché arriva, e se tarda la pagina rilegge il tavolo); se il tavolo tace mentre si gioca lo rilegge da sola; una mossa che non passa lo dice; Mercante: l'offerta porta il numero dell'asta; sveglie più svelte con la funzione; la funzione si sveglia appena entri; nella BETA un numerino con i tempi. TOMBOLA: la riga che ha già vinto un premio vale solo per la tombola, con la cornice d'oro. Prima 13.43 (LA FUNZIONE DI GIOCO: se lo script dice dove sta (r.fn), le mosse vanno dritte alla funzione su Firebase, molto più in fretta; se non risponde, allo script come prima. Prima 13.41: SETTE E MEZZO PIÙ PRONTO: la tua mossa si vede subito, un tocco arrivato tardi ti rimette in gioco invece di sparire, si aspetta il margine prima di svegliare lo script. Prima 13.30, INVITI: mai mentre si gioca; tra una mano e l'altra una scritta sulla tovaglia; grandi a fine partita; 5 minuti a chi sta giocando; la pagina si vede subito. Prima: INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<!-- SALA DEI GIOCHI, versione 13.45 BETA (CHI ASPETTA NON RESTA PIÙ FERMO: il tavolo si rilegge dalla funzione, ogni richiesta ha un tempo massimo, la mossa senza risposta si rimanda da sola; fine partita con «Resto al tavolo»; Mercante: un tocco cambia o toglie la carta scelta. Prima 13.44: IL TAVOLO ARRIVA CON LA RISPOSTA: la pagina usa subito il tavolo che manda la funzione, senza aspettare l'ascolto di Firestore; dopo una mossa accettata non si torna mai al tavolo vecchio (la carta in arrivo resta «…» finché arriva, e se tarda la pagina rilegge il tavolo); se il tavolo tace mentre si gioca lo rilegge da sola; una mossa che non passa lo dice; Mercante: l'offerta porta il numero dell'asta; sveglie più svelte con la funzione; la funzione si sveglia appena entri; nella BETA un numerino con i tempi. TOMBOLA: la riga che ha già vinto un premio vale solo per la tombola, con la cornice d'oro. Prima 13.43 (LA FUNZIONE DI GIOCO: se lo script dice dove sta (r.fn), le mosse vanno dritte alla funzione su Firebase, molto più in fretta; se non risponde, allo script come prima. Prima 13.41: SETTE E MEZZO PIÙ PRONTO: la tua mossa si vede subito, un tocco arrivato tardi ti rimette in gioco invece di sparire, si aspetta il margine prima di svegliare lo script. Prima 13.30, INVITI: mai mentre si gioca; tra una mano e l'altra una scritta sulla tovaglia; grandi a fine partita; 5 minuti a chi sta giocando; la pagina si vede subito. Prima: INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ button:disabled{opacity:.4;cursor:default}
 .mf .cm{width:40px;height:60px;margin:0;flex:none;border-radius:5px;box-shadow:0 2px 6px #0007}
 .mf .cm.gr{width:64px;height:96px;box-shadow:0 4px 12px #0009}.mf .cm.esce{animation:rotola .7s cubic-bezier(.2,.8,.3,1)}.mf .cm.premio{outline:3px solid #ffd97a}
 .mf .cm.pc{width:34px;height:51px;opacity:.8}.mf .cm.pc:nth-child(4){width:28px;height:42px;opacity:.6}
-.mf .cm.on{outline:3px solid #ffd97a;outline-offset:1px}
+.mf .cm.on{outline:3px solid #ffd97a;outline-offset:1px}.mf .mf-t .cm.on{outline-width:4px;outline-offset:-4px}
 .mf-top{display:flex;align-items:center;gap:6px;min-height:104px;padding:4px 6px;border-radius:14px;background:#0d3a1f90}
 .mf-top.vuoto{flex-direction:column;justify-content:center}.mf-top.vuoto small{color:#d8f3d8}
 .mf-top.asta{gap:10px}.mf-lotto{display:flex;gap:6px}
@@ -387,7 +387,7 @@ let FS = null, AUTH = null;
 /* 13.43: LA FUNZIONE DI GIOCO. Queste richieste vanno alla funzione su Firebase; se risponde «SCRIPT» (inviti, crea…) o non risponde, allo script.
    Una mossa che non ha avuto risposta NON si rimanda allo script: potrebbe essere già arrivata (una carta in più!). Le altre si possono rifare. */
 const FN_OPS = { tic: 1, lascia: 1, partiamo: 1, cisono: 1, mossa: 1, siedi: 1, cartelle: 1, classe: 1, finti: 1 };
-const FN_RIFAI = { tic: 1, lascia: 1, partiamo: 1, cisono: 1, siedi: 1, cartelle: 1, classe: 1, finti: 1 };
+const FN_RIFAI = { lascia: 1, partiamo: 1, cisono: 1, siedi: 1, cartelle: 1, classe: 1, finti: 1 };
 /* 13.44: IL NUMERINO della BETA: quanto ci mette una mossa, chi ha risposto, quando arriva il tavolo; ritorni allo script e mosse non passate, con il motivo. */
 const D = { ult: null, ko: 0, motivi: {}, rif: 0, rifM: '', recuperi: 0, fnVer: '', aperto: false };
 let fnFalli = 0;
@@ -399,12 +399,15 @@ function numerino() {
   const u = D.ult, mot = Object.keys(D.motivi).map(k => k + ' ' + D.motivi[k]).join(' · ');
   const riga = u ? sec(u.ms) + ' · ' + (u.chi === 'funzione' ? 'fn' : 'script') + (u.tav != null ? ' · ' + (u.tav < 0 ? 'tav ✓' : 'tav ' + sec(u.tav)) : u.v ? ' · tav…' : '') : 'pronto';
   e.className = D.aperto ? 'aperto' : '';
-  e.innerHTML = '⏱ ' + (D.aperto ? `<b>${u ? esc(u.op) + ' · ' : ''}${riga}</b><br>${u ? 'tocco → risposta ' + sec(u.ms) + ' (' + u.chi + ')' + (u.tav != null ? ' · tavolo ' + (u.tav < 0 ? 'con la risposta' : 'dopo ' + sec(u.tav)) : '') + '<br>' : ''}ascolto Firestore ${u && u.asc != null ? sec(u.asc) : '–'} · tavoli riletti ${D.recuperi}<br>allo script ${D.ko}${mot ? ' (' + esc(mot) + ')' : ''}<br>non passate ${D.rif}${D.rifM ? ' (' + esc(D.rifM) + ')' : ''}<br>${D.fnVer ? 'funzione ' + esc(D.fnVer) : S.fn ? 'funzione: non risponde' : 'niente funzione: tutto allo script'}`
+  e.innerHTML = '⏱ ' + (D.aperto ? `<b>${u ? esc(u.op) + ' · ' : ''}${riga}</b><br>${u ? 'tocco → risposta ' + sec(u.ms) + ' (' + u.chi + ')' + (u.tav != null ? ' · tavolo ' + (u.tav < 0 ? 'con la risposta' : 'dopo ' + sec(u.tav)) : '') + '<br>' : ''}ascolto Firestore ${u && u.asc != null ? sec(u.asc) : '–'} · tavoli riletti ${D.recuperi} · mosse rimandate ${D.rim || 0}<br>allo script ${D.ko}${mot ? ' (' + esc(mot) + ')' : ''}<br>non passate ${D.rif}${D.rifM ? ' (' + esc(D.rifM) + ')' : ''}<br>${D.fnVer ? 'funzione ' + esc(D.fnVer) : S.fn ? 'funzione: non risponde' : 'niente funzione: tutto allo script'}`
     : riga + (D.ko ? ' · script ' + D.ko : '') + (D.rif ? ' · ✕' + D.rif : ''));
 }
 const allo = m => { D.ko++; D.motivi[m] = (D.motivi[m] || 0) + 1; numerino(); };
-async function funzione(x, nuovo) {
-  const tok = await AUTH.currentUser.getIdToken(!!nuovo), c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+/* 13.45: nessuna richiesta resta appesa. Prima il rinnovo dell'accesso e lo script non avevano un tempo massimo: pulsanti spenti e sveglia ferma. */
+const entro = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => { const e = new Error('tempo scaduto'); e.name = 'AbortError'; no(e); }, ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+const fnNuova = () => { const v = String(D.fnVer || '0').split('.').map(Number); return v[0] > 13 || v[0] === 13 && v[1] >= 45; };   // «guarda» e mosse numerate: dalla funzione 13.45
+async function funzione(x, nuovo, ms) {
+  const tok = await entro(AUTH.currentUser.getIdToken(!!nuovo), ms || 5000), c = new AbortController(), t = setTimeout(() => c.abort(), ms || 6000);
   try { return await (await fetch(S.fn, { method: 'POST', body: JSON.stringify(Object.assign({ tok }, x)), signal: c.signal })).json(); }   // testo semplice: nessuna domanda in più prima della richiesta
   finally { clearTimeout(t); }
 }
@@ -413,7 +416,9 @@ function op(x, zitto) {
   if (!zitto) { S.invio++; document.body.classList.add('invio'); }
   const fine = () => { if (!zitto && --S.invio <= 0) { S.invio = 0; document.body.classList.remove('invio'); } };
   const t0 = Date.now(); let chi = 'script';
-  const manda = secondo => { chi = 'script'; return PONTE.sala(Object.assign({ s: S.s }, x)).catch(e => {
+  if (x.op === 'mossa') x = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) }, x);   // 13.45: il numero della mossa
+  const manda = secondo => { chi = 'script'; return entro(PONTE.sala(Object.assign({ s: S.s }, x)), x.op === 'tic' ? 12000 : 30000).catch(e => {
+    if (e.name === 'AbortError') throw sbaglio({ errore: 'RETE', messaggio: 'La rete è lenta: riprova' });
     if (e.codice === 'SALA' && !secondo) return entra(true).then(() => manda(true));
     throw e;
   }); };
@@ -421,10 +426,15 @@ function op(x, zitto) {
   const guasto = m => { if (++fnFalli >= 2) S.fnKo = Date.now(); allo(m); };
   const usa = fnOk() && FN_OPS[x.op] && AUTH && AUTH.currentUser;
   if (S.fn && FN_OPS[x.op] && !usa) allo(!fnOk() ? 'funzione in pausa' : 'non ancora collegato');
-  const viaFn = () => { chi = 'funzione'; return funzione(x)
+  // 13.45: una mossa senza risposta si rimanda (fino a 3 volte): ha un numero, quindi vale una volta sola
+  const prova = n => funzione(x, false, x.op === 'mossa' && fnNuova() ? 3500 : 0).catch(e => {
+    if (x.op !== 'mossa' || !fnNuova() || n >= 3) throw e;
+    D.rim = (D.rim || 0) + 1; numerino(); return new Promise(ok => setTimeout(ok, 250)).then(() => prova(n + 1));
+  });
+  const viaFn = () => { chi = 'funzione'; return prova(1)
     .then(r => r.errore === 'SALA' ? entra(true).then(e => AUTH.signInWithCustomToken(e.gettone)).then(() => funzione(x, true)) : r)   // gettone scaduto o vecchio
-    .then(r => { if (r.errore === 'SCRIPT') { allo('lo fa lo script'); return manda(false); } if (r.errore === 'SERVER' && FN_RIFAI[x.op]) { guasto('errore della funzione'); return manda(false); } fnFalli = 0; if (r.errore) throw sbaglio(r); return r; },
-      e => { if (e.codice) throw e; guasto(e.name === 'AbortError' ? 'nessuna risposta in 8 s' : 'rete'); console.log('Sala, funzione: ' + e.message); if (FN_RIFAI[x.op]) return manda(false); throw sbaglio({ errore: 'RETE', messaggio: 'La rete è lenta: riprova' }); }); };
+    .then(r => { if (r.errore === 'SCRIPT') { allo('lo fa lo script'); return manda(false); } if (r.errore === 'SERVER' && FN_RIFAI[x.op]) { guasto('errore della funzione'); return manda(false); } fnFalli = 0; if (r.errore) throw sbaglio(r); if (r.gia) { r.ok = true; delete r.fermo; } return r; },
+      e => { if (e.codice) throw e; guasto(e.name === 'AbortError' ? 'nessuna risposta' : 'rete'); console.log('Sala, funzione: ' + e.message); if (FN_RIFAI[x.op]) return manda(false); throw sbaglio({ errore: 'RETE', messaggio: 'La rete è lenta: riprova' }); }); };
   return (usa ? viaFn() : manda(false)).then(r => {
     fine(); sincro(r.ora);
     if (!zitto) { D.ult = { op: x.op === 'mossa' ? x.m : x.op, ms: Date.now() - t0, chi, v: r.ok && !r.fermo ? r.v : 0, t0, tav: null, asc: null }; if (r.fermo) { D.rif++; D.rifM = 'il tavolo era già andato avanti'; } numerino(); }
@@ -435,10 +445,11 @@ function op(x, zitto) {
 /** 13.44: il tavolo (e la mia carta coperta) arrivati con la risposta: si usano subito se sono più nuovi. true = usato. */
 function applica(r) {
   if (!r || !r.tav) return false;
-  let t; try { t = leggiJson(r.tav); } catch (e) { return false; }
+  let t; try { t = leggiJson(r.tav, r.comprati); } catch (e) { return false; }
   if (t.id !== S.tid) return false;
-  if (r.mano) { try { const m = JSON.parse(r.mano); if (!S.mano || S.mano.mano !== m.mano) S.mano = m; } catch (e) {} }
-  if (S.T && S.T.v >= t.v) return false;
+  let carta = false;
+  if (r.mano) { try { const m = JSON.parse(r.mano); if (!S.mano || S.mano.mano < m.mano) { S.mano = m; carta = true; } } catch (e) {} }
+  if (S.T && S.T.v >= t.v) { if (carta && S.scr === 'tavolo') disegna(); return false; }
   arrivoTavolo(t);
   return true;
 }
@@ -446,6 +457,14 @@ function applica(r) {
 function rileggi() {
   if (!FS || !S.tid) return;
   const id = S.tid; S.tGet = Date.now();
+  if (fnOk() && fnNuova() && AUTH && AUTH.currentUser) {                       // 13.45: dalla funzione, non dallo stesso filo di Firestore che sta tacendo
+    funzione({ op: 'guarda', t: id }, false, 3000).then(r => {
+      if (S.tid !== id) return;
+      if (r.fuori || r.errore === 'TAVOLO') return fuori();
+      sincro(r.ora); if (applica(r)) { D.recuperi++; numerino(); }
+    }).catch(e => console.log('Sala, guardo: ' + e.message));
+    return;
+  }
   racc('tavoli').doc(id).get({ source: 'server' }).then(s => {
     if (!s.exists || S.tid !== id) return;
     const t = leggiDoc(s);
@@ -454,8 +473,10 @@ function rileggi() {
   }).catch(e => console.log('Sala, rileggo: ' + e.message));
 }
 setInterval(() => {                                                         // 13.44: mentre si gioca, se il tavolo tace da 3 secondi lo rileggo io
-  const t = S.T; if (!t || S.scr !== 'tavolo' || t.fase !== 'gioco' || t.g === 'tombola' || document.visibilityState !== 'visible') return;
-  const x = t.x, io = S.io, mia = x && x.tr && (x.tr.vend === io || x.tr.comp === io), q = mia ? 2000 : 3000;   // in una trattativa con me: ogni 2 s
+  if (S.scr !== 'tavolo' || !S.tid || document.visibilityState !== 'visible') return;
+  const t = S.T, x = t && t.x, io = S.io;
+  if (t && t.fase === 'gioco' && t.g === 'tombola' && x.f === 'gioco' && ora() < t.scade) return;   // i numeri escono da soli
+  const q = !t || t.fase !== 'gioco' || t.g === 'tombola' ? 4000 : x.turno === io ? 6000 : 2000;   // 13.45: se aspetto qualcuno, ogni 2 s; vale anche mentre il tavolo si riempie
   const n = Date.now(); if (n - (S.tArr || 0) > q && n - (S.tGet || 0) > q) rileggi();
 }, 1000);
 const dillo = e => { S.avviso = e && e.message || 'Riprova'; if (S.scr === 'sala') sala(); else mostraAvviso(); };
@@ -533,7 +554,7 @@ function segui(id) {
     if (D.ult && D.ult.v && D.ult.asc == null && t.v >= D.ult.v) { D.ult.asc = Date.now() - D.ult.t0; if (D.ult.tav == null) D.ult.tav = D.ult.asc; numerino(); }
     if (S.T && S.T.v >= t.v) return;                            // 13.44: già arrivato con la risposta (o è vecchio)
     arrivoTavolo(t);
-  }, () => { if (S.tid === id) { staccaTavolo(); S.tid = ''; S.T = null; aggiornaSala(); } }));   // non sono più a questo tavolo
+  }, () => { if (S.tid === id) fuori(S.T && S.T.x && S.T.x.f === 'fine' && S.T.g !== 'sette' ? 'Non hai confermato: ti sei alzato dal tavolo' : ''); }));   // non sono più a questo tavolo
   staccaT.push(d.collection('mani').doc(S.io).onSnapshot(s => { if (s.exists && S.tid === id) { S.mano = leggiDoc(s); if (S.T && S.scr === 'tavolo') disegna(); } }, () => {}));
 }
 /** 13.44: la mia carta coperta di questa mano, se l'ascolto non l'ha ancora portata: la leggo una volta. */
@@ -552,10 +573,14 @@ function arrivoTavolo(t) {
   if (D.ult && D.ult.v && D.ult.tav == null && t.v >= D.ult.v) { D.ult.tav = Date.now() - D.ult.t0; numerino(); }
   arrivato();
 }
+/** 13.45: non sono più seduto a questo tavolo (non ho confermato, o ero assente da troppo). */
+function fuori(perche) { if (!S.tid) return; staccaTavolo(); S.tid = ''; S.T = null; S.avviso = perche || 'Il tuo posto si è liberato'; mostraAvviso(); aggiornaSala(); }
 function arrivato() {
   const t = S.T, x = t.x;
+  if (t.sed.includes(S.io)) S.seduto = t.id;
+  else if (t.fase !== 'chiuso' && !t.classe && S.seduto === t.id) return fuori(t.g === 'sette' ? '' : 'Non hai confermato: ti sei alzato dal tavolo');
   if (x && x.st && x.st[S.io] != null && t.g !== 'mercante') scriviStelle(x.st[S.io]);
-  if (t.fase === 'chiuso' && !(t.g === 'tombola' && x && x.f === 'fine')) { staccaTavolo(); S.tid = ''; S.T = null; S.avviso = typeof t.msg === 'string' ? t.msg : ''; aggiornaSala(); return; }
+  if (t.fase === 'chiuso' && !(t.classe && x && x.f === 'fine')) { staccaTavolo(); S.tid = ''; S.T = null; S.avviso = typeof t.msg === 'string' ? t.msg : ''; mostraAvviso(); aggiornaSala(); return; }
   if (t.fase === 'chiuso') { staccaTavolo(); S.tid = ''; }
   if (S.scr === 'sala' && t.fase === 'attesa' ){ if (t.scade - ora() > 6000) { sala(); sveglia(); return; } }
   if (t.fase === 'gioco' && stacchi.length) { stacchi.forEach(f => f()); stacchi = []; }   // mentre gioco non mi serve l'elenco dei tavoli: meno letture
@@ -695,6 +720,9 @@ function disegna() {
 }
 function testoMsg(m) { if (!m || typeof m === 'string') return esc(m || ''); return m.u === S.io && m.tu ? esc(m.tu) : m.u2 === S.io && m.tu2 ? esc(m.tu2) : esc(m.a).replace('{u}', m.u && S.T.pers[m.u] ? esc(S.T.pers[m.u].n) : ''); }
 const schermo = (tit, corpo) => { $('#app').innerHTML = `<section class="gioco"><div class="barra"><button class="b-ghost" data-a="sala">← Sala</button><h2>${tit}</h2></div>${corpo}</section>`; };
+/** 13.45 (Rossana, 22/12): finita la partita si resta seduti solo se si conferma. */
+const resto = (t, si) => si.includes(S.io) ? `<div class="log">Resti al tavolo ✓ · aspettiamo gli altri <b id="tbOra">${mmss(t.scade - ora())}</b></div>`
+  : `<div class="azioni"><button class="b-oro big" data-a="m" data-v="ancora">Resto al tavolo</button><button class="b-ghost" data-a="lascia">Mi alzo</button></div><div class="log">Senza conferma ti alzi tra <b id="tbOra">${mmss(t.scade - ora())}</b></div>`;
 const comandi = h => `<div class="comandi">${h}</div>`;
 function drawW() {
   const t = S.T, s = t.sed.length, el = ora() - t.creato, att = Object.values(t.inv).filter(x => x === 'att').length, pieno = t.aperto ? s >= t.n : !att;
@@ -834,7 +862,7 @@ function drawT() {
   const cart = viste.map(c => `<div class="tb-c"><div class="tb-ch"><span class="tb-cn">${c.i + 1}</span>${fine ? 'Fine' : perQ(manca(c, p[0], us, pc(io, c)), p[1])}</div><div class="tb-g">${righeC(c)}</div></div>`).join('') + (mie.length > 6 ? `<button class="b-ghost" data-a="tutte">${S.tutte ? 'Solo le 6 più vicine' : 'Le 6 più vicine · vedi tutte (' + mie.length + ')'}</button>` : '') || '<div class="tb-guardi">Guardi la partita<small>alla prossima prendi le cartelle</small></div>';
   const mv = vinti.filter(v => v[2].includes(io)), anima = S.locale.k !== k; S.locale.k = k;
   const spesa = mie.length * 2, bilancio = mv.reduce((s, v) => s + v[3], 0) + ori - spesa;
-  const sotto = comandi((mv.length || ori ? `<div class="log">🎉 ${mv.length ? 'Hai fatto ' + mv.map(v => nome(v[1])).join(', ') : ''}${ori ? `${mv.length ? ' · ' : ''}caselle d'oro +${ori} ⭐` : ''}</div>` : '') + (fine ? (mie.length ? `<div class="log">In tutto ${bilancio >= 0 ? '+' : '−'}${Math.abs(bilancio)} ⭐</div>` : '') + (t.classe ? '<button class="b-blu" data-a="ancora">Prossima partita</button>' : '<div class="log">Tra poco si rigioca</div>') : ''));
+  const sotto = comandi((mv.length || ori ? `<div class="log">🎉 ${mv.length ? 'Hai fatto ' + mv.map(v => nome(v[1])).join(', ') : ''}${ori ? `${mv.length ? ' · ' : ''}caselle d'oro +${ori} ⭐` : ''}</div>` : '') + (fine ? (mie.length ? `<div class="log">In tutto ${bilancio >= 0 ? '+' : '−'}${Math.abs(bilancio)} ⭐</div>` : '') + (t.classe ? '<button class="b-blu" data-a="ancora">Prossima partita</button>' : x.f === 'fine' ? resto(t, x.si || []) : '') : ''));
   schermo(tit, `<div class="tb"><div class="tb-top"><div class="tb-fila">${ult.length ? ult.map((n, i) => `<span class="tb-b ${i ? '' : 'gr'} ${!i && anima && !fine ? 'rotola' : ''}">${n}</span>`).join('') : '<span class="tb-b gr">?</span>'}</div><div class="tb-gioc">Giocatori<b>${chi.length}</b></div></div>
     ${barra}${fine ? `<div class="tb-fine">${sotto}</div>` : ''}<div class="premi">${PREMI.map((q, i) => { const v = vinti[i]; return `<div class="pr ${v ? 'vinto' : ''}">${q[1]}<b>${v ? (v[2].length ? v[3] + ' ⭐' : '–') : quota(i) + ' ⭐'}</b>${v ? (v[2].length ? v[2].map(u => u === io ? 'Tu' : esc(t.pers[u].n)).join(', ') : 'saltato') : ''}</div>`; }).join('')}</div>
     <div class="tb-corpo"><aside class="tb-vicini">${vicini}</aside><div class="tb-carts">${cart}</div></div>
@@ -900,10 +928,10 @@ function drawF() {
   const premi = x.valori.length && x.f !== 'premi' ? `<div class="mf-premi">${x.valori.map((v, i) => `<div>${i in scoperti ? cm(x.premi[i], scoperti[i] === io ? 'premio' : '') : cm(40)}<b>${v} ⭐</b></div>`).join('')}</div>` : '';
 
   // una riga per giocatore: io per primo
-  const ferma = ['gira', 'ferma'].includes(x.f) && !l.scelta;
+  const ferma = ['gira', 'ferma'].includes(x.f);                               // 13.45: si può toccare un'altra carta, o la stessa per lasciar stare
   const riga = (chiave, lab, cls, carte, sub) => {
     const vive = k ? carte.filter(viva) : carte, f = carte.length - vive.length, tocca = ferma && (chiave === io ? true : chiave !== 'merc' && gioco), pv = fine ? premiDi(chiave === 'merc' ? '' : chiave) : 0;
-    return `<div class="mf-r ${cls}"><div class="mf-chi">${lab}<small>${[sub, f ? f + ' fuori' : ''].filter(Boolean).join(' · ')}</small>${pv ? `<span class="mf-es">+${pv} ⭐</span>` : ''}</div><div class="mf-carte" data-r="${chiave}">${vive.map(c => tocca ? `<button class="mf-t" data-a="ftocca" data-v="${c}" aria-label="${chiave === io ? 'Vendi' : 'Compra'} ${PEZZI[c]}">${cm(c)}</button>` : cm(c, l.scelta && l.scelta.c === c || x.tr && x.tr.c === c ? 'on' : '')).join('') || '<span class="mf-vuoto">nessuna carta</span>'}</div></div>`;
+    return `<div class="mf-r ${cls}"><div class="mf-chi">${lab}<small>${[sub, f ? f + ' fuori' : ''].filter(Boolean).join(' · ')}</small>${pv ? `<span class="mf-es">+${pv} ⭐</span>` : ''}</div><div class="mf-carte" data-r="${chiave}">${vive.map(c => tocca ? `<button class="mf-t ${l.scelta && l.scelta.c === c ? 'on' : ''}" data-a="ftocca" data-v="${c}" aria-label="${chiave === io ? 'Vendi' : 'Compra'} ${PEZZI[c]}">${cm(c, l.scelta && l.scelta.c === c ? 'on' : '')}</button>` : cm(c, l.scelta && l.scelta.c === c || x.tr && x.tr.c === c ? 'on' : '')).join('') || '<span class="mf-vuoto">nessuna carta</span>'}</div></div>`;
   };
   const vive = u => x.mani[u].filter(viva).length, quante = u => { const n = vive(u); return n + (n === 1 ? ' carta' : ' carte'); };
   let righe = '';
@@ -933,9 +961,9 @@ function drawF() {
   } else if (x.f === 'tratta') cmd = trattaH(x, nome, soldi(io), pill);
   else if (sc && sc.tipo === 'compra') {
     const v = x.valore, pr = [...new Set([v * .7, v, v * 1.5].map(q => Math.max(1, Math.round(q))))];
-    cmd = `<div class="log">${PEZZI[sc.c]} di ${nome(di(sc.c))}: quanto offri?</div><div class="pills">${pr.map(q => pill('fcompra', q, q + ' ⭐', q > soldi(io))).join('')}<button data-a="fannulla">Annulla</button></div>`;
-  } else if (sc) cmd = `<div class="log">${PEZZI[sc.c]} all'asta: il ricavato è tuo</div>${prezzo('fvbase', sc.base, 'Base')}<div class="azioni"><button class="b-blu" data-a="fvendi">All'asta</button><button class="b-ghost" data-a="fannulla">Annulla</button></div>`;
-  else if (tutto) cmd = x.si.includes(io) ? '<div class="log">Aspettiamo gli altri…</div>' : `<div class="azioni"><button class="b-blu" data-a="m" data-v="ancora">Nuova fiera</button></div><div class="log">Si riparte tra <b id="tbOra">${mmss(t.scade - adesso)}</b> con chi ci sta</div>`;
+    cmd = `<div class="log">${PEZZI[sc.c]} di ${nome(di(sc.c))}: quanto offri?</div><div class="pills">${pr.map(q => pill('fcompra', q, q + ' ⭐', q > soldi(io))).join('')}</div>`;
+  } else if (sc) cmd = `<div class="log">${PEZZI[sc.c]} all'asta: il ricavato è tuo</div>${prezzo('fvbase', sc.base, 'Base')}<div class="azioni"><button class="b-blu" data-a="fvendi">All'asta</button></div>`;
+  else if (tutto) cmd = t.sed.includes(io) ? resto(t, x.si) : '';
   else if (ferma) cmd = `<div class="log">${mercIo ? 'Tocca una tua carta invenduta per metterla all\'asta' : gioco ? 'Tocca una carta di un altro per comprarla, una tua per metterla all\'asta' : senzaStelle(MF.quota) + 'Questa fiera la guardi'}</div>`;
   const ass = t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : x.turno === io ? '<div class="ass" id="assT"></div>' : '';
   const scorsi = {}; document.querySelectorAll('.mf-carte[data-r]').forEach(e => scorsi[e.dataset.r] = e.scrollLeft);
@@ -997,8 +1025,8 @@ const FAI = {
   finti() { op({ op: 'finti', t: S.tid }).catch(dillo); },
   tgioca() { const q = () => op({ op: 'cartelle', t: S.tid, n: S.nCart, classe: !!S.T.classe }).catch(e => e.codice === 'POSTO' ? altroPosto(q) : dillo(e)); q(); },
   m(v) { mossa(v); }, punta(v) { mossa('punta', +v); }, cedimenu() { S.cedi = !S.cedi; drawM(); }, cedi(v) { S.cedi = false; mossa('cedi', v); },
-  ftocca(v) { const c = +v, x = S.T.x, mia = (x.mani[S.io] || []).includes(c) || x.merc === S.io && x.inv.includes(c); locM().scelta = { tipo: mia ? 'vendi' : 'compra', c, base: Math.max(1, Math.round(x.valore)) }; drawF(); },
-  fannulla() { locM().scelta = null; drawF(); }, fcompra(v) { const c = locM().scelta.c; locM().scelta = null; mossa('compra', { c, v: +v }); }, fvbase(v) { const q = locM().scelta; q.base = Math.max(1, q.base + +v); drawF(); },
+  ftocca(v) { const c = +v, x = S.T.x, l = locM(); if (l.scelta && l.scelta.c === c) { l.scelta = null; return drawF(); } const mia = (x.mani[S.io] || []).includes(c) || x.merc === S.io && x.inv.includes(c); l.scelta = { tipo: mia ? 'vendi' : 'compra', c, base: Math.max(1, Math.round(x.valore)) }; drawF(); },
+  fcompra(v) { const c = locM().scelta.c; locM().scelta = null; mossa('compra', { c, v: +v }); }, fvbase(v) { const q = locM().scelta; q.base = Math.max(1, q.base + +v); drawF(); },
   fvendi() { const q = locM().scelta; locM().scelta = null; mossa('vendi', { c: q.c, v: q.base }); }, foffro(v) { const L = S.T.x.lotto; mossa('offro', { v: +v, n: L ? L.n : undefined }); }, fril(v) { mossa('ril', +v); },
   fsel(v) { const q = locM().sel; q.has(+v) ? q.delete(+v) : q.add(+v); drawF(); }, fbase(v) { locM().base = Math.max(1, locM().base + +v); drawF(); },
   fasta() { const q = locM(), c = [...q.sel]; q.sel = new Set(); mossa('asta', { c, base: q.base }); },
@@ -1011,7 +1039,7 @@ const FAI = {
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !FAI[b.dataset.a]) return;
   if (!S.io && !['esci', 'vedi', 'riprova', 'numerino'].includes(b.dataset.a)) { S.dopo = [b.dataset.a, b.dataset.v]; document.body.classList.add('invio'); return; }   // 13.30: tocco arrivato prima dello script: si fa appena risponde
   FAI[b.dataset.a](b.dataset.v); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { battito(true); if (S.T) { if (S.scr === 'tavolo') disegna(); sveglia(); } } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { battito(true); if (S.T) { if (S.scr === 'tavolo') disegna(); sveglia(); rileggi(); } } });
 let pTemp = 0; addEventListener('resize', () => { clearTimeout(pTemp); pTemp = setTimeout(() => { if (S.scr === 'tavolo' && S.T) disegna(); }, 200); });
 window.PRESEPE_ESCI = () => { staccaTavolo(); stacchi.forEach(f => f()); if (staccaInv) staccaInv(); };
 
