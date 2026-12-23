@@ -137,6 +137,14 @@
 .sv-ricordi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:18px 12px;text-align:center;font-size:13px;font-weight:800;line-height:1.2}
 .sv-ricordi svg{width:100%;height:64px;display:block;margin-bottom:4px;overflow:visible}.sv-ricordi small{display:block;font-size:13px;font-weight:600;color:#c9dcf5}.sv-ricordi .no{color:#a9c1e4}.sv-ricordi .no i{display:block;height:64px;margin:0 6px 4px;border:2px dashed #7f9fd0;border-radius:12px}
 .sv-poster .sv-fonte{color:#c9dcf5}.sv-fonte a{color:inherit}
+.sv-q .treno{animation:sv-treno 18s linear infinite}.sv-q .volta{animation:sv-volta 18s step-end infinite}.sv-q .filante{transform-box:fill-box;transform-origin:50% 100%;animation:sv-filante 4.500s ease-out infinite;animation-delay:var(--d,0s)}
+.sv-q .faro{transform-box:fill-box;transform-origin:50% 0;animation:sv-don 2.600s ease-in-out infinite alternate;animation-delay:var(--d,0s)}.sv-q .fiocco{animation:sv-fiocco 5s linear infinite;animation-delay:var(--d,0s)}.sv-q .scena1{animation:sv-scena1 6s ease-in-out infinite alternate}.sv-q .schizzo{animation:sv-schizzo .3s ease-out infinite}
+@keyframes sv-treno{0%{transform:translateX(0)}48%{transform:translateX(200px)}50%{transform:translateX(200px)}98%,100%{transform:translateX(0)}}
+@keyframes sv-volta{0%{transform:none}49%{transform:scaleX(-1)}99%{transform:none}}
+@keyframes sv-filante{0%{transform:translateY(34px) scaleY(.1);opacity:0}12%{opacity:1}45%{transform:none;opacity:1}85%{transform:translateY(16px) rotate(14deg);opacity:.9}100%{transform:translateY(26px) rotate(20deg);opacity:0}}
+@keyframes sv-fiocco{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}50%{transform:translate(5px,33px)}90%{opacity:.95}100%{transform:translate(-3px,68px);opacity:0}}
+@keyframes sv-scena1{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+@keyframes sv-schizzo{from{transform:none;opacity:.95}to{transform:translate(-5px,-2px);opacity:.2}}
 /* «Riduci movimento»: tutto fermo, ognuno al suo posto (non tutti insieme all'inizio del percorso) */
 @media(prefers-reduced-motion:reduce){.sv-q *,.sv-scudo *{animation-play-state:paused!important}.sv-q .sipL,.sv-q .sipR{animation:none!important;transform:scaleX(.135)}.sv-scudo.gira svg{animation:none!important}.sv-ibox{transition:none}}
 /* ===== sondaggi a finestra ===== */
