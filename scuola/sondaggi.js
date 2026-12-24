@@ -1,87 +1,107 @@
-/* Sondaggi a finestra (v13.61 BETA). Cambia solo la presentazione: domande, conti, permessi e testi sono le funzioni dell'app, passate dal ponte A. */
+/* Sondaggi a finestra (v13.61 BETA). Cambia solo la presentazione: domande, conti, permessi e testi sono le funzioni dell'app, passate dal ponte A.
+   v13.81 (Rossana, 24/12): UNA SCHERMATA SOLA per le famiglie. Niente passi, linguette, Indietro / Avanti, «Chi manca». Solo blu, azzurro e oro. */
 window.SCUOLA_SONDAGGI = function (A) {
   'use strict';
-  var el = A.el, STATO = A.STATO, VISTA = A.VISTA, SD_TXT = A.SD_TXT, sdAllElenco = A.sdAllElenco, sdBloccoScelta = A.sdBloccoScelta, sdCnData = A.sdCnData, sdCnDataCard = A.sdCnDataCard, sdCnSomma = A.sdCnSomma, sdConParte = A.sdConParte, sdConQD = A.sdConQD, sdContinuaDa = A.sdContinuaDa, sdContinuaRiquadro = A.sdContinuaRiquadro, sdDaConfermare = A.sdDaConfermare, sdDataParti = A.sdDataParti, sdDateRisposte = A.sdDateRisposte, sdDomande = A.sdDomande, sdHaSi = A.sdHaSi, sdIdeeNuove = A.sdIdeeNuove, sdInTesta = A.sdInTesta, sdLivPill = A.sdLivPill, sdMancaBox = A.sdMancaBox, sdMie = A.sdMie, sdModMia = A.sdModMia, sdModSotto = A.sdModSotto, sdModTitolo = A.sdModTitolo, sdModello = A.sdModello, sdNumeriChiusi = A.sdNumeriChiusi, sdOrdinePunti = A.sdOrdinePunti, sdPartecipaCaso = A.sdPartecipaCaso, sdParti = A.sdParti, sdPillProp = A.sdPillProp, sdPillTempo = A.sdPillTempo, sdPrincipale = A.sdPrincipale, sdPulisci = A.sdPulisci, sdPuntiRiga = A.sdPuntiRiga, sdQuandoVoto = A.sdQuandoVoto, sdQuantiTesta = A.sdQuantiTesta, sdRisScelta = A.sdRisScelta, sdRisposto = A.sdRisposto, sdRisultati = A.sdRisultati, sdStrato = A.sdStrato, sdSvg = A.sdSvg, sdTiUna = A.sdTiUna, sdTuttiInsieme = A.sdTuttiInsieme, sdUguali = A.sdUguali, sdAzione = A.sdAzione, sdTocca = A.sdTocca, sdElenco = A.sdElenco, toast = A.toast, vaiA = A.vaiA;
+  var el = A.el, STATO = A.STATO, VISTA = A.VISTA, SD_TXT = A.SD_TXT, sdAllElenco = A.sdAllElenco, sdBloccoScelta = A.sdBloccoScelta, sdCnData = A.sdCnData, sdCnDataCard = A.sdCnDataCard, sdCnSomma = A.sdCnSomma, sdConParte = A.sdConParte, sdConQD = A.sdConQD, sdContinuaDa = A.sdContinuaDa, sdContinuaRiquadro = A.sdContinuaRiquadro, sdDaConfermare = A.sdDaConfermare, sdDataParti = A.sdDataParti, sdDateRisposte = A.sdDateRisposte, sdDomande = A.sdDomande, sdHaSi = A.sdHaSi, sdIdeeNuove = A.sdIdeeNuove, sdInTesta = A.sdInTesta, sdLivPill = A.sdLivPill, sdMancaBox = A.sdMancaBox, sdMie = A.sdMie, sdModMia = A.sdModMia, sdModSotto = A.sdModSotto, sdModTitolo = A.sdModTitolo, sdModello = A.sdModello, sdNumeriChiusi = A.sdNumeriChiusi, sdOrdinePunti = A.sdOrdinePunti, sdPartecipaCaso = A.sdPartecipaCaso, sdParti = A.sdParti, sdPillProp = A.sdPillProp, sdPillTempo = A.sdPillTempo, sdPrincipale = A.sdPrincipale, sdPulisci = A.sdPulisci, sdPuntiRiga = A.sdPuntiRiga, sdQuandoVoto = A.sdQuandoVoto, sdQuantiTesta = A.sdQuantiTesta, sdRisScelta = A.sdRisScelta, sdRisposto = A.sdRisposto, sdRisultati = A.sdRisultati, sdStrato = A.sdStrato, sdSvg = A.sdSvg, sdTiUna = A.sdTiUna, sdTuttiInsieme = A.sdTuttiInsieme, sdUguali = A.sdUguali, sdAzione = A.sdAzione, sdTocca = A.sdTocca, sdElenco = A.sdElenco, sdMettiFoto = A.sdMettiFoto, sdTiColonne = A.sdTiColonne, sdMedia = A.sdMedia, sdCommentiBox = A.sdCommentiBox, sdModifiche = A.sdModifiche, sdTabIco = A.sdTabIco, sdDaVotare = A.sdDaVotare, sdGiorni = A.sdGiorni, sdPunti = A.sdPunti, toast = A.toast, vaiA = A.vaiA;
   var FIN = null, CHIUDI = null;                                        // la finestra aperta: { velo, corpo, id, daHome }
   function spY() { return FIN && FIN.usa ? FIN.corpo.scrollTop : window.pageYOffset; }
   function spVai(y) { if (FIN && FIN.usa) FIN.corpo.scrollTop = y; else window.scrollTo(0, y); }
   function spSu() { if (FIN && FIN.usa) FIN.corpo.scrollTop = 0; }
-  // ===== SONDAGGI A FINESTRA (Rossana, 23/12 20:40): una domanda alla volta, «Mostra i risultati», il quadro con tutti alla fine.
-  // Cambia solo la presentazione: domande, scelte, conti, permessi e testi sono le funzioni dell'app (sdDomande, sdBloccoScelta, sdConti, sdTuttiInsieme…).
+  // ===== UNA SCHERMATA SOLA (Rossana, 24/12, 17:47–18:01): si risponde; dopo il voto e a sondaggio chiuso la stessa forma: chi è in testa in grande,
+  // la propria risposta con «Modifica», le altre date o scelte, e per ultimo, chiuso, «Chi ha risposto». Le regole non cambiano.
   var SP = {}; spAzzera();
-  function spAzzera() { SP = { vista: '', passo: 0, ris: 0, vieni: false }; }
+  var GL = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'], ML = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'], NB = '\u00a0';
+  function spAzzera() { SP = { vista: '', vieni: false, ord: null, aperto: false }; }
   function spB(t, cl, fai, az) { return el('button', { type: 'button', classe: 'sp-b ' + (cl || ''), 'data-sp': az || null, onclick: fai }, [t]); }
   function spLk(t, fai, cl, az) { return el('button', { type: 'button', classe: 'sp-lk ' + (cl || ''), 'data-sp': az || null, testo: t, onclick: fai }); }
+  function spNota(t) { return el('p', { classe: 'sp-nota', testo: t }); }
+  function Maiu(t) { return String(t || '').replace(/^./, function (x) { return x.toUpperCase(); }); }
   /** «2 adulti · 1 bambino»: sempre distinti, mai solo il totale. */
-  function spQuanti(voci, n) { var l = voci.filter(function (v) { return n && n[v.id]; }).map(function (v) { return n[v.id] + ' ' + sdTiUna(v.nome, n[v.id]); }); return l.join(' · '); }
-  function spAB(voci, n) { return el('div', { classe: 'sp-ab' }, voci.map(function (v) { return el('div', { 'data-ab': v.nome }, [el('b', { testo: String((n && n[v.id]) || 0) }), el('small', { testo: v.nome })]); })); }
+  function spQuanti(voci, n) { return voci.filter(function (v) { return n && n[v.id]; }).map(function (v) { return n[v.id] + NB + sdTiUna(v.nome, n[v.id]); }).join(' · '); }
+  function spAB(voci, n) { return el('div', { classe: 'sp-ab' }, voci.map(function (v) { var x = (n && n[v.id]) || 0; return el('div', { 'data-ab': v.nome }, [el('b', { testo: String(x) }), el('small', { testo: sdTiUna(v.nome, x) })]); })); }
   function spVoci(s) { return (sdStrato(s, 'quanti') || {}).voci || []; }
+  /** «venerdì 15 gennaio, ore 20». */
+  function spData(d) { var g = d && sdGiorni(d.data); return g ? GL[g.getDay()] + ' ' + g.getDate() + ' ' + ML[g.getMonth()] + (d.dalle ? ', ore' + NB + d.dalle.replace(/^0(\d)/, '$1').replace(/:00$/, '') : '') : (d && d.data) || ''; }
+  function spNome(m, x, i) { return x.d ? Maiu(spData(x.d)) : x.nome || 'Foto ' + ((i === undefined ? m.voci.indexOf(x) : i) + 1); }
+  function spFoglietto(d) { var p = sdDataParti(d); return el('span', { classe: 'fg', role: 'img', 'aria-label': spData(d) }, [el('small', { testo: p.g.toUpperCase() }), el('b', { testo: p.n }), el('i', { testo: p.m + (p.o ? ' ' + p.o : '') })]); }
   function spTesta(s, box) {
-    box.appendChild(el('h2', { testo: s.titolo }));
-    box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s, true)]));
+    var m = sdModello(s), g = s.stato === 'chiuso' ? sdGiorni(s.chiusoIl || s.chiude) : null, altro = [];
+    if (s.livello === 'riservato') altro.push('riservato'); else if (s.livello === 'anonimo') altro.push('anonimo');
+    if (m && m.multi && m.max && s.stato !== 'chiuso') altro.push('massimo' + NB + m.max + NB + 'scelte');
+    box.appendChild(el('div', { classe: 'sp-cima' }, [el('h2', { testo: s.titolo }), el('p', { classe: 'sp-me' }, [g ? el('span', { testo: 'Chiuso ' + GL[g.getDay()] + ' ' + g.getDate() + ' ' + ML[g.getMonth()] }) : sdPillTempo(s), altro.length ? el('span', { testo: ' · ' + altro.join(' · ') }) : null])]));
   }
-  /** «Mostra i risultati» quando si possono vedere (SUBITO, DAL 50%, ALLA CHIUSURA), se no il lucchetto con quanti mancano. */
-  function spMostra(s, vai) {
-    if (s.conti) return spB(s.stato === 'chiuso' ? 'Mostra i risultati' : 'Mostra i risultati fin qui', 'oro', function () { SP.vista = 'ris'; SP.ris = 0; vai(); }, 'mostra');
-    return el('div', { classe: 'sd-soglia' }, [sdSvg('lucchetto'), el('b', { testo: s.risultati === 'chiusura' ? 'Risultati alla chiusura' : 'Risultati da ' + Math.ceil(s.totale / 2) + ' voti' }), el('span', { testo: s.votati + ' su ' + s.totale })]);
-  }
+  /** Quando non si possono ancora vedere i risultati (ALLA CHIUSURA, DAL 50%). */
+  function spQuando(s) { return s.risultati === 'chiusura' ? 'I risultati si vedono alla chiusura' : 'I risultati si vedono da ' + Math.ceil(s.totale / 2) + ' voti'; }
   function spDisegna(corpo, s, ctx, chiudi) {
-    var vai = function () { spDisegna(corpo, s, ctx, chiudi); spSu(); };
-    var box = el('div', { classe: 'sp' }), copia = !!s.continua, bloc = !!(ctx.bloccato && ctx.bloccato());
+    var vai = function (resta) { var y = spY(); spDisegna(corpo, s, ctx, chiudi); if (resta === true) spVai(y); else spSu(); };
+    var box = el('div', { classe: 'sp' }), bloc = !!(ctx.bloccato && ctx.bloccato());
     corpo.innerHTML = ''; corpo.appendChild(box);
     SP.nonVota = s.stato !== 'chiuso' && (!s.io || (!s.mio && !s.puoVotare && !VISTA.attiva));   // docente non invitato, preside: solo guardare
-    var vista = s.stato === 'chiuso' || SP.nonVota || SP.vista === 'ris' ? 'ris' : 'voto';
-    box.setAttribute('data-vista', vista);
-    if (vista === 'ris') { spRisultati(s, box, vai, chiudi); return; }
-    if (copia) { spNumeri(s, box, ctx, vai, bloc); return; }
-    if (bloc) { spRiepilogo(s, box, ctx, vai); return; }
-    spVoto(s, box, ctx, vai);
+    var esito = s.stato === 'chiuso' || SP.nonVota || SP.vista === 'ris' || (bloc && !s.continua);
+    box.setAttribute('data-vista', esito ? 'ris' : 'voto');
+    if (esito) spEsito(s, box, ctx, vai); else if (s.continua) spNumeri(s, box, ctx, vai, bloc); else spVoto(s, box, ctx, vai);
+    var cima = box.querySelector('.sp-cima'); if (cima) box.style.setProperty('--cima', cima.offsetHeight + 'px');
   }
-  // ---------- il voto, una domanda alla volta ----------
+  // ---------- il voto: tutte le domande nella stessa schermata ----------
+  /** «In quanti siete?» serve solo a chi ha detto almeno un Sì o un Mi adeguo (o ha scelto una data). */
+  function spServeQuanti(princ, sel) {
+    if (!princ || princ.tipo !== 'uno') return true;
+    var m = princ.m, sc = sdParti(sel).scelte;
+    if (m.modo === 'perData' || m.modo === 'bottoni') return sc.some(function (k) { return /(^|:)(si|forse)$/.test(k); });
+    return !m.date || sc.length > 0;
+  }
   function spVoto(s, box, ctx, vai) {
-    var dom = sdDomande(s), princ = sdPrincipale(dom), n = dom.length, i = Math.min(SP.passo, n - 1), q = dom[i], sel = sdPulisci(s, ctx.sel() || []);
-    ctx.setSel(sel); ctx.fermoLock = false;
-    var ridisegna = function () { var y = spY(); spDisegna(box.parentNode, s, ctx, CHIUDI); spVai(y); };
+    var dom = sdDomande(s), princ = sdPrincipale(dom), sel = sdPulisci(s, ctx.sel() || []);
+    ctx.setSel(sel); ctx.fermoLock = false; STATO.sdFumettoVisto[s.id] = true;   // «Mi adeguo» è spiegato dalla riga fissa, niente fumetto
+    var ridisegna = function () { vai(true); };
+    var p = sdParti(sel), vive = dom.filter(function (q) { return q.tipo !== 'quanti' || q === princ || spServeQuanti(princ, sel); });
     spTesta(s, box);
-    if (!s.mio && (typeof ctx.fatto === 'function' ? ctx.fatto() : ctx.fatto) === 'ritirato') box.appendChild(el('div', { classe: 'sd-inviato', 'data-fatto': 'ritirato' }, [sdSvg('spunta'), 'Voto ritirato']));
-    else if (!s.mio && s.mioModifica && s.mioModifica.tipo === 'ritirato') box.appendChild(sdModMia(s));
-    if (n > 1) box.appendChild(el('div', { classe: 'sp-fatti', role: 'img', 'aria-label': 'Domanda ' + (i + 1) + ' di ' + n }, dom.map(function (x, j) { return el('i', { classe: j <= i ? 'si' : '' }); })));
-    var p = sdParti(sel), blocco = el('div', { classe: 'sp-card sd-blocco', 'data-domanda': q.tipo }), testa = el('h3', {}, [el('span', { testo: q.titolo })]);
-    blocco.appendChild(testa);
-    if (q.tipo === 'uno') {
-      sdBloccoScelta(s, q.m, blocco, testa, sel, null, ctx, ridisegna);
-      if (!testa.parentNode) blocco.insertBefore(testa, blocco.firstChild);
-    } else if (q.tipo === 'quanti') spConta(s, blocco, p.n, function (id, x) { ctx.setSel(sdConParte(sel, 'n:' + id + ':', x ? 'n:' + id + ':' + x : '')); ridisegna(); });
-    else if (q.tipo === 'stelle') {
-      var st = el('div', { classe: 'sd-stelle' });
-      [1, 2, 3, 4, 5].forEach(function (v) { st.appendChild(el('button', { type: 'button', classe: p.s >= v ? 'on' : '', 'data-stella': String(v), 'aria-label': v + (v === 1 ? ' stella' : ' stelle'), 'aria-pressed': p.s === v ? 'true' : 'false',
-        onclick: function () { ctx.setSel(sdConParte(sel, 's:', p.s === v ? '' : 's:' + v)); ridisegna(); } }, [sdSvg(p.s >= v ? 'stellaPiena' : 'stella')])); });
-      blocco.appendChild(st);
-    } else {
-      var ta = el('textarea', { rows: '3', maxlength: '300', classe: 'sd-ta', 'aria-label': q.titolo, placeholder: q === princ ? 'Scrivi qui' : 'Scrivi qui (se vuoi)' });
-      ta.value = p.t; ta.disabled = !!ctx.spento; ta.addEventListener('input', function () { ctx.setSel(sdConParte(ctx.sel(), 't:', ta.value.trim() ? 't:' + ta.value : '')); giu(); });
-      blocco.appendChild(ta);
-    }
-    box.appendChild(blocco);
+    if (!s.mio && s.mioModifica && s.mioModifica.tipo === 'ritirato') box.appendChild(sdModMia(s));
+    vive.forEach(function (q) {
+      var tit = q.tipo === 'uno' ? (q.m.modo === 'bottoni' ? (q.m.domanda !== s.titolo ? q.m.domanda : '') : spTitolo(s, q.titolo, dom.length)) : q.titolo;
+      var blocco = el('div', { classe: 'sp-card sd-blocco', 'data-domanda': q.tipo }), testa = el('h3', {}, [el('span', { testo: tit })]);
+      blocco.appendChild(testa);
+      if (q.tipo === 'uno') {
+        blocco.classList.add('sp-scelta');
+        sdBloccoScelta(s, q.m, blocco, testa, sel, null, ctx, ridisegna);
+        if (q.m.tipo === 'sisenon') blocco.insertBefore(el('p', { classe: 'sp-le' }, [el('b', { testo: 'Mi adeguo:' }), q.m.date ? ' se vince questa data, ci siete.' : ' ti va bene quello che sceglie la maggioranza.']), blocco.firstChild);
+        if (tit && !testa.parentNode) blocco.insertBefore(testa, blocco.firstChild);
+        else if (!tit && testa.parentNode && testa.childNodes.length < 2) testa.remove();
+      } else if (q.tipo === 'quanti') spConta(s, blocco, p.n, function (id, x) { ctx.setSel(sdConParte(sel, 'n:' + id + ':', x ? 'n:' + id + ':' + x : '')); ridisegna(); });
+      else if (q.tipo === 'stelle') {
+        var st = el('div', { classe: 'sd-stelle' });
+        [1, 2, 3, 4, 5].forEach(function (v) { st.appendChild(el('button', { type: 'button', classe: p.s >= v ? 'on' : '', 'data-stella': String(v), 'aria-label': v + (v === 1 ? ' stella' : ' stelle'), 'aria-pressed': p.s === v ? 'true' : 'false',
+          onclick: function () { if (ctx.spento) return; ctx.setSel(sdConParte(ctx.sel(), 's:', p.s === v ? '' : 's:' + v)); ridisegna(); } }, [sdSvg(p.s >= v ? 'stellaPiena' : 'stella')])); });
+        blocco.appendChild(st);
+      } else {
+        var ta = el('textarea', { rows: '3', maxlength: '300', classe: 'sd-ta', 'aria-label': q.titolo, placeholder: q === princ ? 'Scrivi qui' : 'Scrivi qui (se vuoi)' });
+        ta.value = p.t; ta.disabled = !!ctx.spento; ta.addEventListener('input', function () { ctx.setSel(sdConParte(ctx.sel(), 't:', ta.value.trim() ? 't:' + ta.value : '')); giu(); });
+        blocco.appendChild(ta);
+        if (s.livello === 'anonimo') blocco.appendChild(el('p', { classe: 'sp-le', testo: 'Anonimo: nessuno vede chi ha scritto.' }));
+      }
+      box.appendChild(blocco);
+    });
     var piede = el('div', { classe: 'sp-giu' }); box.appendChild(piede);
+    /** Quello che si manda: senza «quanti siete» se non c'è nessun Sì. */
+    function daMandare() { var x = sdPulisci(s, ctx.sel() || []); return princ && princ.tipo !== 'quanti' && !spServeQuanti(princ, x) ? x.filter(function (k) { return !/^n:/.test(k); }) : x; }
     function giu() {
-      var sl = sdPulisci(s, ctx.sel() || []), ok = sdRisposto(princ, sl), mio = s.mio && s.mio.voto, uguale = mio && sdUguali(sl, mio), ultimo = i === n - 1, ritira = !!s.mio && !sl.length;
+      var sl = daMandare(), ok = sdRisposto(princ, sl), mio = s.mio && s.mio.voto, uguale = mio && sdUguali(sl, mio), ritira = !!s.mio && !sl.length;
       piede.innerHTML = '';
-      if (ctx.spento) piede.appendChild(el('p', { classe: 'sp-nota', testo: 'In Visualizza come non si cambia niente.' }));
-      else if ((q === princ || ultimo) && !ok && !ritira) piede.appendChild(el('p', { classe: 'sp-nota', testo: !s.mio ? 'Per votare scegli una risposta.' : 'Per ritirare il voto togli tutte le risposte, se no scegline una.' }));
-      var qd = q === princ && ok && q.tipo === 'uno' ? sdDateRisposte(q.m, sl) : null;
-      if (qd && q.m.righe.length > 1) piede.appendChild(el('p', { classe: 'sp-nota', testo: 'Hai risposto a ' + qd + '.' }));
-      var ind = i > 0 ? spB('Indietro', 'chiaro ind', function () { SP.passo = i - 1; vai(); }, 'indietro') : s.mio ? spB('Annulla', 'chiaro ind', function () { ctx.annulla(); SP.passo = 0; vai(); }, 'annulla') : null, av;
-      var manda = function (e) { ctx.invia(sl.slice(), e.currentTarget); };
-      if (ritira) av = spB('Ritira il voto', 'rosso', manda, 'invia');
-      else if (!ultimo) av = spB('Avanti', '', function () { SP.passo = i + 1; vai(); }, 'avanti');
-      else av = spB(!s.mio ? 'Invia il voto' : uguale ? 'Nessuna modifica' : 'Salva il nuovo voto', '', manda, 'invia');
-      if (!ctx.spento && !ritira && ((q === princ && !ok && !s.mio) || (ultimo && (!ok || uguale)))) av.disabled = true;
-      piede.appendChild(el('div', { classe: 'sp-due' }, [ind, av]));
-      if (s.mio && !ritira && !ultimo && ok && !uguale) piede.appendChild(spLk('Salva subito il nuovo voto', manda, '', 'salva-subito'));
-      if (!s.mio) piede.appendChild(s.conti ? spLk('Mostra i risultati fin qui', function () { SP.vista = 'ris'; SP.ris = 0; vai(); }, '', 'mostra') : el('p', { classe: 'sp-nota', testo: s.risultati === 'chiusura' ? 'I risultati si vedono alla chiusura.' : 'I risultati si vedono da ' + Math.ceil(s.totale / 2) + ' voti: ora sono ' + s.votati + '.' }));
+      if (ctx.spento) piede.appendChild(spNota('In Visualizza come non si cambia niente.'));
+      else if (s.mio && !ok && !ritira) piede.appendChild(spNota('Per ritirare il voto togli tutte le risposte, se no scegline una.'));
+      var b = spB(ritira ? 'Ritira il voto' : !s.mio ? 'Invia il voto' : uguale ? 'Nessuna modifica' : 'Salva il nuovo voto', ritira ? 'rosso' : '', function (e) { ctx.invia(sl.slice(), e.currentTarget); }, 'invia');
+      if (!ctx.spento && !ritira && (!ok || uguale)) b.disabled = true;
+      piede.appendChild(b);
+      if (s.mio) piede.appendChild(spLk('Annulla', function () { ctx.annulla(); vai(); }, '', 'annulla'));
+      else if (s.conti) piede.appendChild(spLk('Guarda come sta andando', function () { SP.vista = 'ris'; vai(); }, '', 'mostra'));
+      else piede.appendChild(spNota(spQuando(s) + (s.risultati === 'chiusura' ? '.' : ': ora sono ' + s.votati + '.')));
     }
     giu();
+  }
+  /** Il titolo della domanda solo se dice qualcosa in più del titolo del sondaggio. */
+  function spTitolo(s, t, quante) {
+    var suo = (s.strati || []).some(function (x) { return x.titolo && x.titolo === t; });
+    return t !== s.titolo && (suo || quante > 2) ? t : '';
   }
   function spConta(s, blocco, n, cambia) {
     spVoci(s).forEach(function (v) { var x = n[v.id] || 0;
@@ -89,67 +109,168 @@ window.SCUOLA_SONDAGGI = function (A) {
         el('button', { type: 'button', classe: 'sd-tondo-btn', 'aria-label': v.nome + ': uno in meno', testo: '−', onclick: function () { cambia(v.id, Math.max(0, x - 1)); } }), el('b', { classe: 'sd-qn', testo: String(x) }),
         el('button', { type: 'button', classe: 'sd-tondo-btn', 'aria-label': v.nome + ': uno in più', testo: '+', onclick: function () { cambia(v.id, Math.min(20, x + 1)); } })])); });
   }
-  // ---------- chi ha già votato: le sue risposte, ferme ----------
-  function spTitGia(s, ctx) {
-    var mm = s.mioModifica && s.mioModifica.tipo !== 'ritirato' ? s.mioModifica : null, f = typeof ctx.fatto === 'function' ? ctx.fatto() : ctx.fatto;
-    var F = { inviato: 'Voto inviato. Grazie!', cambiato: 'Voto cambiato. Grazie!', confermato: 'Voto confermato. Grazie!' };
-    return { t: F[f] || (mm ? sdModTitolo(s, mm) : s.mio.mano ? 'La rappresentante ha segnato il voto per ' + (s.io ? s.io.nome : '') : s.mio.io ? 'Hai già votato' : (s.mio.da || 'La tua famiglia') + ' ha già votato per ' + (s.io ? s.io.nome : '')),
-      s: mm ? sdModSotto(s, mm) : sdQuandoVoto(s.mio.quando), nota: mm && mm.nota };
+  // ---------- la propria risposta ----------
+  function spChi(s) {
+    var mm = s.mioModifica && s.mioModifica.tipo !== 'ritirato' ? s.mioModifica : null;
+    return { t: mm ? sdModTitolo(s, mm) : s.mio.mano ? 'Segnato dalla rappresentante' : s.mio.io ? '' : 'Ha votato ' + (s.mio.da || 'la tua famiglia'), s: mm ? sdModSotto(s, mm) : sdQuandoVoto(s.mio.quando), nota: mm && mm.nota };
+  }
+  function spTu(s, ctx, vai, m, capo) {
+    if (!s.io) return null;
+    if (!s.mio || !s.mio.voto) return s.stato === 'chiuso' ? el('div', { classe: 'sp-tu', 'data-tu': 'no' }, [el('span', { testo: 'Non avete votato.' })]) : null;
+    var v = s.mio.voto, p = sdParti(v), voci = spVoci(s), qn = spQuanti(voci, p.n), f = [], piu = function (a, b) { f.push(el('span', {}, [el('b', { testo: a }), b ? ' ' + b : ''])); };
+    if (m && (m.modo === 'perData' || (m.date && m.modo === 'lista'))) {
+      var ci = capo.length === 1 && (m.modo === 'perData' ? v.indexOf(capo[0].id + ':si') >= 0 || v.indexOf(capo[0].id + ':forse') >= 0 : v.indexOf(capo[0].k) >= 0);
+      if (capo.length === 1) piu(ci ? (qn ? 'Voi ci siete:' : 'Voi ci siete') : 'Voi non ci siete', ci ? qn : ''); else if (qn) piu('Siete:', qn);
+    } else if (m && m.modo === 'bottoni') { var b = m.voci.filter(function (x) { return v.indexOf(x.k) >= 0; })[0]; if (b) piu('Hai risposto:', b.t); if (qn) piu('Siete:', qn); }
+    else if (m && m.modo === 'punti') { var dat = m.voci.filter(function (x) { return sdMie(v, x.k); }).length; piu('Hai dato le stelle', 'a ' + dat + (dat === 1 ? ' risposta' : ' risposte')); }
+    else if (m) { var mie = m.voci.filter(function (x) { return v.indexOf(x.k) >= 0; }); piu(capo.length === 1 && mie.length === 1 && mie[0] === capo[0] ? 'È anche la tua scelta' : 'Hai scelto:', capo.length === 1 && mie.length === 1 && mie[0] === capo[0] ? '' : mie.map(function (x) { return spNome(m, x); }).join(', ')); if (qn) piu('Siete:', qn); }
+    else if (qn) piu('Siete:', qn);
+    if (p.s) f.push(el('span', {}, [el('b', { testo: 'Il tuo voto:' }), ' ', spStelle(p.s)]));
+    if (p.t) piu('Hai scritto:', '«' + p.t + '»');
+    var g = spChi(s), chi = [g.t, g.s].filter(Boolean).join(' · '), idee = s.stato === 'aperto' ? sdIdeeNuove(s, v.slice()) : [];
+    if (idee.length) f.push(el('span', { classe: 'idee', testo: idee.length === 1 ? 'C’è un’idea nuova da votare' : 'Ci sono ' + idee.length + ' idee nuove da votare' }));
+    f.push(el('small', { testo: chi + (s.stato === 'aperto' && !s.cambia ? ' · il voto non si cambia' : '') }));
+    if (g.nota) f.push(el('small', { testo: '«' + g.nota + '»' }));
+    return el('div', { classe: 'sp-tu', 'data-gia': '1' }, [el('div', { classe: 'tx' }, f), s.stato === 'aperto' && s.cambia ? spB(idee.length ? 'Vota' : 'Modifica', 'chiaro', function () { ctx.modifica(); SP.vista = ''; vai(); }, 'modifica') : null]);
+  }
+  function spStelle(n) { var x = el('span', { classe: 'sp-ss', role: 'img', 'aria-label': n + (n === 1 ? ' stella' : ' stelle') + ' su 5' }); for (var i = 1; i <= 5; i++) x.appendChild(el('i', { classe: i <= n ? 'si' : '', testo: '★' })); return x; }
+  // ---------- chi è in testa ----------
+  /** Le risposte in testa (più d'una = pari) e tutte le altre in ordine di voto: { capo, resto, pari }. */
+  function spOrdine(s, m) {
+    var c = s.conti, l = (m.modo === 'perData' ? m.righe : m.modo === 'punti' ? sdOrdinePunti(s, m).map(function (x) { return x.v; }) : m.voci).filter(function (x) { return !x.prop || x.prop.ok !== false; });
+    var pt = function (x) { if (m.modo === 'perData') { var a = sdPuntiRiga(m, c, x); return [a.pt, a.si]; } if (m.modo === 'punti') { var b = sdPunti(c, x.k); return [b.tot, b.cinque]; } return [c[x.k] || 0, 0]; };
+    l = l.map(function (x, i) { return { x: x, i: i, p: pt(x) }; }).sort(function (a, b) { return b.p[0] - a.p[0] || b.p[1] - a.p[1] || a.i - b.i; });
+    var su = l[0] && l[0].p[0] ? l.filter(function (z) { return z.p[0] === l[0].p[0] && z.p[1] === l[0].p[1]; }) : [];
+    return { capo: su.map(function (z) { return z.x; }), resto: l.slice(su.length).map(function (z) { return z.x; }), pari: su.length > 1 };
+  }
+  function spConteggio(s, m, x) {
+    var c = s.conti;
+    if (m.modo === 'perData') { var si = c[x.id + ':si'] || 0, f = c[x.id + ':forse'] || 0; return si + ' Sì' + (m.tipo !== 'sino' && f ? ' · ' + f + ' Mi' + NB + 'adeguo' : ''); }
+    if (m.modo === 'punti') { var t = sdPunti(c, x.k).tot; return t + (t === 1 ? ' stella' : ' stelle'); }
+    var n = c[x.k] || 0; return n + (n === 1 ? ' voto' : ' voti') + ' su ' + s.votati;
+  }
+  function spOro(et, dentro, cl) { return el('div', { classe: 'sp-te' + (cl ? ' ' + cl : ''), 'data-te': et }, [el('small', { classe: 'et', testo: et })].concat(dentro)); }
+  function spCapo(s, princ, o) {
+    var c = s.conti, chiuso = s.stato === 'chiuso', voci = spVoci(s), m = princ && princ.tipo === 'uno' ? princ.m : null;
+    if (!c) return spOro(s.mio ? 'Voto inviato' : 'Risultati', [el('h3', { testo: spQuando(s) }), el('p', { testo: 'Finora ' + s.votati + ' su ' + s.totale })]);
+    if (!s.votati) return spOro(chiuso ? 'Chiuso' : 'Per ora', [el('h3', { testo: chiuso ? 'Nessun voto' : 'Ancora nessun voto' })]);
+    var tot = {}; voci.forEach(function (v) { tot[v.id] = c['n:' + v.id] || 0; });
+    if (m && m.modo === 'bottoni') { var si = c.si || 0, a = c.forse || 0, no = c.no || 0;
+      return spOro(chiuso ? 'Risultato' : 'Per ora', [el('h3', { testo: si + ' Sì' }), el('p', { testo: (m.tipo === 'sino' ? '' : a + ' Mi adeguo · ') + no + ' No' }), voci.length ? spAB(voci, tot) : null]); }
+    if (m) {
+      if (!o.capo.length) return spOro('Per ora', [el('h3', { testo: m.date ? 'Nessuna data ha ancora un Sì' : 'Ancora nessuna in testa' })]);
+      var uno = o.capo[0], nomi = o.capo.map(function (x) { return spNome(m, x); }), qd = !o.pari && sdConQD(s, m) && s.quantiDate[uno.id || uno.k], foto = null;
+      if (!o.pari && uno.foto) { foto = el('span', { classe: 'foto', role: 'img', 'aria-label': 'Foto: ' + nomi[0] }); sdMettiFoto(foto, s.id, uno.foto); }
+      return spOro(o.pari ? 'Pari' : chiuso ? (m.date ? 'Si fa' : m.modo === 'punti' ? 'La più amata' : 'Ha vinto') : 'In testa', [el('h3', { testo: o.pari && nomi.length > 3 ? nomi.length + ' risposte alla pari' : nomi.join(' e ') }), el('p', { testo: spConteggio(s, m, uno) }),
+        qd ? spAB(voci, qd[m.modo === 'perData' && m.tipo !== 'sino' ? 'sise' : 'si']) : voci.length && !m.date ? spAB(voci, tot) : null, foto], o.pari ? 'pari' : '');
+    }
+    if (princ && princ.tipo === 'stelle') { var md = sdMedia(c); return spOro(chiuso ? 'Risultato' : 'Per ora', [el('h3', { classe: 'gr', testo: md.txt }), spStelle(Math.round(md.media)), el('p', { testo: md.n + (md.n === 1 ? ' voto' : ' voti') })]); }
+    if (princ && princ.tipo === 'quanti') return spOro(chiuso ? 'In tutto' : 'Per ora', [spAB(voci, tot), el('p', { testo: s.votati + ' su ' + s.totale + ' hanno risposto' })]);
+    return spOro(chiuso ? 'Chiuso' : 'Per ora', [el('h3', { testo: s.votati + (s.votati === 1 ? ' risposta' : ' risposte') })]);
+  }
+  function spBarra(pezzi, tot) { return el('div', { classe: 'bar', 'aria-hidden': 'true' }, pezzi.map(function (x) { return el('i', { classe: x[0], style: 'width:' + Math.min(100, x[1] / (tot || 1) * 100) + '%' }); })); }
+  function spAltre(s, m, o) {
+    var c = s.conti, mio = (s.mio && s.mio.voto) || [], tutte = o.pari ? o.capo.concat(o.resto) : o.resto, mx = 1;
+    if (m.modo === 'punti') tutte.concat(o.capo).forEach(function (x) { mx = Math.max(mx, sdPunti(c, x.k).tot); });
+    if (!tutte.length) return null;
+    return el('div', { classe: 'sp-al' }, tutte.map(function (x) {
+      var d = x.d, tu = '', bar, n = c[x.k] || 0;
+      if (m.modo === 'perData') { var t = x.voci.filter(function (v) { return mio.indexOf(v.k) >= 0; })[0]; tu = t ? 'Tu: ' + SD_TXT[t.v] : ''; bar = spBarra([['si', c[x.id + ':si'] || 0], ['forse', c[x.id + ':forse'] || 0]], s.votati); }
+      else if (m.modo === 'punti') { var q = sdMie(mio, x.k); tu = q ? 'Tu: ' + q + ' ★' : ''; n = sdPunti(c, x.k).tot; bar = spBarra([['si', n]], mx); }
+      else { tu = mio.indexOf(x.k) >= 0 ? 'Tu: sì' : ''; bar = spBarra([['si', n]], s.votati); }
+      return el('div', { classe: 'sp-d', 'data-riga': x.id || x.k }, [d ? spFoglietto(d) : null, el('div', { classe: 'dx' }, [el('p', { classe: 'n' }, [el('span', { testo: d ? spConteggio(s, m, x).replace(/ su \d+$/, '') : spNome(m, x) }), el('span', { classe: 'v', testo: d ? tu : (m.modo === 'punti' ? n + ' ★' : String(n)) + (tu ? ' · ' + tu : '') })]), bar, x.prop ? sdPillProp(x.prop) : null])]);
+    }));
+  }
+  // ---------- chi ha risposto: l'unico elenco con i nomi, chiuso, per ultimo ----------
+  function spPiega(tit, az, dentro, apre) {
+    var corpo = el('div', { classe: 'sp-pc', hidden: SP.aperto === az ? null : 'hidden' }, [dentro]);
+    var b = el('button', { type: 'button', classe: 'sp-pb', 'data-sp': az, 'aria-expanded': SP.aperto === az ? 'true' : 'false', onclick: function () { var su = corpo.hidden; corpo.hidden = !su; b.setAttribute('aria-expanded', su ? 'true' : 'false'); SP.aperto = su ? az : false; if (su && apre) apre(); } }, [el('span', { testo: tit })]);
+    return el('div', { classe: 'sp-pi' }, [b, corpo]);
+  }
+  function spQuadro(s, m) {
+    var c = s.conti, nomi = s.nomi, cols = sdTiColonne(s, m, c), per = {}, el_ = [], voci = spVoci(s), qn = {}, io = s.io ? s.io.nome : null;
+    var tante = cols.length && (cols[0].tipo === 'data' || cols[0].tipo === 'dom' || m.modo === 'punti'), posto = {};   // una colonna per data o per idea; con le scelte una sola, «Scelta»
+    Object.keys(nomi).forEach(function (k) { (nomi[k] || []).forEach(function (n) { var t = typeof n === 'string' ? n : n && n.t; if (!t) return; if (!per[t]) { per[t] = { nome: t, v: {} }; el_.push(per[t]); } per[t].v[k] = 1; }); });
+    if (!el_.length || !cols.length) return null;
+    (Array.isArray(s.distinta) ? s.distinta : []).forEach(function (x) { qn[x.nome] = spQuanti(voci, x.n); });
+    cols.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return b.x.pt - a.x.pt || a.i - b.i; }).forEach(function (z, i) { posto[z.x.id] = i; });
+    var RANGO = { si: 0, x: 0, forse: 1, no: 2, '': 3 }, TXT = { si: 'Sì', forse: 'Mi adeguo', no: 'No', x: 'Scelta', '': 'Nessuna risposta' };
+    var teste = tante ? cols : [{ id: 'scelta', nome: 'Scelta' }], tab = el('table', { classe: 'sp-q' });
+    var rango = function (r) { if (!tante) return Math.min.apply(null, cols.filter(function (x) { return x.cella(r); }).map(function (x) { return posto[x.id]; }).concat(99)); var v = cols.filter(function (x) { return x.id === SP.ord; })[0].cella(r); return m.modo === 'punti' ? 5 - v : RANGO[v]; };
+    function riempi() {
+      var ord = teste.some(function (x) { return x.id === SP.ord; });
+      var l = el_.slice().sort(function (a, b) { var d = ord ? rango(a) - rango(b) : (b.nome === io) - (a.nome === io); return d || String(a.nome).localeCompare(String(b.nome), 'it'); });
+      tab.innerHTML = '';
+      tab.appendChild(el('thead', {}, [el('tr', {}, [el('th', {})].concat(teste.map(function (x) {
+        var on = SP.ord === x.id, dp = x.d ? sdDataParti(x.d) : null, nome = x.d ? spData(x.d) : x.tipo === 'dom' ? 'Risposta' : x.nome;
+        return el('th', { 'aria-sort': on ? 'other' : 'none' }, [el('button', { type: 'button', 'data-ord': x.id, 'aria-pressed': on ? 'true' : 'false', 'aria-label': (on ? 'Togli l’ordine per ' : 'Ordina per ') + nome, onclick: function () { SP.ord = on ? null : x.id; riempi(); var b = tab.querySelector('[data-ord="' + x.id + '"]'); if (b) b.focus({ preventScroll: true }); } }, [dp ? el('span', {}, [dp.g.toUpperCase(), el('br'), dp.n]) : el('span', { testo: nome }), el('i', { 'aria-hidden': 'true' })])]);
+      })))]));
+      tab.appendChild(el('tbody', {}, l.map(function (r) {
+        return el('tr', { classe: r.nome === io ? 'io' : '', 'data-chi': r.nome }, [el('td', {}, [r.nome === io ? 'Tu · ' + r.nome : r.nome, qn[r.nome] ? el('small', { testo: qn[r.nome] }) : null])].concat(tante ? cols.map(function (x) {
+          var v = x.cella(r), cel;
+          if (m.modo === 'punti') cel = el('span', { classe: 'd ' + (v ? 'st' : 'nulla'), testo: v ? v + '★' : '–' });
+          else { cel = el('span', { classe: 'd ' + (v || 'nulla'), role: 'img', 'aria-label': TXT[v] }); cel.appendChild(v === 'x' ? sdTabIco('si', 15) : v ? sdTabIco(v, 15) : document.createTextNode('–')); }
+          return el('td', { classe: SP.ord === x.id ? 'qui' : '' }, [cel]);
+        }) : [el('td', {}, cols.filter(function (x) { return x.cella(r); }).map(function (x) { return el('div', { testo: x.nome === 'Foto' ? 'Foto ' + (cols.indexOf(x) + 1) : x.nome }); }))]));
+      })));
+    }
+    riempi();
+    var largo = tante && cols.length > (m.modo === 'punti' || window.innerWidth < 360 ? 3 : 4), md = sdModifiche(s, false);
+    return el('div', {}, [el('div', { classe: largo ? 'sp-scorri' : '' }, [tab]), md]);
+  }
+  function spChiHaRisposto(s, m) {
+    var tit = 'Chi ha risposto · ' + s.votati + ' su ' + s.totale, conta = function () { if (!SP.contato) { SP.contato = true; A.chiama('tuttiInsieme', { sondaggio: s.id }).catch(function () {}); } };   // la statistica di sempre (chi apre il quadro)
+    var q = m && s.conti && s.nomi && typeof s.nomi === 'object' ? (s.continua ? spConfronto(s, m) : spQuadro(s, m)) : null;
+    return q ? spPiega(tit, 'tutti', q, conta) : s.conti ? el('p', { classe: 'sp-nota sp-quante', testo: 'Hanno risposto ' + s.votati + ' su ' + s.totale }) : null;
+  }
+  /** Nella copia «· quanti siamo» il confronto con prima è quello dell'app. */
+  function spConfronto(s, m) { var era = STATO.sdTiAperto[s.id]; STATO.sdTiAperto[s.id] = true; var t = sdTuttiInsieme(Object.assign({}, s, { manca: null }), m, { nomi: s.nomi, chiuso: s.stato === 'chiuso', anteprima: true }); STATO.sdTiAperto[s.id] = era; return t; }
+  function spCommenti(s) { return Array.isArray(s.commenti) && s.commenti.length ? spPiega('Commenti · ' + s.commenti.length, 'commenti', sdCommentiBox(s, false)) : null; }
+  // ---------- l'esito: mentre è aperto (dopo il voto, o guardando) e a sondaggio chiuso ----------
+  function spEsito(s, box, ctx, vai) {
+    var chiuso = s.stato === 'chiuso', dom = sdDomande(s), princ = sdPrincipale(dom), m = princ && princ.tipo === 'uno' ? princ.m : null, c = s.conti, metti = function (x) { if (x) box.appendChild(x); };
+    var o = m && c && m.modo !== 'bottoni' ? spOrdine(s, m) : { capo: [], resto: [], pari: false };
+    spTesta(s, box);
+    if (chiuso) metti(sdContinuaRiquadro(s));
+    if (s.continua) {                                                    // la copia «· quanti siamo»: chiusa, o guardata da chi non vota
+      metti(sdCnDataCard(sdCnData(s)));
+      if (chiuso) metti(sdNumeriChiusi(s)); else if (c) metti(spNumeriTot(s)); else metti(spCapo(s, null, o));
+      metti(spChiHaRisposto(s, m));
+    } else {
+      metti(spCapo(s, princ, o));
+      metti(spTu(s, ctx, vai, m, o.capo));
+      if (m && c && s.votati && m.modo !== 'bottoni') metti(spAltre(s, m, o));
+      if (c && princ && princ.tipo === 'stelle') metti(el('div', { classe: 'sp-al' }, [5, 4, 3, 2, 1].map(function (n) { var k = c['s:' + n] || 0; return el('div', { classe: 'sp-d' }, [el('div', { classe: 'dx' }, [el('p', { classe: 'n' }, [el('span', { testo: n + ' ★' }), el('span', { classe: 'v', testo: String(k) })]), spBarra([['si', k]], s.votati)])]); })));
+      if (c) dom.forEach(function (q) { if (q.tipo === 'stelle' && q !== princ) { var md = sdMedia(c); metti(el('div', { classe: 'sp-al' }, [el('div', { classe: 'sp-d' }, [el('div', { classe: 'dx' }, [el('p', { classe: 'n' }, [el('span', { testo: q.titolo }), el('span', { classe: 'v', testo: md.n ? md.txt + ' ★' : '–' })])])])])); } });
+      metti(spCommenti(s)); metti(spChiHaRisposto(s, m));
+    }
+    if (!chiuso && !SP.nonVota && !s.mio) box.appendChild(el('div', { classe: 'sp-giu' }, [spB('Vota', '', function () { SP.vista = ''; vai(); }, 'al-voto')]));
+  }
+  function spNumeriTot(s) {
+    var id = s.continua.data, q = (s.quantiDate && s.quantiDate[id] && s.quantiDate[id].si) || {}, fam = (s.conti && s.conti[id + ':si']) || 0;
+    return spOro('Quanti siamo', [spAB(spVoci(s), q), el('p', { testo: fam + (fam === 1 ? ' famiglia viene' : ' famiglie vengono') })]);
   }
   function spGia(s, ctx, righe) {
-    var g = spTitGia(s, ctx);
-    return el('div', { classe: 'sp-gia', 'data-gia': '1' }, [el('div', { classe: 'cap' }, [el('span', { classe: 'ok' }, [sdSvg('spunta')]), el('span', {}, [el('b', { testo: g.t }), el('small', { testo: g.s })])]),
-      g.nota ? el('p', { classe: 'sd-mia-nota', testo: '«' + g.nota + '»' }) : null].concat(righe));
-  }
-  function spRiga(a, b, cl) { return el('div', { classe: 'sp-r' }, [el('span', { testo: a }), el('b', { classe: cl || '', testo: b })]); }
-  function spRiepilogo(s, box, ctx, vai) {
-    var voto = s.mio.voto || [], p = sdParti(voto), righe = [];
-    sdDomande(s).forEach(function (q) {
-      if (q.tipo === 'uno') {
-        var m = q.m;
-        if (m.modo === 'perData') m.righe.forEach(function (r) { var v = r.voci.filter(function (x) { return voto.indexOf(x.k) >= 0; })[0]; righe.push(spRiga(r.nome, v ? SD_TXT[v.v] : 'nessuna risposta', v ? v.v : '')); });
-        else if (m.modo === 'bottoni') { var b = m.voci.filter(function (x) { return voto.indexOf(x.k) >= 0; })[0]; righe.push(spRiga(m.domanda, b ? b.t : '–', b ? b.v : '')); }
-        else if (m.modo === 'punti') m.voci.forEach(function (v) { righe.push(spRiga(v.nome || 'Foto', sdMie(voto, v.k) + ' ★')); });
-        else m.voci.filter(function (v) { return voto.indexOf(v.k) >= 0; }).forEach(function (v, i) { righe.push(spRiga(i ? '' : m.multi ? 'Hai scelto' : 'La tua scelta', v.nome || 'Foto')); });
-      } else if (q.tipo === 'quanti') { var t = spQuanti(q.st.voci || [], p.n); if (t) righe.push(spRiga('Siete', t)); }
-      else if (q.tipo === 'stelle') { if (p.s) righe.push(spRiga(q.titolo, p.s + ' ★')); }
-      else if (p.t) righe.push(spRiga('Hai scritto', '«' + p.t + '»'));
-    });
-    spTesta(s, box); box.appendChild(spGia(s, ctx, righe));
-    var tst = spInTesta(s); if (tst) box.appendChild(tst);
-    var idee = sdIdeeNuove(s, voto.slice()), giu = el('div', { classe: 'sp-giu' }, [spMostra(s, vai)]);
-    if (s.cambia) giu.appendChild(spB(idee.length ? 'Vota anche le idee nuove' : 'Modifica il voto', 'chiaro', function () { ctx.modifica(); SP.passo = 0; vai(); }, 'modifica'));
-    else giu.appendChild(el('p', { classe: 'sp-nota', testo: 'In questo sondaggio il voto non si cambia.' }));
-    box.appendChild(giu);
-  }
-  /** Una riga sola: come sta andando. */
-  function spInTesta(s) {
-    var m = sdModello(s), c = s.conti; if (!c || !m) return null;
-    if (m.modo === 'bottoni') return el('div', { classe: 'sp-testa' }, [el('small', { testo: 'FIN QUI · ' + s.votati + ' SU ' + s.totale }), el('span', { testo: m.voci.map(function (v) { return v.t + ' ' + (c[v.k] || 0); }).join(' · ') })]);
-    var t = m.date ? sdInTesta(m, c) : null, nome = t && t.nome, x = '';
-    if (t) x = m.modo === 'perData' ? t.si + ' Sì' + (m.tipo === 'sino' ? '' : ' e ' + (t.pt - t.si) + ' Mi adeguo') : t.pt + (t.pt === 1 ? ' voto' : ' voti');
-    else if (m.modo === 'punti') { var l = sdOrdinePunti(s, m); if (l[0] && l[0].p.tot) { nome = l[0].v.nome; x = l[0].p.tot + ' stelle'; } }
-    else if (!m.date) { var b = m.voci.slice().sort(function (a, d) { return (c[d.k] || 0) - (c[a.k] || 0); }); if (b[0] && c[b[0].k]) { var pari = b[1] && c[b[1].k] === c[b[0].k]; nome = pari ? 'Pari tra ' + b[0].nome + ' e ' + b[1].nome : b[0].nome; x = c[b[0].k] + (c[b[0].k] === 1 ? ' voto' : ' voti'); } }
-    if (t && t.pari) { var l2 = m.modo === 'perData' ? m.righe.filter(function (r) { var z = sdPuntiRiga(m, c, r); return z.pt === t.pt && z.si === t.si; }) : m.voci.filter(function (v) { return (c[v.k] || 0) === t.pt; }); nome = l2.map(function (r) { return r.nome; }).join(' e '); }
-    if (!nome) return null;
-    return el('div', { classe: 'sp-testa' }, [el('small', { testo: (t && t.pari ? 'PARI' : 'IN TESTA') + ' · ' + s.votati + ' SU ' + s.totale }), el('b', { testo: nome }), ' · ' + x]);
+    var g = spChi(s);
+    return el('div', { classe: 'sp-tu', 'data-gia': '1' }, [el('div', { classe: 'tx' }, righe.concat([el('small', { testo: [g.t, g.s].filter(Boolean).join(' · ') }), g.nota ? el('small', { testo: '«' + g.nota + '»' }) : null]))]);
   }
   // ---------- il secondo sondaggio, «· quanti siamo»: la data è fissata, si cambia SOLO quanti siete ----------
   function spNumeri(s, box, ctx, vai, bloc) {
     var id = s.continua.data, voci = spVoci(s), n = sdParti((s.mio && s.mio.voto) || []).n, ha = sdHaSi(s), caso = SP.vieni ? null : sdPartecipaCaso(s), cambio = !bloc && (s.mio || SP.vieni), giu = el('div', { classe: 'sp-giu' });
     var via = function (e) { ctx.invia([id + ':no'], e.currentTarget); };
     var vieni = function () { ctx.modifica(); SP.vieni = true; ctx.setSel([id + ':si']); vai(); };
+    var sotto = function () { if (s.conti) { box.appendChild(spNumeriTot(s)); var q = spChiHaRisposto(s, sdModello(s)); if (q) box.appendChild(q); } else giu.appendChild(spNota(spQuando(s) + '.')); };
     spTesta(s, box); if (s.continua.da || s.continua.titolo) box.appendChild(sdContinuaDa(s)); box.appendChild(sdCnDataCard(sdCnData(s)));
     if (caso && bloc || caso === 'mai') {
       if (caso === 'confermato') {
-        box.appendChild(spGia(s, ctx, [spRiga('Venite?', 'No', 'no')]));
+        box.appendChild(spGia(s, ctx, [el('span', {}, [el('b', { testo: 'Avete detto che non venite' })])]));
         giu.appendChild(spB('Abbiamo cambiato idea: veniamo', 'vd', vieni, 'veniamo'));
       } else {
         box.appendChild(el('div', { classe: 'sp-card', 'data-partecipa': caso }, [el('h3', { testo: 'Vuoi partecipare?' }), el('p', { classe: 'sp-nota', style: 'text-align:left', testo: caso === 'no' ? 'Nel sondaggio di prima avevi detto No. Se adesso potete venire, dillo qui.' : 'Nel sondaggio di prima non avevate risposto. Venite?' })]));
         giu.appendChild(spB(caso === 'no' ? '✓ Sì, veniamo anche noi' : '✓ Sì, veniamo', 'vd', vieni, 'veniamo'));
         giu.appendChild(spB(caso === 'no' ? 'No, confermo che non veniamo' : 'No, non veniamo', 'chiaro', via, 'non-veniamo'));
       }
-      giu.appendChild(spMostra(s, vai)); box.appendChild(giu); return;
+      sotto(); box.appendChild(giu); return;
     }
     if (cambio) {                                                        // solo i numeri: adulti e bambini
       var sel = (ctx.sel() || []).filter(function (k) { return k.indexOf('n:') === 0; }).concat([id + ':si']); ctx.setSel(sel);
@@ -167,58 +288,11 @@ window.SCUOLA_SONDAGGI = function (A) {
     if (sdDaConfermare(s)) {
       box.appendChild(el('div', { classe: 'sp-card', 'data-conferma': '1' }, [el('h3', { testo: 'Siete ancora così?' }), spAB(voci, n)]));
       giu.appendChild(spB('✓ Sì, confermo', 'vd', function (e) { ctx.invia(s.mio.voto.slice(), e.currentTarget); }, 'conferma'));
-    } else box.appendChild(spGia(s, ctx, [spAB(voci, n)]));
+    } else box.appendChild(spGia(s, ctx, [el('span', {}, [el('b', { testo: 'Voi ci siete:' }), ' ' + (spQuanti(voci, n) || 'quanti non l’hai ancora detto')])]));
     if (s.cambia || sdDaConfermare(s)) giu.appendChild(spB('Cambia quanti siete', 'chiaro', function () { ctx.modifica(); vai(); }, 'modifica'));
     else giu.appendChild(el('p', { classe: 'sp-nota', testo: 'In questo sondaggio il voto non si cambia.' }));
-    giu.appendChild(spMostra(s, vai)); box.appendChild(giu);
+    sotto(); box.appendChild(giu);
   }
-  // ---------- i risultati: una pagina per domanda, alla fine il quadro con tutti ----------
-  function spRisultati(s, box, vai, chiudi) {
-    var chiuso = s.stato === 'chiuso', c = s.conti, dom = sdDomande(s), princ = sdPrincipale(dom), m = princ && princ.tipo === 'uno' ? princ.m : null, qd = m && sdConQD(s, m), mio = (s.mio && s.mio.voto) || [], P = [], pag;
-    var copia = !!s.continua, solo = function (q) { var x = Object.assign({}, s, { strati: [q.st], distinta: null }); return sdRisultati(x, { chiuso: chiuso }); };
-    if (copia && chiuso) P.push({ t: 'Oggi', f: function () { return sdNumeriChiusi(s); } });
-    if (c) dom.forEach(function (q) {
-      if (q.tipo === 'uno') { if (!copia) P.push({ t: q.m.date ? 'Date' : 'Voti', h: q.titolo, f: function () {
-        if (q.m.modo === 'perData' || q.m.modo === 'bottoni') return spBarre(s, q.m, c, mio, chiuso);
-        var d = el('div', { classe: 'sd-ris' }); sdRisScelta(d, s, q.m, { chiuso: chiuso }, mio); return d; } }); }
-      else if (q.tipo === 'quanti') { if (!(copia && chiuso)) P.push({ t: 'Quanti', f: function () { return copia ? spNumeriTot(s) : qd ? sdQuantiTesta(s, m, s.quantiDate, c, chiuso, false) : el('div', {}, [el('h3', { testo: q.titolo }), solo(q)]); } }); }
-      else P.push({ t: q.tipo === 'stelle' ? 'Stelle' : 'Commenti', h: q.st.titolo || (q.tipo === 'testo' ? 'I commenti' : q.titolo), f: function () { return solo(q); } });
-    });
-    P.push({ t: 'Chi manca', f: function () { return sdMancaBox(s, 0); } });
-    if (SP.tiPrima === undefined) SP.tiPrima = !!STATO.sdTiAperto[s.id];
-    STATO.sdTiAperto[s.id] = true;
-    var ti = m && c ? sdTuttiInsieme(s, m, { nomi: s.nomi, chiuso: chiuso, anteprima: true }) : null;
-    if (ti) P.push({ t: 'Tutti', f: function () { return ti; } });
-    var i = Math.min(SP.ris, P.length - 1), qui = P[i].t === 'Tutti';
-    if (!qui) { STATO.sdTiAperto[s.id] = SP.tiPrima; SP.contato = false; }
-    else if (!SP.contato) { SP.contato = true; A.chiama('tuttiInsieme', { sondaggio: s.id }).catch(function () {}); }   // la statistica di sempre (chi apre il quadro)
-    spTesta(s, box);
-    if (!c && !chiuso) box.appendChild(el('div', { classe: 'sd-soglia' }, [sdSvg('lucchetto'), el('b', { testo: s.risultati === 'chiusura' ? 'Risultati alla chiusura' : 'Risultati da ' + Math.ceil(s.totale / 2) + ' voti' }), el('span', { testo: s.votati + ' su ' + s.totale })]));
-    var cq = chiuso ? sdContinuaRiquadro(s) : null; if (cq) box.appendChild(cq);
-    if (chiuso && !copia) { var mmC = sdModMia(s); if (mmC) box.appendChild(mmC); }
-    box.appendChild(el('div', { classe: 'sp-tab', role: 'group', 'aria-label': 'Risultati' }, P.map(function (x, j) { return el('button', { type: 'button', 'aria-pressed': j === i ? 'true' : 'false', 'data-ris': x.t, testo: x.t, onclick: function () { SP.ris = j; vai(); } }); })));
-    pag = P[i]; var dentro = pag.f();
-    box.appendChild(copia && chiuso && !i ? dentro : el('div', { classe: 'sp-card', 'data-pagina': pag.t }, [pag.h ? el('h3', { testo: pag.h }) : null, dentro]));
-    var ind = i > 0 ? spB('Indietro', 'chiaro ind', function () { SP.ris = i - 1; vai(); }, 'indietro') : chiuso || SP.nonVota ? null : spB(s.mio ? 'Il tuo voto' : 'Vota', 'chiaro ind', function () { SP.vista = ''; vai(); }, 'al-voto');
-    box.appendChild(el('div', { classe: 'sp-giu' }, [el('div', { classe: 'sp-due' }, [ind, i < P.length - 1 ? spB('Avanti', '', function () { SP.ris = i + 1; vai(); }, 'avanti') : spB('Chiudi', '', chiudi || sdAllElenco, 'fine')])]));
-    var on = box.querySelector('.sp-tab [aria-pressed=true]'); if (on) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60);
-  }
-  function spNumeriTot(s) {
-    var id = s.continua.data, q = (s.quantiDate && s.quantiDate[id] && s.quantiDate[id].si) || {}, fam = (s.conti && s.conti[id + ':si']) || 0;
-    return el('div', {}, [el('h3', { testo: 'Quanti siamo fin qui' }), spAB(spVoci(s), q), el('p', { classe: 'sp-nota', testo: fam + (fam === 1 ? ' famiglia viene' : ' famiglie vengono') + ' · in tutto ' + sdCnSomma(q) })]);
-  }
-  function spBarre(s, m, c, mio, chiuso) {
-    var testa = m.modo === 'perData' ? sdInTesta(m, c) : null, righe = m.modo === 'perData' ? m.righe : [{ id: '', voci: m.voci }];
-    return el('div', {}, righe.map(function (r) {
-      var pr = testa ? sdPuntiRiga(m, c, r) : null, lead = testa && (testa.id === r.id || (testa.pari && pr.pt === testa.pt && pr.si === testa.si)), tot = r.voci.reduce(function (t, v) { return t + (c[v.k] || 0); }, 0) || 1, d = r.d ? sdDataParti(r.d) : null;
-      return el('div', { classe: 'sp-d' + (lead ? ' lead' : ''), 'data-riga': r.id || 'una' }, [
-        d ? el('span', { classe: 'fg' }, [el('small', { testo: d.g.toUpperCase() }), el('b', { testo: d.n }), el('i', { testo: d.m + (d.o ? ' ' + d.o : '') })]) : null,
-        el('div', { classe: 'dx' }, [lead ? el('span', { classe: 'top', testo: testa.pari ? 'PARI' : chiuso ? 'VINCE' : 'IN TESTA' }) : null,
-          el('div', { classe: 'n' }, r.voci.map(function (v) { return el('span', { classe: mio.indexOf(v.k) >= 0 ? 'tu' : '', 'aria-label': SD_TXT[v.v] + ' ' + (c[v.k] || 0) + (mio.indexOf(v.k) >= 0 ? ', il tuo voto' : ''), testo: SD_TXT[v.v] + ' ' + (c[v.k] || 0) }); })),
-          el('div', { classe: 'bar', 'aria-hidden': 'true' }, r.voci.map(function (v) { return el('i', { classe: v.v, style: 'width:' + (c[v.k] || 0) / tot * 100 + '%' }); })), r.prop ? sdPillProp(r.prop) : null])]);
-    }).concat(mio.length ? [el('p', { classe: 'sp-nota', style: 'margin-top:8px', testo: 'Sottolineato in giallo: il tuo voto.' })] : []));
-  }
-
   // ---------- quello che serve al voto: le stesse regole di sdDettaglio ----------
   function ctxDi(s) {
     STATO.sdSel = STATO.sdSel || {};
@@ -247,7 +321,8 @@ window.SCUOLA_SONDAGGI = function (A) {
         var tipo = !s.mio ? 'inviato' : !voto.length ? 'ritirato' : sdUguali(voto, s.mio.voto || []) ? 'confermato' : 'cambiato';
         var p = sdAzione('sondaggioVota', { id: s.id, voto: voto }, bottone, function () {
           var nonViene = s.continua && voto.some(function (k) { return /^[^:]+:no$/.test(k); });   // come prima: chi non viene trova «Abbiamo cambiato idea»
-          STATO.sdFatto = nonViene ? null : { id: s.id, tipo: tipo }; if (nonViene) toast('Grazie: non venite'); STATO.sdCambia = null; delete STATO.sdSel[s.id]; spAzzera(); SP.id = s.id; spSu(); });
+          STATO.sdFatto = nonViene ? null : { id: s.id, tipo: tipo }; if (nonViene) toast('Grazie: non venite'); STATO.sdCambia = null; delete STATO.sdSel[s.id]; spAzzera(); SP.id = s.id; spSu();
+          if (!nonViene) toast({ inviato: 'Voto inviato. Grazie!', cambiato: 'Voto cambiato. Grazie!', confermato: 'Voto confermato. Grazie!', ritirato: 'Voto ritirato' }[tipo]); });
         if (!VISTA.attiva) bottone.textContent = 'Invio…';
         p.catch(function () {});
       }
@@ -272,7 +347,33 @@ window.SCUOLA_SONDAGGI = function (A) {
     var y = FIN.id === s.id ? FIN.corpo.scrollTop : 0;
     FIN.id = s.id; FIN.usa = true; CHIUDI = chiudi; spDisegna(FIN.corpo, s, ctxDi(s), chiudi); FIN.corpo.scrollTop = y;
   }
+  // ---------- l'elenco: prima quelli da votare, poi i votati con chi è in testa, poi i chiusi ----------
+  function sottoVoce(s) {
+    var dom = sdDomande(s), princ = sdPrincipale(dom), m = princ && princ.tipo === 'uno' ? princ.m : null, c = s.conti, chiuso = s.stato === 'chiuso';
+    if (s.continua) { var q = c && s.quantiDate && s.quantiDate[s.continua.data]; return q ? spQuanti(spVoci(s), q.si) || spData(sdCnData(s)) : Maiu(spData(sdCnData(s))); }
+    if (!c) return spQuando(s);
+    if (!s.votati) return chiuso ? 'Nessun voto' : 'Ancora nessun voto';
+    if (m && m.modo === 'bottoni') return (c.si || 0) + ' Sì' + (m.tipo === 'sino' ? '' : ' · ' + (c.forse || 0) + ' Mi adeguo') + ' · ' + (c.no || 0) + ' No';
+    if (m) { var o = spOrdine(s, m), n = o.capo.map(function (x) { return x.d ? spData(x.d) : spNome(m, x); }); return !n.length ? s.votati + ' su ' + s.totale : (o.pari ? 'Pari: ' : chiuso ? (m.date ? 'Si fa ' : 'Ha vinto: ') : 'In testa: ') + (n.length > 2 ? n.length + ' risposte' : n.join(' e ')); }
+    if (princ && princ.tipo === 'stelle') return sdMedia(c).txt + ' stelle su 5';
+    return s.votati + ' risposte su ' + s.totale;
+  }
+  function voce(s, az) {
+    var riga = az ? sdPillTempo(s) : el('span', { testo: sottoVoce(s) });
+    return el('button', { type: 'button', classe: 'sp-vo sd-voce' + (az ? ' fare' : ''), 'data-sondaggio': s.id, onclick: function () { A.apriSondaggio(s.id); } }, [el('span', { classe: 'tx' }, [el('b', { testo: s.titolo || 'Senza domanda' }), el('small', {}, [riga])]), az ? el('i', { testo: az }) : el('em', { 'aria-hidden': 'true', testo: '›' })]);
+  }
+  function elenco(lista) {
+    var box = el('div', { classe: 'sp-lista' }), ap = lista.filter(function (s) { return s.stato === 'aperto'; }).sort(function (a, b) { return String(a.chiude) < String(b.chiude) ? -1 : 1; });
+    var ch = lista.filter(function (s) { return s.stato === 'chiuso'; }).sort(function (a, b) { return String(b.chiusoIl || b.chiude) < String(a.chiusoIl || a.chiude) ? -1 : 1; });
+    var az = function (s) { return sdDaVotare(s) ? 'Vota' : sdDaConfermare(s) ? 'Conferma' : ''; }, gruppo = function (t, l, f) { if (!l.length) return; box.appendChild(el('h3', { testo: t })); l.forEach(function (s) { box.appendChild(voce(s, f ? f(s) : '')); }); };
+    gruppo('Manca il tuo voto', ap.filter(az), az); gruppo('Hai votato', ap.filter(function (s) { return !az(s) && s.mio; })); gruppo('Aperti', ap.filter(function (s) { return !az(s) && !s.mio; }));
+    if (!ap.length) box.appendChild(el('div', { classe: 'sd-card sd-vuoto', testo: 'Nessun sondaggio aperto' }));
+    var tutti = STATO.spChiusi || ch.length <= 5; gruppo('Chiusi', tutti ? ch : ch.slice(0, 4));
+    if (!tutti) box.appendChild(spLk('Mostra tutti i chiusi · ' + ch.length, function () { STATO.spChiusi = true; vaiA('sondaggi', true); }, '', 'chiusi'));
+    return box;
+  }
   return {
+    elenco: elenco,
     /** Al posto di sdDettaglio: la famiglia trova l'elenco con la finestra sopra; Rossana e le rappresentanti lo stesso voto dentro la pillola «Vota». */
     dettaglio: function (s, lista, dentro) {
       perQuesto(s);
