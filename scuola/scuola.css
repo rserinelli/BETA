@@ -242,6 +242,9 @@
 @media(min-width:900px){.sv-stanza{max-width:640px}.sv-stanza .sv-q{border-radius:14px}.sv-ling{border-bottom-left-radius:14px}}
 @media(max-width:340px){.sv-ling h2{font-size:18px}.sv-ling img.ill,.sv-ling .sv-ibox{width:30px;height:30px}}
 .sv-stanza .sv-q .sc rect.luci{opacity:calc(var(--lu,0)*.13)}
+/* 13.80: il banner del Calendario; se il disegno non arriva resta il titolo */
+.sv-stanza .sv-mese{margin:0;border-radius:0}.st-calendario:has(.sv-mese[style*="display: none"]) .sv-ling{position:static}
+@media(min-width:900px){.sv-stanza .sv-mese{border-radius:14px}}
 /* 13.78: sole e luna dove sono davvero sopra il cortile; di giorno la luna è pallida (sta PRIMA delle stanze: monta.py riscrive tutto quello che viene dopo) */
 .sv-q .sc .luna.vera{opacity:max(calc((var(--n)*1.5 - .35)*var(--lo,0)),var(--lg,0));transition:opacity .6s}.sv-q .sc .luna.vera .alone{opacity:calc((var(--n)*1.5 - .35)*var(--il,1))}.sv-q .sc .luna.vera .fase{transform:rotate(var(--lr,18deg))}.sv-q .sc .luna.vera .velo{opacity:calc(.5 - var(--n)*2)}
 .sv-q .sc .luce-sole{opacity:var(--fs,0)}.sv-q .sc .luce-ombra{opacity:var(--fo,0)}

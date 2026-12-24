@@ -1,4 +1,4 @@
-/* La scuola viva (v13.79 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.80 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){
@@ -622,7 +622,16 @@ const STANZE={
  /* 13.77 (Rossana, 24/12): l'aula ripresa di tre quarti, Marianna alla cattedra con due genitori. Si muovono solo bocche e occhi, disegnati apposta */
  ricevimento:o=>{const k='s'+(++uid);return `<svg class="sc" viewBox="0 20 400 175" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="scuola/img/aula-colloquio.webp" x="0" y="22.900" width="400" height="172.100" preserveAspectRatio="none"/><g transform="matrix(10.16 .81 0 11.97 197.86 39.57)">${LANCETTE()}</g><image class="ric-ascolta" href="scuola/img/ric-ascolta.webp" x="263.90" y="114.87" width="6.42" height="3.76" preserveAspectRatio="none"/><image class="ric-occhi" href="scuola/img/ric-occhi.webp" x="262.57" y="110.29" width="8.82" height="4.57" preserveAspectRatio="none"/><image class="ric-genitori" href="scuola/img/ric-genitori.webp" x="293.05" y="111.64" width="20.59" height="6.72" preserveAspectRatio="none"/><image class="ric-mamma" href="scuola/img/ric-mamma.webp" x="292.78" y="118.90" width="4.01" height="3.23" preserveAspectRatio="none"/>${vetri(o,k,VRIC)}</svg>`}};
 let fermaT=0;
-function stanza(testa,id,ridis){const c=document.getElementById('contenuto'),h=testa.querySelector('h2'),im=testa.querySelector('img.ill');if(!STANZE[id]||!h||!im)return null;
+/* 13.80 (Rossana, 24/12): il Calendario non ha una stanza dipinta. In cima c'è la scuola di oggi; nel mese quella del giorno scelto, nell'elenco quella
+   dell'appuntamento aperto (richiudendolo torna oggi). Un disegno solo, mai due: è la scena che prima stava sopra il mese */
+let SCELTO='';
+function stanzaCal(testa,ridis){const c=document.getElementById('contenuto'),h=testa.querySelector('h2'),im=testa.querySelector('img.ill');if(!h||!im)return null;
+ const s=document.createElement('div'),l=document.createElement('div'),p=getComputedStyle(c);s.className='sv-stanza st-calendario';l.className='sv-ling';if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
+ if(!ridis)SCELTO='';quadroQ2();Q2.el.onclick=()=>{const b=s.querySelector('.sv-ibox');if(b)b.click()};testa.replaceWith(s);s.append(Q2.el,l);im.classList.remove('scena');l.append(im,h);giornoQ2(DIDA.isConnected&&Q2.g||SCELTO||G);return im}
+const inCima=()=>Q2&&Q2.el.isConnected&&Q2.el.closest('.sv-stanza');
+/* un appuntamento dell'elenco si apre o si chiude; quelli già iniziati valgono oggi */
+function giorno(g,aperto){if(!P||!g||!inCima()||DIDA.isConnected)return;if(g<G)g=G;if(aperto)SCELTO=g;else if(SCELTO==g)SCELTO='';else return;giornoQ2(SCELTO||G)}
+function stanza(testa,id,ridis){if(id=='calendario')return stanzaCal(testa,ridis);const c=document.getElementById('contenuto'),h=testa.querySelector('h2'),im=testa.querySelector('img.ill');if(!STANZE[id]||!h||!im)return null;
  const s=document.createElement('div'),q=document.createElement('button'),l=document.createElement('div'),p=getComputedStyle(c);
  s.className='sv-stanza st-'+id+(ridis?' gia':'');q.type='button';q.className='sv-q';q.setAttribute('aria-label','Rivedi l’animazione');q.style.cssText=CASA.firstElementChild.style.cssText;l.className='sv-ling';
  if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
@@ -634,7 +643,7 @@ function stanza(testa,id,ridis){const c=document.getElementById('contenuto'),h=t
  if(!ridis)str.style.opacity=0;pronte(str).then(ok=>{if(ok){str.style.opacity='';return}if(!s.isConnected)return;const b=s.querySelector('.sv-ibox');if(b)b.replaceWith(im);testa.prepend(im);testa.querySelector('.tx').prepend(h);s.replaceWith(testa)});
  return im}
 document.addEventListener('click',e=>{TOCCO=null;const b=e.target.closest&&e.target.closest('button,a,[role=button]'),im=b&&b.querySelector('img.ill');if(im&&im.complete&&im.naturalWidth){const r=im.getBoundingClientRect();if(r.width)TOCCO={src:im.src,r,t:Date.now()}}},true);
-function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id])im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
+function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id]||id=='calendario')im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
  if(ANIMA[nome]&&!fermo){const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>anima(box,nome)}
  if(!vola_||fermo||!t||Date.now()-t.t>700||!im.animate)return;const b=im.getBoundingClientRect();if(!b.width)return;
  im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);vola(t.src,t.r,b,560).then(()=>{torna();if(box&&box.isConnected)anima(box,nome)})}
@@ -678,7 +687,10 @@ CASA.firstElementChild.onclick=()=>{if(document.querySelector('.sv-poster'))retu
 /* ===== la scena del giorno scelto, nel mese del Calendario ===== */
 const DIDA=document.createElement('p');DIDA.className='sv-dida';
 function giornoQ2(g){Q2.g=g;const [og,oh]=adesso(),e=evDi(g),h=g==og?oh:e&&e.h!=null&&!(e.c=='idea'&&CHIUSI[g])?e.h:g<ANNO.da||g>ANNO.a||CHIUSI[g]||dt(g).getDay()%6==0?11:8.1,mm=METEO,pr=PROVA;PROVA=0;if(g!=og)METEO='';let m;try{m=Q2.mostra(g,h)}finally{METEO=mm;PROVA=pr}DIDA.textContent=`${Maiu(lungo(g))}, ${oraT(h)} · ${m.tx}`}
-function mese(box,g){if(!P||!g)return;if(!Q2){const q=document.createElement('div');q.className='sv-mese';Q2=new Quadro(q)}box.prepend(Q2.el,DIDA);requestAnimationFrame(()=>{if(Q2.el.isConnected)giornoQ2(g)})}
+function quadroQ2(){if(!Q2){const q=document.createElement('div');q.className='sv-mese';Q2=new Quadro(q)}}
+/* cambiando linguetta l'elenco riparte da oggi */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.schede-tab .tab'))setTimeout(()=>{if(inCima()&&!DIDA.isConnected){SCELTO='';giornoQ2(G)}},0)});
+function mese(box,g){if(!P||!g)return;quadroQ2();if(inCima())box.prepend(DIDA);else box.prepend(Q2.el,DIDA);requestAnimationFrame(()=>{if(Q2.el.isConnected)giornoQ2(g)})}
 /* ===== solo in BETA e solo per Rossana: «Vai a una scena…» ===== */
 const SCENE_=[['Entrata','2026-10-12',8.15],['In classe, LIM e lavagna','2026-10-12',8.8],['In classe, dalla cattedra','2026-10-12',9.2],['Ricreazione','2026-10-12',10.5],['Ricreazione, piove','2026-10-12',10.5,'pioggia'],['Mensa','2026-10-12',12.7],['Uscita','2026-10-12',16.1],['Ginnastica ritmica','2026-10-12',17],['Judo','2026-10-13',16.6],['Temporale','2026-10-12',16.1,'temporale'],['Primavera, pollini','2027-04-27',10.5],['Estate','2027-06-07',10.5],['Neve','2027-01-20',8.15,'neve'],['Nebbia','2027-01-20',8.15,'nebbia'],['Spettacolo di Natale','2026-12-17',17],['Carnevale','2027-02-09',10.5],['Recita della 4a','2027-05-14',17.5],...[['autunno','2026-11-24',8.1,8.6],['inverno','2027-01-15',8.3,9],['primavera','2027-04-14',7.6,9],['estate','2027-06-05',7.7,9]].flatMap(([q,g,a,b])=>[['Pullman, si parte · '+q,g,a],['In viaggio · '+q,g,b]]),['Frascati, laboratorio di fisica','2027-01-15',11],['Matera, campo scuola','2027-04-15',11],['Matera, di sera','2027-04-15',21],['Notte, luna quasi piena','2026-12-23',21],['Sera, falce di luna','2027-01-11',18.2]];
 const MENU=document.createElement('select');MENU.className='sv-prova';MENU.setAttribute('aria-label','Prova: vai a una scena');MENU.innerHTML='<option value="">PROVA · vai a una scena… (adesso)</option>'+SCENE_.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')+'<option value="m">La moneta nel salvadanaio</option>';
@@ -697,4 +709,4 @@ function avvia(ponte){P=ponte;try{const c=JSON.parse(leggiL('app4a_scuola')||'nu
  const h=document.getElementById('vaiHome');if(h){const oro=new Image();oro.onload=()=>{const i=h.querySelector('img');if(i)i.style.display='none';h.append(SCUDO)};oro.src='scuola/img/scudo-oro.webp';h.addEventListener('click',()=>{SCUDO.classList.remove('gira');void SCUDO.offsetWidth;SCUDO.classList.add('gira')})}
  [G,ORA]=adesso();ridisegna();temporale();
  setInterval(()=>{if(!document.hidden){dati();ridisegna();meteo()}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ridisegna();meteo()}else zittoT()})}
-return {avvia,pagina,mese}})();
+return {avvia,pagina,mese,giorno}})();
