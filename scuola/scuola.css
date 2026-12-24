@@ -145,6 +145,7 @@
 @keyframes sv-fiocco{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}50%{transform:translate(5px,33px)}90%{opacity:.95}100%{transform:translate(-3px,68px);opacity:0}}
 @keyframes sv-scena1{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
 @keyframes sv-schizzo{from{transform:none;opacity:.95}to{transform:translate(-5px,-2px);opacity:.2}}
+.sv-q .filma{animation:sv-filma 2.800s ease-in-out infinite alternate}@keyframes sv-filma{from{transform:translate(-.6px,.4px)}to{transform:translate(.6px,-.6px)}}
 /* «Riduci movimento»: tutto fermo, ognuno al suo posto (non tutti insieme all'inizio del percorso) */
 @media(prefers-reduced-motion:reduce){.sv-q *,.sv-scudo *{animation-play-state:paused!important}.sv-q .sipL,.sv-q .sipR{animation:none!important;transform:scaleX(.135)}.sv-scudo.gira svg{animation:none!important}.sv-ibox{transition:none}}
 /* ===== sondaggi a finestra ===== */
