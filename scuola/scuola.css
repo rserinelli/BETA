@@ -318,3 +318,4 @@
 .sp-me .sd-pill>span,.sp-vo .sd-pill>span{display:inline-block;text-transform:lowercase}.sp-me .sd-pill>span::first-letter,.sp-vo .sd-pill>span::first-letter{text-transform:uppercase}
 .sp-q th button span:has(br){white-space:nowrap;overflow-wrap:normal;display:block}
 .sp-scorri .sp-q th button{min-width:46px;max-width:none}.sp-scorri .sp-q th button span:not(:has(br)){width:76px;font-size:12px}
+body:has(.sp-velo) .vista-pill{display:none}
