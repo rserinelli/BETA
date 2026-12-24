@@ -1,4 +1,4 @@
-/* La scuola viva (v13.70 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.71 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){
@@ -19,11 +19,14 @@ const pasquaDi=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b
 const FESTE=g=>({'12-25':'natale','01-01':'capodanno','01-06':'magi','06-02':'bandiere'})[g.slice(5)]||(g==pasquaDi(+g.slice(0,4))?'pasqua':'');
 const oreN=t=>{const p=String(t||'').split(':');return p[0]===''?null:+p[0]+(+p[1]||0)/60};
 const giorniTra=(a,b)=>{const l=[],d=new Date(a+'T12:00');for(let i=0;i<120&&iso(d)<=b;i++,d.setDate(d.getDate()+1))l.push(iso(d));return l};
+/* 13.71: pagamenti, moduli e altre pratiche non sono la festa o la gita di cui parlano: niente scena (Rossana, 24/12: «Campo Scuola: caparra» faceva partire il pullman per un mese) */
+const PRATICA=/scad|sced|consegn|ordin[ei]|modul|sondagg|autorizz|adesion|aderi|certificat|incontro|riunion|consiglio|ripresa|caparr|\bquot[ae]\b|acconto|\bsaldo\b|\brat[ae]\b|\brett[ae]\b|\bpaga|versa(re|te|ment)|bonific|fondo cassa|rimbors|iscrizion|prenotazion|\bfirm[ae]|document|liberatori|promemoria|entro il\b/i;
+const pratica=e=>PRATICA.test(e.titolo||'')||/pagament/i.test(e.calendario||'');
 /* da un appuntamento del calendario alle scene di quel giorno: [dalle, alle, scena, scritta] */
 function scene(e,comp){
  const T=String(e.titolo||''),t=T.toLowerCase(),g=e.data,f=e.fine&&e.fine>g?e.fine:g,a=oreN(e.ora),b0=oreN(e.oraFine),b=b0&&b0>a?b0:a==null?null:a+.5,uno=(c,n,w,h)=>[{g,c,n,w,h}];
  if(comp)return uno('idea',comp,[[10.33,10.67,['atrio',{ev:'compleanno'}],'Tanti auguri a '+comp+'!'],[13.125,13.75,['atrio',{ev:'compleanno'}],'Tanti auguri a '+comp+'!']],10.5);
- if(/scad|sced|consegn|ordin[ei]|modul|sondagg|autorizz|adesion|certificat|incontro|riunion|consiglio|ripresa/.test(t))return [];
+ if(pratica(e))return [];
  if(/ultimo giorno/.test(t))return uno('festa',T,[[12,13.2,['atrio',{ev:'fine'}],'Ultimo giorno: evviva!'],[15.8,16.5,['atrio',{ev:'fine'}],'Buone vacanze!']],12.3);
  if(/campo scuola/.test(t)||/uscita didattica|\bgita\b|visita d/.test(t)){
   const dove=/matera/.test(t)?'matera':/frascati/.test(t)?'frascati':/perugia/.test(t)?'perugia':/planetario/.test(t)?'planetario':'',nome=({matera:'A Matera',frascati:'Esperimenti di fisica, che capelli!',perugia:'A Perugia, tra i cioccolatini',planetario:'Sotto le stelle del Planetario'})[dove]||'In gita',
@@ -48,7 +51,7 @@ function leggiCal(dati){const l=P.elencoEventi(dati);if(!l)return;const M={};EV=
  for(const e of l){if(!e||!e.data)continue;const c=P.eCompleanno(e)?String(P.nomeCompleanno(e)).trim().split(/\s+/)[0]:'';
   const u=/uscita\s+(1[1-5])[:.](\d\d)/i.exec(e.titolo||'');if(u&&!/spettacolo/i.test(e.titolo)&&e.ora)ESCE[e.data]=+u[1]+u[2]/60;
   if(/ultimo giorno di scuola/i.test(e.titolo||''))ANNO.a=e.data;if(/inizio scuola/i.test(e.titolo||''))ANNO.da=e.data;
-  if(!c){const i=RIC_RE.findIndex(x=>x.test(e.titolo||''));if(i>=0&&!/scad|sced|consegn|autorizz|modul|ingresso/i.test(e.titolo)){const r=RIC[i];if(i!=4||/elementari|spettacolo natalizio$/i.test(e.titolo)||!r.c){r.g=e.fine&&e.fine>e.data?e.fine:e.data;r.c=1;const d=dt(e.data);r.q=d.getDate()+' '+MESI[d.getMonth()]}}}
+  if(!c){const i=RIC_RE.findIndex(x=>x.test(e.titolo||''));if(i>=0&&!pratica(e)&&!/ingresso/i.test(e.titolo)){const r=RIC[i];if(i!=4||/elementari|spettacolo natalizio$/i.test(e.titolo)||!r.c){r.g=e.fine&&e.fine>e.data?e.fine:e.data;r.c=1;const d=dt(e.data);r.q=d.getDate()+' '+MESI[d.getMonth()]}}}
   for(const s of scene(e,c)){const v=M[s.g];if(v){v.w=(s.c=='idea'?v.w.concat(s.w):s.w.concat(v.w));if(v.c=='idea'){v.c=s.c;v.n=s.n;v.h=s.h}}else{M[s.g]=s;EV.push(s)}}}
  CHIUSI={};const v=P.giorniSenzaLezione(dati)||{};for(const g in v)if(!/infanzia/i.test(v[g]))CHIUSI[g]=String(v[g]).replace(/^scuola chiusa:\s*/i,'').replace(/^./,x=>x.toUpperCase());
  /* sul telefono resta una copia senza compleanni, per quando manca internet */
