@@ -1,4 +1,4 @@
-/* La scuola viva (v13.67 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.68 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){
@@ -97,9 +97,9 @@ const RIC=[
  {n:'Il campo scuola',q:'14 aprile',g:'2027-04-16',vb:'80 142 42 32',at:'translate(4 -8) scale(.98)',s:`<g ${S}><path d="M83 172L101 146L119 172z" fill="#ee7f3a"/><path d="M101 146L96 172h12z" fill="#7a3a18"/><path d="M101 146L92 172h5z" fill="#ffb27a"/><path d="M101 146v-3" stroke-width="1.4"/></g>`},
  {n:'L’ultimo giorno',q:'8 giugno',g:'2027-06-08',vb:'62 54 34 44',at:'translate(28 -34)',s:`<g ${S}><path d="M82 58L92 70L78 86L70 68z" fill="#e2574c"/><path d="M82 58L78 86M70 68L92 70"/><path d="M82 58L92 70L80.5 69z" fill="#f6c62e"/><path d="M78 86q-7 4-3 8q5 3-1 7" fill="none" stroke="#3f73b8" stroke-width="1.3"/></g>`}];
 let uid=0;
-const cielo=(k,h=200)=>`<defs><linearGradient id="ci${k}" x1="0" y1="0" x2="0" y2="1"><stop class="c1" offset="0"/><stop class="c2" offset=".8"/></linearGradient><radialGradient id="al${k}"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="${h}" fill="url(#ci${k})"/>`;
+const cielo=(k,h=200)=>`<defs><linearGradient id="ci${k}" x1="0" y1="0" x2="0" y2="1"><stop class="c1" offset="0"/><stop class="c2" offset=".8"/></linearGradient><radialGradient id="al${k}"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><radialGradient id="lu${k}"><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".62"/><stop offset=".55" stop-color="#ffdf94" stop-opacity=".2"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient></defs><rect width="400" height="${h}" fill="url(#ci${k})"/>`;
 const STEL=[[24,22],[96,14],[126,30],[182,12],[230,20],[300,16],[334,40],[376,20],[64,34],[354,62]];
-const LUNA=k=>`<g class="luna"><circle r="${30+16*lunaDi(GG,21).il}" fill="url(#al${k})" opacity="${(.2+.4*lunaDi(GG,21).il).toFixed(2)}"/>${discoLuna(lunaDi(GG,21).e,13.500)}</g>`;
+const LUNA=k=>{const il=lunaDi(GG,21).il,r=15.500;return `<g class="luna"><circle r="${(r*(1.870+1.100*il)).toFixed(1)}" fill="url(#lu${k})" opacity="${(.45+.55*il).toFixed(2)}"/>${discoLuna(lunaDi(GG,21).e,r)}</g>`};
 const astri=(k,m)=>`<g class="stelle">${STEL.map(([x,y],i)=>`<circle class="stella" style="--d:${-i*.4}s" cx="${x}" cy="${y}" r="1.3" fill="#fff"/>`).join('')}</g>${m?'':LUNA(k)}<g class="sole"><circle r="38" fill="url(#al${k})"/><circle r="13" fill="#ffd548"/></g>`;
 const NEBBIA=`<rect width="400" height="200" fill="#e3e9ed" opacity=".58"/>${[60,104,146].map((y,i)=>`<g class="vola2" style="--t:${46+i*14}s;--d:${-20-i*9}s"><ellipse cy="${y}" rx="150" ry="15" fill="#fff" opacity=".55"/></g>`).join('')}`,LAMPO='';
 const nuvole=`<g fill="#fff" style="opacity:calc(.85 - var(--n)*.55)"><g class="nuv" style="animation-delay:-14s"><path d="M0 34q2-9 12-7q5-9 15-4q12-3 13 7q8 1 6 8h-44q-7-1-2-4z"/></g><g class="nuv" style="animation-duration:88s;animation-delay:-52s"><path d="M0 24q2-8 10-6q5-8 14-3q9-2 10 6q6 1 4 6h-36q-6-1-2-3z"/></g></g>`;
@@ -332,8 +332,8 @@ const lunaDi=(g,h)=>{const R=Math.PI/180,s=x=>Math.sin(x*R),c=x=>Math.cos(x*R),[
  l=L0+6.289*s(Mm)-1.274*s(Mm-2*E)+.658*s(2*E)+.214*s(2*Mm)-.186*s(Ms)-.114*s(2*F),b=5.128*s(F)+.281*s(Mm+F)-.278*s(F-Mm)-.173*s(F-2*E),o=23.44,
  ra=Math.atan2(s(l)*c(o)-Math.tan(b*R)*s(o),c(l))/R,de=Math.asin(s(b)*c(o)+c(b)*s(o)*s(l))/R;let H=(280.46062+360.98564737*D+12.4064-ra)%360;if(H>180)H-=360;if(H<-180)H+=360;
  const H0=Math.acos(Math.max(-1,Math.min(1,-Math.tan(41.9648*R)*Math.tan(de*R))))/R,e=((l-Ls)%360+360)%360;return {e,il:(1-c(e))/2,su:Math.abs(H)<H0,k:(H/H0+1)/2}};
-/* il disco della luna con la fase giusta: crescente a destra, calante a sinistra */
-const discoLuna=(e,r)=>{const w=e<180,q=w?e:360-e,rx=Math.abs(Math.cos(q*Math.PI/180))*r;return `<g transform="scale(${w?1:-1} 1)"><circle r="${r}" fill="#3c4a7c"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${q<90?0:1} 0 ${-r}z" fill="#fff8e0"/></g><g fill="#c9bf9a" opacity=".38"><circle cx="${-r*.3}" cy="${-r*.32}" r="${r*.24}"/><circle cx="${r*.22}" cy="${-r*.12}" r="${r*.18}"/><circle cx="${-r*.1}" cy="${r*.36}" r="${r*.2}"/><circle cx="${r*.42}" cy="${r*.34}" r="${r*.11}"/></g>`};
+/* il disco è quello di Presepe Ville (Rossana, 24/12, 04:16; immagine fatta da presepe.html, 13.57); la fase è quella vera di oggi: crescente a destra, calante a sinistra */
+const discoLuna=(e,r)=>{const cala=e>180,a=cala?360-e:e,rx=(r*Math.abs(Math.cos(a*Math.PI/180))).toFixed(2),pi=(1-Math.cos(e*Math.PI/180))/2;return `<circle r="${r*.98}" fill="#fbeab4"/><image href="scuola/img/luna.webp" x="${-r*1.02}" y="${-r*1.02}" width="${r*2.04}" height="${r*2.04}"/>${pi>.985?'':`<path transform="rotate(${cala?-18:18})${cala?' scale(-1 1)':''}" d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}A${rx} ${r} 0 0 ${a>90?1:0} 0 ${-r}Z" fill="#161f55" stroke="#161f55" stroke-width="${(r*.03).toFixed(2)}" opacity=".94"/>`}`};
 let GG='2026-10-12',PROVA=0;
 /* alba e tramonto veri, calcolati per la scuola (41.9648 N, 12.4064 E) nel giorno g; ore italiane, ora legale compresa */
 const soleDi=g=>{const R=Math.PI/180,[y,m,d]=g.split('-').map(Number),u=Date.UTC(y,m-1,d),J=(u-Date.UTC(2000,0,1))/864e5-12.4064/360,M=(357.5291+.98560028*J)*R,C=1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M),L=M+(C+282.9372)*R,
@@ -371,7 +371,7 @@ class Quadro{constructor(el,casa){this.el=el;this.casa=casa;el.classList.add('sv
   const n=h<a?cl((a-h)/.9+.15):h>t?cl((h-t)/.9+.1):0,al=cl(1-Math.min(Math.abs(h-a),Math.abs(h-t))/1.1),C=CIELO[st];
   const gr={nuvole:.55,pioggerella:.68,pioggia:.85,temporale:1,nebbia:.8,neve:.45}[METEO]||0;let c1=mix(C[0],[84,92,160],al*.75),c2=mix(C[1],[255,170,110],al);c1=mix(c1,METEO=='temporale'?[62,71,92]:[138,150,164],gr);c2=mix(c2,METEO=='temporale'?[140,149,164]:[206,212,218],gr);c1=mix(c1,[13,24,68],n);c2=mix(c2,[52,66,128],n*.95);
   e.setProperty('--n',Math.max(n,METEO=='temporale'?.34:METEO=='pioggia'?.12:METEO=='pioggerella'?.05:0).toFixed(3));e.setProperty('--lu',n.toFixed(3));e.setProperty('--so',METEO&&METEO!='sole'?0:1);e.setProperty('--c1',rgb(c1));e.setProperty('--c2',rgb(c2));const k=(h-a)/(t-a);e.setProperty('--sx',(30+k*340)+'px');e.setProperty('--sy',(96-Math.sin(cl(k)*Math.PI)*({inverno:58,estate:82}[st]||70)+(k<0||k>1?80:0))+'px');
-  const lu=lunaDi(g,h),ve={nuvole:.35,pioggerella:0,pioggia:0,temporale:0,nebbia:0,neve:0}[METEO]??1;e.setProperty('--ls',ve);e.setProperty('--lo',lu.su?ve:0);e.setProperty('--lx',(300+cl(lu.k)*80)+'px');e.setProperty('--ly',(62-Math.sin(cl(lu.k)*Math.PI)*24)+'px');
+  const lu=lunaDi(g,h),ve={nuvole:.35,pioggerella:0,pioggia:0,temporale:0,nebbia:0,neve:0}[METEO]??1;e.setProperty('--ls',ve);e.setProperty('--lo',lu.su?ve:0);e.setProperty('--lx',(284+cl(lu.k)*56)+'px');e.setProperty('--ly',(62-Math.sin(cl(lu.k)*Math.PI)*24)+'px');
   if(this.casa)scudoCielo({g,h,n,al,c1:rgb(c1),c2:rgb(c2),k,lu,ve,st});
   if(!this.el.isConnected)return m;
   const ch=JSON.stringify([m.k,m.o]);
