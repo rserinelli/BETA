@@ -7,9 +7,10 @@
 .sv-q .sc{display:block;width:100%;height:100%}
 .sv-q .sc .c1{stop-color:var(--c1)}
 .sv-q .sc .c2{stop-color:var(--c2)}
+.sv-q .sc .ca{stop-color:var(--ca,var(--c1))}.sv-q .sc .cb{stop-color:var(--cb,var(--c1))}.sv-q .sc .cc{stop-color:var(--cc,var(--c2))}.sv-q .sc .cd{stop-color:var(--cd,var(--c2))}.sv-q .sc .s1{stop-color:var(--s1,#f58)}.sv-q .sc .s2{stop-color:var(--s2,#78b)}.sv-q .sc .stri{opacity:var(--st,0)}
 .sv-q .sc .notte{opacity:calc(var(--n)*.5)}
 .sv-q .sc .luci{opacity:var(--lu,var(--n))}
-.sv-q .sc .stelle{opacity:calc((var(--n)*1.4 - .4)*var(--ls,1))}
+.sv-q .sc .stelle{opacity:calc((var(--nc,var(--n))*1.4 - .4)*var(--ls,1))}
 .sv-q .sc .luna{opacity:calc((var(--n)*1.5 - .35)*var(--lo,0));transition:opacity .6s;transform:translate(var(--lx,200px),var(--ly,40px))}
 .sv-q .sc .sole{opacity:var(--so,1);transition:opacity .6s;transform:translate(var(--sx),var(--sy))}
 .sv-q .via{animation:sv-via var(--t,10s) linear infinite;animation-delay:var(--d,0s)}
