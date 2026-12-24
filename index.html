@@ -3491,8 +3491,9 @@
   .pr-t { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1.5px solid #b9d6ee; border-radius: 50%; background: #e6f2fb; color: #1c4587; font: inherit; font-size: 17px; text-decoration: none; cursor: pointer; }
   .pr-t::after { content: ''; position: absolute; inset: -4px; }   /* si tocca su 44 px */
   .pr-t i { position: absolute; right: -4px; top: -4px; min-width: 17px; height: 17px; border-radius: 9px; background: #1c4587; color: #fff; font: 800 12px/17px Nunito, sans-serif; text-align: center; }
-  .ev-meg { flex: none; width: 26px; height: 26px; object-fit: contain; vertical-align: -7px; }
-  .ag-tx strong .ev-meg { margin-right: 5px; }
+  .ev-meg { flex: none; width: 26px; height: 26px; object-fit: contain; vertical-align: -7px; transform: scaleX(-1); }   /* v13.89: la bocca verso il testo */
+  .ag-tx strong:has(> .ev-meg) { position: relative; padding-left: 34px; min-height: 26px; }
+  .ag-tx strong > .ev-meg { position: absolute; left: 0; top: 0; bottom: 0; margin: auto 0; }   /* v13.89: il testo non va a capo sotto il megafono */
   .ev-avviso { display: flex; align-items: center; gap: 8px; }
   .prox-avanti { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--muted); }
   .prox-riga .cosa, .hf-m .tx b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -4095,7 +4096,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.88', SCRIPT_NECESSARIO = '13.60';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.89', SCRIPT_NECESSARIO = '13.60';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -8486,8 +8487,8 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
       el('div', { classe: 'ag-ora' + (compatta || vac || banda ? ' ag-extra' : '') }, orario),
       el('div', { classe: 'ag-tx' }, [
         el('strong', null, vac ? [iconaChiusuraEl(e.titolo, e.data, fineEvento(e), giorno), ' '].concat(testoFascia(null, periodoVacanza(e), e.titolo, true, true))
-          : banda ? testoFascia(null, periodoEvento(e), titoloEvento(e), true).concat([eAvviso(e) ? megafonino() : null, eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null])
-          : [oraInizio, eAvviso(e) ? megafonino() : null, titoloEvento(e), eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
+          : banda ? [eAvviso(e) ? megafonino() : null].concat(testoFascia(null, periodoEvento(e), titoloEvento(e), true), [eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null])
+          : [eAvviso(e) ? megafonino() : null, oraInizio, titoloEvento(e), eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
         eCompleanno(e) ? el('span', { classe: 'ag-frase', testo: fraseCompleanno(e) }) : null,       // v10.24
         durata,
         info.length ? el('small', { classe: extra, testo: info.join(' · ') }) : null,
@@ -16829,16 +16830,17 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
           if (e === avanti[0]) righe.appendChild(el('div', { classe: 'prox-avanti', testo: 'Più avanti' }));   // v13.73
           if (eMultiGiorno(e)) {                                         // v13.9: più giorni di fila = fascia col colore del suo calendario
             righe.appendChild(colora(el('div', { classe: 'prox-banda' + (eIstituto(e) && !vedeComeDocente() ? ' ist-fam' : '') }, [
-              el('span', { classe: 'pb-tx' }, testoFascia(null, periodoEvento(e), e.titolo, true)), eAvviso(e) ? megafonino() : null, pdfProx(e), linkProx(e)]), e.colore));   // v13.9: anche qui il 📎
+              eAvviso(e) ? megafonino() : null, el('span', { classe: 'pb-tx' }, testoFascia(null, periodoEvento(e), e.titolo, true)), pdfProx(e), linkProx(e)]), e.colore));   // v13.9: anche qui il 📎
             return;
           }
           var g = -giorniDa(e.giorno), p = e.giorno.split('-');
           var quando = GIORNI_SETT[new Date(+p[0], +p[1] - 1, +p[2]).getDay()].toLowerCase() + ' ' + (+p[2]) + ' ' + MESI[+p[1] - 1].slice(0, 3);
           righe.appendChild(el('div', { classe: 'prox-riga' + (eAvviso(e) ? ' con-meg' : '') + (g <= 1 ? ' urgente' : '') + (eIstituto(e) && !vedeComeDocente() ? ' ist-fam' : '') }, [
+            eAvviso(e) ? megafonino() : null,                            // v13.89: sempre a sinistra
             el('span', { classe: 'quando' }, [quando, e.ora ? el('small', { testo: e.ora }) : null]),
             e.colloquio ? el('span', { classe: 'cosa col-prox' }, e.nodi || [e.titolo]) : eCompleanno(e) ? el('span', { classe: 'cosa' }, [titoloEvento(e) + ' ', el('em', { testo: g === 0 ? '· oggi è il suo compleanno' : '· sarà il suo compleanno' })])
               : el('span', { classe: 'cosa', testo: e.titolo }),
-            eAvviso(e) ? megafonino() : null, pdfProx(e), linkProx(e)
+            pdfProx(e), linkProx(e)
           ]));
         });
         box.appendChild(el('section', { classe: 'riquadro prox' }, [
