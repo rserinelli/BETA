@@ -226,3 +226,13 @@
 .sp .sd-traccia i[style*="1c4587"]{background:#8fd0f5!important}
 .sp-giu{margin:0 -14px;padding-left:14px;padding-right:14px}
 .sp .sd-ti-c.no{background:#f6cfc9!important;color:#7d2a22!important}
+
+/* 13.75: le stanze della scuola in cima alle pagine */
+.sv-stanza{position:relative;margin:0 0 14px}.sv-stanza .sv-q{border:0;padding:0;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sv-ling{position:absolute;left:0;bottom:-1px;display:flex;align-items:center;gap:8px;max-width:86%;padding:7px 22px 3px 14px;border-radius:0 24px 0 0;background:var(--bg-stanza,#e6f1fa)}
+.sv-ling h2{margin:0;font:800 21px/1.15 Nunito,sans-serif;color:#15243b}.sv-ling img.ill,.sv-ling .sv-ibox{flex:none;width:36px;height:36px;margin:0}.sv-ling .sv-ibox img.ill{width:100%;height:100%;object-fit:contain}
+.sv-stanza.st-ricevimento>img.ill,.sv-stanza.st-ricevimento>.sv-ibox{position:absolute;right:5%;bottom:3%;width:auto;height:76%;aspect-ratio:1;margin:0;transform:none!important}.sv-stanza .sv-ibox img.ill{display:block;width:100%;height:100%;object-fit:contain}
+.sv-stanza.gia .sipL,.sv-stanza.gia .sipR{animation:none!important;transform:scaleX(.135)}
+@media(min-width:900px){.sv-stanza{max-width:640px}.sv-stanza .sv-q{border-radius:14px}.sv-ling{border-bottom-left-radius:14px}}
+@media(max-width:340px){.sv-ling h2{font-size:18px}.sv-ling img.ill,.sv-ling .sv-ibox{width:30px;height:30px}}
+.sv-stanza .sv-q .sc rect.luci{opacity:calc(var(--lu,0)*.13)}

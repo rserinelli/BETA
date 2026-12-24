@@ -1,4 +1,4 @@
-/* La scuola viva (v13.74 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.75 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){
@@ -548,8 +548,27 @@ async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];i
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
  im.style.opacity=0;(function giro_(n){if(!box.isConnected)return;const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr')}})(performance.now())}
 let TOCCO=null;
+/* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
+   I personaggi si muovono per un po' e poi stanno fermi; un tocco li fa ripartire. Per una stanza nuova: una riga in STANZE. ===== */
+const STANZE={
+ orario:o=>{const m=momento(G,ORA);return classe({...o,v:0,mat:m.k=='classe'?m.o.mat:'4a primaria'})},
+ teatro:o=>teatro({...o,t:NATALE(o.fino)?'natale':'recita'}),
+ afterschool:o=>palestra({...o,co:[2,4].includes(new Date(G+'T12:00').getDay())?'judo':'ritmica'}),
+ ricevimento:o=>{const k='s'+(++uid);return `<svg class="sc" viewBox="0 20 400 175" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="scuola/img/aula-cattedra.webp" x="0" y="22.900" width="400" height="172.100" preserveAspectRatio="none"/>${vetri(o,k,VCAT)}</svg>`}};
+let fermaT=0;
+function stanza(testa,id,ridis){const c=document.getElementById('contenuto'),h=testa.querySelector('h2'),im=testa.querySelector('img.ill');if(!STANZE[id]||!h||!im)return null;
+ const s=document.createElement('div'),q=document.createElement('button'),l=document.createElement('div'),p=getComputedStyle(c),grande=id=='ricevimento';
+ s.className='sv-stanza st-'+id+(ridis?' gia':'');q.type='button';q.className='sv-q';q.setAttribute('aria-label','Rivedi l’animazione');q.style.cssText=CASA.firstElementChild.style.cssText;l.className='sv-ling';
+ if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
+ const st=stagione(G),str=document.createElement('span');str.className='str';OMB=0;str.innerHTML=STANZE[id]({st,fino:G,met:METEO,neve:METEO=='neve'});q.append(str);
+ testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');if(grande)s.append(im);else l.append(im);l.append(h);
+ const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),14000)};
+ if(ridis)q.classList.add('sv-ferma');else via();
+ q.onclick=()=>{s.classList.remove('gia');str.innerHTML=str.innerHTML;via();const b=s.querySelector('.sv-ibox');if(b)b.click()};
+ if(!ridis)str.style.opacity=0;pronte(str).then(ok=>{if(ok){str.style.opacity='';return}if(!s.isConnected)return;const b=s.querySelector('.sv-ibox');if(b)b.replaceWith(im);testa.prepend(im);testa.querySelector('.tx').prepend(h);s.replaceWith(testa)});
+ return im}
 document.addEventListener('click',e=>{TOCCO=null;const b=e.target.closest&&e.target.closest('button,a,[role=button]'),im=b&&b.querySelector('img.ill');if(im&&im.complete&&im.naturalWidth){const r=im.getBoundingClientRect();if(r.width)TOCCO={src:im.src,r,t:Date.now()}}},true);
-function titolo(vola_){const im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
+function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id])im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
  if(ANIMA[nome]&&!fermo){const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>anima(box,nome)}
  if(!vola_||fermo||!t||Date.now()-t.t>700||!im.animate)return;const b=im.getBoundingClientRect();if(!b.width)return;
  im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);vola(t.src,t.r,b,560).then(()=>{torna();if(box&&box.isConnected)anima(box,nome)})}
@@ -607,7 +626,7 @@ function casa(col){const sal=col.querySelector(':scope > .saluto');if(!sal)retur
  ridisegna();meteo()}
 let datiU=null,prima=true;
 function dati(){const s=P.STATO,p=s.documenti;if(p&&p!==datiU){datiU=p;p.then(d=>{if(p!==P.STATO.documenti||!d||d.errore)return;try{leggiCal(d);leggiOrario(s.orarioSalvato||d.orario||P.orario())}catch(e){}ridisegna()},()=>{})}}
-function pagina(id,ridisegno){dati();if(id=='home'){const c=document.querySelector('#contenuto > .home-n4');if(c){casa(c);if(!ridisegno||prima)monete();prima=false}}else titolo(!ridisegno)}
+function pagina(id,ridisegno){dati();if(id=='home'){const c=document.querySelector('#contenuto > .home-n4');if(c){casa(c);if(!ridisegno||prima)monete();prima=false}}else titolo(!ridisegno,id)}
 function avvia(ponte){P=ponte;try{const c=JSON.parse(leggiL('app4a_scuola')||'null');if(c&&c.EV){({EV,CHIUSI,ESCE}=c);ANNO=c.ANNO||ANNO}}catch(e){}LEZ=ES_LEZ;leggiOrario(P.orario());METEO=(meteoVale()||{}).m||'';
  const h=document.getElementById('vaiHome');if(h){const oro=new Image();oro.onload=()=>{const i=h.querySelector('img');if(i)i.style.display='none';h.append(SCUDO)};oro.src='scuola/img/scudo-oro.webp';h.addEventListener('click',()=>{SCUDO.classList.remove('gira');void SCUDO.offsetWidth;SCUDO.classList.add('gira')})}
  [G,ORA]=adesso();ridisegna();temporale();
