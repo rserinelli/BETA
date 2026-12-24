@@ -612,6 +612,17 @@
   .rc-conto .r.tot .va { font-size: 22px; color: #1e6b3d; }
   .rc-conto .r.tot .va.neg { color: var(--danger); }
   @media (max-width: 360px) { .rc-conto .barre { padding-left: 0; } .rc-hero .rc-grande { font-size: 30px; } }
+  .cb { padding: 14px 0 10px; border-bottom: 1px dashed var(--line); }
+  .cb-giro { position: relative; width: 212px; max-width: 100%; margin: 0 auto 12px; }
+  .cb-giro svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cb-giro circle { cursor: pointer; transition: opacity .2s, stroke-width .2s; } .cb-giro .giu { opacity: .32; } .cb-giro .su { stroke-width: 36; }
+  .cb-mezzo { position: absolute; inset: 0; margin: auto; width: 110px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .cb-mezzo small { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.2; } .cb-mezzo b { font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; } .cb-mezzo span { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .cb-riga { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; }
+  button.cb-riga { cursor: pointer; } .cb-riga.su { background: var(--brand-soft); }
+  .cb-riga i { width: 14px; height: 14px; border-radius: 5px; } .cb-riga .nm { font-weight: 700; line-height: 1.2; } .cb-riga .vl { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cb-riga.zero { min-height: 32px; } .cb-riga.zero .nm, .cb-riga.zero .vl { color: var(--muted); font-weight: 600; } .cb-riga.zero i { opacity: .35; }
+  @media (prefers-reduced-motion: reduce) { .cb-giro circle { transition: none; } }
   .barre { display: grid; gap: 9px; }
   .barre-riga { display: grid; grid-template-columns: minmax(110px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
   .barre-riga .nm { font-weight: 700; line-height: 1.2; }
@@ -3551,9 +3562,9 @@
   body .schede-tab:not(.principali) .tab.attiva, body .doc-pill button.attiva, body .schede-tab.principali .tab.attiva { color: #5c3a00; text-shadow: 0 1px 0 rgba(255,246,200,.7); }
 /* v13.18: Presepe Ville, scheda della Home e pagina a schermo intero */
 .pv-home{position:relative;display:block;width:100%;margin:0 0 12px;padding:0;border:2px solid #c99212;border-radius:18px;overflow:hidden;cursor:pointer;font:inherit;text-align:left;background:#0d1330;color:#fff6e0}
-.pv-home svg{display:block;width:100%;height:150px}
+.pv-home img{display:block;width:100%;height:126px;object-fit:cover}
 .pv-home .pv-t{position:absolute;left:14px;top:8px;font:400 44px/1 Italianno,cursive;color:#ffe29a;text-shadow:0 2px 6px #000}
-.pv-home .pv-d{position:absolute;left:16px;top:54px;font-size:13px;font-weight:800;text-shadow:0 1px 4px #000}
+.pv-home .pv-d{position:absolute;left:16px;top:54px;font-size:13px;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000}
 .pv-home .pv-g{position:absolute;right:12px;bottom:12px;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:800;color:#5c3a00;border:1px solid #c99212;background:linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%)}
 .pv-home:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
 .pv-tutto{position:fixed;inset:0;z-index:999;background:#0a0f26;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
@@ -3579,6 +3590,30 @@ body .pv-gioco .fs-grande{color:#4a2c00}
 .inv-g .si{min-height:72px;font-size:30px;font-weight:900;border-radius:22px;background:linear-gradient(#5b8cf5,#2d5fd2);color:#fff;border:2px solid #fff;box-shadow:0 6px 0 #1c418f}
 .inv-g .no{margin-top:16px;min-height:48px;font-size:17px;font-weight:800;border-radius:14px;background:#ffffff80;color:#4a2c00;border:1.5px solid #4a2c0060}
 @media (prefers-reduced-motion:reduce){.inv-g .ig{animation:none}}
+/* v13.78: ritocchi della revisione grafica del 24/12 */
+/* linguette tutte uguali (Calendario, Orario, Documenti, Sondaggi, Firma online): pillole separate, crema; quella scelta in oro D */
+body .schede-tab:not(.principali),body .schede-tab.principali,body .doc-pill{background:none;border:0;padding:0;border-radius:0;gap:6px}
+body .schede-tab.principali{grid-template-columns:3fr 2fr}
+body .schede-tab .tab:not(.attiva),body .schede-tab.principali .tab:not(.attiva),body .doc-pill button:not(.attiva),body .sd-tabs button{min-height:42px;border:1.5px solid #ecd9a6;border-radius:999px;background:#f8eed6;color:#8a6212;font-weight:800}
+body .schede-tab .tab,body .doc-pill button{min-height:42px}body .schede-tab.principali .tab{font-size:14px;padding:6px 10px}body .schede-tab.principali .tab svg{display:none}
+body .sd-tabs button{justify-content:center;padding:8px 14px}body .sd-tabs.quattro button{padding:8px 6px}
+body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%);color:#5c3a00;text-shadow:0 1px 0 rgba(255,246,200,.7);box-shadow:0 2px 10px rgba(217,159,18,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+@media (max-width:480px){body .schede-tab:not(.principali){gap:4px}}
+/* si tocca = tondo con la freccia; si legge = etichetta squadrata */
+.hf-p,.hf-m .hf-p,.sd-pill,.md5-et,.doc .badge,.doc .etichetta{border-radius:6px}
+.hf-p.fa,.hf-m .hf-p.fa{border-radius:999px;padding:6px 12px}.hf-p.fa::after{content:'›';margin-left:6px;font-size:15px;line-height:0}
+.hf-p.rosso,.md5-et.rosso{background:#fff;color:#b3261e;box-shadow:inset 0 0 0 1.5px #d33a2f}
+.sd-pill.cel{color:#8a6212}.sd-pill .sd-liv{display:inline-grid;place-items:center}
+/* Collegamenti */
+.coll-codice{display:flex;align-items:center;gap:6px;width:100%;max-width:560px;min-height:44px;margin-top:8px;padding:4px 12px;border:1px solid var(--oro);border-radius:12px;background:#fff1d6;color:var(--ink);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.coll-codice span{flex:1 1 auto;min-width:0}.coll-codice small{font-size:12px;color:var(--danger);font-weight:800}.coll-codice b{font-size:15px;color:var(--danger)}.coll-codice em{font-style:normal;font-size:12px;font-weight:800;color:var(--brand);margin-left:4px}
+@media (max-width:480px){.coll-codice span{display:none}.coll-codice em{margin-left:auto}}
+/* disegni al posto delle emoji */
+.doc-segno,.ico-testo{display:inline-grid;place-items:center;vertical-align:-3px}.doc-tipo{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.ico-testo{margin-right:6px}.ric-nota .ico-testo{flex:none;margin:0}
+.ric-ic img{width:34px;height:34px;object-fit:contain}.ric-ic img.viso{width:42px;height:42px;border-radius:12px;object-fit:cover}
+/* la finestra della firma si apre e si chiude come quella dei sondaggi */
+.pannello.con-x{position:relative}.foglio-x{display:block;position:sticky;top:0;z-index:6;justify-self:end;align-self:flex-end;width:44px;height:44px;margin:-6px -6px -38px auto;border:0;border-radius:50%;background:#e9f2f9;color:#15243b;font-size:18px;font-weight:800;cursor:pointer}
+@media (max-width:599px){.velo-doc:has(>.con-x){padding:0}.pannello.con-x{width:100%;max-width:none;border-radius:22px 22px 0 0;max-height:94vh;max-height:94dvh}}
 </style>
 </head>
 <body>
@@ -4059,7 +4094,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.77', SCRIPT_NECESSARIO = '13.60';   // v13.60 BETA: uguale alla 13.54 dell'app vera; v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.78', SCRIPT_NECESSARIO = '13.60';   // v13.60 BETA: uguale alla 13.54 dell'app vera; v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4732,6 +4767,44 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       ' (mi trova come "' + nome + '", email ' + STATO.sessione.email + '). Puoi controllare? Grazie!');
   }
   function alunniCassa(miei) { return miei && miei.cassa && Array.isArray(miei.cassa.alunni) ? miei.cassa.alunni.filter(function (a) { return !a.errore; }) : []; }
+  // v13.78: la spesa media per tipologia come ciambella. Il colore è della tipologia (il suo posto nel foglio), non della classifica;
+  // sotto, l'elenco con gli importi; un tocco su una voce o su una fetta la mette al centro, un altro tocco torna al totale.
+  var CB_COLORI = ['#3f82cc', '#d99a26', '#2f9f80', '#e0705f', '#8a6bc0', '#5f8f2f', '#d6649a', '#34506e'], CB_GRIGIO = '#8a98a8';
+  function ciambellaSpese(voci, totale) {
+    var NS = 'http://www.w3.org/2000/svg', R = 74, G = 30, T = 0, scelta = -1;
+    var q = 0, lista = voci.map(function (v) {
+      var c = /^altro$/i.test(String(v.voce).trim()) ? CB_GRIGIO : (CB_COLORI[q++] || CB_GRIGIO);
+      return { nome: v.voce, val: Math.abs(v.valore), colore: c };
+    }).sort(function (x, y) { return y.val - x.val; });
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '-100 -100 200 200'); svg.setAttribute('aria-hidden', 'true');
+    var cN = el('small'), cV = el('b'), cP = el('span'), righe = el('div', { classe: 'cb-elenco' });
+    var perc = function (n) { var x = totale ? n / totale * 100 : 0; return x > 0 && x < 1 ? 'meno dell\u20191%' : Math.round(x) + '%'; };
+    var scegli = function (i) {
+      scelta = scelta === i ? -1 : i;
+      var v = lista[scelta];
+      cN.textContent = v ? v.nome : 'Ha speso'; cV.textContent = ((v ? v.val : totale) > 0.004 ? '\u2212' : '') + euro(v ? v.val : totale); cP.textContent = v ? perc(v.val) : '';
+      lista.forEach(function (o, k) {
+        if (o.fetta) o.fetta.setAttribute('class', scelta < 0 ? '' : (k === scelta ? 'su' : 'giu'));
+        if (o.riga && o.riga.tagName === 'BUTTON') { o.riga.classList.toggle('su', k === scelta); o.riga.setAttribute('aria-pressed', k === scelta ? 'true' : 'false'); }
+      });
+    };
+    var piene = lista.filter(function (o) { return o.val > 0.004; }).length;
+    if (!piene) { var vuota = document.createElementNS(NS, 'circle'); vuota.setAttribute('r', R); vuota.setAttribute('fill', 'none'); vuota.setAttribute('stroke', '#e3eef7'); vuota.setAttribute('stroke-width', G); svg.appendChild(vuota); }
+    lista.forEach(function (o, i) {
+      var c = [el('i', { style: 'background:' + o.colore }), el('span', { classe: 'nm', testo: o.nome }), el('span', { classe: 'vl', testo: (o.val > 0.004 ? '\u2212' : '') + euro(o.val) })];
+      if (o.val > 0.004) {
+        var k = o.val / totale, giro = 2 * Math.PI * R, spazio = piene > 1 ? Math.min(3, giro * k * 0.4) : 0, f = document.createElementNS(NS, 'circle');
+        f.setAttribute('r', R); f.setAttribute('fill', 'none'); f.setAttribute('stroke', o.colore); f.setAttribute('stroke-width', G);
+        f.setAttribute('stroke-dasharray', (giro * k - spazio).toFixed(2) + ' ' + giro.toFixed(2)); f.setAttribute('stroke-dashoffset', (-giro * T - spazio / 2).toFixed(2)); f.setAttribute('transform', 'rotate(-90)');
+        f.addEventListener('click', function () { scegli(i); }); svg.appendChild(f); o.fetta = f; T += k;
+        o.riga = el('button', { type: 'button', classe: 'cb-riga', 'aria-pressed': 'false', onclick: function () { scegli(i); } }, c);
+      } else o.riga = el('div', { classe: 'cb-riga zero' }, c);
+      righe.appendChild(o.riga);
+    });
+    scelta = -1; scegli(-1);
+    return el('div', { classe: 'cb' }, [el('div', { classe: 'cb-giro' }, [svg, el('div', { classe: 'cb-mezzo', 'aria-live': 'polite' }, [cN, cV, cP])]), righe]);
+  }
   function euro(n) { return Math.abs(n).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' }); }
   function euroSegno(n) { return (n < 0 ? '−' : '') + euro(n); }
   function dataCorta(iso) { if (!iso) return ''; var p = iso.split('-'); return (+p[2]) + ' ' + MESI[+p[1] - 1].slice(0, 3); }
@@ -5056,14 +5129,22 @@ body .pv-gioco .fs-grande{color:#4a2c00}
 
   // ---------- Documenti: i file restano privati, lo script li passa all'app ----------
   // v10.27: con la casella ⋯ a destra (sezione = cartella del file)
+  /** v13.78: il foglietto disegnato al posto delle emoji: stesso contorno bruno delle illustrazioni, colore del tipo. */
+  var DOC_SEGNI = { pdf: ['#d9604c', '<path d="M8 14h8M8 17h5"/>'], foglio: ['#4f9a6b', '<path d="M7.500 12.500h9v6h-9zM7.500 15.500h9M12 12.500v6"/>'], documento: ['#4a86c5', '<path d="M8 13h8M8 16h8M8 19h4"/>'],
+    modulo: ['#e0a02c', '<path d="M7.500 14l1.300 1.300 2.200-2.600M13 14h3.500M7.500 18.500h9"/>'], immagine: ['#8a6bc0', '<path d="M7 18.500l3.500-4.500 2.500 3 1.500-1.500 2.500 3z"/>'], presentazione: ['#e08a3c', '<path d="M10 12.500l5 3-5 3z"/>'], file: ['#8a98a8', '<path d="M8 14h8M8 17h8"/>'] };
+  function docSegno(tipo, px) {
+    var d = DOC_SEGNI[tipo] || DOC_SEGNI.file, s = el('span', { classe: 'doc-segno', 'aria-hidden': 'true' });
+    s.innerHTML = '<svg width="' + (px || 17) + '" height="' + (px || 17) + '" viewBox="0 0 24 24" stroke="#5b3a1e" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9.500L19.500 7v15H5z" fill="#fffaf0"/><path d="M5 2h9.500v5h5v2.500H5z" fill="' + d[0] + '"/><path d="M14.500 2v5h5z" fill="#fff"/><g fill="none" stroke-width="1.500">' + d[1] + '</g></svg>';
+    return s;
+  }
   function rigaDocumento(f, etichetta, sezione) {
     var p = f.data ? f.data.split('-') : null;
     var dataBox = p
       ? el('span', { classe: 'data' }, [el('b', { testo: String(+p[2]) }), el('span', { testo: MESI[+p[1] - 1].slice(0, 3) })])
-      : el('span', { classe: 'data' }, [el('b', { testo: ICONE_TIPO[f.tipo] || '📄' })]);
+      : el('span', { classe: 'data' }, [docSegno(f.tipo, 26)]);
     var sotto = [];
     if (etichetta) sotto.push(el('span', { classe: 'etichetta' + (SEZ_COLORE[sezione] ? ' et-' + sezione : ''), testo: etichetta }));
-    sotto.push(document.createTextNode((ICONE_TIPO[f.tipo] || '📄') + ' ' + (NOMI_TIPO[f.tipo] || 'File') + (p && +p[0] !== new Date().getFullYear() ? ' · ' + p[0] : '')));
+    sotto.push(el('span', { classe: 'doc-tipo' }, [docSegno(f.tipo), (NOMI_TIPO[f.tipo] || 'File') + (p && +p[0] !== new Date().getFullYear() ? ' · ' + p[0] : '')]));
     var titolo = el('strong', { testo: f.titolo }), nuovo = eNuovo(f);
     if (nuovo) titolo.appendChild(el('span', { classe: 'badge', testo: 'NUOVO' }));
     var figli = [dataBox, el('span', { classe: 'tx' }, [titolo, el('small', null, sotto)]), el('span', { classe: 'freccia', testo: f.url ? '↗' : '›' })];
@@ -6992,7 +7073,8 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   // v13.53 (Rossana, 23/12): le illustrazioni dell'app in piccolo al posto dei disegnini; il megafono è girato verso il testo (CSS)
   var HF_ICO = { mod: 'moduli', sd: 'sondaggi-mini', av: 'megafono' };
   function hfIco(k, piccola) { return el('span', { classe: 'hf-ico k-' + k + (piccola ? ' p' : ''), 'aria-hidden': 'true' }, [el('img', { src: DIR_SEZIONI + HF_ICO[k] + '.webp', alt: '', width: piccola ? '28' : '40', height: piccola ? '28' : '40' })]); }
-  function hfPill(testo, cls) { return el('span', { classe: 'hf-p ' + (cls || ''), testo: testo }); }
+  /** v13.78: i pulsanti (FIRMA, VOTA, CONFERMA, APRI) sono tondi con la freccia; le etichette (scadenze, stati) squadrate. */
+  function hfPill(testo, cls) { return el('span', { classe: 'hf-p ' + (cls || '') + (cls === 'blu' || testo === 'APRI' ? ' fa' : ''), testo: testo }); }
   /** Quanto manca alla scadenza del modulo, in ms. */
   function mdMsScadenza(m) { var p = String(m.entro || '').split('-'), o = String(m.alle || '08:00').split(':'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2], +o[0] || 0, +o[1] || 0).getTime() - Date.now() : Infinity; }
   /** v13.53: giorni di calendario da oggi (0 = oggi, 1 = domani). Prima si contavano blocchi di 24 ore. */
@@ -7010,7 +7092,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   function sdTempo(s, tocca) {
     var ms = msChiude(s.chiude), g = giorniAlla(ms);
     if (tocca && ms > Date.now() && g <= 2) return { rosso: g <= 0 ? 'CHIUDE OGGI' : g === 1 ? 'CHIUDE DOMANI' : 'CHIUDE DOPODOMANI' };   // v13.73
-    return { t: sdRovescia(s.chiude).t };
+    var rv = sdRovescia(s.chiude).t; return { t: / TRA /.test(rv) ? rv.toLowerCase() : 'chiude ' + sdGiornoChiude(s.chiude) };   // v13.78
   }
   /** «porta …» secondo il pagamento (Rossana, 29/11). */
   function mdPorta(m, x) {
@@ -7153,14 +7235,14 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       }
       box.innerHTML = '';
       if (festa && festa.length) box.appendChild(avvisoFesta(festa));
-      if (presepeAttivo()) box.appendChild(schedaPresepe());                  // v13.18: Presepe Ville
-      if (alberoAttivo()) box.appendChild(schedaAlbero());                     // v13.12: giochino del ponte, fino al 9/12 ore 7
       if (fare.length) {
         fare.sort(function (p, q) { return p.o - q.o; });
         var sf = el('section', { classe: 'hf-fare' }, [el('div', { classe: 'hf-testa' }, [el('b', { testo: 'DA FARE' }), el('span', { classe: 'hf-n', testo: String(fare.length) })])]);
         fare.forEach(function (z) { sf.appendChild(z.n); });
         box.appendChild(sf);
       }
+      if (presepeAttivo()) box.appendChild(schedaPresepe());                  // v13.18: Presepe Ville; v13.78: dopo «Da fare», le cose da fare si vedono subito
+      if (alberoAttivo()) box.appendChild(schedaAlbero());                     // v13.12: giochino del ponte, fino al 9/12 ore 7
       if (corso.length || (admin && b.avvisi)) {
         corso.sort(function (p, q) { return p.o - q.o; });
         var testa = el('div', { classe: 'hf-testa' }, [el('b', { testo: 'IN CORSO' }), corso.length ? el('span', { classe: 'hf-c', testo: String(corso.length) }) : null]);
@@ -7272,12 +7354,14 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   function mdApri(id, alunnoId, dentro) {                              // v12.47: dentro = { pannello, chiudi, ricarica } della pillola «Firma»
     var x = dentro || foglioFile([attesa('Apro il modulo…')]);
     var p = x.pannello;
-    if (!dentro) p.classList.add('ct2-foglio', 'md-foglio', 'md3');
+    if (!dentro) p.classList.add('ct2-foglio', 'md-foglio', 'md3', 'con-x');
+    var mdX = function () { if (!dentro) p.insertBefore(el('button', { type: 'button', classe: 'foglio-x', 'aria-label': 'Chiudi', testo: '✕', onclick: x.chiudi }), p.firstChild); };   // v13.78: si chiude come la finestra dei sondaggi
+    mdX();
     var modo = {};
     mdDati().then(disegna);
-    function ricarica() { if (dentro) { dentro.ricarica(); return; } p.innerHTML = ''; p.appendChild(attesa('Un momento…')); mdRicarica().then(function (r) { modo = {}; disegna(r); }); }
+    function ricarica() { if (dentro) { dentro.ricarica(); return; } p.innerHTML = ''; mdX(); p.appendChild(attesa('Un momento…')); mdRicarica().then(function (r) { modo = {}; disegna(r); }); }
     function disegna(r) {
-      p.innerHTML = '';
+      p.innerHTML = ''; mdX();
       var m = (r.moduli || []).filter(function (z) { return z.id === id; })[0];
       var a = m && (m.miei || []).filter(function (z) { return z.id === alunnoId; })[0];
       if (!m || !a) { p.appendChild(vuoto('Modulo non trovato: aggiorna l’app.')); p.appendChild(el('button', { type: 'button', classe: 'ct2-senza', testo: 'Chiudi', onclick: x.chiudi })); return; }
@@ -9094,9 +9178,22 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       el('div', { classe: 'col-azioni' }, [si, el('button', { type: 'button', classe: 'col-btn', testo: 'No, lascia così', onclick: function () { dove.innerHTML = ''; } })])]));
     ta.focus();
   }
-  function linkVideoCol(link, piccolo) {
-    return el('a', { classe: piccolo ? 'col-btn col-video' : 'btn btn-primario col-vai', href: link, target: '_blank', rel: 'noopener', testo: '📹 Entra nella videochiamata' });
+  /** v13.78: nel Ricevimento i disegni dell'app al posto delle emoji: Marianna, l'icona della materia, la scuola. */
+  function ricBusta(px) { var s = el('span', { classe: 'ico-testo', 'aria-hidden': 'true' }); s.innerHTML = '<svg width="' + (px || 22) + '" height="' + (px || 22) + '" viewBox="0 0 24 24" stroke="#5b3a1e" stroke-width="1.700" stroke-linejoin="round"><path d="M2.500 5.500h19v13.500h-19z" fill="#fffaf0"/><path d="M2.500 5.500L12 13.500l9.500-8z" fill="#bfe0f5"/></svg>'; return s; }
+  function ricVolto(d) {
+    var m = String(d.materia || '').toLowerCase(), f = [['ingl', 'inglese'], ['music', 'musica'], ['relig', 'religione'], ['motor', 'motorie'], ['ital', 'italiano'], ['matem', 'matematica'], ['stor', 'storia'], ['geog', 'geografia'], ['scien', 'scienze'], ['tecn', 'tecnologia'], ['arte', 'arte'], ['teatr', 'teatro']].filter(function (x) { return m.indexOf(x[0]) >= 0; })[0];
+    if (/motor/.test(m)) f = ['motor', 'motorie'];
+    var s = el('span', { classe: 'ric-ic', 'aria-hidden': 'true' }), src = d.app && !d.prova ? DIR_SEZIONI + 'marianna.webp' : f ? 'img/materie/mat-' + f[1] + '.png' : '';
+    if (/presid|coordinat/.test(m + ' ' + String(d.nome || '').toLowerCase())) { s.innerHTML = '<svg width="32" height="32" viewBox="0 0 32 32" stroke="#5b3a1e" stroke-width="1.500" stroke-linejoin="round"><path d="M3 14h26v14H3z" fill="#eec98a"/><path d="M1.500 14L16 5l14.500 9z" fill="#c8674a"/><path d="M13 28v-7a3 3 0 0 1 6 0v7z" fill="#8a5230"/><path d="M6 18h4v4H6zM22 18h4v4h-4z" fill="#bfe0f5"/><circle cx="16" cy="10.500" r="1.800" fill="#fffaf0"/></svg>'; return s; }
+    if (!src) { s.textContent = d.icona || '👩‍🏫'; return s; }
+    var i = el('img', { src: src, alt: '', decoding: 'async', classe: d.app && !d.prova ? 'viso' : null });
+    i.addEventListener('error', function () { s.textContent = d.icona || '👩‍🏫'; });
+    s.appendChild(i); return s;
   }
+  function linkVideoCol(link, piccolo) {
+    return el('a', { classe: piccolo ? 'col-btn col-video' : 'btn btn-primario col-vai', href: link, target: '_blank', rel: 'noopener' }, [iconaVideoTesto(), 'Entra nella videochiamata']);
+  }
+  function iconaVideoTesto() { var s = el('span', { classe: 'ico-testo', 'aria-hidden': 'true' }); s.innerHTML = SVG_VIDEO.replace('width="20" height="20"', 'width="18" height="18"'); return s; }
 
 
   // ---------- v11.12 (n. 9): notifiche dei colloqui sul telefono ----------
@@ -10132,13 +10229,8 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   setInterval(function () { if (INVITI.l.length || INVITI.box || Object.keys(INVITI.tenuti).length) mostraInviti(); }, 1000);
   function schedaPresepe() {
     var b = el('button', { type: 'button', classe: 'pv-home', 'aria-label': 'Presepe Ville: gioca', onclick: function () { if (VISTA.attiva) { toast('🎮 Per giocare esci da Visualizza come'); return; } apriPresepe(); } });   // v13.39
-    var st = '', r = 7; function caso() { r = (r * 16807) % 2147483647; return r / 2147483647; }
-    for (var i = 0; i < 46; i++) st += '<circle cx="' + (caso() * 400).toFixed(0) + '" cy="' + (caso() * 88).toFixed(0) + '" r="' + (0.5 + caso()).toFixed(1) + '" fill="#fff3c4" opacity="' + (0.4 + caso() * 0.6).toFixed(1) + '"/>';
-    var casa = ''; [[12, 30, 20], [40, 24, 30], [64, 30, 22], [246, 26, 24], [270, 22, 36], [292, 34, 22], [326, 24, 30], [350, 32, 20], [380, 24, 26]].forEach(function (c, i) {
-      casa += '<rect x="' + c[0] + '" y="' + (112 - c[2]) + '" width="' + c[1] + '" height="' + (c[2] + 10) + '" fill="' + ['#b98d5c', '#a67c4e', '#c79c69'][i % 3] + '"/><rect x="' + (c[0] + c[1] / 2 - 3) + '" y="' + (122 - c[2]) + '" width="6" height="8" rx="3" fill="#ffd257"/>'; });
-    b.innerHTML = '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pvh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1238"/><stop offset="1" stop-color="#3c4a8f"/></linearGradient><radialGradient id="pvh2"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffb030" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#pvh1)"/>' + st + casa +
-      '<path d="M0 112Q110 96 200 110T400 108V150H0Z" fill="#6c5a35"/><path d="M0 130Q120 116 230 128T400 126V150H0Z" fill="#46592f"/><g transform="translate(178 128) scale(.78) translate(-178 -128)"><circle cx="178" cy="112" r="34" fill="url(#pvh2)"/><path d="M150 128V108Q150 84 178 84T206 108V128H198V110Q198 94 178 94T158 110V128Z" fill="#8d7b63"/><path d="M168 128q0-12 4-16a4 4 0 1 1 4 0q4 4 4 16Z" fill="#2d55a5"/><path d="M184 128q0-16 4-20a4 4 0 1 1 4 0q4 4 4 20Z" fill="#8a3a2a"/><path d="M178 58l2.600 9 9-2.600-6.500 6.600 6.500 6.600-9-2.600-2.600 9-2.600-9-9 2.600 6.500-6.600-6.500-6.600 9 2.600Z" fill="#ffe08a"/></g></svg>' +
-      '<span class="pv-t">Presepe Ville</span><span class="pv-d">18 dicembre · 6 gennaio</span><span class="pv-g">🌟 Gioca</span>';
+    b.innerHTML = '<img src="img/presepe-home.webp" alt="" width="1100" height="397">' +   // v13.78: dipinta come le stanze; se l'immagine non arriva resta il blu notte
+      '<span class="pv-t">Presepe Ville</span><span class="pv-d">18 dicembre · 6 gennaio</span><span class="pv-g">Gioca</span>';
     setTimeout(function () { if (STATO.sessione && !VISTA.attiva && PRESEPE_CODA.quanti()) PRESEPE_CODA.parti(); }, 1500 + Math.random() * 4000);   // risultati rimasti nel telefono
     presepePrepara();                                                      // v13.46
     return b;
@@ -13834,9 +13926,12 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     var d = msChiude(iso) - Date.now();
     if (isNaN(d)) return { t: '', urgente: false };
     if (d <= 0) return { t: 'CHIUSO', urgente: false, passato: true };
-    var g = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5), m = Math.floor(d % 36e5 / 6e4), sec = Math.floor(d % 6e4 / 1e3);
-    return { t: 'CHIUDE TRA ' + (g ? g + ' g ' + h + ' h ' + m + ' min' : h ? h + ' h ' + m + ' min ' + sec + ' s' : m + ' min ' + sec + ' s'), urgente: d < 864e5 };
+    if (d >= 864e5) return { t: 'CHIUDE ' + sdGiornoChiude(iso).toUpperCase(), urgente: false };   // v13.78: il giorno, non il conto alla rovescia
+    var h = Math.floor(d / 36e5), m = Math.floor(d % 36e5 / 6e4), sec = Math.floor(d % 6e4 / 1e3);
+    return { t: 'CHIUDE TRA ' + (h ? h + ' h ' + m + ' min' : m + ' min ' + sec + ' s'), urgente: true };
   }
+  /** v13.78: «venerdì 22»; se è un altro mese «venerdì 22 gennaio». */
+  function sdGiornoChiude(iso) { var d = new Date(msChiude(iso)), o = new Date(); return GIORNI_LUNGHI[d.getDay()] + ' ' + d.getDate() + (d.getMonth() !== o.getMonth() || d.getFullYear() !== o.getFullYear() ? ' ' + MESI[d.getMonth()].toLowerCase() : ''); }
   function sdPillTempo(s) {
     if (s.stato === 'chiuso') return el('span', { classe: 'sd-pill' }, [sdSvg('lucchetto'), 'CHIUSO · ' + sdGiornoCorto(s.chiusoIl || s.chiude)]);
     if (s.stato === 'bozza') return el('span', { classe: 'sd-pill grigio', testo: 'BOZZA' });
@@ -14466,9 +14561,11 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   }
   function sdAllElenco() { STATO.sdPer = null; STATO.sdLampi = {}; STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdCambia = null; STATO.sdTieni = true; vaiA('sondaggi'); }
   function sdIndietro(testo, fai) { return el('button', { type: 'button', classe: 'sd-indietro', onclick: fai || sdAllElenco }, [sdSvg('indietro'), testo || 'Sondaggi']); }
-  function sdLivPill(s, corto) { var l = SD_LIV[s.livello] || SD_LIV.pubblico; return el('span', { classe: 'sd-pill lungo' + (l.crema ? ' crema' : ''), testo: corto ? l.e + ' ' + l.n : l.pill }); }
+  function sdLivPill(s, corto) { var l = SD_LIV[s.livello] || SD_LIV.pubblico; return el('span', { classe: 'sd-pill lungo' + (l.crema ? ' crema' : '') }, [sdSvg({ riservato: 'lucchetto', anonimo: 'occhiali' }[s.livello] || 'personaP', 'sd-liv'), corto ? l.n : l.pill.slice(l.e.length + 1)]); }   // v13.78: disegni, non emoji
 
   // ---------- v12.5: voto a tabella (proposta C) e Quanti siete per data ----------
+  SVG_SD.personaP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/></svg>';
+  SVG_SD.occhiali = '<svg width="16" height="14" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M2 7h22" fill="none"/><path d="M4 8h7v3a3.500 3.500 0 0 1-7 0zM15 8h7v3a3.500 3.500 0 0 1-7 0z"/></svg>';
   SVG_SD.persone = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>';
   var SD_TAB_ICO = { si: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', forse: '<path d="M7.5 4c-3.2 4.3-3.2 11.7 0 16M16.5 4c3.2 4.3 3.2 11.7 0 16M8.8 12.4l2.3 2.3 4.2-4.8"/>', no: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>' };
   var SD_PILLOLE = [['sise', 'Sì + Mi adeguo'], ['si', 'Solo Sì']];   // v12.16: niente «Tutti» (i No non vengono)
@@ -15336,7 +15433,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (!voci.length) box.appendChild(el('div', { classe: 'sd-card sd-vuoto', testo: scelta === 'aperti' ? 'Nessun sondaggio aperto' : scelta === 'bozze' ? 'Nessuna bozza' : scelta === 'programmati' ? 'Nessun sondaggio programmato' : 'Nessun sondaggio chiuso' }));
     voci.forEach(function (s) {
       var pills = [sdPillTempo(s), sdLivPill(s, true)];
-      if (!admin && s.mio && s.stato !== 'bozza') pills.push(el('span', { classe: 'sd-pill giallo', testo: '✓ VOTATO' }));
+      if (!admin && s.mio && s.stato !== 'bozza') pills.push(el('span', { classe: 'sd-pill cel', testo: '✓ VOTATO' }));   // v13.78: celestino come in Home
       var q = s.totale ? Math.round(s.votati / s.totale * 100) : 0;
       box.appendChild(el('button', { type: 'button', classe: 'sd-voce', 'data-sondaggio': s.id, onclick: function () { apriSondaggio(s.id); } }, [
         el('span', { classe: 'sd-pills' }, pills), el('b', { testo: s.titolo || 'Senza domanda' }),
@@ -17136,17 +17233,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
         if (voci.length) {
           var speso = voci.reduce(function (t, v) { return t + Math.abs(v.valore); }, 0);
           conto.appendChild(riga(versati ? '−' : '', 'Ha speso', 'diviso per tipologia', el('span', { classe: 'va', testo: (speso > 0.004 ? '−' : '') + euro(speso) })));
-          var max = Math.max.apply(null, voci.map(function (v) { return Math.abs(v.valore); }).concat([0.01]));
-          var righe = el('div', { classe: 'barre' });
-          voci.slice().sort(function (x, y) { return Math.abs(y.valore) - Math.abs(x.valore); }).forEach(function (v) {
-            var val = Math.abs(v.valore), pct = Math.round(val / max * 100);
-            righe.appendChild(el('div', { classe: 'barre-riga' + (val > 0.004 ? '' : ' zero') }, [
-              el('span', { classe: 'nm', testo: v.voce }),
-              el('span', { classe: 'tr' }, [el('i', { style: 'width:' + pct + '%' })]),
-              el('span', { classe: 'vl', testo: (val > 0.004 ? '−' : '') + euro(val) })
-            ]));
-          });
-          conto.appendChild(righe);
+          conto.appendChild(ciambellaSpese(voci, speso));                  // v13.78: ciambella a colori al posto delle barre
         }
         if (attivo) conto.appendChild(riga('=', 'Gli resta', 'attivo medio', el('span', { classe: 'va' + (attivo.valore < 0 ? ' neg' : ''), testo: segnato(attivo.valore) }), ' tot'));
         corpo.appendChild(el('div', { classe: 'card rc-alunno' }, [el('p', { classe: 'rc-titolo', testo: 'In media, per ogni alunno' }), conto]));
@@ -17225,23 +17312,23 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       return box;
     },
     scorciatoie: function (b) {
-      // "codice scuola: mpottavia" → etichetta piccola sopra, codice grande sotto
-      function evidenza(t) {
-        var i = t.indexOf(':');
-        if (i < 0) return el('span', { classe: 'evidenza', testo: t });
-        return el('span', { classe: 'evidenza' }, [el('small', { testo: t.slice(0, i + 1) }), el('b', { testo: t.slice(i + 1).trim() })]);
+      // v13.78: «codice scuola: mpottavia» in una riga sotto i riquadri; toccandola si copia il codice
+      function evidenza(v) {
+        var i = v.evidenza.indexOf(':'), cod = v.evidenza.slice(i + 1).trim();
+        return el('button', { type: 'button', classe: 'coll-codice', 'aria-label': v.titolo + ', ' + v.evidenza + ': copia', onclick: function () { copia(cod, 'Codice copiato'); } },
+          [el('span', { testo: v.titolo }), i < 0 ? null : el('small', { testo: v.evidenza.slice(0, i) }), el('b', { testo: cod }), el('em', { testo: 'Copia' })]);
       }
       return el('div', { classe: 'collegamenti' }, [
         el('h3', { testo: b.titolo || 'Collegamenti' }),
         el('div', { classe: 'coll-griglia' }, b.voci.map(function (v) {
           var ic = v.img && IMMAGINI[v.img] ? el('img', { src: IMMAGINI[v.img], alt: '', classe: v.img === 'mensa' ? 'app' : null }) : el('span', { testo: v.icona || '🔗' });
           var figli = [el('span', { classe: 'coll-ic' }, [ic]), el('span', { testo: v.titolo }),
-            v.nota ? el('small', { testo: v.nota }) : null, v.evidenza ? evidenza(v.evidenza) : null];
+            v.nota ? el('small', { testo: v.nota }) : null];
           // pagina: apre una sezione dell'app invece di un sito esterno
           if (v.pagina) return el('button', { classe: 'coll', type: 'button', onclick: function () { vaiA(v.pagina); } }, figli);
           return el('a', { classe: 'coll', href: v.url, target: '_blank', rel: 'noopener' }, figli);
         }))
-      ]);
+      ].concat(b.voci.filter(function (v) { return v.evidenza; }).map(evidenza)));
     },
     eventi: function (b) {
       var box = el('div', { classe: 'agenda' });
@@ -17316,7 +17403,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       if (soloGuardare()) box.appendChild(el('span', { classe: 'pres-solo', testo: '👁 Solo guardare' }));   // v11.24 (n. 71)
       var nota = col && b.notaApp ? b.notaApp : b.nota;
       if (/^Con la maestra Marianna prenoti qui: fasce da 30 minuti/.test(nota || '')) nota = 'Con la maestra Marianna prenoti qui. Con gli altri insegnanti l’app prepara la mail.';   // v13.14 (punto 6): frase corta finché in Contenuti c'è quella lunga            // v11.6: con i colloqui dell'app la nota nuova (la pagina 11.5 legge solo nota)
-      if (nota) box.appendChild(el('div', { classe: 'ric-nota' }, [el('span', { testo: '✉️' }), el('span', { testo: nota })]));
+      if (nota) box.appendChild(el('div', { classe: 'ric-nota' }, [ricBusta(), el('span', { testo: nota })]));
       var oggiIso = oggiISO();
       var alunni = (STATO.sessione.alunni || []).filter(function (n) { return !senzaAlunno(n); });
       var conMail = (alunni.length > 0 || soloGuardare()) && !!b.mail;   // profilo docente: solo la mail vuota, come prima; v11.24: il preside vede le fasce e la mail pronta
@@ -17349,8 +17436,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
                 d.dalle ? el('small', { testo: d.dalle + '–' + d.alle }) : null]);
             })));
           }
-          sotto.push(el('button', { type: 'button', classe: 'ric-senza', testo: date.length ? 'Scrivi senza scegliere la data' : '✉️ Scrivi per il colloquio',
-            onclick: function () { foglioColloquio(b, d, ''); } }));
+          sotto.push(el('button', { type: 'button', classe: 'ric-senza', onclick: function () { foglioColloquio(b, d, ''); } }, date.length ? ['Scrivi senza scegliere la data'] : [ricBusta(16), ' Scrivi per il colloquio']));
         } else {
           if (date.length && d.settimane) {
             sotto.push(el('div', { classe: 'ric-pross' }, [
@@ -17362,12 +17448,12 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           }
           var oggetto = 'Richiesta colloquio' + (alunni.length ? ' - ' + alunni.join(', ') : '') + ' (4a primaria)';
           if (d.email) sotto.push(el('a', { classe: 'ric-mail', href: 'mailto:' + d.email + '?subject=' + encodeURIComponent(oggetto) }, [
-            el('span', { testo: '✉️ Scrivi per il colloquio' })]));
+            el('span', {}, [ricBusta(16), ' Scrivi per il colloquio'])]));
         }
         if (app && col && col.amministra && adminVero() && !eMaestra(col, d) && STATO.ricAdmin !== d.id)   // v12.1: solo Rossana, mai in Visualizza come
           sotto.unshift(el('button', { type: 'button', classe: 'om-apri', testo: '✏️ Modifica', onclick: function () { STATO.ricAdmin = d.id; vaiA(STATO.pagina, true); } }));
         box.appendChild(el('div', { classe: 'card ric-card' + (oggi && !app ? ' oggi' : '') + (app ? ' ric-app' : '') }, [
-          el('span', { classe: 'ric-ic', testo: d.icona || '👩‍🏫' }),
+          ricVolto(d),
           el('div', { classe: 'ric-tx' }, [
             d.materia ? el('span', { classe: 'ric-mat', testo: d.materia }) : null,
             el('span', { classe: 'ric-nome', testo: d.nome }),
