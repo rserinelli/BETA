@@ -1,4 +1,4 @@
-/* La scuola viva (v13.72 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.73 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){

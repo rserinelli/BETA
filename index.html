@@ -2260,6 +2260,10 @@
   .cassa2.rosa { background: #fdf0ef; border-color: #f2c9c4; }
   .cassa2.rosa .stato2 { color: var(--danger); font-size: 16px; }
   .cassa2.rosa .importo2 { display: block; font-size: 14px; font-weight: 700; color: var(--danger); }
+  .cassa2.rosa.calma { background: var(--card); }   /* v13.73: da versare, ma senza fretta */
+  .cassa2.rosa.calma .stato2 { color: var(--ink); }
+  .cassa2.rosa.calma .importo2 { color: var(--muted); }
+  .cassa2.rosa.calma .btn-paga { background: #1c4587; box-shadow: none; }
   .cassa2 .nome-riga { display: flex; align-items: center; gap: 6px; }
   .cassa2 .nome-riga .nome { min-width: 0; }
   .cassa2 .vai-conta { white-space: nowrap; text-align: left; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; padding: 0; border: 0; background: transparent; color: var(--brand);
@@ -3468,7 +3472,20 @@
   .mov2 .r { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }
   .mov2 .r .ct2-matita, .mov2 .r .clip { margin-left: 4px; }
   /* 10: titoli su due righe in Prossimi 7 giorni e IN CORSO */
+  /* v13.73: ora sotto la data, graffetta e collegamento come simboli tondi, megafono per gli appuntamenti che valgono come avviso */
+  .prox-riga { align-items: center; gap: 8px; min-height: 32px; }
+  .prox-riga .quando { line-height: 1.2; }
+  .prox-riga .quando small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .prox-riga.con-meg .cosa { font-weight: 800; line-height: 1.25; }
+  .pr-t { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1.5px solid #b9d6ee; border-radius: 50%; background: #e6f2fb; color: #1c4587; font: inherit; font-size: 17px; text-decoration: none; cursor: pointer; }
+  .pr-t::after { content: ''; position: absolute; inset: -4px; }   /* si tocca su 44 px */
+  .pr-t i { position: absolute; right: -4px; top: -4px; min-width: 17px; height: 17px; border-radius: 9px; background: #1c4587; color: #fff; font: 800 12px/17px Nunito, sans-serif; text-align: center; }
+  .ev-meg { flex: none; width: 26px; height: 26px; object-fit: contain; vertical-align: -7px; }
+  .ag-tx strong .ev-meg { margin-right: 5px; }
+  .ev-avviso { display: flex; align-items: center; gap: 8px; }
+  .prox-avanti { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--muted); }
   .prox-riga .cosa, .hf-m .tx b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .prox-riga .cosa { -webkit-line-clamp: 3; }
   /* 11: «+ Nuovo» tutti uguali, blu; Conferma blu */
   .sd-nuovo, .md3-nuovo { background: #1c4587; color: #fff; height: 48px; min-height: 48px; border-radius: 12px; font-size: 15px; }
   .av-piu, .cal-nuovo { background: #1c4587; color: #fff; }
@@ -4042,7 +4059,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.72', SCRIPT_NECESSARIO = '13.60';   // v13.60 BETA: uguale alla 13.54 dell'app vera; v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.73', SCRIPT_NECESSARIO = '13.60';   // v13.60 BETA: uguale alla 13.54 dell'app vera; v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4736,8 +4753,22 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   var RE_DOC_EVENTO = /\s*\[doc:([A-Za-z0-9_-]{10,})\]\s*/;
   var RE_DOC_TUTTI = /\s*\[doc:([A-Za-z0-9_-]{10,})\]\s*/g;                       // v13.7: più documenti, uno dopo l'altro in testa
   function docsEvento(e) { var out = [], m, t = String((e && e.note) || ''); RE_DOC_TUTTI.lastIndex = 0; while ((m = RE_DOC_TUTTI.exec(t))) if (out.indexOf(m[1]) < 0) out.push(m[1]); return out; }
+  // v13.73 (Rossana, 24/12): «📣 Vale come avviso» = "[avviso]" in testa alle note; il collegamento scritto nelle note si apre dalla Home
+  var RE_AVVISO = /\s*\[avviso\]\s*/gi;
+  function eAvviso(e) { return !!(e && !e.colloquio && /\[avviso\]/i.test(String(e.note || ''))); }
+  function linkEvento(e) {
+    if (!e || e.colloquio || !e.note) return [];
+    var visti = {};
+    return Array.prototype.filter.call(el('div', null, notaPezzi(e)).querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (/^mailto:/i.test(h) || visti[h]) return false;
+      return (visti[h] = true);
+    });
+  }
+  var SVG_LINK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg>';
+  function megafonino() { return el('img', { classe: 'ev-meg', src: DIR_SEZIONI + 'megafono.webp', alt: 'Avviso', width: '26', height: '26' }); }
   function docEvento(e) { return docsEvento(e)[0] || ''; }
-  function notaEvento(e) { return String((e && e.note) || '').replace(RE_DOC_TUTTI, ' ').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }   // v13.48: gli a capo restano
+  function notaEvento(e) { return String((e && e.note) || '').replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }   // v13.48: gli a capo restano
   // v13.7: calendario BARBARIGO istituto e giorni senza lezione (lo script 13.7 li segna; in mancanza vale il nome del calendario)
   function eIstituto(e) { return !!(e && (e.istituto || /\bistituto\b/i.test(e.calendario || ''))); }
   function eVacanza(e) { return !!(e && !e.ora && (e.vacanza || /no\s*lezion/i.test(e.calendario || ''))); }
@@ -6967,9 +6998,9 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   /** v13.53: giorni di calendario da oggi (0 = oggi, 1 = domani). Prima si contavano blocchi di 24 ore. */
   function giorniAlla(ms) { if (!isFinite(ms)) return Infinity; var d = new Date(ms), o = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(o.getFullYear(), o.getMonth(), o.getDate())) / 864e5); }
   function mdGiorni(m) { return giorniAlla(Date.now() + mdMsScadenza(m)); }
-  function mdScadeTesto(m) { if (m.scaduto || mdMsScadenza(m) < 0) return 'SCADUTO'; return mdGiorni(m) <= 0 ? 'SCADE OGGI' : 'SCADE DOMANI'; }
+  function mdScadeTesto(m) { if (m.scaduto || mdMsScadenza(m) < 0) return 'SCADUTO'; var g = mdGiorni(m); return g <= 0 ? 'SCADE OGGI' : g === 1 ? 'SCADE DOMANI' : 'SCADE DOPODOMANI'; }   // v13.73
   /** v13.53 (Rossana, 23/12): rosso solo se c'è ancora da fare e scade oggi o domani (o è scaduto e si firma ancora). */
-  function mdRosso(m) { return !!m.scaduto || mdMsScadenza(m) < 0 || mdGiorni(m) <= 1; }
+  function mdRosso(m) { return !!m.scaduto || mdMsScadenza(m) < 0 || mdGiorni(m) <= 2; }   // v13.73 (Rossana, 24/12): anche dopodomani
   /** Accanto alle pillole di «Da fare»: { rosso: 'SCADE OGGI' } oppure { t: 'entro mer 30 dic' }. */
   function mdTempo(m) {
     if (!m.entro) return null;
@@ -6978,7 +7009,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   }
   function sdTempo(s, tocca) {
     var ms = msChiude(s.chiude), g = giorniAlla(ms);
-    if (tocca && ms > Date.now() && g <= 1) return { rosso: g <= 0 ? 'CHIUDE OGGI' : 'CHIUDE DOMANI' };
+    if (tocca && ms > Date.now() && g <= 2) return { rosso: g <= 0 ? 'CHIUDE OGGI' : g === 1 ? 'CHIUDE DOMANI' : 'CHIUDE DOPODOMANI' };   // v13.73
     return { t: sdRovescia(s.chiude).t };
   }
   /** «porta …» secondo il pagamento (Rossana, 29/11). */
@@ -8361,8 +8392,8 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       el('div', { classe: 'ag-ora' + (compatta || vac || banda ? ' ag-extra' : '') }, orario),
       el('div', { classe: 'ag-tx' }, [
         el('strong', null, vac ? [iconaChiusuraEl(e.titolo, e.data, fineEvento(e), giorno), ' '].concat(testoFascia(null, periodoVacanza(e), e.titolo, true, true))
-          : banda ? testoFascia(null, periodoEvento(e), titoloEvento(e), true).concat([eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null])
-          : [oraInizio, titoloEvento(e), eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
+          : banda ? testoFascia(null, periodoEvento(e), titoloEvento(e), true).concat([eAvviso(e) ? megafonino() : null, eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null])
+          : [oraInizio, eAvviso(e) ? megafonino() : null, titoloEvento(e), eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
         eCompleanno(e) ? el('span', { classe: 'ag-frase', testo: fraseCompleanno(e) }) : null,       // v10.24
         durata,
         info.length ? el('small', { classe: extra, testo: info.join(' · ') }) : null,
@@ -8401,7 +8432,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       if (/^(?:https?:\/\/|www\.)\S+$/i.test(t)) cima.figli = cima.figli.concat(testoConLink(t));      // l'indirizzo scritto per esteso: come negli avvisi
       else cima.figli.push(el('a', { classe: 'av-link', href: n.href, target: '_blank', rel: 'noopener' }, n.figli));
     };
-    String(e.noteF).replace(RE_DOC_TUTTI, ' ').trim().split(/(<\/?(?:b|i|u)>|<a href="[^"<>]*">|<\/a>)/).forEach(function (p, i) {
+    String(e.noteF).replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').trim().split(/(<\/?(?:b|i|u)>|<a href="[^"<>]*">|<\/a>)/).forEach(function (p, i) {
       var cima = pila[pila.length - 1], m;
       if (i % 2 === 0) { if (p) cima.figli = cima.figli.concat(pila.some(function (n) { return n.tag === 'a'; }) ? [chiaro(p)] : testoConLink(chiaro(p))); return; }
       if ((m = /^<([biu])>$/.exec(p))) { pila.push({ tag: m[1], figli: [] }); return; }
@@ -8476,6 +8507,8 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     fTitolo.value = e.titolo || ''; fTutto.checked = !e.ora; fDal.value = e.data; fAl.value = fineEvento(e);
     fOra.value = e.ora || '17:00'; fOraF.value = e.oraFine || (e.ora ? e.ora : '18:00');
     fLuogo.value = e.luogo || ''; fNote.value = notaEvento(e);
+    var fAvv = divise ? null : el('input', { type: 'checkbox' });          // v13.73
+    if (fAvv) fAvv.checked = eAvviso(e);
     var fDocs = divise ? null : sceltaDocumenti(dati, docsEvento(e));     // v11.27 (n. 74); v13.7: più documenti
     var chips = el('div', { classe: 'ev-chips', role: 'radiogroup', 'aria-label': 'Calendario' });
     function segnaChip() { Array.prototype.forEach.call(chips.children, function (l) { l.classList.toggle('scelto', +l.getAttribute('data-ci') === scelto); }); }
@@ -8540,6 +8573,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       fIndir ? el('label', { classe: 'ev-interr' }, [fIndir, ' È l’indirizzo della scuola: ricordalo']) : null,
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Note' }), fNote]),
       fDocs ? el('div', { classe: 'ev-campo' }, [el('span', { testo: '📎 Documenti' }), fDocs]) : null,
+      fAvv ? el('label', { classe: 'ev-interr ev-avviso' }, [fAvv, megafonino(), ' Vale come avviso']) : null,
       errore,
       el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: opz && opz.modulo ? 'Non ora' : 'Annulla', onclick: chiudi }), salva]),
       divise ? null : el('p', { classe: 'ev-google' }, ['Compleanni e altre ripetizioni (ogni settimana, ogni mese): ',
@@ -8558,6 +8592,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       var scelti = fDocs ? fDocs._valori() : [];
       if (scelti.length) richiesta.note = (scelti.map(function (id) { return '[doc:' + id + ']'; }).join(' ') + ' ' + richiesta.note).trim();   // v11.27: in testa, così non si perde; v13.7: uno dopo l'altro
       else if (divise && docEvento(e)) richiesta.note = ('[doc:' + docEvento(e) + '] ' + richiesta.note).trim();
+      if (fAvv && fAvv.checked) richiesta.note = ('[avviso] ' + richiesta.note).trim();   // v13.73
       if (!tutto && dal !== al && ogni.v === 'ogni' && !divise) richiesta.ogniGiorno = true;   // v13.9
       if (modo === 'modifica') { richiesta.id = e.id; richiesta.calDa = e.ci; if (e.ogniGiorno) richiesta.serie = true; }
       occupato(salva, true, 'Salvo…');
@@ -16649,34 +16684,46 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       STATO.documenti.then(function (dati) {
         box.innerHTML = '';
         var colP = colloquiProssimi(dati, giorni);                     // v11.6: colloqui confermati (sempre in elenco)
-        var tutti = dati && Array.isArray(dati.eventi) ? eventiEntro(dati, giorni) : [];
+        var futuriTutti = dati && Array.isArray(dati.eventi) ? futuri(elencoEventi(dati) || [], function (e) { return calendarioVisibile(e) || eAvviso(e); }) : [];   // v13.73: un avviso si vede sempre
+        var tutti = futuriTutti.filter(function (e) { return -giorniDa(e.giorno) <= giorni; });
+        var avanti = futuriTutti.filter(function (e) { return eAvviso(e) && !eVacanza(e) && -giorniDa(e.giorno) > giorni; });
         var vacanze = tutti.filter(eVacanza);                          // v13.7: giorni senza lezione in una fascia sola, in cima
-        var ev = tutti.filter(function (e) { return !eVacanza(e); }).concat(colP)
-          .sort(function (x, y) { return (x.giorno + (x.ora || '')) < (y.giorno + (y.ora || '')) ? -1 : 1; }).slice(0, (b.limite || 3) + colP.length);
-        if (!ev.length && !vacanze.length) { box.appendChild(riga('Nessun appuntamento questa settimana')); applicaContatori(); return; }
+        var normali = 0, ev = tutti.filter(function (e) { return !eVacanza(e); }).concat(colP)
+          .sort(function (x, y) { return (x.giorno + (x.ora || '')) < (y.giorno + (y.ora || '')) ? -1 : 1; })
+          .filter(function (e) { return e.colloquio || eAvviso(e) || normali++ < (b.limite || 3); });   // v13.73: colloqui e avvisi fuori dal limite
+        if (!ev.length && !vacanze.length && !avanti.length) { box.appendChild(riga('Nessun appuntamento questa settimana')); applicaContatori(); return; }
         var righe = el('div', { classe: 'prox-righe' });
         function pdfProx(e) {                                          // v11.27 (n. 74); v13.7: più documenti; v13.9: anche nelle fasce
           var ts = docsEvento(e).map(function (id) { return trovaDoc(dati, id); }).filter(Boolean), t = ts[0];
-          if (ts.length > 1) return el('button', { type: 'button', classe: 'pdf', 'aria-label': ts.length + ' documenti: apri il calendario', onclick: vaiCal }, ['📎 ' + ts.length]);
-          return t ? el('button', { type: 'button', classe: 'pdf', 'aria-label': 'Apri ' + t.f.titolo, onclick: function () { apriDocDi(t.f); } }, ['📎 PDF']) : null;
+          if (ts.length > 1) return el('button', { type: 'button', classe: 'pr-t', 'aria-label': ts.length + ' documenti: apri il calendario', onclick: function () { vaiEvento(e); } }, ['📎', el('i', { testo: String(ts.length) })]);
+          return t ? el('button', { type: 'button', classe: 'pr-t', 'aria-label': 'Apri ' + t.f.titolo, onclick: function () { apriDocDi(t.f); } }, ['📎']) : null;
+        }
+        function vaiEvento(e) { (STATO.agendaAperti = STATO.agendaAperti || {})[codiceEvento(e)] = true; vaiCal(); }
+        function linkProx(e) {                                         // v13.73: un collegamento si apre subito, più di uno apre l'appuntamento
+          var l = linkEvento(e), a = l[0];
+          if (!a) return null;
+          if (l.length > 1) { a = el('button', { type: 'button', classe: 'pr-t', 'aria-label': l.length + ' collegamenti: apri l’appuntamento', onclick: function () { vaiEvento(e); } }); a.innerHTML = SVG_LINK; a.appendChild(el('i', { testo: String(l.length) })); return a; }
+          a.setAttribute('aria-label', 'Apri il collegamento: ' + a.textContent); a.className = 'pr-t'; a.innerHTML = SVG_LINK;
+          return a;
         }
         vacanze.forEach(function (e) {
           righe.appendChild(el('div', { classe: 'prox-vac' }, [el('span', { 'aria-hidden': 'true' }, [iconaChiusuraEl(e.titolo, e.data, fineEvento(e))]),
             el('span', null, testoFascia(null, periodoVacanza(e), e.titolo, true, true))]));
         });
-        ev.forEach(function (e) {
+        ev.concat(avanti).forEach(function (e) {
+          if (e === avanti[0]) righe.appendChild(el('div', { classe: 'prox-avanti', testo: 'Più avanti' }));   // v13.73
           if (eMultiGiorno(e)) {                                         // v13.9: più giorni di fila = fascia col colore del suo calendario
             righe.appendChild(colora(el('div', { classe: 'prox-banda' + (eIstituto(e) && !vedeComeDocente() ? ' ist-fam' : '') }, [
-              el('span', { classe: 'pb-tx' }, testoFascia(null, periodoEvento(e), e.titolo, true)), pdfProx(e)]), e.colore));   // v13.9: anche qui il 📎
+              el('span', { classe: 'pb-tx' }, testoFascia(null, periodoEvento(e), e.titolo, true)), eAvviso(e) ? megafonino() : null, pdfProx(e), linkProx(e)]), e.colore));   // v13.9: anche qui il 📎
             return;
           }
           var g = -giorniDa(e.giorno), p = e.giorno.split('-');
           var quando = GIORNI_SETT[new Date(+p[0], +p[1] - 1, +p[2]).getDay()].toLowerCase() + ' ' + (+p[2]) + ' ' + MESI[+p[1] - 1].slice(0, 3);
-          righe.appendChild(el('div', { classe: 'prox-riga' + (g <= 1 ? ' urgente' : '') + (eIstituto(e) && !vedeComeDocente() ? ' ist-fam' : '') }, [
-            el('span', { classe: 'quando', testo: quando }),
+          righe.appendChild(el('div', { classe: 'prox-riga' + (eAvviso(e) ? ' con-meg' : '') + (g <= 1 ? ' urgente' : '') + (eIstituto(e) && !vedeComeDocente() ? ' ist-fam' : '') }, [
+            el('span', { classe: 'quando' }, [quando, e.ora ? el('small', { testo: e.ora }) : null]),
             e.colloquio ? el('span', { classe: 'cosa col-prox' }, e.nodi || [e.titolo]) : eCompleanno(e) ? el('span', { classe: 'cosa' }, [titoloEvento(e) + ' ', el('em', { testo: g === 0 ? '· oggi è il suo compleanno' : '· sarà il suo compleanno' })])
-              : el('span', { classe: 'cosa', testo: e.titolo }), e.ora ? el('span', { classe: 'ora', testo: e.ora }) : null,
-            pdfProx(e)
+              : el('span', { classe: 'cosa', testo: e.titolo }),
+            eAvviso(e) ? megafonino() : null, pdfProx(e), linkProx(e)
           ]));
         });
         box.appendChild(el('section', { classe: 'riquadro prox' }, [
@@ -16739,7 +16786,8 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           var nomeRiga = el('span', { classe: 'nome-riga', 'data-porta': bollino() ? 'contabilita' : null }, [el('span', { classe: 'nome', testo: a.alunno })]);   // bollino accanto al nome
           var tx = el('span', { classe: 'tx' }, [nomeRiga, el('span', { classe: 'stato2', testo: stato }),
             el('span', { classe: 'importo2', testo: importo }), vai]);
-          var sez = el('section', { classe: 'cassa2 rosa' }, [illPagina('contabilita'), tx, paga]);
+          var preme = !!(a.pendenze && a.pendenze.scadenza && -giorniDa(a.pendenze.scadenza) <= 2);   // v13.73 (Rossana, 24/12): rosso solo se scade oggi, domani o dopodomani (o è scaduto)
+          var sez = el('section', { classe: 'cassa2 rosa' + (preme ? '' : ' calma') }, [illPagina('contabilita'), tx, paga]);
           box.appendChild(sez);
         });
         applicaContatori();
