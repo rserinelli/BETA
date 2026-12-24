@@ -231,7 +231,12 @@
 .sv-stanza{position:relative;margin:0 0 14px}.sv-stanza .sv-q{border:0;padding:0;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sv-ling{position:absolute;left:0;bottom:-1px;display:flex;align-items:center;gap:8px;max-width:86%;padding:7px 22px 3px 14px;border-radius:0 24px 0 0;background:var(--bg-stanza,#e6f1fa)}
 .sv-ling h2{margin:0;font:800 21px/1.15 Nunito,sans-serif;color:#15243b}.sv-ling img.ill,.sv-ling .sv-ibox{flex:none;width:36px;height:36px;margin:0}.sv-ling .sv-ibox img.ill{width:100%;height:100%;object-fit:contain}
-.sv-stanza.st-ricevimento>img.ill,.sv-stanza.st-ricevimento>.sv-ibox{position:absolute;right:5%;bottom:3%;width:auto;height:76%;aspect-ratio:1;margin:0;transform:none!important}.sv-stanza .sv-ibox img.ill{display:block;width:100%;height:100%;object-fit:contain}
+.sv-stanza.st-ricevimento .sv-ling img.ill,.sv-stanza.st-ricevimento .sv-ling .sv-ibox{display:none}
+.ric-ascolta,.ric-occhi,.ric-genitori,.ric-mamma{opacity:0;animation:ricOcchi 3.7s step-end infinite}.ric-genitori{animation-duration:4.9s;animation-delay:-1.3s}.ric-ascolta{animation:ricAscolta 7s step-end infinite}.ric-mamma{animation:ricMamma 7s step-end infinite}
+@keyframes ricOcchi{0%{opacity:0}92%{opacity:1}96%,100%{opacity:0}}
+@keyframes ricAscolta{0%{opacity:0}4%{opacity:1}7%{opacity:0}12%{opacity:1}14%{opacity:0}19%{opacity:1}23%{opacity:0}27%{opacity:1}30%{opacity:0}35%{opacity:1}38%{opacity:0}43%{opacity:1}96%,100%{opacity:0}}
+@keyframes ricMamma{0%{opacity:0}50%{opacity:1}53%{opacity:0}57%{opacity:1}61%{opacity:0}64%{opacity:1}67%{opacity:0}72%{opacity:1}75%{opacity:0}79%{opacity:1}83%{opacity:0}87%{opacity:1}90%,100%{opacity:0}}
+.sv-stanza .sv-ibox img.ill{display:block;width:100%;height:100%;object-fit:contain}
 .sv-stanza.gia .sipL,.sv-stanza.gia .sipR{animation:none!important;transform:scaleX(.135)}
 @media(min-width:900px){.sv-stanza{max-width:640px}.sv-stanza .sv-q{border-radius:14px}.sv-ling{border-bottom-left-radius:14px}}
 @media(max-width:340px){.sv-ling h2{font-size:18px}.sv-ling img.ill,.sv-ling .sv-ibox{width:30px;height:30px}}

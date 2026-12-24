@@ -1,4 +1,4 @@
-/* La scuola viva (v13.76 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
+/* La scuola viva (v13.77 BETA). La scena in Home, lo scudo, i ricordi, la scena nel calendario, le illustrazioni che volano, la moneta.
    Si carica dopo la Home. L'app parla con questo file solo con SCUOLA.avvia / pagina / mese (agganci segnati «13.61» in index.html).
    Il motore (disegni e giornata) viene dall'anteprima approvata il 23/12/2026; i dati arrivano dall'app, mai scritti qui. */
 window.SCUOLA=(function(){
@@ -550,18 +550,20 @@ async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];i
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
    I personaggi si muovono per un po' e poi stanno fermi; un tocco li fa ripartire. Per una stanza nuova: una riga in STANZE. ===== */
+const VRIC=[[1173,33,1238,26,1238,174,1173,177],[1251,25,1326,15,1326,173,1251,175],[1173,191,1238,192,1238,376,1173,366],[1251,192,1326,193,1326,391,1251,378],[1393,9,1481,2,1481,172,1393,174],[1393,194,1481,196,1481,414,1393,401]];
 const STANZE={
  orario:o=>{const m=momento(G,ORA);return classe({...o,v:0,mat:m.k=='classe'?m.o.mat:'4a primaria'})},
  teatro:o=>teatro({...o,t:'recita'}),
  afterschool:o=>palestra({...o,co:[2,4].includes(new Date(G+'T12:00').getDay())?'judo':'ritmica'}),
- ricevimento:o=>{const k='s'+(++uid);return `<svg class="sc" viewBox="0 20 400 175" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="scuola/img/aula-cattedra.webp" x="0" y="22.900" width="400" height="172.100" preserveAspectRatio="none"/>${vetri(o,k,VCAT)}</svg>`}};
+ /* 13.77 (Rossana, 24/12): l'aula ripresa di tre quarti, Marianna alla cattedra con due genitori. Si muovono solo bocche e occhi, disegnati apposta */
+ ricevimento:o=>{const k='s'+(++uid);return `<svg class="sc" viewBox="0 20 400 175" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="scuola/img/aula-colloquio.webp" x="0" y="22.900" width="400" height="172.100" preserveAspectRatio="none"/><image class="ric-ascolta" href="scuola/img/ric-ascolta.webp" x="263.90" y="114.87" width="6.42" height="3.76" preserveAspectRatio="none"/><image class="ric-occhi" href="scuola/img/ric-occhi.webp" x="262.57" y="110.29" width="8.82" height="4.57" preserveAspectRatio="none"/><image class="ric-genitori" href="scuola/img/ric-genitori.webp" x="293.05" y="111.64" width="20.59" height="6.72" preserveAspectRatio="none"/><image class="ric-mamma" href="scuola/img/ric-mamma.webp" x="292.78" y="118.90" width="4.01" height="3.23" preserveAspectRatio="none"/>${vetri(o,k,VRIC)}</svg>`}};
 let fermaT=0;
 function stanza(testa,id,ridis){const c=document.getElementById('contenuto'),h=testa.querySelector('h2'),im=testa.querySelector('img.ill');if(!STANZE[id]||!h||!im)return null;
- const s=document.createElement('div'),q=document.createElement('button'),l=document.createElement('div'),p=getComputedStyle(c),grande=id=='ricevimento';
+ const s=document.createElement('div'),q=document.createElement('button'),l=document.createElement('div'),p=getComputedStyle(c);
  s.className='sv-stanza st-'+id+(ridis?' gia':'');q.type='button';q.className='sv-q';q.setAttribute('aria-label','Rivedi l’animazione');q.style.cssText=CASA.firstElementChild.style.cssText;l.className='sv-ling';
  if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
  const st=stagione(G),str=document.createElement('span');str.className='str';OMB=0;str.innerHTML=STANZE[id]({st,fino:G,met:METEO,neve:METEO=='neve'});q.append(str);
- testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');if(grande)s.append(im);else l.append(im);l.append(h);
+ testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');l.append(im);l.append(h);
  const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),14000)};
  if(ridis)q.classList.add('sv-ferma');else via();
  q.onclick=()=>{s.classList.remove('gia');str.innerHTML=str.innerHTML;via();const b=s.querySelector('.sv-ibox');if(b)b.click()};
