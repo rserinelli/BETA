@@ -319,3 +319,19 @@
 .sp-q th button span:has(br){white-space:nowrap;overflow-wrap:normal;display:block}
 .sp-scorri .sp-q th button{min-width:46px;max-width:none}.sp-scorri .sp-q th button span:not(:has(br)){width:76px;font-size:12px}
 body:has(.sp-velo) .vista-pill{display:none}
+
+/* 13.82: la gestione dei sondaggi (Rossana e rappresentanti) a una schermata */
+.sp-velo.sp-sopra{z-index:53}
+.sp-ma{background:#fff;border:1px solid #d6e4ef;border-radius:18px;padding:12px 14px 6px;margin:0 0 12px}.sp-ma h3{margin:0 0 9px;font-size:18px;font-weight:900;color:#15243b}.sp-ma h3 span{font-size:14.5px;font-weight:700;color:#53637a}.sp-ma.fatto{background:#e3f4fe;border:0;padding:12px 14px;font-weight:900;color:#123a73}
+.sp-nomi{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}.sp-nomi button,.sp-nomi span{min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #a6d8f5;border-radius:99px;background:#eef8ff;color:#123a73;font:inherit;font-weight:800;font-size:15px;padding:4px 14px;overflow-wrap:anywhere}.sp-nomi button{cursor:pointer}.sp-nomi span{border-color:#d6e4ef;background:#f4f8fb}
+.sp-nomi .io{background:var(--oro);border-color:#c99212;color:#5c3a00}.sp-nomi .ric{background:#fff;border-color:#d6e4ef;color:#53637a}.sp-pc .sp-nomi{margin:0}
+.sp-ma .sp-b,.sp-cont .sp-b,.sp .sp-b.nuovo{width:100%}.sp-cont{margin:10px 0 4px}
+.sp-av{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #eebc2c;border-radius:16px;padding:10px 12px;margin:0 0 12px}.sp-av p{flex:1;min-width:0;margin:0;font-size:15px;font-weight:700;color:#15243b}.sp-av p b{display:block;font-weight:900}.sp .sp-av .sp-b{flex:none;min-height:44px;font-size:15px}
+.sp-gest .sp-te{margin-bottom:10px}.sp-gest .sd-prop-admin{border:2px solid #eebc2c;border-radius:16px;margin:0 0 12px;box-shadow:none}.sp-gest .sp-pc .sd-card{border:0;box-shadow:none;padding:4px;margin:0}
+.sp-giu.sp-due{display:flex}.sp-giu.sp-due .sp-b:first-child{flex:1.5}
+.sp-nome{display:block;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:4px 2px;font:inherit;font-weight:800;line-height:1.2;color:#1c4587;cursor:pointer}.sp-q .sp-nome small{display:block;font-size:12.5px;font-weight:600;color:#53637a}.sp-gest .sp-q td{padding-top:2px;padding-bottom:2px}
+.sp-nome:focus-visible,.sp-nomi button:focus-visible{outline:3px solid #1c4587;outline-offset:2px}
+.sp-man{flex:none;text-align:center;font-weight:900;font-size:13px;line-height:1.05;background:linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%);color:#5c3a00;border-radius:12px;padding:6px 10px}.sp-vo .sp-man b{font-size:21px;line-height:1.05;color:inherit}
+.sp-app .sd-per-nota{border-radius:16px;box-shadow:none;margin:10px 0}
+body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180deg,#b9e4fb,#7cc8f3);color:#123a73;border:1px solid #5fb4e6}
+.sp-gest .sp-q td:first-child{min-width:74px}.sp-q .sp-nome small{overflow-wrap:normal}
