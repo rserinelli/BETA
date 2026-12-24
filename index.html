@@ -3521,7 +3521,7 @@
   body .schede-tab:not(.principali) .tab.attiva, body .doc-pill button.attiva, body .schede-tab.principali .tab.attiva { background: linear-gradient(100deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) no-repeat, linear-gradient(180deg, #fff6c8 0%, #f9dc6e 22%, #eebc2c 52%, #d99f12 78%, #f2cb52 100%); background-size: 250% 100%, 100% 100%; background-position: 160% 0, 0 0; color: #15243b; text-shadow: none; border: 2px solid #c99212; box-shadow: 0 2px 10px rgba(217,159,18,.45), inset 0 1px 0 rgba(255,255,255,.8); animation: lampoOro 1.1s ease-out .25s 1 both; }
   @keyframes lampoOro { 0% { background-position: 160% 0, 0 0; } 100% { background-position: -60% 0, 0 0; } }
   @media (prefers-reduced-motion: reduce) { body .schede-tab .tab.attiva, body .doc-pill button.attiva { animation: none !important; } }
-  .senza-lampo .schede-tab .tab.attiva, .senza-lampo .doc-pill button.attiva { animation: none !important; }   /* 13.82: niente lampo quando la pagina si aggiorna da sola */
+  .senza-lampo .schede-tab .tab.attiva, .senza-lampo .doc-pill button.attiva { animation: none !important; }   /* 13.83: niente lampo quando la pagina si aggiorna da sola */
   /* pillole gialle → oro */
   .sd-pill.giallo, .sd-nomi span.tu, .sd-btn.oro, .sd-tabs button.on, .sd-tab-ora, .sd-cerchio.forse.on, .sd-nc.forse.mio, .sd-ti-num small.conf, .sd-ti-ora, .sd-ti-c.forse,
   .sd-vb.forse.on, .sd-pezzo.larga.usato, .sd-prog-tondo, .cl-ruolo.principale, .cl-rapp-p, .cl-v.firma, .md3-dom .et.obbl, .md3-scaduto, .ct2-np, .hf-p.giallo, .hf-sotto.giallo,
@@ -4095,7 +4095,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.82', SCRIPT_NECESSARIO = '13.60';   // v13.82: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.83', SCRIPT_NECESSARIO = '13.60';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4405,7 +4405,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
   // ---------- App ----------
   function avviaApp() {
     STATO.homeY = 0;
-    if (!STATO.lampoAscolta) { STATO.lampoAscolta = true; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.schede-tab .tab, .doc-pill button')) { STATO.lampoTocco = Date.now(); $('contenuto').classList.remove('senza-lampo'); } }, true); }   // 13.82
+    if (!STATO.lampoAscolta) { STATO.lampoAscolta = true; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.schede-tab .tab, .doc-pill button')) { STATO.lampoTocco = Date.now(); $('contenuto').classList.remove('senza-lampo'); } }, true); }   // 13.83
     nascondi('schermoAccesso'); mostra('app');
     if (window.__ANTEPRIMA__) mostra('bandaAnteprima');
     var tt = titoliTesta();                                            // v10.28: "4a primaria" + "Barbarigo · 2026-27"
@@ -4546,7 +4546,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
       return;
     }
     var paginaPrima = STATO.pagina;                                    // v12.17
-    if (paginaPrima === 'home' && id !== 'home') STATO.homeY = window.scrollY;   // 13.82: tornando in Home si riparte da qui
+    if (paginaPrima === 'home' && id !== 'home') STATO.homeY = window.scrollY;   // 13.83: tornando in Home si riparte da qui
     STATO.pagina = id;
     Array.prototype.forEach.call(document.querySelectorAll('.voce'), function (v) {
       v.classList.toggle('attiva', v.getAttribute('data-id') === id);
@@ -4563,7 +4563,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
       else main.appendChild(el('div', { style: 'height:16px' }));
     }
     if (id === 'sondaggi' && !ridisegno && !STATO.sdTieni) { STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null; STATO.sdPer = null; STATO.sdLampi = {}; }   // v12.0; v12.13: sdCambia; v13.16: sdPer
-    if (id === 'sondaggi') { STATO.sdTieni = false; if ((STATO.sdAperto && SCU.no) || STATO.sdEdit) main.innerHTML = ''; }   // 13.61 (aggancio 3); 13.82: anche per Rossana l'elenco resta sotto la finestra
+    if (id === 'sondaggi') { STATO.sdTieni = false; if ((STATO.sdAperto && SCU.no) || STATO.sdEdit) main.innerHTML = ''; }   // 13.61 (aggancio 3); 13.83: anche per Rossana l'elenco resta sotto la finestra
     if (id === 'comunicazioni' && !ridisegno) STATO.docPill = 'comunicazioni';   // v11.28 (n. 75): si entra sempre su COMUNICAZIONI
     if (id === 'calendario' && !ridisegno) calendarioVisto();          // prima di disegnare: gli appuntamenti nuovi restano segnati NUOVO in questa visita
     if (id === 'divise' && !ridisegno) diviseViste();                  // lo stesso per le date delle divise
@@ -4573,8 +4573,8 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     if (!ridisegno && id !== 'home' && !PAGINE_FISSE[id] && !(id === 'sondaggi' && paginaPrima === 'sondaggi')) chiama('pagina', { pagina: id }).catch(function () {});   /* v12.17: dall'elenco al sondaggio e ritorno è una visita sola */   // la pagina aperta (azzera i bollini di Calendario e Divise)
     if (ridisegno) Promise.all([STATO.documenti, STATO.miei]).then(function () { setTimeout(function () { window.scrollTo(0, scorri); }, 0); });
     else window.scrollTo(0, 0);
-    if (!ridisegno && id === 'home' && paginaPrima && paginaPrima !== 'home' && STATO.homeY) { var casaY = STATO.homeY; Promise.all([STATO.documenti, STATO.miei]).then(function () { setTimeout(function () { if (STATO.pagina === 'home') window.scrollTo(0, casaY); }, 0); }, function () {}); }   // 13.82
-    main.classList.toggle('senza-lampo', !!ridisegno && Date.now() - (STATO.lampoTocco || 0) > 1500);   // 13.82: il lampo oro solo all'apertura e quando si sceglie una linguetta (decisione del 7/12)
+    if (!ridisegno && id === 'home' && paginaPrima && paginaPrima !== 'home' && STATO.homeY) { var casaY = STATO.homeY; Promise.all([STATO.documenti, STATO.miei]).then(function () { setTimeout(function () { if (STATO.pagina === 'home') window.scrollTo(0, casaY); }, 0); }, function () {}); }   // 13.83
+    main.classList.toggle('senza-lampo', !!ridisegno && Date.now() - (STATO.lampoTocco || 0) > 1500);   // 13.83: il lampo oro solo all'apertura e quando si sceglie una linguetta (decisione del 7/12)
     scuolaPagina(id, ridisegno, paginaPrima);                          // 13.61 scuola viva (aggancio 1)
   }
 
@@ -4602,7 +4602,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
       SD_TXT: SD_TXT, sdAllElenco: sdAllElenco, sdBloccoScelta: sdBloccoScelta, sdCnData: sdCnData, sdCnDataCard: sdCnDataCard, sdCnSomma: sdCnSomma, sdConParte: sdConParte, sdConQD: sdConQD, sdContinuaDa: sdContinuaDa, sdContinuaRiquadro: sdContinuaRiquadro, sdDaConfermare: sdDaConfermare, sdDataParti: sdDataParti, sdDateRisposte: sdDateRisposte, sdDomande: sdDomande, sdHaSi: sdHaSi, sdIdeeNuove: sdIdeeNuove, sdInTesta: sdInTesta, sdLivPill: sdLivPill, sdMancaBox: sdMancaBox, sdMie: sdMie, sdModMia: sdModMia, sdModSotto: sdModSotto, sdModTitolo: sdModTitolo, sdModello: sdModello, sdNumeriChiusi: sdNumeriChiusi, sdOrdinePunti: sdOrdinePunti, sdPartecipaCaso: sdPartecipaCaso, sdParti: sdParti, sdPillProp: sdPillProp, sdPillTempo: sdPillTempo, sdPrincipale: sdPrincipale, sdPulisci: sdPulisci, sdPuntiRiga: sdPuntiRiga, sdQuandoVoto: sdQuandoVoto, sdQuantiTesta: sdQuantiTesta, sdRisScelta: sdRisScelta, sdRisposto: sdRisposto, sdRisultati: sdRisultati, sdStrato: sdStrato, sdSvg: sdSvg, sdTiUna: sdTiUna, sdTuttiInsieme: sdTuttiInsieme, sdUguali: sdUguali, sdAzione: sdAzione, sdTocca: sdTocca, sdElenco: sdElenco,
       sdMettiFoto: sdMettiFoto, sdTiColonne: sdTiColonne, sdMedia: sdMedia, sdCommentiBox: sdCommentiBox, sdModifiche: sdModifiche, sdTabIco: sdTabIco, sdDaVotare: sdDaVotare, sdGiorni: sdGiorni, sdPunti: sdPunti, apriSondaggio: apriSondaggio,   // 13.81
       sdAdmin: sdAdmin, sdVice: function () { return !!(STATO.sdVice || sdVice()); }, sdVistaRapp: sdVistaRapp, sdPuoPer: sdPuoPer, sdVotoTesto: sdVotoTesto, sdNomiAdmin: sdNomiAdmin, sdGiro: sdGiro, sdFoglioWa: sdFoglioWa, sdTestoGruppo: sdTestoGruppo, sdFoglioRisultati: sdFoglioRisultati, sdAzioniAdmin: sdAzioniAdmin,
-      sdProposteAdmin: sdProposteAdmin, sdCambiAdmin: sdCambiAdmin, sdUscitoDaPoco: sdUscitoDaPoco, sdFoglioPubblicato: sdFoglioPubblicato, sdFoglioNuovaProposta: sdFoglioNuovaProposta, sdFoglioContinua: sdFoglioContinua, sdStep16: sdStep16, sdChiedi: sdChiedi, foglioFile: foglioFile, sdEditNuovo: sdEditNuovo, sdQuando: sdQuando };   // 13.82
+      sdProposteAdmin: sdProposteAdmin, sdCambiAdmin: sdCambiAdmin, sdUscitoDaPoco: sdUscitoDaPoco, sdFoglioPubblicato: sdFoglioPubblicato, sdFoglioNuovaProposta: sdFoglioNuovaProposta, sdFoglioContinua: sdFoglioContinua, sdStep16: sdStep16, sdChiedi: sdChiedi, foglioFile: foglioFile, sdEditNuovo: sdEditNuovo, sdQuando: sdQuando };   // 13.83
   }
   /** I sondaggi a finestra: il modulo, 'attesa' (sta arrivando) o null (non è arrivato: come prima). */
   function scuolaSd() { if (SCU.sd) return SCU.sd; if (SCU.no) return null; scuolaCarica(); return 'attesa'; }
@@ -15426,7 +15426,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     return box;
   }
   function sdElenco(lista) {
-    {                                                                   // 13.81 (aggancio 9), 13.82 anche per Rossana: l'elenco sta in scuola/sondaggi.js; se non arriva, quello di sempre
+    {                                                                   // 13.81 (aggancio 9), 13.83 anche per Rossana: l'elenco sta in scuola/sondaggi.js; se non arriva, quello di sempre
       var fam = scuolaSd();
       if (fam === 'attesa') SCU.via.then(null, function () {}).then(function () { if (STATO.pagina === 'sondaggi' && !STATO.sdAperto) vaiA('sondaggi', true); });
       else if (fam && fam.elenco) return fam.elenco(lista);
@@ -15592,7 +15592,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
   // ---------- Rossana: risultati, chi manca, azioni ----------
   STATO.sdRicordati = STATO.sdRicordati || {};
   function sdGestione(s, lista) {
-    var finG = scuolaSd();                                              // 13.82 (aggancio 10): la gestione a una schermata sta in scuola/sondaggi.js; se non arriva, quella di sempre
+    var finG = scuolaSd();                                              // 13.83 (aggancio 10): la gestione a una schermata sta in scuola/sondaggi.js; se non arriva, quella di sempre
     if (finG === 'attesa') { SCU.via.then(null, function () {}).then(function () { if (STATO.pagina === 'sondaggi' && STATO.sdAperto === s.id) vaiA('sondaggi', true); }); return el('p', { classe: 'sd-vuoto', testo: 'Carico…' }); }
     if (finG && finG.gestione) return finG.gestione(s, lista);
     var box = el('div'), g = s.gestione || { manca: [] };

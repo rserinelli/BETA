@@ -1,10 +1,10 @@
 /* Sondaggi a finestra (v13.61 BETA). Cambia solo la presentazione: domande, conti, permessi e testi sono le funzioni dell'app, passate dal ponte A.
    v13.81 (Rossana, 24/12): UNA SCHERMATA SOLA per le famiglie. Niente passi, linguette, Indietro / Avanti, «Chi manca». Solo blu, azzurro e oro.
-   v13.82 (Rossana, 24/12, 20:14): lo stesso per Rossana e le rappresentanti: prima chi manca (si tocca il nome), poi i risultati; le azioni in «Gestisci». */
+   v13.83 (Rossana, 24/12, 20:14): lo stesso per Rossana e le rappresentanti: prima chi manca (si tocca il nome), poi i risultati; le azioni in «Gestisci». */
 window.SCUOLA_SONDAGGI = function (A) {
   'use strict';
   var el = A.el, STATO = A.STATO, VISTA = A.VISTA, SD_TXT = A.SD_TXT, sdAllElenco = A.sdAllElenco, sdBloccoScelta = A.sdBloccoScelta, sdCnData = A.sdCnData, sdCnDataCard = A.sdCnDataCard, sdCnSomma = A.sdCnSomma, sdConParte = A.sdConParte, sdConQD = A.sdConQD, sdContinuaDa = A.sdContinuaDa, sdContinuaRiquadro = A.sdContinuaRiquadro, sdDaConfermare = A.sdDaConfermare, sdDataParti = A.sdDataParti, sdDateRisposte = A.sdDateRisposte, sdDomande = A.sdDomande, sdHaSi = A.sdHaSi, sdIdeeNuove = A.sdIdeeNuove, sdInTesta = A.sdInTesta, sdLivPill = A.sdLivPill, sdMancaBox = A.sdMancaBox, sdMie = A.sdMie, sdModMia = A.sdModMia, sdModSotto = A.sdModSotto, sdModTitolo = A.sdModTitolo, sdModello = A.sdModello, sdNumeriChiusi = A.sdNumeriChiusi, sdOrdinePunti = A.sdOrdinePunti, sdPartecipaCaso = A.sdPartecipaCaso, sdParti = A.sdParti, sdPillProp = A.sdPillProp, sdPillTempo = A.sdPillTempo, sdPrincipale = A.sdPrincipale, sdPulisci = A.sdPulisci, sdPuntiRiga = A.sdPuntiRiga, sdQuandoVoto = A.sdQuandoVoto, sdQuantiTesta = A.sdQuantiTesta, sdRisScelta = A.sdRisScelta, sdRisposto = A.sdRisposto, sdRisultati = A.sdRisultati, sdStrato = A.sdStrato, sdSvg = A.sdSvg, sdTiUna = A.sdTiUna, sdTuttiInsieme = A.sdTuttiInsieme, sdUguali = A.sdUguali, sdAzione = A.sdAzione, sdTocca = A.sdTocca, sdElenco = A.sdElenco, sdMettiFoto = A.sdMettiFoto, sdTiColonne = A.sdTiColonne, sdMedia = A.sdMedia, sdCommentiBox = A.sdCommentiBox, sdModifiche = A.sdModifiche, sdTabIco = A.sdTabIco, sdDaVotare = A.sdDaVotare, sdGiorni = A.sdGiorni, sdPunti = A.sdPunti, toast = A.toast, vaiA = A.vaiA;
-  var SOPRA = null, foglioFile = A.foglioFile;                          // 13.82: il foglio del voto sopra la finestra (il proprio o quello di una famiglia)
+  var SOPRA = null, foglioFile = A.foglioFile;                          // 13.83: il foglio del voto sopra la finestra (il proprio o quello di una famiglia)
   var FIN = null, CHIUDI = null;                                        // la finestra aperta: { velo, corpo, id, daHome }
   function spCorpo() { return SOPRA ? SOPRA.corpo : FIN && FIN.usa ? FIN.corpo : null; }
   function spY() { var c = spCorpo(); return c ? c.scrollTop : window.pageYOffset; }
@@ -363,7 +363,7 @@ window.SCUOLA_SONDAGGI = function (A) {
     var y = FIN.id === s.id ? FIN.corpo.scrollTop : 0;
     FIN.id = s.id; FIN.usa = true; CHIUDI = chiudi; if (gestisce) gDisegna(s); else spDisegna(FIN.corpo, s, ctxDi(s), chiudi); FIN.corpo.scrollTop = y;
   }
-  // ===== 13.82: LA GESTIONE (Rossana e le rappresentanti), una schermata: idee da approvare · chi manca · chi è in testa · il proprio voto · le altre risposte · chi ha risposto.
+  // ===== 13.83: LA GESTIONE (Rossana e le rappresentanti), una schermata: idee da approvare · chi manca · chi è in testa · il proprio voto · le altre risposte · chi ha risposto.
   // I permessi, i messaggi e le azioni sono quelli dell'app. STATO.sdPer dice quale foglio del voto sta aperto sopra: { id, k ('io' o la famiglia), sel, nota }.
   function gApri(s, k) {
     STATO.sdPer = { id: s.id, k: k, sel: null, nota: '' };
@@ -519,7 +519,7 @@ window.SCUOLA_SONDAGGI = function (A) {
     var riga = az ? sdPillTempo(s) : el('span', { testo: sottoVoce(s) });
     return el('button', { type: 'button', classe: 'sp-vo sd-voce' + (az ? ' fare' : ''), 'data-sondaggio': s.id, onclick: function () { A.apriSondaggio(s.id); } }, [el('span', { classe: 'tx' }, [el('b', { testo: s.titolo || 'Senza domanda' }), el('small', {}, [riga])]), az ? el('i', { testo: az }) : el('em', { 'aria-hidden': 'true', testo: '›' })]);
   }
-  /** 13.82: l'elenco di Rossana e delle rappresentanti: accanto a ogni sondaggio aperto quanti ne mancano; niente linguette. */
+  /** 13.83: l'elenco di Rossana e delle rappresentanti: accanto a ogni sondaggio aperto quanti ne mancano; niente linguette. */
   function voceG(s) {
     var n = ((s.gestione && s.gestione.manca) || []).length, att = (s.proposte || []).filter(function (p) { return !p.ok; }).length, ap = s.stato === 'aperto';
     var sotto = s.stato === 'bozza' ? 'Bozza · creata ' + sdQuandoVoto(s.creato) : s.stato === 'programmato' ? 'Esce ' + A.sdQuando(s.esce) + ' · chiude ' + A.sdQuando(s.chiude) : ap && att ? (att === 1 ? '1 idea da approvare' : att + ' idee da approvare') : sottoVoce(s);
@@ -559,7 +559,7 @@ window.SCUOLA_SONDAGGI = function (A) {
       spDisegna(box, s, ctxDi(s), CHIUDI);
       return box;
     },
-    /** 13.82, al posto di sdGestione: l'elenco con la finestra sopra. */
+    /** 13.83, al posto di sdGestione: l'elenco con la finestra sopra. */
     gestione: function (s, lista) { perQuesto(s); finestra(s, true); return sdElenco(lista); },
     togli: togli,
     pagina: function (id) { if (id !== 'sondaggi' || !STATO.sdAperto) togli(); }

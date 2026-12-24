@@ -320,7 +320,7 @@
 .sp-scorri .sp-q th button{min-width:46px;max-width:none}.sp-scorri .sp-q th button span:not(:has(br)){width:76px;font-size:12px}
 body:has(.sp-velo) .vista-pill{display:none}
 
-/* 13.82: la gestione dei sondaggi (Rossana e rappresentanti) a una schermata */
+/* 13.83: la gestione dei sondaggi (Rossana e rappresentanti) a una schermata */
 .sp-velo.sp-sopra{z-index:53}
 .sp-ma{background:#fff;border:1px solid #d6e4ef;border-radius:18px;padding:12px 14px 6px;margin:0 0 12px}.sp-ma h3{margin:0 0 9px;font-size:18px;font-weight:900;color:#15243b}.sp-ma h3 span{font-size:14.5px;font-weight:700;color:#53637a}.sp-ma.fatto{background:#e3f4fe;border:0;padding:12px 14px;font-weight:900;color:#123a73}
 .sp-nomi{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}.sp-nomi button,.sp-nomi span{min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #a6d8f5;border-radius:99px;background:#eef8ff;color:#123a73;font:inherit;font-weight:800;font-size:15px;padding:4px 14px;overflow-wrap:anywhere}.sp-nomi button{cursor:pointer}.sp-nomi span{border-color:#d6e4ef;background:#f4f8fb}
