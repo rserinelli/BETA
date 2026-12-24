@@ -4096,7 +4096,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.89', SCRIPT_NECESSARIO = '13.60';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.91', SCRIPT_NECESSARIO = '13.60';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4893,6 +4893,25 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
   function iconaChiusuraEl(titolo, iso, fine, giorno) {   // v13.11: + fine (ponti) e giorno (un giorno solo)
     var i = iconaChiusura(titolo, iso, fine, giorno), x = ICO_FESTE[i];
     return x ? el('img', { classe: x[0], src: x[1], alt: '', 'aria-hidden': 'true' }) : i;
+  }
+  // v13.91: in Home una chiusura e le sue feste stanno in una fascia sola, che cambia con il giorno:
+  // «Oggi è Natale · scuola chiusa fino a mer 6 gen», poi «Scuola chiusa fino a mer 6 gen · vacanze natalizie». Prima che cominci, e per le feste isolate, il testo di sempre
+  function festaDentro(f, c) { return f !== c && fineEvento(c) > c.data && f.data >= c.data && fineEvento(f) <= fineEvento(c) && (f.data > c.data || fineEvento(f) < fineEvento(c)); }
+  function oggiFesta(titolo) {
+    var t = String(titolo || '').trim();
+    return 'Oggi è ' + (/^(epifania|immacolata|assunzione)/i.test(t) ? 'l’' : /^(festa|liberazione)/i.test(t) ? 'la ' : /^(luned|primo|giorno)/i.test(t) ? 'il ' : '') + t;
+  }
+  function fasciaChiusura(e, feste) {
+    var oggi = oggiISO(), fine = fineEvento(e), icona, testo;
+    if (fine === e.data || e.data > oggi) { icona = iconaChiusuraEl(e.titolo, e.data, fine); testo = testoFascia(null, periodoVacanza(e), e.titolo, true, true); }
+    else {
+      var festa = feste.filter(function (f) { return f.data <= oggi && fineEvento(f) >= oggi; })[0], d = dataDa(fine);
+      var fino = el('span', { classe: 'pz nb', testo: fine === oggi ? 'fino a oggi' : 'fino a ' + GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3) });
+      var motivo = String(e.titolo || '').replace(/^\s*scuola\s+chiusa\s*[:·–-]?\s*/i, '').trim();
+      icona = festa ? iconaChiusuraEl(festa.titolo, oggi) : iconaChiusuraEl(e.titolo, e.data, fine);
+      testo = festa ? [el('b', { testo: oggiFesta(festa.titolo) }), ' · scuola chiusa ', fino] : [el('b', { testo: 'Scuola chiusa' }), ' ', fino, motivo ? ' · ' + motivo : ''];
+    }
+    return el('div', { classe: 'prox-vac' }, [el('span', { 'aria-hidden': 'true' }, [icona]), el('span', null, testo)]);
   }
   function iconaStagione(iso) { var m = iso ? dataDa(String(iso).slice(0, 10)).getMonth() : new Date().getMonth(); return m === 11 || m <= 1 ? '❄️' : m <= 4 ? '🌸' : m <= 7 ? '☀️' : '🍂'; }
   // v13.9: periodo di un appuntamento su più giorni di fila, con gli orari se non è di tutto il giorno: «lun 14 dic, 8:00 – mar 15 dic, 19:00»
@@ -16823,8 +16842,8 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
           return a;
         }
         vacanze.forEach(function (e) {
-          righe.appendChild(el('div', { classe: 'prox-vac' }, [el('span', { 'aria-hidden': 'true' }, [iconaChiusuraEl(e.titolo, e.data, fineEvento(e))]),
-            el('span', null, testoFascia(null, periodoVacanza(e), e.titolo, true, true))]));
+          if (vacanze.some(function (c) { return festaDentro(e, c); })) return;   // v13.91: la festa dentro una chiusura non ha una fascia sua
+          righe.appendChild(fasciaChiusura(e, vacanze.filter(function (f) { return festaDentro(f, e); })));
         });
         ev.concat(avanti).forEach(function (e) {
           if (e === avanti[0]) righe.appendChild(el('div', { classe: 'prox-avanti', testo: 'Più avanti' }));   // v13.73
