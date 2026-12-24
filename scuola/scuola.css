@@ -52,8 +52,6 @@
 .sv-q .scrive{opacity:0;animation:sv-scrive 14s step-end infinite}
 .sv-q .capelli{animation:sv-capelli .56s steps(8) infinite}
 .sv-q .onda{animation:sv-onda 1.6s linear infinite}
-.sv-q .molla{animation:sv-molla .16s ease-in-out infinite alternate;animation-delay:var(--d)}
-.sv-q .scint{opacity:0;animation:sv-scint 3.9s linear infinite;animation-delay:var(--d)}
 .sv-q .gocV{animation:sv-gocV .8s linear infinite;animation-delay:var(--d)}
 .sv-q .corsaP{animation:sv-corsaP var(--t) linear infinite;animation-delay:var(--d,0s)}
 .sv-q .tiroP{animation:sv-tiroP 3.8s ease-in-out infinite}
@@ -78,7 +76,7 @@
 @keyframes sv-balla{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-1.500px)}}
 @keyframes sv-botto{0%{transform:scale(0);opacity:1}60%{opacity:1}100%{transform:scale(1.2);opacity:0}}
 @keyframes sv-calcia{0%,90%,100%{transform:rotate(-7deg)}4%,12%{transform:rotate(6deg)}30%,75%{transform:rotate(0)}}
-@keyframes sv-capelli{to{transform:translateX(-2640px)}}
+@keyframes sv-capelli{to{transform:translateX(-2464px)}}
 @keyframes sv-corre{to{transform:translateX(-400px)}}
 @keyframes sv-corsaP{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
 @keyframes sv-din{0%,100%{transform:rotate(0)}12%,44%,72%{transform:rotate(26deg)}28%,58%,86%{transform:rotate(-22deg)}}
@@ -93,7 +91,6 @@
 @keyframes sv-kpi{to{transform:translateY(240px)}}
 @keyframes sv-lampoF{0%,88%,100%{opacity:0}90%{opacity:.95}}
 @keyframes sv-mano{0%,55%,100%{transform:scaleY(0)}62%,92%{transform:scaleY(1)}}
-@keyframes sv-molla{from{transform:translate(-.4px,.25px)}to{transform:translate(.7px,-.35px)}}
 @keyframes sv-nubi{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @keyframes sv-nuv{from{transform:translateX(-90px)}to{transform:translateX(460px)}}
 @keyframes sv-onda{to{transform:translateX(-32.8px)}}
@@ -103,7 +100,6 @@
 @keyframes sv-respiro{from{transform:scale(.9)}to{transform:scale(1.08)}}
 @keyframes sv-rim{to{transform:translateY(-.7px)}}
 @keyframes sv-salta{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-@keyframes sv-scint{0%,100%{opacity:0}2%{opacity:1}5%{opacity:.25}7%{opacity:1}13%{opacity:0}}
 @keyframes sv-scrive{0%{opacity:0}55%,100%{opacity:1}}
 @keyframes sv-sip{from{transform:scaleX(1)}to{transform:scaleX(.135)}}
 @keyframes sv-spiega{0%{opacity:1}55%,100%{opacity:0}}
