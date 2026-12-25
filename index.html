@@ -371,7 +371,7 @@
   .tile .conta { position: absolute; top: 6px; right: 6px; }
   .voce .conta { margin-left: auto; }
   .tile .pallino-col { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; line-height: 1; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }   /* v12.7: pallino del colloquio */
-  .tile .pallino-col.attesa { background: #e07b00; } .tile .pallino-col.scuola { background: #0f5e57; } .tile .pallino-col.online { background: #5b21b6; }
+  .tile .pallino-col.attesa { width: 32px; height: 32px; background: #ffd23c; } .tile .pallino-col.scuola { background: #0f5e57; } .tile .pallino-col.online { background: #5b21b6; }
   .tile .conta + .pallino-col, .tile .pallino-col + .conta { left: 6px; right: auto; }
 
   .lista { display: grid; gap: 10px; margin: 0 0 14px; }
@@ -3643,6 +3643,13 @@ body .schede-tab.cal4 .tab { flex: 1 1 auto; min-height: 44px; padding: 6px 6px;
 .sc-non { grid-column: 3; justify-self: start; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--brand); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 .sc-f { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; min-height: 34px; padding: 3px 12px 3px 4px; border: 0; border-radius: 99px; background: none; color: #6b7988; font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
 .sc-f svg { flex: none; }
+.sc-sl { display: grid; gap: 6px; margin: 0 0 14px; }
+.sc-s { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1px solid var(--line); border-left: 5px solid var(--c, var(--brand)); border-radius: 12px; background: var(--card); cursor: pointer; }
+.sc-s.semplice { min-height: 46px; border-left-width: 1px; }
+.sc-s input { flex: none; width: 24px; height: 24px; accent-color: var(--brand); }
+.sc-s .ag-data { flex: none; width: 56px; padding: 0; } .sc-s .ag-data small { font-size: 11px; letter-spacing: 0; } .sc-s .ag-data small { white-space: nowrap; } .sc-s .ag-data b { font-size: 19px; }
+.sc-st { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.pannello.ev-foglio h3.sc-s2 { font-size: 16px; margin-bottom: 8px; }
 .sc-f.og { color: #3f4d5c; font-size: 14px; min-height: 40px; }
 .cal-unico .ag-ev.ist-fam { font-size: 14px; padding-top: 8px; padding-bottom: 8px; background: var(--card); }
 .cal-unico .ag-ev.ist-fam .ag-tx strong, .cal-unico .ag-ev.comp.ist-fam .ag-tx strong { font-size: 15px; color: #4f5965; }
@@ -4166,7 +4173,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.94', SCRIPT_NECESSARIO = '13.94';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.95', SCRIPT_NECESSARIO = '13.95';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -5221,7 +5228,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (!pc) return;
       var tipo = pc.stato === 'attesa' ? 'attesa' : pc.modo;
       var pal = el('span', { classe: 'pallino-col ' + tipo, 'data-pallino': tipo, 'aria-label': pc.stato === 'attesa' ? 'Colloquio in attesa' : 'Colloquio confermato ' + (pc.modo === 'online' ? 'online' : 'a scuola') });
-      if (tipo === 'attesa') pal.textContent = '⏳'; else pal.appendChild(iconaModo(pc.modo, 14));
+      if (tipo === 'attesa') pal.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500C7 9 10.500 10 10.500 12S7 15 7 19.500h10C17 15 13.500 14 13.500 12S17 9 17 4.500z" fill="#fff" stroke="#5c3a00" stroke-width="2" stroke-linejoin="round"/><path d="M8.600 7.500h6.800Q14.500 10 12 11.300Q9.500 10 8.600 7.500zM8.300 18.600Q9 16 12 15t3.700 3.600z" fill="#5c3a00"/><path d="M5.500 3.500h13M5.500 20.500h13" stroke="#5c3a00" stroke-width="2.800" stroke-linecap="round"/></svg>';   // v13.95 (Rossana, 25/12): sull’arancione l’emoji non si leggeva
+      else pal.appendChild(iconaModo(pc.modo, 14));
       b.appendChild(pal);
     });
     // v10.28: riga di "Avvisi e comunicazioni" senza avvisi
@@ -7177,7 +7185,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   var SVG_SI = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
   var GIORNI_AVANTI = 30;
   /** { id: 'fatta' | 'no' }, oppure null: senza spunte (ospiti, script di prima). L'oggetto è uno solo: si cambia sul posto. */
-  function spunte(dati) { if (dati && dati.scadenze !== undefined) { STATO.scadenze = dati.scadenze; if (!dati.scadenzeQuando) dati.scadenzeQuando = {}; STATO.scadQuando = dati.scadenzeQuando; } return STATO.scadenze || null; }
+  function spunte(dati) { if (dati && dati.scadenze !== undefined) { STATO.scadenze = dati.scadenze; if (!dati.scadenzeQuando) dati.scadenzeQuando = {}; STATO.scadQuando = dati.scadenzeQuando; STATO.scadCollegate = dati.scadenzeCollegate || null; } return STATO.scadenze || null; }
   function scadFatta(e) { var s = STATO.scadenze; return !!(s && e.id && s[e.id]); }
   function scadOggi(e) { return (STATO.scadQuando || {})[e.id] === oggiISO(); }                        // v13.94: spuntata oggi
   function scadGruppo(e) { var i = String(e.titolo || '').indexOf(':'); return i > 0 ? e.titolo.slice(0, i).trim() : ''; }
@@ -7191,6 +7199,97 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (x && x.codice === 'SESSIONE') return;
       ids.forEach(function (id) { if (prima[id]) { s[id] = prima[id]; q[id] = primaQ[id]; } else { delete s[id]; delete q[id]; } });
       ridisegna(); toast(x && x.message || 'Spunta non salvata: riprova');
+    });
+  }
+  /* ---------- v13.95 (Rossana, 25/12): chi non partecipa. Le scadenze collegate a un modulo o a un sondaggio le sceglie chi lo gestisce;
+   * dopo il «no» l'app CHIEDE se chiudere anche quelle, non le chiude mai da sola. Se la famiglia cambia idea tornano da fare. ---------- */
+  function scadCollegate(chiave) { return (STATO.scadCollegate || {})[chiave] || null; }
+  /** Le scadenze non ancora passate, una volta sola, in ordine di data. */
+  function scadFuture(dati) {
+    var viste = {};
+    return futuri(elencoEventi(dati) || [], function (e) { return eScadenza(e) && e.id; }).filter(function (e) { if (viste[e.id]) return false; viste[e.id] = 1; return true; })
+      .sort(function (a, b) { return fineEvento(a) < fineEvento(b) ? -1 : fineEvento(a) > fineEvento(b) ? 1 : 0; });
+  }
+  function scadScelta(e, spuntata, cambia) {
+    var c = el('input', { type: 'checkbox', onchange: cambia }), d = dataDa(fineEvento(e));
+    c.checked = !!spuntata;
+    return { e: e, c: c, n: colora(el('label', { classe: 'sc-s' }, [c, el('span', { classe: 'ag-data' }, [el('small', { testo: GIORNI_SETT[d.getDay()].slice(0, 3) + ' ' + MESI[d.getMonth()].slice(0, 3) }), el('b', { testo: String(d.getDate()) })]), el('span', { classe: 'sc-st', testo: e.titolo })]), e.colore) };
+  }
+  /** Dopo un voto o una firma. no = la famiglia non partecipa. */
+  function scadDopo(chiave, no, riserva) {
+    if (VISTA.attiva) return;
+    STATO.documenti.then(function (dati) {
+      if (!dati || !elencoEventi(dati) || !spunte(dati)) return;
+      var x = scadCollegate(chiave) || (riserva && scadCollegate(riserva));
+      if (!x) return;
+      var evs = scadFuture(dati).filter(function (e) { return x.ids.indexOf(e.id) >= 0 && !scadNascosta(e); });
+      var ridis = function () { if (STATO.pagina === 'home' || STATO.pagina === 'calendario') vaiA(STATO.pagina, true); };
+      if (typeof no === 'function') no = no(x);
+      if (!no) {                                                                    // ha cambiato idea: solo quelle chiuse con «non aderiamo», mai le «fatte»
+        evs = evs.filter(function (e) { return STATO.scadenze[e.id] === 'no'; });
+        if (!evs.length) return;
+        segnaScadenze(evs, '', ridis); ridis();
+        toast(evs.length === 1 ? 'Una scadenza è di nuovo da fare' : evs.length + ' scadenze sono di nuovo da fare');
+        return;
+      }
+      evs = evs.filter(function (e) { return !scadFatta(e); });
+      if (!evs.length) return;
+      var b = el('button', { type: 'button', classe: 'sd-btn', 'data-scad': 'si' }), righe = evs.map(function (e) { return scadScelta(e, true, conta); });
+      function scelte() { return righe.filter(function (r) { return r.c.checked; }).map(function (r) { return r.e; }); }
+      function conta() { var n = scelte().length; b.disabled = !n; b.textContent = n === 1 ? 'Sì, chiudi questa' : 'Sì, chiudi queste ' + n; if (!n) b.textContent = 'Sì, chiudi'; }
+      b.addEventListener('click', function () {
+        var l = scelte(); f.chiudi(); segnaScadenze(l, 'no', ridis); ridis();
+        toast('Fatto. Le ritrovi nel Calendario, in «Fatte oggi»');
+      });
+      conta();
+      var f = foglioFile([el('h3', { testo: evs.length === 1 ? 'Non partecipate: chiudo anche questa?' : 'Non partecipate: chiudo anche queste?' }), el('div', { classe: 'sc-sl' }, righe.map(function (r) { return r.n; })), b,
+        el('button', { type: 'button', classe: 'link-piccolo', 'data-scad': 'no', testo: evs.length === 1 ? 'No, lasciala da fare' : 'No, lasciale da fare', onclick: function () { f.chiudi(); } })]);
+    });
+  }
+  /** Sondaggi con le risposte scritte da chi li crea: quale è il «no» lo dice lui. Scegliere una data non è mai un «no». */
+  function scadScelte(m) { return !!m && !m.date && (m.modo === 'lista' || m.modo === 'foto'); }
+  function scadPuo(s) { var m = sdModello(s); return !!m && (m.modo === 'bottoni' || m.modo === 'perData' || scadScelte(m)); }
+  /** Il voto dice che la famiglia non viene? Date: tutti no. Scelte: solo quelle indicate da chi gestisce il sondaggio. */
+  function scadVotoNo(s, voto) {
+    return function (x) {
+      voto = voto || [];
+      var m = sdModello(s);
+      if (m && m.modo === 'bottoni') return voto.indexOf('no') >= 0;
+      if (scadScelte(m)) {
+        var scelte = voto.filter(function (k) { return m.voci.some(function (v) { return v.k === k; }); });
+        return scelte.length > 0 && scelte.every(function (k) { return x.no.indexOf(k) >= 0; });
+      }
+      return voto.some(function (k) { return /^[^:]+:no$/.test(k); }) && !voto.some(function (k) { return /^[^:]+:(si|forse)$/.test(k); });
+    };
+  }
+  /** Chi gestisce sceglie quali scadenze valgono solo per chi partecipa. s = sondaggio (per le scelte: quale risposta è il «no»). poi = dopo Salva o Salta. */
+  function scadCollega(chiave, s, poi) {
+    var avanti = poi || function () {}, m = s ? sdModello(s) : null;
+    if (VISTA.attiva || !STATO.scadCollegate || (s && !scadPuo(s))) { avanti(); return; }
+    STATO.documenti.then(function (dati) {
+      spunte(dati);
+      var gia = scadCollegate(chiave) || { ids: [], no: [] }, evs = scadFuture(dati).filter(function (e) { return !eIstituto(e) || gia.ids.indexOf(e.id) >= 0; });
+      if (!evs.length) { if (!poi) toast('Non ci sono scadenze nel calendario'); avanti(); return; }
+      var righe = evs.map(function (e) { return scadScelta(e, gia.ids.indexOf(e.id) >= 0); }), risp = [], err = el('p', { classe: 'sd-err', role: 'alert', hidden: 'hidden' });
+      if (scadScelte(m)) risp = m.voci.map(function (v) {
+        var c = el('input', { type: 'checkbox' }); c.checked = gia.ids.length ? gia.no.indexOf(v.k) >= 0 : /^no\b/i.test(String(v.nome || '').trim());
+        return { k: v.k, c: c, n: el('label', { classe: 'sc-s semplice' }, [c, el('span', { classe: 'sc-st', testo: v.nome || 'Foto' })]) };
+      });
+      var b = el('button', { type: 'button', classe: 'sd-btn', testo: 'Salva', 'data-scad': 'salva' }), fatto = false;
+      function fine() { if (!fatto) { fatto = true; f.chiudi(); avanti(); } }
+      b.addEventListener('click', function () {
+        var ids = righe.filter(function (r) { return r.c.checked; }).map(function (r) { return r.e.id; }), no = risp.filter(function (r) { return r.c.checked; }).map(function (r) { return r.k; });
+        if (ids.length && risp.length && !no.length) { err.textContent = 'Tocca la risposta che vuol dire «non partecipo»'; err.hidden = false; return; }
+        b.disabled = true; err.hidden = true;
+        chiama('scadenzeCollega', { chiave: chiave, ids: ids, no: no }).then(function (r) {
+          dati.scadenzeCollegate = STATO.scadCollegate = r.scadenzeCollegate || {};
+          toast(ids.length ? '✓ ' + (ids.length === 1 ? 'Una scadenza collegata' : ids.length + ' scadenze collegate') : 'Nessuna scadenza collegata'); fine();
+        }, function (x) { b.disabled = false; err.textContent = x && x.message || 'Non salvato: riprova'; err.hidden = false; });
+      });
+      var f = foglioFile([el('h3', { testo: 'Quali scadenze valgono solo per chi partecipa?' }), el('div', { classe: 'sc-sl' }, righe.map(function (r) { return r.n; })),
+        risp.length ? el('h3', { classe: 'sc-s2', testo: 'Quale risposta vuol dire «non partecipo»?' }) : null, risp.length ? el('div', { classe: 'sc-sl' }, risp.map(function (r) { return r.n; })) : null,
+        err, b, el('button', { type: 'button', classe: 'link-piccolo', testo: poi ? 'Salta' : 'Annulla', onclick: fine })].filter(Boolean));
+      f.pannello.parentNode.addEventListener('click', function (e) { if (e.target === e.currentTarget) fine(); });
     });
   }
   function soloGuarda() { if (!VISTA.attiva) return false; toast('In «Visualizza come» si può solo guardare'); return true; }
@@ -7385,7 +7484,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           var no = STATO.scadenze[e.id] === 'no', g = no && scadGruppo(e), tutte = [e];
           if (g) { if (gruppi[g]) return; gruppi[g] = 1; tutte = scadSorelle(dati, e).filter(function (x) { return STATO.scadenze[x.id] === 'no'; }); }
           var b = el('button', { type: 'button', classe: 'sc-f', 'data-k': 's' + e.id, 'aria-label': 'Rimetti da fare: ' + (g || e.titolo), onclick: function () { if (soloGuarda()) return; segnaScadenze(tutte, '', disegna); scivola(function () { return corpo; }, disegna); } });
-          b.innerHTML = SVG_SI.replace(/17/g, '13'); b.appendChild(el('span', { testo: g ? g + ' · non aderiamo' : e.titolo }));
+          b.innerHTML = SVG_SI.replace(/17/g, '13'); b.appendChild(el('span', { testo: (g || e.titolo) + (no ? ' · non aderiamo' : '') }));
           (tutte.some(scadOggi) ? diOggi : righe).push(b);
         });
         [[diOggi, 'Fatte oggi: ', 'fatteoggi'], [righe, 'Fatte: ', 'fatte']].forEach(function (x) {      // v13.94: quelle di oggi a parte, così uno sbaglio si ritrova subito
@@ -7920,7 +8019,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       b.disabled = true;
       chiama(azione, dati).then(function (z) {
         b.disabled = false;
-        if (z && z.ok) { if (sopra) sopra.chiudi(); ricarica(); return; }
+        if (z && z.ok) { if (sopra) sopra.chiudi(); ricarica(); scadDopo('md:' + dati.modulo, azione === 'moduloFirma' && dati.scelta === 'non autorizzo'); return; }   // v13.95
         mdErrore(err, z && z.messaggio, b, testo);
       }, function (e) { b.disabled = false; mdErrore(err, e && e.message, b, testo); });
     }
@@ -8208,6 +8307,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       az.push(bt('chiudi', 'Chiudi modulo', function () { mdChiudiOra(m, ricarica); }));   // v12.39
       az.push(bt('orologio', 'Scadenza', function () { mdScadenza(m, false, ricarica); }));
       az.push(bt('correggi', 'Correggi', function () { mdCorreggi(m, ricarica); }));
+      if (STATO.scadCollegate) az.push(bt('orologio', 'Scadenze collegate', function () { scadCollega('md:' + m.id, null); }));   // v13.95
     } else if (!m.pagato) az.push(bt('riapri', 'Riapri', function () { mdScadenza(m, true, ricarica); }));
     az.push(bt('duplica', 'Duplica', function (e) {
       fatto(e.currentTarget, 'moduloDuplica', { id: m.id }, function (z) { x.chiudi(); mdRicarica().then(function (r2) { var n = (r2.moduli || []).filter(function (y) { return y.id === z.id; })[0]; if (n) mdNuovo(n); }); });
@@ -8552,7 +8652,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           var m = (r2.moduli || []).filter(function (y) { return y.id === (r.id || b0.id); })[0];
           if (!m) return;
           if (m.bozza) { toast('Salvato in bozza: i fondi non coprono i moduli'); mdNuovo(m); return; }   // v12.42: solo bozza, con «Apri i versamenti»
-          mdCalendario(m, r2, function () { sdFoglioWa('Avvisa le famiglie su WhatsApp', mdTestoWa(m, r2.urlApp)); });   // v12.42: prima il calendario, poi WhatsApp
+          mdCalendario(m, r2, function () { scadCollega('md:' + m.id, null, function () { sdFoglioWa('Avvisa le famiglie su WhatsApp', mdTestoWa(m, r2.urlApp)); }); });   // v12.42: prima il calendario, poi WhatsApp; v13.95: in mezzo le scadenze collegate
         });
       }, function (e) { b.disabled = false; manca.textContent = (e && e.message) || 'Non riuscito: riprova.'; });
     }
@@ -14916,7 +15016,10 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       STATO.colloquiInVolo = false;
       if (bottone) bottone.disabled = false;
       if (fatto) fatto(r);
-      return sdNuovi(r).then(function () { return r; });
+      return sdNuovi(r).then(function () {
+        if (azione === 'sondaggioVota' && r && r.ok !== false) STATO.documenti.then(function (d) { var s = sdTrova(d, dati.id); if (s) scadDopo('sd:' + s.id, scadVotoNo(s, dati.voto), s.continua && s.continua.da ? 'sd:' + s.continua.da : ''); });   // v13.95
+        return r;
+      });
     }).catch(function (e) {
       STATO.colloquiInVolo = false;
       if (bottone) { bottone.disabled = false; bottone.textContent = testo; }
@@ -16503,6 +16606,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     else if (sdStep4()) az.push(bt('riapri', 'Riapri', function () { sdFoglioChiusura(s, true); }));   // v12.4: si sceglie quando chiude
     else az.push(bt('riapri', 'Riapri', function (e) { sdAzione('sondaggioRiapri', { id: s.id }, e.currentTarget, function (r) { toast('Riaperto: chiude ' + sdQuando(r.chiude)); }).catch(function () {}); }));
     az.push(bt('correggi', 'Correggi il testo', function () { sdCorreggi(s); }));
+    if (s.stato !== 'chiuso' && STATO.scadCollegate && scadPuo(s)) az.push(bt('orologio', 'Scadenze collegate', function () { scadCollega('sd:' + s.id, s); }));   // v13.95
     az.push(bt('duplica', 'Duplica', function (e) { sdAzione('sondaggioDuplica', { id: s.id }, e.currentTarget, function (r) { toast('Copia salvata tra le bozze'); STATO.sdAperto = r.id; }).catch(function () {}); }));
     az.push(el('button', { type: 'button', 'data-azione': 'Condividi', onclick: function () { sdFoglioWa('Condividi su WhatsApp', sdTestoInvito(s)); } }, [iconaWa(26), 'Condividi']));
     az.push(bt('cestino', 'Cancella', function () { sdChiedi('Cancellare il sondaggio? Spariscono anche tutti i voti.', 'Cancella', function (b, f) { sdAzione('sondaggioCancella', { id: s.id }, b, function () { f.chiudi(); STATO.sdAperto = null; toast('Sondaggio cancellato'); }).catch(function () {}); }); }, true));
@@ -16797,7 +16901,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         if (r.stato === 'programmato') { STATO.sdAperto = null; STATO.sdLinguetta = 'programmati'; } else STATO.sdAperto = r.id;   // v12.2
       }).then(function (r) {
         if (!r) return;
-        STATO.documenti.then(function (d) { var s = sdTrova(d, r.id); if (s) (r.stato === 'programmato' ? sdFoglioProgrammato : sdFoglioPubblicato)(s); });
+        STATO.documenti.then(function (d) { var s = sdTrova(d, r.id); if (s) scadCollega('sd:' + s.id, s, function () { (r.stato === 'programmato' ? sdFoglioProgrammato : sdFoglioPubblicato)(s); }); });
       }).catch(function (x) { if (x && x.message) mostraErr(x.message); });
     });
     bBozza.addEventListener('click', function () {
