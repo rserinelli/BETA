@@ -635,7 +635,7 @@ async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];i
  if(!box.isConnected||F.some(f=>!f.naturalWidth)||scrollY>160){delete box.dataset.va;return}
  const cv=document.createElement('canvas'),R=3,B=125;cv.width=cv.height=(240+B*2)*R/1.5;const c=cv.getContext('2d'),z=cv.width/(240+B*2);cv.style.cssText=`position:absolute;pointer-events:none;left:${-B/2.4}%;top:${-B/2.4}%;width:${(240+B*2)/2.4}%;height:${(240+B*2)/2.4}%`;box.append(cv);
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
- im.style.opacity=0;(function giro_(n){if(!box.isConnected)return;const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr')}})(performance.now())}
+ im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected){ok();return}const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
    I personaggi si muovono per un po' e poi stanno fermi; un tocco li fa ripartire. Per una stanza nuova: una riga in STANZE. ===== */
@@ -686,16 +686,21 @@ function stanza(testa,id,ridis){if(id=='calendario')return stanzaCal(testa,ridis
  testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');l.append(im);l.append(h);
  const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),id=='sondaggi'?16000:14000)};
  if(ridis)q.classList.add('sv-ferma');else via();
- q.onclick=()=>{s.classList.remove('gia');str.innerHTML=str.innerHTML;orologi();via();const b=s.querySelector('.sv-ibox');if(b)b.click()};
+ s.via=via;q.onclick=()=>{if(s.classList.contains('sv-aspetta'))return;s.classList.remove('gia');str.innerHTML=str.innerHTML;orologi();via();const b=id=='sondaggi'&&s.querySelector('.sv-ibox');if(b)b.click()};
  if(!ridis)str.style.opacity=0;pronte(str).then(ok=>{if(ok){str.style.opacity='';return}if(!s.isConnected)return;const b=s.querySelector('.sv-ibox');if(b)b.replaceWith(im);testa.prepend(im);testa.querySelector('.tx').prepend(h);s.replaceWith(testa)});
  return im}
 document.addEventListener('click',e=>{TOCCO=null;const b=e.target.closest&&e.target.closest('button,a,[role=button]'),im=b&&b.querySelector('img.ill');if(im&&im.complete&&im.naturalWidth){const r=im.getBoundingClientRect();if(r.width)TOCCO={src:im.src,r,t:Date.now()}}},true);
+/* 13.96 (Rossana, 25/12: «metti tutte icone animate»): tutte le icone accanto al titolo si muovono, ma mai insieme alla stanza: prima l'icona, con la stanza in posa, poi la stanza.
+   Nei Sondaggi l'attesa è già dentro l'animazione dei voti (13.94) */
+function primaIcona(box,nome,id,apre,prima){const s=box.closest('.sv-stanza');if(!s||id=='sondaggi')return Promise.resolve(prima).then(()=>anima(box,nome));
+ if(s.classList.contains('sv-aspetta'))return;s.classList.add('sv-aspetta');let fatto=0;const via=()=>{if(fatto++)return;s.classList.remove('sv-aspetta');if(apre&&s.isConnected&&s.via)s.via()};
+ setTimeout(via,8000);return Promise.resolve(prima).then(()=>box.isConnected&&anima(box,nome)).then(via,via)}
 function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id]||id=='calendario')im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
- if(ANIMA[nome]&&!fermo&&(id=='sondaggi'||!im.closest('.sv-stanza'))){                       /* 13.84: nella stanza si muove solo la stanza («l'occhio si perde», Rossana, 24/12, 17:15) */
-  const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>anima(box,nome)}
- if(vola_&&box&&id=='sondaggi'&&(!t||Date.now()-t.t>700))anima(box,nome);   /* 13.94 (Rossana, 25/12): nei Sondaggi l'icona accanto al titolo si muove, poi volano i voti nella stanza (mai insieme) */
+ if(ANIMA[nome]&&!fermo&&im.getClientRects().length){                       /* 13.96: in Ricevimento e Divise l'icona non c'è, il disegno animato è già la stanza */
+  const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>primaIcona(box,nome,id)}
+ if(vola_&&box&&box.closest('.sv-stanza')&&(!t||Date.now()-t.t>700))primaIcona(box,nome,id,1);   /* 13.94 (Rossana, 25/12): nei Sondaggi l'icona accanto al titolo si muove, poi volano i voti nella stanza (mai insieme) */
  if(!vola_||fermo||!t||Date.now()-t.t>700||!im.animate)return;const b=im.getBoundingClientRect();if(!b.width)return;
- im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);vola(t.src,t.r,b,560).then(()=>{torna();if(box&&box.isConnected)anima(box,nome)})}
+ im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);const volo=vola(t.src,t.r,b,560).then(torna);if(box)primaIcona(box,nome,id,1,volo)}
 /* ===== la moneta: solo la prima volta che la famiglia riapre l'app dopo che il versamento è stato registrato ===== */
 const segno=s=>{let h=7;for(const c of String(s))h=h*31+c.charCodeAt(0)|0;return 'k'+(h>>>0).toString(36)};
 function monete(){if(P.VISTA.attiva||!P.STATO.miei)return;P.STATO.miei.then(async d=>{let m={};try{m=JSON.parse(leggiL('app4a_moneta')||'{}')||{}}catch(e){}let cade=0;const l=P.alunniCassa(d);if(!l.length)return;

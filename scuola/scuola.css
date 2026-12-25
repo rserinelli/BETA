@@ -115,7 +115,7 @@
 .sv-scena,.sv-mese,.sv-quadro,.sv-posto{display:block;width:100%;position:relative;overflow:hidden;aspect-ratio:400/172;padding:0;border:0;border-radius:14px;background:linear-gradient(var(--c1,#96bad8),var(--c2,#ecf3fa));--n:0;--sx:300px;--sy:30px;--c1:#8cc9ee;--c2:#e4f4fb;font-family:Nunito,sans-serif;text-align:left}
 .sv-scena{cursor:pointer;-webkit-tap-highlight-color:transparent}.sv-scena:focus-visible,.sv-suono:focus-visible{outline:3px solid #1f5f99;outline-offset:-3px}
 .sv-q .str{position:absolute;inset:0}.sv-q canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sv-q svg.sc{display:block;width:100%;height:100%}
-.sv-ferma *{animation-play-state:paused!important}
+.sv-ferma *,.sv-aspetta .sv-q *{animation-play-state:paused!important}
 .sv-apri{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#1c4587;padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2;font-weight:800}
 .sv-suono{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#1c4587;display:grid;place-items:center;padding:0;cursor:pointer}.sv-suono::before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(255,255,255,.92)}.sv-suono svg{position:relative}.sv-suono[aria-pressed=false]{color:#6b7686}
 @media(max-width:899px){.home-n4>.sv-casa,.home-n4>.sv-posto{width:auto}.home-n4>.sv-casa .sv-scena,.home-n4>.sv-posto{border-radius:0}}
@@ -385,3 +385,6 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 /* «luogo» ha la classe fermi, che blocca le camminate: qui i bambini camminano */
 .sv-q .arriva .fx{animation:sv-fx var(--t) steps(6) infinite;animation-delay:var(--d,0s)}.sv-q .arriva .fy{animation:sv-fy var(--t) steps(4) infinite;animation-delay:var(--d,0s)}
 .sv-q .piede{animation:sv-piede .8s ease-in-out infinite;animation-delay:var(--d,0s)}@keyframes sv-piede{0%,100%{transform:translateX(-.700px)}50%{transform:translateX(.700px)}}
+
+/* 13.96: l'icona che si muove nella linguetta non esce dal bordo */
+.sv-stanza .sv-ling .sv-ibox.gr{transform:translateX(2px) scale(1.3)}

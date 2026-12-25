@@ -369,6 +369,7 @@
   .tile .conta, .voce .conta { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--rosso);
     color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
   .tile .conta { position: absolute; top: 6px; right: 6px; }
+  .tile .conta.votati, .voce .conta.votati { background: #78c5f1; color: #12325f; }   /* v13.96: Sondaggi, ho votato in tutti */
   .voce .conta { margin-left: auto; }
   .tile .pallino-col { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; line-height: 1; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }   /* v12.7: pallino del colloquio */
   .tile .pallino-col.attesa { width: 32px; height: 32px; background: #ffd23c; } .tile .pallino-col.scuola { background: #0f5e57; } .tile .pallino-col.online { background: #5b21b6; }
@@ -446,6 +447,7 @@
   .doc .tx strong { display: block; font-weight: 700; }
   .doc .tx small { color: var(--muted); font-size: 13px; }
   .doc .freccia { color: var(--muted); }
+  .badge.fc-solo { background: #eef2f6 !important; color: #5a6b80 !important; }   /* v13.96 */
   .badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
     background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
   .etichetta { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand);
@@ -3690,6 +3692,21 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 .sc-h .sc-d b { display: block; font-size: 20px; font-weight: 900; color: #15243b; }
 .sc-h button.tx { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 40px; justify-content: center; }
 .hf-r.sc-h .tx b { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+.ag-prog { margin: 8px 0 4px; }
+.pg-r { display: grid; grid-template-columns: 38px 12px minmax(0,1fr); gap: 6px; position: relative; padding-bottom: 12px; }
+.pg-r b { font-size: 14px; line-height: 20px; }
+.pg-r i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--brand)); margin: 5px 1px; }
+.pg-r:not(:last-child)::after { content: ""; position: absolute; left: 49px; top: 15px; bottom: -5px; width: 2px; background: var(--c, var(--brand)); }
+.pg-r span { font-size: 15px; line-height: 20px; color: var(--ink); overflow-wrap: anywhere; }
+.pg-r small { display: block; font-size: 13px; color: var(--muted); } .pg-r small.genitori { color: var(--ink); font-weight: 800; }
+.ag-ev.con-prog .ag-ora { display: none !important; } .ag-ev.con-prog .pg-sotto { display: block; }
+.pg-in { display: grid; grid-template-columns: 130px minmax(0,1fr) 36px; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.pg-in input { width: 100%; min-width: 0; box-sizing: border-box; padding: 9px 8px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+.pg-in input[type=text] { grid-column: 1 / -1; grid-row: 2; } .pg-in .ev-doc-meno { grid-column: 3; }
+.pg-chi { grid-column: 1 / -1; display: flex; gap: 6px; }
+.pg-chi button { flex: 1; min-height: 36px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
+.pg-chi button.on { background: #d9f1fe; border-color: #78c5f1; color: #12325f; }
+.ev-prog { margin-bottom: 12px; }
 .ev-scad i { width: 24px; height: 24px; border: 2.5px solid var(--brand); border-radius: 50%; display: grid; place-items: center; color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .sc-ck *, .sc-via * { transition: none !important; animation: none !important; } }
 @media (max-width: 600px) { .cal-unico .cal-et.ist-fam { background: var(--c); } }
@@ -4173,7 +4190,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.95', SCRIPT_NECESSARIO = '13.95';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.96', SCRIPT_NECESSARIO = '13.96';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4919,7 +4936,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // v13.93: scadenza = «[scadenza]» nelle note (casella «È una scadenza») o segnata dallo script
   var RE_SCADENZA = /\s*\[scadenza\]\s*/gi;
   function scadSegnata(e) { return /\[scadenza\]/i.test(String((e && e.note) || '')); }
-  function eScadenza(e) { return !!(e && !e.colloquio && (e.scadenza || scadSegnata(e)) && !eVacanza(e) && !eCompleanno(e)); }
+  function eScadenza(e) { return !!(e && !e.colloquio && !e.fcCal && (e.scadenza || scadSegnata(e)) && !eVacanza(e) && !eCompleanno(e)); }
   function scadNascosta(e) { return eScadenza(e) && vedeComeDocente() && /pagament/i.test(e.calendario || ''); }   // i pagamenti delle famiglie non sono da fare per la scuola
   function linkEvento(e) {
     if (!e || e.colloquio || !e.note) return [];
@@ -4933,7 +4950,49 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   var SVG_LINK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg>';
   function megafonino() { return el('img', { classe: 'ev-meg', src: DIR_SEZIONI + 'megafono.webp', alt: 'Avviso', width: '26', height: '26' }); }
   function docEvento(e) { return docsEvento(e)[0] || ''; }
-  function notaEvento(e) { return String((e && e.note) || '').replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').replace(RE_SCADENZA, ' ').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }   // v13.48: gli a capo restano
+  /* v13.96 (Rossana, 25/12: «la adoro»): PROGRAMMA DELLA GIORNATA. Un appuntamento solo; nelle note «[programma]» e sotto una riga per orario:
+   * «8:45 Ponte d'Onore (solo studenti)». Si scrive dalla finestra dell'appuntamento o direttamente in Google Calendar. */
+  var RE_PROG = /\s*\[programma\]\s*(?:[^\S\n]*\d{1,2}[:.]\d{2}(?!\d)[^\n]*(?:\n|$))*/i;
+  var PER_CHI = { tutti: '', studenti: 'solo studenti', genitori: 'con i genitori' };
+  function programmaDi(e) {
+    var m = e && !e.colloquio && RE_PROG.exec(String(e.note || ''));
+    if (!m) return [];
+    return m[0].split('\n').map(function (r) {
+      var x = /^\s*(\d{1,2})[:.](\d{2})(?!\d)\s*[-–:]?\s*(.*)$/.exec(r), chi = 'tutti';
+      if (!x || +x[1] > 23 || +x[2] > 59 || !x[3].trim()) return null;
+      var cosa = x[3].trim().replace(/\s*\((solo (?:gli )?studenti|co[in] (?:i )?genitori)\)\s*$/i, function (t) { chi = /stud/i.test(t) ? 'studenti' : 'genitori'; return ''; });
+      return { ora: ('0' + x[1]).slice(-2) + ':' + x[2], cosa: cosa, chi: chi };
+    }).filter(Boolean).sort(function (a, b) { return a.ora < b.ora ? -1 : a.ora > b.ora ? 1 : 0; });
+  }
+  function oraBreve(h) { return String(h || '').replace(/^0/, ''); }
+  function testoProgramma(l) { return l.map(function (r) { return oraBreve(r.ora) + ' ' + r.cosa + (PER_CHI[r.chi] ? ' (' + PER_CHI[r.chi] + ')' : ''); }).join('\n'); }
+  function listaProgramma(l) {
+    return el('div', { classe: 'ag-prog' }, l.map(function (r) {
+      return el('div', { classe: 'pg-r' }, [el('b', { testo: oraBreve(r.ora) }), el('i', { 'aria-hidden': 'true' }), el('span', null, [r.cosa, PER_CHI[r.chi] ? el('small', { classe: r.chi, testo: PER_CHI[r.chi] }) : null])]);
+    }));
+  }
+  /** Le righe del programma nella finestra dell'appuntamento: ora, cosa, per chi. */
+  function sceltaProgramma(righe) {
+    var box = el('div', { classe: 'ev-prog' }), lista = el('div');
+    function riga(r) {
+      var o = el('input', { type: 'time', 'aria-label': 'Ora' }), c = el('input', { type: 'text', maxlength: '150', autocomplete: 'off', 'aria-label': 'Che cosa', placeholder: 'Che cosa' }), chi = r.chi || 'tutti';
+      o.value = r.ora || ''; c.value = r.cosa || '';
+      var pill = el('div', { classe: 'pg-chi', role: 'group', 'aria-label': 'Per chi' }, [['tutti', 'Tutti'], ['studenti', 'Studenti'], ['genitori', 'Genitori']].map(function (k) {
+        return el('button', { type: 'button', 'data-k': k[0], testo: k[1], onclick: function () { chi = k[0]; segna(); } });
+      }));
+      function segna() { Array.prototype.forEach.call(pill.children, function (b) { var si = b.getAttribute('data-k') === chi; b.classList.toggle('on', si); b.setAttribute('aria-pressed', si ? 'true' : 'false'); }); }
+      segna();
+      var n = el('div', { classe: 'pg-in' }, [o, c, el('button', { type: 'button', classe: 'ev-doc-meno', 'aria-label': 'Togli questo orario', testo: '−', onclick: function () { n.remove(); if (!lista.children.length) riga({}); } }), pill]);
+      n._v = function () { return { ora: o.value, cosa: c.value.replace(/\s+/g, ' ').trim(), chi: chi }; };
+      lista.appendChild(n); return o;
+    }
+    (righe.length ? righe : [{}, {}]).forEach(riga);
+    box.appendChild(lista);
+    box.appendChild(el('button', { type: 'button', classe: 'ev-doc-piu', testo: '+ Aggiungi un orario', onclick: function () { riga({}).focus(); } }));
+    box._valori = function () { return Array.prototype.map.call(lista.children, function (n) { return n._v(); }).filter(function (r) { return r.ora || r.cosa; }); };
+    return box;
+  }
+  function notaEvento(e) { return String((e && e.note) || '').replace(RE_PROG, '\n').replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').replace(RE_SCADENZA, ' ').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }   // v13.48: gli a capo restano
   // v13.7: calendario BARBARIGO istituto e giorni senza lezione (lo script 13.7 li segna; in mancanza vale il nome del calendario)
   function eIstituto(e) { return !!(e && (e.istituto || /\bistituto\b/i.test(e.calendario || ''))); }
   function eVacanza(e) { return !!(e && !e.ora && (e.vacanza || /no\s*lezion/i.test(e.calendario || ''))); }
@@ -5195,6 +5254,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           return (AVVISI_COL ? avvisiColAttuali(col).length : 0) + attesaAttuali(col).length;   // v11.28 (n. 75): senza quelli superati; v12.7: senza gli avvisi (tolti)
         })(colloquiDi(dati))
       };
+      STATO.sdManca = (sondaggiDi(dati) || []).some(function (s) { return sdDaVotare(s) || sdDaConfermare(s); });   // v13.96 (Rossana, 25/12): rosso finché manca un voto, poi azzurro
       STATO.pallinoCol = (function (col) {                                  // v12.7: il prossimo colloquio della famiglia (in attesa o confermato)
         var l = ((col && col.miei) || []).filter(function (c) { return (c.stato === 'attesa' || c.stato === 'confermato') && !colloquioPassato(c); }).sort(perData);
         return l.length ? { stato: l[0].stato, modo: modoDi(l[0].modo), data: l[0].data } : null;
@@ -5220,6 +5280,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         if (fr && fr.parentNode === b) b.insertBefore(badge, fr); else b.appendChild(badge);
       }
       badge.title = spiega[b.getAttribute('data-id')] || 'Novità';
+      if (b.getAttribute('data-id') === 'sondaggi') { badge.classList.toggle('votati', !STATO.sdManca); badge.title = STATO.sdManca ? 'Sondaggi aperti: manca il tuo voto' : 'Sondaggi aperti: hai già votato'; }   // v13.96
       badge.textContent = n > 9 ? '9+' : n;
     });
     Array.prototype.forEach.call(document.querySelectorAll('.tile[data-id="ricevimento"]'), function (b) {   // v12.7: pallino del colloquio
@@ -7207,7 +7268,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   /** Le scadenze non ancora passate, una volta sola, in ordine di data. */
   function scadFuture(dati) {
     var viste = {};
-    return futuri(elencoEventi(dati) || [], function (e) { return eScadenza(e) && e.id; }).filter(function (e) { if (viste[e.id]) return false; viste[e.id] = 1; return true; })
+    return futuri(elencoEventi(dati) || [], function (e) { return eScadenza(e) && e.id && !e.fc; }).filter(function (e) { if (viste[e.id]) return false; viste[e.id] = 1; return true; })
       .sort(function (a, b) { return fineEvento(a) < fineEvento(b) ? -1 : fineEvento(a) > fineEvento(b) ? 1 : 0; });
   }
   function scadScelta(e, spuntata, cambia) {
@@ -7499,6 +7560,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     STATO.documenti.then(function (r) {
       if (!elencoEventi(r)) { corpo.innerHTML = ''; corpo.appendChild(avvisoCalendario()); return; }
       dati = r; disegna();
+      STATO.calRidis = function () { if (corpo.isConnected) disegna(); };             // v13.96: quando arriva la Contabilità
     });
     return box;
   }
@@ -8666,10 +8728,45 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function isoDi(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function dataDa(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function fineEvento(e) { return e.fine && e.fine > e.data ? e.fine : e.data; }
+  /* ---------- v13.96 (Rossana, 25/12): il fondo cassa nel calendario viene dalla Contabilità («da versare»), solo per chi deve pagare. ----------
+   * Un appuntamento «fondo cassa» rimasto nel calendario non lo vede nessuno, tranne Rossana che deve poterlo cambiare o eliminare. */
+  function fcCalendario(e) { return !e.colloquio && /fondo\s*cassa/i.test(e.titolo || '') && !!(e.scadenza || scadSegnata(e) || /pagament/i.test(e.calendario || '')); }
+  var FC = { p: null, chi: '', l: [], v: 0 };
+  /** I «da versare» della famiglia. La Contabilità arriva a parte: quando è pronta (o cambia) il calendario aperto si ridisegna. */
+  function fcVoci() {
+    var p = STATO.miei, s = STATO.sessione || {}, chi = [s.email, s.vista || '', VISTA.attiva ? JSON.stringify(VISTA.scelta || '') : ''].join('|');
+    if (FC.p === p && FC.chi === chi) return FC.l;
+    if (FC.chi !== chi) { FC.l = []; FC.v++; }
+    FC.p = p; FC.chi = chi;
+    Promise.resolve(p).then(function (m) {
+      if (FC.p !== p || FC.chi !== chi) return;
+      var l = alunniCassa(m).filter(function (a) { return a.pendenze && a.pendenze.importo > 0; });
+      if (JSON.stringify(l.map(fcSegno)) === JSON.stringify(FC.l.map(fcSegno))) return;
+      FC.l = l; FC.v++;
+      if (STATO.calRidis) STATO.calRidis();
+    }, function () {});
+    return FC.l;
+  }
+  function fcSegno(a) { return [a.alunno, a.pendenze]; }
+  function fcEvento(a, piu, cal) {
+    var p = a.pendenze, oggi = oggiISO(), tardi = p.scadenza && p.scadenza < oggi;
+    return { fc: true, scadenza: true, id: p.chiave || '', titolo: 'Fondo cassa: ' + euro(p.importo) + (piu ? ' · ' + String(a.alunno).split(' ')[0] : '') + (tardi ? ' · scaduto il ' + dataCorta(p.scadenza) : ''),
+      data: p.scadenza || oggi, senzaGiorno: !p.scadenza, ora: '', oraFine: '', luogo: '', note: !p.scadenza ? 'Senza un giorno di scadenza' : p.ora ? 'Entro le ' + p.ora : '', calendario: cal.nome, colore: cal.colore, fcId: a.id || a.alunno };
+  }
+  function conFondoCassa(dati, lista) {
+    var mie = fcVoci(), cal = calendariGrezzi(dati).filter(function (c) { return /pagament/i.test(c.nome || ''); })[0] || { nome: 'BARBARIGO PAGAMENTI', colore: '#d50000' };
+    return lista.filter(function (e) { return adminVero() || !fcCalendario(e); }).map(function (e) {
+      if (!fcCalendario(e)) return e;
+      var c = {}; for (var k in e) c[k] = e[k]; c.fcCal = true; return c;
+    }).concat(vedeComeDocente() ? [] : mie.map(function (a) { return fcEvento(a, mie.length > 1, cal); }));
+  }
+  function calendariGrezzi(dati) { return dati && Array.isArray(dati.calendari) ? dati.calendari : []; }
+  function unGiorno(e) { return eScadenza(e) || !!e.fcCal; }                       // sta solo nel giorno in cui scade
   function elencoEventi(dati) {
     if (!dati || !Array.isArray(dati.eventi)) return null;
-    var pres = vedePreside();
-    if (dati._raggr !== dati.eventi || dati._pres !== pres) { dati._lista = raggruppaOgniGiorno(dati.eventi.map(coloreIstituto)); dati._raggr = dati.eventi; dati._pres = pres; }
+    var pres = vedePreside(); fcVoci();
+    var fc = FC.v + '|' + adminVero() + '|' + oggiISO();
+    if (dati._raggr !== dati.eventi || dati._pres !== pres || dati._fc !== fc) { dati._lista = conFondoCassa(dati, raggruppaOgniGiorno(dati.eventi.map(coloreIstituto))); dati._raggr = dati.eventi; dati._pres = pres; dati._fc = fc; }
     return dati._lista;
   }
   // v13.9: per il personale docente (maestra principale, preside, maestri) il calendario BARBARIGO Istituto è blu navy; per famiglie e Rossana grigio
@@ -8714,8 +8811,9 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // Appuntamenti da oggi in poi (quelli di più giorni già iniziati partono da oggi)
   function futuri(lista, filtro) {
     var oggi = oggiISO();
-    return lista.filter(function (e) { return fineEvento(e) >= oggi && (!filtro || filtro(e)); })
-      .map(function (e) { var c = {}; for (var k in e) c[k] = e[k]; c.giorno = eScadenza(e) ? fineEvento(e) : e.data < oggi ? oggi : e.data; return c; })   // v13.93: una scadenza sta nel giorno in cui scade
+    var tardi = function (e) { return !!e.fc && e.data < oggi && !scadFatta(e); };                 // v13.96: finché Rossana non registra il versamento resta da fare
+    return lista.filter(function (e) { return (fineEvento(e) >= oggi || tardi(e)) && (!filtro || filtro(e)); })
+      .map(function (e) { var c = {}; for (var k in e) c[k] = e[k]; c.giorno = tardi(e) ? oggi : unGiorno(e) ? fineEvento(e) : e.data < oggi ? oggi : e.data; return c; })   // v13.93: una scadenza sta nel giorno in cui scade
       .sort(function (a, b) { return a.giorno < b.giorno ? -1 : a.giorno > b.giorno ? 1 : perOrario(a, b); });
   }
   function eventiFuturi(dati) { return futuri(elencoEventi(dati) || [], calendarioVisibile); }
@@ -8742,7 +8840,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function eventiPerGiorno(dati) {
     var mappa = {};
     (elencoEventi(dati) || []).filter(calendarioVisibile).forEach(function (e) {
-      var d = dataDa(eScadenza(e) ? fineEvento(e) : e.data), fine = fineEvento(e), n = 0;
+      var d = dataDa(unGiorno(e) ? fineEvento(e) : e.data), fine = fineEvento(e), n = 0;
       while (isoDi(d) <= fine && n++ < 62) { (mappa[isoDi(d)] = mappa[isoDi(d)] || []).push(e); d.setDate(d.getDate() + 1); }
     });
     Object.keys(mappa).forEach(function (k) { mappa[k].sort(perOrario); });
@@ -8813,13 +8911,14 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return out.join('\r\n');
   }
   function codiceEvento(e) {
+    if (e.fc) return 'fc-' + String(e.fcId).replace(/[^\w]+/g, '-') + '-' + e.data.replace(/-/g, '') + '@app4a';   // v13.96: lo stesso anche se cambia la cifra
     var s = e.data + '|' + (e.ora || '') + '|' + e.titolo + '|' + (e.calendario || ''), h = 5381;
     for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
     return e.data.replace(/-/g, '') + '-' + h.toString(36) + '@app4a';
   }
   function esportaCalendario(dati) {
     var oggi = oggiISO();
-    var eventi = (elencoEventi(dati) || []).filter(function (e) { return fineEvento(e) >= oggi && calendarioVisibile(e); });
+    var eventi = (elencoEventi(dati) || []).filter(function (e) { return fineEvento(e) >= oggi && calendarioVisibile(e) && !e.fcCal && !(e.fc && (e.senzaGiorno || scadFatta(e))); });   // v13.96: il fondo cassa solo se è da pagare e ha un giorno
     if (!eventi.length) { toast('Nessun appuntamento da aggiungere: scegli almeno un calendario con il filtro'); return; }
     // v10.10: prima un foglio che spiega cosa succede (quanti, quali calendari, iPhone / Android, copia di oggi)
     var cal = calendariDi(dati), accesi = cal.filter(function (c) { return !STATO.calNascosti[c.nome]; });
@@ -8861,7 +8960,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       }
       righe.push(rigaIcs('SUMMARY:' + testoIcs(e.titolo)));
       if (e.luogo) righe.push(rigaIcs('LOCATION:' + testoIcs(e.luogo)));
-      var nota = [notaEvento(e), e.calendario ? '(' + e.calendario + ')' : ''].filter(Boolean).join('\n');   // v11.27: senza [doc:…]
+      var nota = [testoProgramma(programmaDi(e)), notaEvento(e), e.calendario ? '(' + e.calendario + ')' : ''].filter(Boolean).join('\n');   // v11.27: senza [doc:…]
       if (nota) righe.push(rigaIcs('DESCRIPTION:' + testoIcs(nota)));
       righe.push('END:VEVENT');
     });
@@ -8924,7 +9023,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (prima === undefined) prima = STATO.calPrima;
     var orario = e.ora ? [el('b', { testo: e.ora }), e.oraFine ? el('span', { testo: e.oraFine }) : null] : [el('b', { testo: eScadenza(e) ? 'Scade' : 'Tutto il giorno' })];
     var info = [];
-    if (fineEvento(e) > e.data && !e.gtot && !eScadenza(e)) { var f = dataDa(fineEvento(e)); info.push('fino a ' + GIORNI_SETT[f.getDay()].toLowerCase() + ' ' + f.getDate() + ' ' + MESI[f.getMonth()]); }
+    if (fineEvento(e) > e.data && !e.gtot && !unGiorno(e)) { var f = dataDa(fineEvento(e)); info.push('fino a ' + GIORNI_SETT[f.getDay()].toLowerCase() + ' ' + f.getDate() + ' ' + MESI[f.getMonth()]); }
     // l'indirizzo si tocca e apre Google Maps (sul telefono l'app Maps)
     var mappa = e.luogo ? el('a', { classe: 'ag-luogo', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.luogo),
       target: '_blank', rel: 'noopener', testo: '📍 ' + e.luogo }) : null;
@@ -8937,17 +9036,21 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       (e.data < oggiISO() ? 'iniziato ' + dataCorta(e.data) + ', fino al ' : 'dal ' + dataCorta(e.data) + ' al ') + dataCorta(fineEvento(e))])
       : e.gtot > 1 ? el('span', { classe: 'ag-durata' }, [el('em', { testo: 'giorno ' + e.gn + ' di ' + e.gtot }),
       'dal ' + dataCorta(e.data) + ' al ' + dataCorta(fineEvento(e))]) : null;
+    var prog = programmaDi(e);                                            // v13.96
+    if (prog.length) oraInizio = null;
     var oggiComp = eCompleanno(e) && giorniDa(e.giorno || e.data) === 0;
-    var vac = eVacanza(e), banda = !vac && eMultiGiorno(e) && !eScadenza(e), giu = (vac ? ' ag-vac' : banda ? ' ag-banda' : e.ora ? '' : ' tutto-g') + classeIstituto(e);      // v13.7: fascia dei giorni senza lezione; istituto; v13.9: più giorni = fascia
+    var vac = eVacanza(e), banda = !vac && eMultiGiorno(e) && !unGiorno(e), giu = (vac ? ' ag-vac' : banda ? ' ag-banda' : e.ora ? '' : ' tutto-g') + classeIstituto(e) + (prog.length ? ' con-prog' : '');      // v13.7: fascia dei giorni senza lezione; istituto; v13.9: più giorni = fascia
     if (vac || banda) { durata = null; info = []; oraInizio = null; }
     var card = colora(el('div', { classe: 'ag-ev' + (e.gn > 1 && !vac && !e.unico && !banda ? ' segue' : '') + (oggiComp ? ' compleanno-oggi' : '') + giu }, [
       el('div', { classe: 'ag-ora' + (compatta || vac || banda ? ' ag-extra' : '') }, orario),
       el('div', { classe: 'ag-tx' }, [
         el('strong', null, vac ? [iconaChiusuraEl(e.titolo, e.data, fineEvento(e), giorno), ' '].concat(testoFascia(null, periodoVacanza(e), e.titolo, true, true))
           : banda ? [eAvviso(e) ? megafonino() : null].concat(testoFascia(null, periodoEvento(e), titoloEvento(e), true), [eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null])
-          : [eAvviso(e) && !eScadenza(e) ? megafonino() : null, oraInizio, titoloEvento(e), eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
+          : [eAvviso(e) && !eScadenza(e) ? megafonino() : null, oraInizio, titoloEvento(e), e.fcCal ? el('span', { classe: 'badge fc-solo', testo: 'LO VEDI SOLO TU' }) : eventoNuovo(e, prima) ? el('span', { classe: 'badge', testo: 'NUOVO' }) : null]),
         eCompleanno(e) ? el('span', { classe: 'ag-frase', testo: fraseCompleanno(e) }) : null,       // v10.24
         durata,
+        prog.length ? el('small', { classe: 'pg-sotto' + '', testo: (e.ora ? oraBreve(e.ora) + (e.oraFine ? ' – ' + oraBreve(e.oraFine) : '') + ' · ' : '') + (prog.length === 1 ? '1 momento' : prog.length + ' momenti') }) : null,
+        prog.length ? el('div', { classe: extra }, [listaProgramma(prog)]) : null,
         info.length ? el('small', { classe: extra, testo: info.join(' · ') }) : null,
         mappa,
         notaEvento(e) ? el('small', { classe: extra + ' ag-nota' }, notaConLink(e)) : null,       // v13.38: gli indirizzi nelle note si toccano (come negli avvisi)
@@ -8984,7 +9087,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (/^(?:https?:\/\/|www\.)\S+$/i.test(t)) cima.figli = cima.figli.concat(testoConLink(t));      // l'indirizzo scritto per esteso: come negli avvisi
       else cima.figli.push(el('a', { classe: 'av-link', href: n.href, target: '_blank', rel: 'noopener' }, n.figli));
     };
-    String(e.noteF).replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').replace(RE_SCADENZA, ' ').trim().split(/(<\/?(?:b|i|u)>|<a href="[^"<>]*">|<\/a>)/).forEach(function (p, i) {
+    String(e.noteF).replace(RE_PROG, '\n').replace(RE_DOC_TUTTI, ' ').replace(RE_AVVISO, ' ').replace(RE_SCADENZA, ' ').trim().split(/(<\/?(?:b|i|u)>|<a href="[^"<>]*">|<\/a>)/).forEach(function (p, i) {
       var cima = pila[pila.length - 1], m;
       if (i % 2 === 0) { if (p) cima.figli = cima.figli.concat(pila.some(function (n) { return n.tag === 'a'; }) ? [chiaro(p)] : testoConLink(chiaro(p))); return; }
       if ((m = /^<([biu])>$/.exec(p))) { pila.push({ tag: m[1], figli: [] }); return; }
@@ -9018,7 +9121,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return !!(m && m.indexOf(e.ci) >= 0);
   }
   function azioniRossana(e) {
-    if (!STATO.sessione.amministratore || !e.id) return null;
+    if (!STATO.sessione.amministratore || !e.id || e.fc) return null;               // v13.96: il fondo cassa si cambia dalla Contabilità
     if (e.ci === CI_DIVISE ? !STATO.diviseGestibili : !STATO.calModificabili) return null;
     if (!gestibile(e)) {
       return el('span', { classe: 'ag-ripete ag-extra' }, [e.ripete ? '🔁 Si ripete ogni anno: si cambia da ' : 'Questo calendario si cambia da ',
@@ -9105,6 +9208,18 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (fDal.value && (!fAl.value || fAl.value < fDal.value)) fAl.value = fDal.value;
       if (fDal.value) dalPrima = fDal.value;
     });
+    // v13.96: «Programma a orari»: gli orari dell'appuntamento sono il primo del programma e «Finisce alle»
+    var righeP = divise ? [] : programmaDi(e), conProg = !divise && !(opz && opz.modulo) && !e.ogniGiorno;
+    var fProg = conProg ? el('input', { type: 'checkbox', role: 'switch' }) : null, boxP = conProg ? sceltaProgramma(righeP) : null;
+    var fFine = el('input', { type: 'time' }), campoFine = el('label', { classe: 'ev-campo pg-fine' }, [el('span', { testo: 'Finisce alle' }), fFine]);
+    fFine.value = righeP.length ? e.oraFine || '' : '';
+    var vuoleProg = function () { return !!(fProg && fProg.checked); };
+    var mostraProg = function () {
+      var si = vuoleProg();
+      [boxP, campoFine].forEach(function (n) { if (n) n.classList.toggle('nascosto', !si); });
+      fTutto.parentNode.classList.toggle('nascosto', si); fAl.parentNode.classList.toggle('nascosto', si);
+      if (si) { ore.classList.add('nascosto'); sceltaOgni.classList.add('nascosto'); } else mostraOre();
+    };
     var errore = el('p', { classe: 'ev-errore nascosto', role: 'alert' });
     var salva = el('button', { type: 'submit', classe: 'salva', testo: modo === 'duplica' ? 'Crea la copia' : 'Salva' });
     var velo = el('div', { classe: 'velo-doc' });
@@ -9123,6 +9238,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       ]),
       ore,
       sceltaOgni,
+      fProg ? el('label', { classe: 'ev-interr' }, [fProg, ' Programma a orari']) : null, boxP, conProg ? campoFine : null,
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Luogo (si apre su Maps)' }), fLuogo]),
       fIndir ? el('label', { classe: 'ev-interr' }, [fIndir, ' È l’indirizzo della scuola: ricordalo']) : null,
       el('label', { classe: 'ev-campo' }, [el('span', { testo: 'Note' }), fNote]),
@@ -9134,8 +9250,16 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       divise ? null : el('p', { classe: 'ev-google' }, ['Compleanni e altre ripetizioni (ogni settimana, ogni mese): ',
         el('a', { href: URL_GOOGLE_CALENDAR, target: '_blank', rel: 'noopener', testo: 'apri Google Calendar' })])
     ]);
+    if (fProg) { fProg.checked = righeP.length > 0; fProg.addEventListener('change', mostraProg); mostraProg(); [fDal, fAl].forEach(function (i) { i.addEventListener('change', function () { if (vuoleProg()) mostraProg(); }); }); }
     modulo.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      var pr = vuoleProg() ? boxP._valori().sort(function (a, b) { return a.ora < b.ora ? -1 : a.ora > b.ora ? 1 : 0; }) : [];
+      if (vuoleProg()) {
+        var manca = !pr.length ? 'Scrivi almeno un orario del programma.' : pr.some(function (r) { return !r.ora || !r.cosa; }) ? 'Ogni riga del programma vuole l’ora e che cosa si fa.'
+          : !fFine.value ? 'Scrivi a che ora finisce.' : fFine.value < pr[pr.length - 1].ora ? 'La fine non può venire prima dell’ultimo orario del programma.' : '';
+        if (manca) { errore.textContent = manca; errore.classList.remove('nascosto'); return; }
+        fTutto.checked = false; fAl.value = fDal.value; fOra.value = pr[0].ora; fOraF.value = fFine.value; ogni.v = 'fila';
+      }
       var t = fTitolo.value.replace(/\s+/g, ' ').trim(), dal = fDal.value, al = fAl.value || dal, tutto = fTutto.checked;
       var msg = !t ? 'Scrivi il titolo.' : !dal ? 'Scegli il giorno.' : al < dal ? 'Il giorno di fine viene prima di quello di inizio.'
         : (!tutto && (!fOra.value || !fOraF.value)) ? 'Scrivi gli orari, oppure scegli “Tutto il giorno”.'
@@ -9144,6 +9268,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       errore.classList.add('nascosto');
       var richiesta = { cal: scelto, titolo: t, dal: dal, al: al, tutto: tutto, ora: tutto ? '' : fOra.value, oraFine: tutto ? '' : fOraF.value,
         luogo: fLuogo.value.trim(), note: fNote.value.trim() };
+      if (pr.length) richiesta.note = ('[programma]\n' + testoProgramma(pr) + '\n\n' + richiesta.note).trim();   // v13.96
       var scelti = fDocs ? fDocs._valori() : [];
       if (scelti.length) richiesta.note = (scelti.map(function (id) { return '[doc:' + id + ']'; }).join(' ') + ' ' + richiesta.note).trim();   // v11.27: in testa, così non si perde; v13.7: uno dopo l'altro
       else if (divise && docEvento(e)) richiesta.note = ('[doc:' + docEvento(e) + '] ' + richiesta.note).trim();
@@ -17265,7 +17390,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       STATO.documenti.then(function (dati) {
         box.innerHTML = '';
         var colP = colloquiProssimi(dati, giorni);                     // v11.6: colloqui confermati (sempre in elenco)
-        var futuriTutti = dati && Array.isArray(dati.eventi) ? futuri(elencoEventi(dati) || [], function (e) { return !eScadenza(e) && (calendarioVisibile(e) || eAvviso(e)); }) : [];   // v13.73: un avviso si vede sempre
+        var futuriTutti = dati && Array.isArray(dati.eventi) ? futuri(elencoEventi(dati) || [], function (e) { return !eScadenza(e) && !e.fcCal && (calendarioVisibile(e) || eAvviso(e)); }) : [];   // v13.73: un avviso si vede sempre
         var tutti = futuriTutti.filter(function (e) { return -giorniDa(e.giorno) <= giorni; });
         var avanti = futuriTutti.filter(function (e) { return eAvviso(e) && !eVacanza(e) && -giorniDa(e.giorno) > giorni; });
         var vacanze = tutti.filter(eVacanza);                          // v13.7: giorni senza lezione in una fascia sola, in cima
@@ -18540,7 +18665,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
             var on = p === scelto;
             scatola.appendChild(el('button', { type: 'button', classe: 'ga-genbtn' + (on ? ' on' : '') + (p.uso ? '' : ' zero'), 'aria-pressed': on ? 'true' : 'false', disabled: p.uso ? null : 'disabled',
               onclick: function () { if (!p.uso || on) return; genScelto[k] = p.nome; disegna(g); } }, [
-              el('span', { classe: 'tx' }, [el('b', { testo: p.nome }), el('small', { testo: p.ultimo ? 'ultimo accesso ' + p.ultimo : 'non è ancora entrato' })]),
+              el('span', { classe: 'tx' }, [el('b', { testo: p.nome }), el('small', { testo: p.ultimo ? 'ultimo accesso ' + p.ultimo + (p.vista ? ' · ' + p.vista : '') : 'non è ancora entrato' })]),
               el('span', { classe: 'ga-num', testo: p.accessi + (p.accessi === 1 ? ' accesso' : ' accessi') })]));
           });
           var u = scelto && scelto.uso;
@@ -18601,14 +18726,14 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
             var zero = !f.accessi, k = 'fam' + f.alunno, aperto = !!apertoStat[k];
             if (!zero) pos = i + 1;
             var sotto = zero ? (fam0 ? 'Nessun genitore è ancora entrato' : 'Non è ancora entrato') :
-              [fam0 ? (f.totale === 1 ? '1 genitore' : f.entrati + ' genitori su ' + f.totale) : '', f.ultimo ? 'ultimo ' + f.ultimo : '', f.preferita ? 'apre di più: ' + f.preferita : ''].filter(String).join(' · ');
+              [fam0 ? (f.totale === 1 ? '1 genitore' : f.entrati + ' genitori su ' + f.totale) : '', f.ultimo ? 'ultimo ' + f.ultimo + (f.vista ? ' (' + f.vista + ')' : '') : '', f.preferita ? 'apre di più: ' + f.preferita : ''].filter(String).join(' · ');
             var corpo = el('span', { classe: 'tx' }, [
               el('span', { classe: 'ga-voce-testa' }, [el('b', { testo: chiE(f.alunno) }), el('span', { classe: 'ga-num', testo: String(f.accessi) })]),
               el('span', { classe: 'ga-bar' }, [el('i', { style: 'width:' + Math.round(f.accessi / maxA * 100) + '%' })]),
               el('small', { testo: sotto })]);
             var conUso = f.genitori.some(function (p) { return p.uso; });                // v12.17: con lo script 12.11 i genitori si toccano
             if (aperto && !conUso) corpo.appendChild(el('span', { classe: 'ga-fam-dett' }, f.genitori.map(function (p) {
-              return el('span', { classe: 'riga' + (p.accessi ? '' : ' zero') }, [el('span', null, [el('b', { testo: p.nome }), el('small', { testo: p.ultimo ? 'ultimo accesso ' + p.ultimo : 'non è ancora entrato' })]),
+              return el('span', { classe: 'riga' + (p.accessi ? '' : ' zero') }, [el('span', null, [el('b', { testo: p.nome }), el('small', { testo: p.ultimo ? 'ultimo accesso ' + p.ultimo + (p.vista ? ' · ' + p.vista : '') : 'non è ancora entrato' })]),
                 el('span', { classe: 'ga-num', testo: p.accessi + (p.accessi === 1 ? ' accesso' : ' accessi') })]);
             })));
             card.appendChild(el('button', { type: 'button', classe: 'ga-riga' + (zero ? ' zero' : '') + (i === 0 ? ' prima' : ''), 'aria-expanded': aperto ? 'true' : 'false',
