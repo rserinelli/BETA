@@ -4190,7 +4190,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.96', SCRIPT_NECESSARIO = '13.96';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.98', SCRIPT_NECESSARIO = '13.96';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4691,7 +4691,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return SCU.via;
   }
   function scuolaPonte() {
-    return { el: el, STATO: STATO, VISTA: VISTA, prova: IN_PROVA, vaiA: vaiA, toast: toast, chiama: chiama, adminVero: adminVero, elencoEventi: elencoEventi, giorniSenzaLezione: giorniSenzaLezione,
+    return { el: el, STATO: STATO, VISTA: VISTA, prova: IN_PROVA, vaiA: vaiA, toast: toast, chiama: chiama, adminVero: adminVero, elencoEventi: elencoEventi, programmaDi: programmaDi, giorniSenzaLezione: giorniSenzaLezione,
       daHome: function () { return SCU.daHome; }, eCompleanno: eCompleanno, nomeCompleanno: nomeCompleanno, alunniCassa: alunniCassa,
       orario: function () { var o = null; ((STATO.dati && STATO.dati.pagine) || []).forEach(function (p) { (p.blocchi || []).forEach(function (b) { if (b.tipo === 'orario') o = b; }); }); return o; },
       SD_TXT: SD_TXT, sdAllElenco: sdAllElenco, sdBloccoScelta: sdBloccoScelta, sdCnData: sdCnData, sdCnDataCard: sdCnDataCard, sdCnSomma: sdCnSomma, sdConParte: sdConParte, sdConQD: sdConQD, sdContinuaDa: sdContinuaDa, sdContinuaRiquadro: sdContinuaRiquadro, sdDaConfermare: sdDaConfermare, sdDataParti: sdDataParti, sdDateRisposte: sdDateRisposte, sdDomande: sdDomande, sdHaSi: sdHaSi, sdIdeeNuove: sdIdeeNuove, sdInTesta: sdInTesta, sdLivPill: sdLivPill, sdMancaBox: sdMancaBox, sdMie: sdMie, sdModMia: sdModMia, sdModSotto: sdModSotto, sdModTitolo: sdModTitolo, sdModello: sdModello, sdNumeriChiusi: sdNumeriChiusi, sdOrdinePunti: sdOrdinePunti, sdPartecipaCaso: sdPartecipaCaso, sdParti: sdParti, sdPillProp: sdPillProp, sdPillTempo: sdPillTempo, sdPrincipale: sdPrincipale, sdPulisci: sdPulisci, sdPuntiRiga: sdPuntiRiga, sdQuandoVoto: sdQuandoVoto, sdQuantiTesta: sdQuantiTesta, sdRisScelta: sdRisScelta, sdRisposto: sdRisposto, sdRisultati: sdRisultati, sdStrato: sdStrato, sdSvg: sdSvg, sdTiUna: sdTiUna, sdTuttiInsieme: sdTuttiInsieme, sdUguali: sdUguali, sdAzione: sdAzione, sdTocca: sdTocca, sdElenco: sdElenco,
@@ -5072,6 +5072,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return out.reduce(function (a, x, i) { if (i) a.push(' '); a.push(x); return a; }, []);
   }
   function eMultiGiorno(e) { return !!(e && !e.colloquio && fineEvento(e) > e.data); }
+  /** v13.98 (Rossana, 25/12): periodo in corso = solo la chiusura; futuro o già finito = inizio e fine. In tutte le viste. */
+  function inCorso(e) { var o = oggiISO(); return e.data <= o && fineEvento(e) >= o; }
   function periodoEvento(e) {
     if (!e.ora) return periodoVacanza(e);
     if (e.ogniGiorno) { var hh = function (x) { return String(x || '').replace(/^0(\d)/, '$1'); };   // «lun 1 – gio 10 dic · ogni giorno 9:00–13:00»
@@ -5079,13 +5081,13 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var corta = function (iso) { var d = dataDa(iso); return GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); };
     var h = function (x) { return String(x || '').replace(/^0(\d)/, '$1'); };          // «8:00», non «08:00»
     var fine = corta(fineEvento(e)) + (e.oraFine ? ', ' + h(e.oraFine) : '');
-    return e.data < oggiISO() ? 'fino a ' + fine : corta(e.data) + ', ' + h(e.ora) + ' – ' + fine;
+    return inCorso(e) ? 'fino a ' + fine : corta(e.data) + ', ' + h(e.ora) + ' – ' + fine;
   }
   function periodoVacanza(e) {                                                       // «mar 8 dic» · «lun 7 dic – mar 8 dic» · «fino a mar 8 dic»
     var corta = function (iso) { var d = dataDa(iso); return GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); };   // v13.9: sempre con il giorno
-    var fine = fineEvento(e), oggi = oggiISO();
+    var fine = fineEvento(e);
     if (fine === e.data) return corta(e.data);
-    return e.data < oggi ? 'fino a ' + corta(fine) : corta(e.data) + ' – ' + corta(fine);
+    return inCorso(e) ? 'fino a ' + corta(fine) : corta(e.data) + ' – ' + corta(fine);
   }
   /** v12.42: l'appuntamento creato dopo la pubblicazione di un modulo ha nelle note il link «#modulo-MD..»: pulsante «Apri il modulo». */
   function moduloDiEvento(e) {
@@ -7452,7 +7454,11 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
             if (viste[codiceEvento(e)]) return; viste[codiceEvento(e)] = 1;        // la chiusura una volta sola, in cima
             corpo.appendChild(el('div', { classe: 'ag-vac-riga' }, [rigaEvento(e, undefined, true)]));
           });
-          g.tutti.forEach(function (e) { colonna.appendChild(voceGiorno(e, iso, true)); });
+          g.tutti.forEach(function (e) {
+            if (!eMultiGiorno(e) || unGiorno(e)) { colonna.appendChild(voceGiorno(e, iso, true)); return; }
+            if (viste[codiceEvento(e)]) return; viste[codiceEvento(e)] = 1;        // v13.98: anche gli altri periodi una volta sola, in cima come le chiusure
+            corpo.appendChild(el('div', { classe: 'ag-vac-riga' }, [rigaEvento(e, undefined, true)]));
+          });
           lista.appendChild(el('div', { classe: 'ag-giorno sett' + (colonna.children.length ? '' : ' sc-nulla') + (iso === oggi ? ' oggi' : '') }, [dataEl(iso), colonna]));
         }
         corpo.appendChild(lista);

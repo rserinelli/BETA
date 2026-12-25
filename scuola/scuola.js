@@ -52,7 +52,9 @@ function scene(e,comp){
  return []}
 /* stesso ordine di RIC e di RIC_SCENE */
 const RIC_RE=[/inizio scuola|ponte d.onore/i,/nonni/i,/messa.*(inaugur|inizio)/i,/perugia/i,/planetario/i,/foto.*natal/i,/burrasca/i,/mercatin/i,/spettacolo.*natal/i,/ritmica.*apert/i,/fisica/i,/campo scuola/i,/ultimo giorno/i];
-function leggiCal(dati){const l=P.elencoEventi(dati);if(!l)return;const M={};EV=[];ESCE={};
+/* 13.98: una giornata con il programma vale come i suoi momenti («Festa dei nonni: Giochi di una volta»), così scene e ricordi restano quelli di prima */
+const momenti=e=>{const r=e&&!e.fine&&P.programmaDi?P.programmaDi(e):[];return r.length?r.map((x,i)=>({...e,titolo:e.titolo+': '+x.cosa,ora:x.ora,oraFine:(r.slice(i+1).find(y=>y.ora>x.ora)||{ora:e.oraFine}).ora})):[e]};
+function leggiCal(dati){const l=(P.elencoEventi(dati)||[]).flatMap(momenti);if(!P.elencoEventi(dati))return;const M={};EV=[];ESCE={};
  for(const e of l){if(!e||!e.data)continue;const c=P.eCompleanno(e)?String(P.nomeCompleanno(e)).trim().split(/\s+/)[0]:'';
   const u=/uscita\s+(1[1-5])[:.](\d\d)/i.exec(e.titolo||'');if(u&&!/spettacolo/i.test(e.titolo)&&e.ora)ESCE[e.data]=+u[1]+u[2]/60;
   if(/ultimo giorno di scuola/i.test(e.titolo||''))ANNO.a=e.data;if(/inizio scuola/i.test(e.titolo||''))ANNO.da=e.data;
