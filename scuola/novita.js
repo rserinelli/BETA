@@ -46,13 +46,39 @@ const LIBRI=[
  {t:7500,h:'Stampate come volete',p:'Con le annotazioni o con la pagina pulita, una pagina o tante insieme.',a:'Comincia',
   v:()=>`<div class="nv-q nx-st"><div class="nx-sf nx-sa">${fogl(1)}<b>Con annotazioni</b></div><div class="nx-sf nx-sb">${fogl(0)}<b>Pagina pulita</b></div><i class="nx-dito"></i></div>`}];
 
+/* 14.10 (Rossana, 26/12, 12:42): le schermate si aprono dal «?» come un foglio accartocciato che si distende, e chiudendosi ci tornano dentro.
+   Il foglio è un poligono di 16 punti (P0 disteso → P2 pallina) con le pieghe disegnate sopra; le pieghe sono sempre le stesse. */
+const P0=[[0,0],[25,0],[50,0],[75,0],[100,0],[100,25],[100,50],[100,75],[100,100],[75,100],[50,100],[25,100],[0,100],[0,75],[0,50],[0,25]],
+P1=[[5,6],[27,1],[48,5],[77,0],[94,7],[100,27],[95,49],[99,74],[93,95],[73,99],[52,94],[24,100],[7,93],[1,72],[6,51],[0,24]],
+P2=[[19,17],[33,5],[51,8],[70,3],[84,18],[97,33],[91,51],[98,69],[82,84],[67,97],[49,91],[31,96],[16,82],[3,67],[9,49],[2,32]],
+taglio=q=>'polygon('+q.map(x=>x[0]+'% '+x[1]+'%').join(',')+')';
+const PIEGHE=(()=>{const N=5,v=(i,j)=>[i%N?i*20+((i*7+j*13)%9-4)*1.9:i*20,j%N?j*20+((i*11+j*5)%9-4)*1.9:j*20].join(' ');let h='';
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=v(i,j),b=v(i+1,j),c=v(i+1,j+1),d=v(i,j+1),k=(i*5+j*3)%4;
+  h+=[k%2?[a,b,c]:[a,b,d],k%2?[a,c,d]:[b,c,d]].map((t,z)=>{const o=(i*3+j*7+z*4)%7;return `<path d="M${t.join('L')}z" fill="${o<3?'#fff':'#12406b'}" opacity="${o<3?.25+o*.2:.04+(o-3)*.07}"/>`}).join('')}
+ return `<svg class="nx-pie" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${h}</svg>`})();
+/* chiude=false: dalla pallina al foglio. Restituisce la promessa della fine, o null se il punto non si vede (allora si sfuma come prima) */
+function foglioVola(box,punto,chiude){
+  const e=punto&&punto(),q=e&&e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+  if(!box.animate||!q||!q.width||q.top<0||q.bottom>h||q.left<0||q.right>w)return null;
+  const x=q.left+q.width/2-w/2,y=q.top+q.height/2-h/2,k=w/h,t=(m,g,s,sy)=>`translate(${x*m}px,${y*m}px) rotate(${g}deg) scale(${s},${sy})`,fin=q.width/w;
+  const F=[{offset:0,transform:t(0,0,1,1),clipPath:taglio(P0),easing:'cubic-bezier(.4,0,.6,1)'},{offset:.36,transform:t(.12,-3,.74,.62),clipPath:taglio(P1),easing:'linear'},
+   {offset:.68,transform:t(.5,9,.34,.34*k),clipPath:taglio(P2),easing:'cubic-bezier(.3,0,.7,1)'},{offset:1,transform:t(1,55,fin,fin*k),clipPath:taglio(P2)}];
+  box.style.animation='none';box.style.pointerEvents='none';box.insertAdjacentHTML('beforeend',PIEGHE);
+  const pie=box.lastElementChild,op={duration:chiude?620:560,direction:chiude?'normal':'reverse',fill:'both'};
+  pie.animate([{opacity:0},{opacity:.85,offset:.4},{opacity:1}],op);
+  const a=box.animate(F,op);
+  return new Promise(ok=>{let gia;const via=()=>{if(gia)return;gia=1;if(!chiude){a.cancel();pie.remove();box.style.pointerEvents=''}ok(e)};a.onfinish=via;setTimeout(via,op.duration+250)});
+}
 /* fine() = chiusa in qualunque modo; apri() = toccato «Apri il calendario» */
-function novita(dove,fine,apri,quale,aiuto){                              /* quale: 'libri' o il calendario; aiuto: riaperte dal «?» */
+function novita(dove,fine,apri,quale,aiuto,punto){                              /* quale: 'libri' o il calendario; aiuto: riaperte dal «?»; punto(): da dove escono e dove rientrano */
   const LIB=quale=='libri',SCHERMATE=LIB?LIBRI:CALENDARIO;
   const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,box=document.createElement('div');
   let n=0,giu=0,lungo=false,timer,finita=false;
   box.className='nv'+(LIB?' nx-lib':'');box.tabIndex=-1;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',LIB?'Come si studia sul libro':aiuto?'Come funziona il calendario':'Novità del calendario');
-  const chiudi=f=>{if(finita)return;finita=true;removeEventListener('keydown',tasti);document.removeEventListener('visibilitychange',occhio);box.classList.add('nx-via');setTimeout(()=>{box.remove();f&&f()},calmo?0:300)};
+  const chiudi=(f,subito)=>{if(finita)return;finita=true;removeEventListener('keydown',tasti);document.removeEventListener('visibilitychange',occhio);ferma(true);
+    const via=()=>{box.remove();f&&f()},vola=!calmo&&!subito&&foglioVola(box,punto,true);
+    if(vola)vola.then(e=>{via();e.isConnected&&e.animate([{transform:'none'},{transform:'scale(1.45)'},{transform:'none'}],{duration:320,easing:'ease-out'})});
+    else{box.classList.add('nx-via');setTimeout(via,calmo?0:300)}};
   const vai=k=>{if(finita)return;if(k>=SCHERMATE.length)return chiudi(fine);n=Math.max(0,k);disegna()};
   const ferma=s=>box.classList.toggle('nx-fermo',s);
   function disegna(){
@@ -72,7 +98,9 @@ function novita(dove,fine,apri,quale,aiuto){                              /* qua
   function occhio(){ferma(document.hidden)}
   addEventListener('keydown',tasti);document.addEventListener('visibilitychange',occhio);
   if(/\/BETA\//.test(location.pathname))box.style.paddingBottom='44px';                    /* la striscia PROVA */
-  dove.appendChild(box);disegna();box.focus({preventScroll:true});return ()=>chiudi(null);
+  dove.appendChild(box);disegna();box.focus({preventScroll:true});
+  const esce=!calmo&&foglioVola(box,punto,false);if(esce){ferma(true);esce.then(()=>{if(!finita&&!document.hidden)ferma(false)})}
+  return ()=>chiudi(null,true);
 }
 const stile=document.createElement('style');stile.textContent=`/* righe del calendario, come nell'app */
 .nv .nx-r{display:grid;grid-template-columns:34px 38px minmax(0,1fr);gap:8px;align-items:center;height:64px}
@@ -85,6 +113,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv{--bg:#edf5fb;--ink:#15243b;--muted:#5a6b80;--line:#d6e4ef;--brand:#1f5f99;position:fixed;inset:0;z-index:900;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(#cfe8f7,#f4fafe 62%,#fff);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;animation:nvE .3s}
 .nv.nx-via{opacity:0;transform:scale(.97);transition:.3s}
 .nv:focus{outline:0}
+.nv>.nx-pie{position:absolute;inset:0;width:100%;max-width:none;height:100%;pointer-events:none}
 .nv>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
 .nv button{font-family:inherit;cursor:pointer}
 .nv button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
