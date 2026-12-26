@@ -26,11 +26,11 @@ const CALENDARIO=[
 <div style="--i:1"><h3>Lunedì 11 gennaio</h3>${riga(...MOD)}</div>
 <div style="--i:2">${sett()}</div><div class="nx-fine"><h3>Gennaio 2027</h3><div class="nx-m">${mese()}</div></div></div></div>`}];
 
+/* 14.09 (Rossana, 26/12, 12:26): tolta la schermata dei due gommini: ciò che si capisce da solo non si spiega. */
 /* 14.07 (Rossana, 26/12, 12:12): titolo e spiegazione SOPRA l'animazione, in tutte le schermate. */
 /* 14.06 (Rossana, 26/12/2026): le schermate dei Libri. Pagina e scritte sono inventate, i segni sono quelli dell'app */
 const foglio=(d,h=214)=>`<svg class="nx-fo" viewBox="0 0 320 ${h}"><rect x="1" y="1" width="318" height="${h-2}" rx="12" fill="#fff" stroke="#d6e4ef" stroke-width="2"/>${d}</svg>`;
 const tx=(x,y,t,c='#15243b',s=15,w=700,l=0)=>`<text ${l?`textLength="${l}" lengthAdjust="spacingAndGlyphs" `:''}x="${x}" y="${y}" fill="${c}" font-size="${s}" font-weight="${w}">${t}</text>`;
-const gom=w=>{const x=22-w/2,q=Math.min(4,w/2.6);return `<svg viewBox="0 0 44 44"><g transform="rotate(38 22 22)" stroke="#22324a" stroke-width="1.6" stroke-linejoin="round"><rect x="${x}" y="6" width="${w}" height="32" rx="${q}" fill="#5aa9e6"/><path d="M${x} 25h${w}v9.500a${q} 3.500 0 01-${q} 3.500h-${w-2*q}a${q} 3.500 0 01-${q}-3.500z" fill="#f58ea8"/><path d="M${x} 21.500h${w}v4h-${w}z" fill="#fff"/></g></svg>`};
 const fogl=si=>{const l=(y,w)=>`<path d="M12 ${y}h${w}" stroke="#9fb0c3" stroke-width="3" stroke-linecap="round"/>`;return `<svg viewBox="0 0 64 74"><path d="M5 3h42l12 12v56H5z" fill="#fff" stroke="#1c4587" stroke-width="2.500" stroke-linejoin="round"/><path d="M47 3v12h12" fill="#d9f1fe" stroke="#1c4587" stroke-width="2.500" stroke-linejoin="round"/>${si?'<path d="M12 24h36" stroke="#ffe135" stroke-width="10" stroke-linecap="round"/>':''}${l(24,36)+l(35,40)+l(46,24)}${si?'<path d="M12 60c4-9 7-9 7-2s4 6 6-1 5-5 5 0 4 5 7-1 5-4 6 0 4 3 7-1" fill="none" stroke="#1a4fc4" stroke-width="3" stroke-linecap="round"/><path d="M41 45l4 4 8-10" fill="none" stroke="#d02a2a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>':l(57,34)}</svg>`};
 const PZ=y=>tx(20,y,'La pizza è divisa in 8 fette uguali.','#15243b',15,700,240);   /* larghezze fisse: i segni cadono giusti con qualunque carattere */
 const FRASI=PZ(64)+tx(20,92,'Tommaso ne mangia 3:')+tx(20,120,'ha mangiato','#15243b',15,700,84)+tx(112,120,'tre ottavi','#15243b',15,700,66)+tx(186,120,'della pizza.','#15243b',15,700,80);
@@ -40,9 +40,7 @@ const LIBRI=[
  {t:7500,h:'Si studia sul libro',p:'Evidenziate, sottolineate, cerchiate. La pagina vera sotto resta sempre pulita.',
   v:()=>`<div class="nv-q">${foglio(TIT+'<path class="nx-l nx-g1" pathLength="1" d="M16 59H264" stroke="#ffe135" stroke-width="19"/>'+FRASI+'<path class="nx-l nx-g2" pathLength="1" d="M150 101c-26-2-47 5-47 14s18 15 43 15 41-6 41-15-16-15-44-13" fill="none" stroke="#d02a2a" stroke-width="3" stroke-linecap="round"/>',142)}<div class="nx-col"><i style="background:#ffe135"></i><i style="background:#a8f0a0"></i><i style="background:#ffb8d6"></i><i style="background:#a6e0ff"></i><i class="nx-arco">+</i></div></div>`},
  {t:7500,h:'Toccate e scrivete',p:'La scritta prende la misura dello spazio. Con le due A la fate più piccola o più grande.',
-  v:()=>`<div class="nv-q">${foglio(tx(20,34,'Quante fette sono rimaste?')+'<path d="M20 112H300" stroke="#7d8ea3" stroke-width="2.500" stroke-dasharray="1 7" stroke-linecap="round"/><g class="nx-batti"><text x="24" y="106" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#1a4fc4" font-size="21" font-weight="600">Sono rimaste cinque fette</text></g>'+tx(20,162,'In cifre:')+'<rect x="92" y="142" width="30" height="30" rx="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/><text class="nx-cinque" x="107" y="164" text-anchor="middle" fill="#1a4fc4" font-size="20" font-weight="700">5</text>',188)}<div class="nx-aa"><b>A</b><b>A</b></div><i class="nx-dito"></i></div>`},
- {t:7500,h:'Due gommini',p:'Quello sottile toglie un pezzetto, quello grosso cancella in fretta.',
-  v:()=>`<div class="nv-q">${foglio('<mask id="nvMa" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="160"><rect width="320" height="160" fill="#fff"/><path class="nx-l nx-m1" pathLength="1" d="M196 40V74" stroke="#000" stroke-width="16"/><path class="nx-l nx-m2" pathLength="1" d="M4 116H316" stroke="#000" stroke-width="66"/></mask><g mask="url(#nvMa)"><path d="M16 57H264" stroke="#ffe135" stroke-width="20"/><path d="M22 122c16-26 26-26 26-6s15 18 22-3 19-17 19 0 14 17 26-3 19-13 21 0 14 11 26-3 22-10 24 0 16 9 28-3 22-9 26 0" fill="none" stroke="#1a4fc4" stroke-width="4" stroke-linecap="round"/></g>'+PZ(62),150)}<span class="nx-gom nx-go1">${gom(8)}</span><span class="nx-gom nx-go2">${gom(20)}</span></div>`},
+  v:()=>`<div class="nv-q">${foglio(tx(20,34,'Quante fette sono rimaste?')+'<text x="24" y="106" fill="#1a4fc4" font-size="21" font-weight="600">Sono rimaste cinque fette</text><rect class="nx-batti" x="20" y="82" width="292" height="30" fill="#fff"/><path d="M20 112H300" stroke="#7d8ea3" stroke-width="2.500" stroke-dasharray="1 7" stroke-linecap="round"/>'+tx(20,162,'In cifre:')+'<rect x="92" y="142" width="30" height="30" rx="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/><text class="nx-cinque" x="107" y="164" text-anchor="middle" fill="#1a4fc4" font-size="20" font-weight="700">5</text>',188)}<div class="nx-aa"><b>A</b><b>A</b></div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Si salva da solo',p:'Lo ritrovate su telefono e tablet. Lo vede solo la vostra famiglia, non le maestre.',
   v:()=>`<div class="nv-q nx-due"><div class="nx-tel">${mini}</div><svg class="nx-fr" viewBox="0 0 40 24"><path d="M3 12h32M27 4l8 8-8 8" fill="none" stroke="#c99212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="nx-tab">${mini}</div><span class="nx-salv">${si}Salvato</span></div>`},
  {t:7500,h:'Stampate come volete',p:'Con le annotazioni o con la pagina pulita, una pagina o tante insieme.',a:'Comincia',
@@ -166,17 +164,12 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-col i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #b5cfe1;font:900 15px/1 Nunito,sans-serif;color:#1f5f99;animation:nvP .6s 3.8s}
 .nv .nx-col i:nth-child(2){animation-delay:3.95s}.nv .nx-col i:nth-child(3){animation-delay:4.1s}.nv .nx-col i:nth-child(4){animation-delay:4.25s}.nv .nx-col i:nth-child(5){animation-delay:4.4s}
 .nv .nx-arco{background:radial-gradient(#fff 48%,transparent 50%),conic-gradient(red,#ff0,#0c6,#0cf,#33f,#f0c,red)}
-.nv .nx-batti{animation:nvBt 1.7s 1.9s both steps(25)}
+.nv .nx-batti{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0);animation:nvBt 1.7s 1.9s backwards steps(25)}   /* 14.09: un velo bianco che si ritira; clip-path su iPhone tagliava «fette» */
 .nv .nx-cinque{animation:nvE .3s 5.6s both}
 .nv .nx-aa{position:absolute;left:30px;top:54px;display:flex;align-items:center;background:#fff;border:1.5px solid #c99212;border-radius:99px;box-shadow:0 4px 12px rgba(20,50,90,.16);color:#1c4587;animation:nvE .3s 3.8s both}
 .nv .nx-aa b{padding:0 14px;font-size:14px;line-height:34px}.nv .nx-aa b+b{border-left:1.5px solid #ecdcb4;font-size:22px}
-.nv .nx-l2 .nx-dito,.nv .nx-l5 .nx-dito{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(21,36,59,.28);opacity:0;animation:nvD 1.5s .5s}
+.nv .nx-l2 .nx-dito,.nv .nx-l4 .nx-dito{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(21,36,59,.28);opacity:0;animation:nvD 1.5s .5s}
 .nv .nx-l2 .nx-dito{left:16%;top:46%}
-.nv .nx-m1{animation-delay:1.6s;animation-duration:.8s}.nv .nx-m2{animation-delay:3.9s;animation-duration:1.4s}
-.nv .nx-gom{position:absolute;width:58px;height:58px;opacity:0}
-.nv .nx-gom svg{display:block;width:100%;height:100%}
-.nv .nx-go1{left:calc(12px + (100% - 24px)*.6125 - 14px);top:4px;animation:nvG1 2s 1.1s both}
-.nv .nx-go2{left:2px;top:calc(100% - 82px);animation:nvG2 2.4s 3.4s both}
 .nv .nx-due{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px 12px 58px}
 .nv .nx-due svg{display:block;width:100%}
 .nv .nx-tel,.nv .nx-tab{flex:none;overflow:hidden;border:6px solid #22324a;border-radius:14px;background:#fff}
@@ -191,11 +184,9 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-sf{position:relative;isolation:isolate;overflow:hidden}
 .nv .nx-sf::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fbe08a,#e9b93a);animation:nvSa 5s both}
 .nv .nx-sb::before{animation-name:nvSb}
-.nv .nx-l5 .nx-dito{left:70%;top:44%;animation-delay:1.6s}
+.nv .nx-l4 .nx-dito{left:70%;top:44%;animation-delay:1.6s}
 @keyframes nvL{from{stroke-dashoffset:1.1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0}}
-@keyframes nvBt{from{clip-path:inset(-9px 100% -9px 0)}to{clip-path:inset(-9px -2% -9px 0)}}
-@keyframes nvG1{0%{opacity:0;transform:translateY(-14px)}20%,25%{opacity:1;transform:none}65%{opacity:1;transform:translateY(38px)}100%{opacity:0;transform:translateY(46px)}}
-@keyframes nvG2{0%{opacity:0;transform:none}15%,21%{opacity:1;transform:none}79%{opacity:1;transform:translateX(min(74vw,340px))}100%{opacity:0;transform:translateX(min(74vw,340px))}}
+@keyframes nvBt{from{transform:scaleX(1)}}
 @keyframes nvSa{0%,54%{opacity:1}58%,100%{opacity:0}}
 @keyframes nvSb{0%,54%{opacity:0}58%,100%{opacity:1}}
 @keyframes nvA2{0%,80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.96)}}
