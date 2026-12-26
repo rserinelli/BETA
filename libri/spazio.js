@@ -57,8 +57,8 @@ window.LIBRO_SPAZIO = function (tela) {
     var s = muro(-1, 0, 420 * K), d = muro(1, 0, 420 * K), a = muro(0, -1, 75 * K), b = muro(0, 1, 75 * K);
     if (s && d && a && b) {
       var X0 = X - s, X1 = X + d, Y0 = Y - a, Y1 = Y + b, l = (X1 - X0) / K, h = (Y1 - Y0) / K, bordo = function (vert, p, da, al) { var n = 0; for (var t = da; t <= al; t++) { var ok = false; for (var e = -2; e <= 2; e++) if (vert ? inch(p + e, t) : inch(t, p + e)) ok = true; if (ok) n++; } return n / (al - da + 1); };
-      var g = Math.round(3 * K);
-      if (l >= 11 && h >= 11 && h <= 75 && bordo(true, X0, Y0 + g, Y1 - g) > .8 && bordo(true, X1, Y0 + g, Y1 - g) > .8 && bordo(false, Y0, X0 + g, X1 - g) > .8 && bordo(false, Y1, X0 + g, X1 - g) > .8) {
+      var g = Math.round(3 * K), tolto = l < 40 ? .55 : .8;                     // le caselle piccole possono avere la cima tonda
+      if (l >= 11 && h >= 11 && h <= 75 && bordo(true, X0, Y0 + g, Y1 - g) > tolto && bordo(true, X1, Y0 + g, Y1 - g) > tolto && bordo(false, Y0, X0 + g, X1 - g) > tolto && bordo(false, Y1, X0 + g, X1 - g) > .8) {
         var cc = stretto(C1, (h - 3) / .82), sin = X0; for (var xx = X0 + g; xx < X1 - g; xx++) if (pieno2(xx, Y0 + g, Y1 - g) > .05) sin = xx;      // se dentro c'è già qualcosa di stampato
         var vuota = sin === X0;
         for (var yy = Y0 + g; vuota && yy < Y1 - g; yy++) { var rr = riga(yy); if (rr && rr.punti && rr.a > X0 && rr.b < X1) vuota = false; }
@@ -79,7 +79,9 @@ window.LIBRO_SPAZIO = function (tela) {
     }
     /* 3. linea continua appena sotto il dito, senza muri: si scrive appoggiati lì */
     r = cerca(Y, Y + Math.round(C * 1.1 * K), 1, false);
-    if (r && (r.b - r.a) / K > 45 && !(s && d && a && b)) { var lb = altezza(r.a, r.b, r.su - Math.round(1.5 * K), -1, Math.round(C * 2 * K)) / K; if (lb > C * .7) return { tipo: 'riga', x0: r.a / K, x1: r.b / K, max: r.b / K, base: r.su / K - .9, corpo: stretto(C1, (lb - .5) / CIFRA), passo: C * 1.3, centro: false }; }
+    /* se ai capi della linea sale un muro è il bordo di una tabella, non una riga per scrivere */
+    var sale = function (x) { for (var e = -Math.round(2 * K); e <= Math.round(2 * K); e++) { var n = 0, t = Math.round(9 * K); for (var k = 2; k <= t; k++) if (inch(x + e, r.su - k)) n++; if (n > t * .85) return true; } return false; };
+    if (r && (r.b - r.a) / K > 45 && !sale(r.a) && !sale(r.b)) { var lb = altezza(r.a, r.b, r.su - Math.round(1.5 * K), -1, Math.round(C * 2 * K)) / K; if (lb > C * .7) return { tipo: 'riga', x0: r.a / K, x1: r.b / K, max: r.b / K, base: r.su / K - .9, corpo: stretto(C1, (lb - .5) / CIFRA), passo: C * 1.3, centro: false }; }
     /* 4. spazio libero: grande come il testo del libro, meno se sopra e sotto è stretto */
     var m = Math.round(5 * K), qa = altezza(X - m, X + m, Y, -1, Math.round(60 * K)) / K, qb = altezza(X - m, X + m, Y, 1, Math.round(60 * K)) / K, hh = qa + qb, co = hh > 8 ? stretto(C1, (hh - 2) / CIFRA) : C1;
     var base = uy + co * CIFRA / 2; if (hh > 8) base = Math.min(Math.max(base, uy - qa + co * CIFRA + 1), Math.max(uy + qb - 1, uy - qa + co * CIFRA + 1));
