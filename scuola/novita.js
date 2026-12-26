@@ -58,7 +58,7 @@ const PIEGHE=(()=>{const N=5,v=(i,j)=>[i%N?i*20+((i*7+j*13)%9-4)*1.9:i*20,j%N?j*
  return `<svg class="nx-pie" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${h}</svg>`})();
 /* chiude=false: dalla pallina al foglio. Restituisce la promessa della fine, o null se il punto non si vede (allora si sfuma come prima) */
 function foglioVola(box,punto,chiude){
-  const e=punto&&punto(),q=e&&e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+  const e=punto&&punto(chiude),q=e&&e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
   if(!box.animate||!q||!q.width||q.top<0||q.bottom>h||q.left<0||q.right>w)return null;
   const x=q.left+q.width/2-w/2,y=q.top+q.height/2-h/2,k=w/h,t=(m,g,s,sy)=>`translate(${x*m}px,${y*m}px) rotate(${g}deg) scale(${s},${sy})`,fin=q.width/w;
   const F=[{offset:0,transform:t(0,0,1,1),clipPath:taglio(P0),easing:'cubic-bezier(.4,0,.6,1)'},{offset:.36,transform:t(.12,-3,.74,.62),clipPath:taglio(P1),easing:'linear'},
@@ -70,7 +70,7 @@ function foglioVola(box,punto,chiude){
   return new Promise(ok=>{let gia;const via=()=>{if(gia)return;gia=1;if(!chiude){a.cancel();pie.remove();box.style.pointerEvents=''}ok(e)};a.onfinish=via;setTimeout(via,op.duration+250)});
 }
 /* fine() = chiusa in qualunque modo; apri() = toccato «Apri il calendario» */
-function novita(dove,fine,apri,quale,aiuto,punto){                              /* quale: 'libri' o il calendario; aiuto: riaperte dal «?»; punto(): da dove escono e dove rientrano */
+function novita(dove,fine,apri,quale,aiuto,punto){                              /* quale: 'libri' o il calendario; aiuto: riaperte dal «?»; punto(chiude): da dove escono e dove rientrano */
   const LIB=quale=='libri',SCHERMATE=LIB?LIBRI:CALENDARIO;
   const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,box=document.createElement('div');
   let n=0,giu=0,lungo=false,timer,finita=false;
@@ -87,7 +87,7 @@ function novita(dove,fine,apri,quale,aiuto,punto){                              
 <div class="nv-s nx-${LIB?'l':'s'}${n+1}"><div aria-live="polite"><h2>${aiuto&&s.k||s.h}</h2><p>${s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
 <button class="nv-a ${s.a||calmo?'':'nx-vuoto'}">${s.a?aiuto?'Ho capito':s.a:'Avanti'}</button>`;
     box.querySelector('.nv-x').onclick=()=>chiudi(fine);
-    box.querySelector('.nv-a').onclick=()=>s.a?chiudi(()=>{fine&&fine();apri&&apri()}):vai(n+1);
+    box.querySelector('.nv-a').onclick=()=>s.a?chiudi(()=>{fine&&fine();apri&&apri()},!!apri):vai(n+1);   /* 14.11: se poi si apre il Calendario, niente volo */
   }
   box.addEventListener('animationend',e=>{if(e.animationName=='nvB')vai(n+1)});
   box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;giu=1;lungo=false;ferma(true);timer=setTimeout(()=>lungo=true,300)});

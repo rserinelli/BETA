@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.11 BETA · 26 dicembre 2026 (Rossana, 12:49): al primo accesso, in Home, le schermate del calendario si accartocciano nel numero di «Da fare» (index.html, scuola/novita.js). Script invariato (14.05). -->
 <!-- pagina 14.10 BETA · 26 dicembre 2026 (Rossana, 12:42): le schermate di aiuto escono dal «?» come un foglio accartocciato che si distende e, chiudendole, si riaccartocciano nel «?» (scuola/novita.js). Script invariato (14.05). -->
 <!-- pagina 14.09 BETA · 26 dicembre 2026 (Rossana, 12:26): nella schermata «Toccate e scrivete» la scritta non è più tagliata su iPhone; tolta la schermata dei due gommini, i Libri ne hanno 4 (scuola/novita.js). Script invariato (14.05). La 14.08 è dell'app vera. -->
 <!-- pagina 14.07 BETA · 26 dicembre 2026 (Rossana, 12:12): nelle schermate di aiuto titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Script invariato (14.05). -->
@@ -4218,7 +4219,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.10', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.11', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4569,13 +4570,23 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var via = function () { libera(); chiudi(); };                   // arriva un link (per esempio la notifica di un colloquio): si toglie subito
       radice.style.overflow = 'hidden';
       window.addEventListener('hashchange', via);
-      chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, function () { return STATO.pagina === 'home' ? null : document.querySelector('.aiuto-q i'); });   // 14.10: escono dal «?» e ci rientrano; in Home si sfumano come prima
+      chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, puntoSchermate);   // 14.10: escono dal «?» e ci rientrano
     };
     if (window.NOVITA) { mostra(); return; }
     var n = document.createElement('script');
     n.src = 'scuola/novita.js?v=' + VERSIONE_PAGINA; n.async = true; n.onload = mostra;
     n.onerror = function () { n.remove(); if (aiuto) toast('Manca la rete: riprova tra poco'); };
     document.head.appendChild(n);
+  }
+  /** v14.11 (Rossana, 26/12, 12:49): da dove escono e dove rientrano le schermate. In Home, al primo accesso, si aprono sfumando e si accartocciano nel numero
+   *  di «Da fare»; se non c'è, nell'icona di «Prossimi 7 giorni»; se non si vede nessuno dei due (o c'è sopra la striscia PROVA) si sfumano. */
+  function puntoSchermate(chiude) {
+    if (STATO.pagina !== 'home') return document.querySelector('.aiuto-q i');
+    if (!chiude) return null;
+    var fondo = window.innerHeight - (IN_PROVA ? 24 : 0);
+    return ['.hf-fare .hf-n', '.testa-porta[data-porta="calendario"] img'].map(function (q) { return document.querySelector(q); }).filter(function (e) {
+      var q = e && e.getBoundingClientRect(); return q && q.width && q.top >= 0 && q.bottom <= fondo;
+    })[0] || null;
   }
   /** v14.06 (Rossana, 26/12, 11:46): il «?» piccolo accanto al titolo, solo a chi ha quella funzione. La prima volta in Libri le schermate si aprono da sole. */
   function aiutoTitolo(id, titolo, ridisegno) {
