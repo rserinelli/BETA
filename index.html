@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.03 BETA · 26 dicembre 2026 (Rossana): RICEVIMENTO, zoom fino alla cattedra; parla anche il papà, che ora ha il viso intero. Il lavoro sta in scuola/ (scuola.js, scuola.css, img). Dalla 14.01, senza la 14.02 (libro a vista sola, non installata). Script TEST invariato (14.01). -->
 <!-- pagina 14.01 BETA · 26 dicembre 2026 (Rossana): STUDIARE SUL LIBRO, solo Matematica: evidenziatore, penna, scritte, due gomme sopra le pagine; ogni bambino ritrova i suoi segni, che vede solo la sua famiglia; stampa con o senza segni. Il lavoro sta in libri/ (studio.js, studio.css). Va con lo script TEST 14.01. -->
 <!-- pagina 13.93 BETA · 25 dicembre 2026 (Rossana): CALENDARIO UNICO, scadenze con la spunta e appuntamenti insieme (Prossimi, Giorno, Settimana, Mese); le scadenze anche in «DA FARE». Va con lo script TEST 13.93. -->
 <!-- pagina 13.60 BETA · 23 dicembre 2026 (Rossana): LA BETA RIPARTE DALL'APP VERA (uguale alla pagina 13.54 di APP-4A, commit 4002d96; presepe.html 13.59; Giochi di società della BETA, sala.html 13.50). Va con lo script TEST 13.60. -->
@@ -4197,7 +4198,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.01', SCRIPT_NECESSARIO = '14.01';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.03', SCRIPT_NECESSARIO = '14.01';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
