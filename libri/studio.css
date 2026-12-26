@@ -1,0 +1,40 @@
+/* Studiare sul libro (14.01 BETA): colori chiari, oro = dove sei, blu = azioni */
+.st-studio{position:fixed;inset:0;z-index:52;background:#d9f1fe;color:#22324a;display:flex;flex-direction:column;overflow:hidden;font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+.st-studio *{box-sizing:border-box;min-width:0}.st-studio [hidden]{display:none!important}
+.st-studio button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-height:0}
+.st-studio button:focus-visible{outline:3px solid #78c5f1;outline-offset:2px}.st-studio button:disabled{opacity:.32;cursor:default}
+.st-studio svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.st-studio header{background:#1c4587;color:#fff;display:flex;align-items:center;gap:6px;position:relative;z-index:5;padding:calc(6px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 6px max(4px,env(safe-area-inset-left,0px))}
+.st-studio .st-x,.st-giro button{width:42px;height:44px;display:grid;place-items:center;flex:none}
+.st-studio h2{margin:0;flex:1;font-size:17px;line-height:1.15;font-weight:800;color:#fff}.st-studio h2 small{display:block;font-size:12px;font-weight:600;color:#cfe8fa}
+.st-tit{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-giro{display:flex;align-items:center;flex:none}.st-giro .st-num{width:auto;min-width:40px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.st-studio .st-cambia{width:40px;height:40px;border-radius:50%;background:#fff;color:#1c4587;font-weight:800;flex:none}
+.st-menu{position:absolute;right:8px;top:100%;margin-top:4px;background:#fff;color:#22324a;border:1.5px solid #c99212;border-radius:16px;padding:6px;box-shadow:0 8px 24px #1c458733;width:min(240px,calc(100vw - 16px))}
+.st-studio .st-menu button{display:block;width:100%;min-height:48px;padding:6px 14px;border-radius:12px;text-align:left}.st-studio .st-menu .si{background:#d9f1fe;font-weight:800}
+.st-campo{flex:1;position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.st-foglio{position:absolute;left:0;top:0;width:1000px;transform-origin:0 0;background:#fff;box-shadow:0 6px 30px #1c458740;isolation:isolate}
+.st-foglio>img{position:absolute;left:0;top:0;width:1000px;height:auto;max-width:none;display:block;pointer-events:none}
+.st-foglio>svg{position:absolute;left:0;top:0;width:1000px;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:hidden}
+.st-evid{mix-blend-mode:multiply}.st-scritte{position:absolute;inset:0;pointer-events:none}
+.st-studio .st-scritte div,.st-studio .st-scrivo{position:absolute;font:40px/44px "Patrick Hand","Comic Sans MS",cursive;letter-spacing:normal;white-space:pre;margin:0;padding:0}
+.st-studio .st-scrivo{border:0;outline:3px dashed #78c5f1;outline-offset:6px;border-radius:4px;background:#ffffffd9;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text;display:block;min-height:0;max-width:none;box-shadow:none}
+.st-foglio.nasc .st-evid,.st-foglio.nasc .st-penne,.st-foglio.nasc .st-scritte{visibility:hidden}
+.st-cerchio{position:absolute;border-radius:50%;border:3px solid #1c4587;background:#ffffff80;transform:translate(-50%,-50%);pointer-events:none}
+.st-avviso{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2;background:#fff;border-radius:14px;padding:10px 16px;text-align:center;width:max-content;max-width:80%;pointer-events:none}
+.st-lato{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:2}
+.st-studio .st-lato button{width:46px;height:46px;border-radius:50%;background:#fff;color:#1c4587;display:grid;place-items:center;box-shadow:0 2px 8px #1c458733}
+.st-studio .st-lato button[aria-pressed=true]{background:#1c4587;color:#fff}
+.st-studio footer{background:#fff;border-top:1.5px solid #c99212;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:4;margin:0}
+.st-studio footer>div{max-width:620px;margin:0 auto}
+.st-opz{display:flex;align-items:center;gap:2px;min-height:46px}.st-sp{flex:1}.st-colori{display:flex}
+.st-studio .st-opz button{width:42px;height:44px;display:grid;place-items:center;border-radius:12px;color:#1c4587;flex:none}
+.st-colori i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}.st-colori .si i{box-shadow:0 0 0 3px #1c4587}
+.st-studio .st-dritta[aria-pressed=true]{background:#d9f1fe;box-shadow:inset 0 0 0 2px #1c4587}
+.st-studio .st-opz .gom{width:auto;padding:0 10px;height:38px;margin-right:4px;border-radius:19px;background:#fffaf0;border:1.5px solid #ecdcb4;color:#5c3a00;font-size:13px;white-space:nowrap}
+.st-att{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.st-att.st-spento{opacity:.45;pointer-events:none}
+.st-studio .st-att button{display:grid;justify-items:center;gap:1px;padding:6px 0 4px;border-radius:14px;background:#fffaf0;border:1.5px solid #ecdcb4;color:#5c3a00;font-size:12.5px;line-height:1.2;font-weight:600}
+.st-studio .st-att button.si,.st-studio .st-opz .gom.si{border:1.5px solid #c99212;background:linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%);color:#5c3a00;box-shadow:inset 0 1px 0 #ffffffb3}
+@media(max-width:699px){.st-zoom{display:none!important}}
+@media(max-width:374px){.st-att{gap:4px}.st-studio .st-att button{font-size:12px}.st-studio .st-x{width:36px}.st-studio header{gap:2px}.st-giro button{width:34px}}
+.st-studio.st-prova footer{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}   /* sopra la striscia rossa «PROVA» */
