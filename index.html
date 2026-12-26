@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.07 BETA · 26 dicembre 2026 (Rossana, 12:12): nelle schermate di aiuto titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Script invariato (14.05). -->
 <!-- pagina 14.06 BETA · 26 dicembre 2026 (Rossana, 11:46): LE SCHERMATE DI SPIEGAZIONE SI RIAPRONO QUANDO SI VUOLE con un «?» piccolo accanto al titolo di Calendario e Libri. Nuove quelle dei Libri (5, da sole la prima volta che si entra in Libri); quelle del calendario e il grigio di «Non aderiamo» arrivano dalla 14.00 dell'app vera (index.html, scuola/novita.js, scuola/scuola.js). Script invariato (14.05). -->
 <!-- pagina 14.05 BETA · 26 dicembre 2026 (Rossana, 11:40): SI SCRIVE SU TUTTI I LIBRI che stanno in Drive, non solo Matematica (Religione si apre sul sito dell'editore: lì no). Riconosciute anche le righe continue (Inglese) e le caselline con la cima tonda. Va con lo script TEST 14.05. -->
 <!-- pagina 14.04 BETA · 26 dicembre 2026 (Rossana, 11:35): la 14.02 (libro a vista sola) e la 14.03 (zoom del Ricevimento) insieme. Va con lo script TEST 14.02. -->
@@ -4215,7 +4216,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.06', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.07', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
