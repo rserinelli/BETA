@@ -5,7 +5,7 @@
 .st-studio button:focus-visible{outline:3px solid #78c5f1;outline-offset:2px}.st-studio button:disabled{opacity:.32;cursor:default}
 .st-studio svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .st-studio header{background:#1c4587;color:#fff;display:flex;align-items:center;gap:6px;position:relative;z-index:5;padding:calc(6px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 6px max(4px,env(safe-area-inset-left,0px))}
-.st-studio .st-x,.st-giro button{width:42px;height:44px;display:grid;place-items:center;flex:none}
+.st-studio .st-x,.st-studio .st-stampa,.st-giro button{width:42px;height:44px;display:grid;place-items:center;flex:none}
 .st-studio h2{margin:0;flex:1;font-size:17px;line-height:1.15;font-weight:800;color:#fff}.st-studio h2 small{display:block;font-size:12px;font-weight:600;color:#cfe8fa}
 .st-tit{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-giro{display:flex;align-items:center;flex:none}.st-giro .st-num{width:auto;min-width:40px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -18,7 +18,7 @@
 .st-foglio>svg{position:absolute;left:0;top:0;width:1000px;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:hidden}
 .st-evid{mix-blend-mode:multiply}.st-scritte{position:absolute;inset:0;pointer-events:none}
 .st-studio .st-scritte div,.st-studio .st-scrivo{position:absolute;font:40px/44px "Patrick Hand","Comic Sans MS",cursive;letter-spacing:normal;white-space:pre;margin:0;padding:0}
-.st-studio .st-scrivo{border:0;outline:3px dashed #78c5f1;outline-offset:6px;border-radius:4px;background:#ffffffd9;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text;display:block;min-height:0;max-width:none;box-shadow:none}
+.st-studio .st-scrivo{border:0;outline:3px dashed #78c5f1;outline-offset:3px;border-radius:4px;transform:scale(.5);transform-origin:0 0;background:#ffffffd9;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text;display:block;min-height:0;max-width:none;box-shadow:none}
 .st-foglio.nasc .st-evid,.st-foglio.nasc .st-penne,.st-foglio.nasc .st-scritte{visibility:hidden}
 .st-cerchio{position:absolute;border-radius:50%;border:3px solid #1c4587;background:#ffffff80;transform:translate(-50%,-50%);pointer-events:none}
 .st-avviso{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2;background:#fff;border-radius:14px;padding:10px 16px;text-align:center;width:max-content;max-width:80%;pointer-events:none}
@@ -29,12 +29,24 @@
 .st-studio footer>div{max-width:620px;margin:0 auto}
 .st-opz{display:flex;align-items:center;gap:2px;min-height:46px}.st-sp{flex:1}.st-colori{display:flex}
 .st-studio .st-opz button{width:42px;height:44px;display:grid;place-items:center;border-radius:12px;color:#1c4587;flex:none}
-.st-colori i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}.st-colori .si i{box-shadow:0 0 0 3px #1c4587}
+.st-colori i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}.st-colori .si i{box-shadow:0 0 0 3px #1c4587}
 .st-studio .st-dritta[aria-pressed=true]{background:#d9f1fe;box-shadow:inset 0 0 0 2px #1c4587}
 .st-studio .st-opz .gom{width:auto;padding:0 10px;height:38px;margin-right:4px;border-radius:19px;background:#fffaf0;border:1.5px solid #ecdcb4;color:#5c3a00;font-size:13px;white-space:nowrap}
 .st-att{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.st-att.st-spento{opacity:.45;pointer-events:none}
 .st-studio .st-att button{display:grid;justify-items:center;gap:1px;padding:6px 0 4px;border-radius:14px;background:#fffaf0;border:1.5px solid #ecdcb4;color:#5c3a00;font-size:12.5px;line-height:1.2;font-weight:600}
 .st-studio .st-att button.si,.st-studio .st-opz .gom.si{border:1.5px solid #c99212;background:linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%);color:#5c3a00;box-shadow:inset 0 1px 0 #ffffffb3}
 @media(max-width:699px){.st-zoom{display:none!important}}
-@media(max-width:374px){.st-att{gap:4px}.st-studio .st-att button{font-size:12px}.st-studio .st-x{width:36px}.st-studio header{gap:2px}.st-giro button{width:34px}}
+@media(max-width:374px){.st-att{gap:4px}.st-studio .st-att button{font-size:12px}.st-studio .st-x,.st-studio .st-stampa{width:36px}.st-studio header{gap:2px}.st-giro button{width:34px}}
 .st-studio.st-prova footer{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}   /* sopra la striscia rossa «PROVA» */
+.st-libro{display:flex}
+.st-studio .st-opz .st-gommino{width:50px;height:46px;margin-right:4px}.st-gommino svg{width:42px;height:42px;display:block}
+.st-studio .st-gommino.si{background:#d9f1fe;box-shadow:inset 0 0 0 2px #1c4587}
+.st-misura{position:absolute;z-index:3;display:flex;background:#fff;border:1.5px solid #c99212;border-radius:24px;box-shadow:0 3px 12px #1c458740;overflow:hidden}
+.st-studio .st-misura button{width:48px;height:44px;font-weight:800;color:#1c4587;font-size:15px}.st-studio .st-misura button+button{font-size:25px;border-left:1px solid #ecdcb4}
+.st-mio{position:relative;width:42px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer}
+.st-mio i{display:grid;place-items:center;background:conic-gradient(#ff3b30,#ff9500,#ffe135,#34c759,#32ade6,#5856d6,#ff2d92,#ff3b30)}
+.st-mio b{width:16px;height:16px;border-radius:50%;background:#fff;color:#1c4587;font:800 15px/15px system-ui,sans-serif;text-align:center}
+.st-studio .st-mio input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0;font-size:16px;min-height:0}
+.st-mio:focus-within{outline:3px solid #78c5f1;outline-offset:-2px;border-radius:12px}
+@media(max-width:430px){.st-studio .st-opz>button{width:39px}.st-studio .st-colori button:not(.st-gommino),.st-mio{width:37px}}
+@media(max-width:374px){.st-studio .st-opz>button{width:35px}.st-studio .st-colori button:not(.st-gommino),.st-mio{width:32px}.st-colori i{width:26px;height:26px}}
