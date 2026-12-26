@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.17 BETA · 26 dicembre 2026 (Rossana, 22:34): pioggia e fruscio dei libri molto più bassi (scuola/scuola.js). Script invariato. -->
 <!-- pagina 14.15 BETA · 26 dicembre 2026 (Rossana, 21:40): CAMPO SCUOLA, tappe invertite: 14/4 Metaponto, 15/4 Matera, 16/4 Policoro; i fogli del calendario si arricciano; fruscio della carta su calendario, libri e pagine sfogliate; pioggia e tuono appena un sottofondo (scuola/, libri/studio.js). Script invariato. -->
 <!-- pagina 14.11 BETA · 26 dicembre 2026 (Rossana, 12:49): al primo accesso, in Home, le schermate del calendario si accartocciano nel numero di «Da fare» (index.html, scuola/novita.js). Script invariato (14.05). -->
 <!-- pagina 14.10 BETA · 26 dicembre 2026 (Rossana, 12:42): le schermate di aiuto escono dal «?» come un foglio accartocciato che si distende e, chiudendole, si riaccartocciano nel «?» (scuola/novita.js). Script invariato (14.05). -->
@@ -4220,7 +4221,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.15', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.17', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }

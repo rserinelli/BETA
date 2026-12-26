@@ -628,13 +628,13 @@ const sveglia=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();if
 for(const e of ['pointerup','touchend','click'])addEventListener(e,sveglia,{passive:true});addEventListener('keyup',sveglia);addEventListener('change',()=>setTimeout(sveglia,0));
 const zittoT=()=>{if(tuoS){try{tuoS.g.gain.setTargetAtTime(0,ac.currentTime,.12);tuoS.s.stop(ac.currentTime+.8)}catch(e){}tuoS=null}};
 SUONI.tuono=(forza=1)=>{if(!TUO.length){if(ac)caricaTuoni();return}zittoT();suona(forza*.28,(out,t)=>{let i;do i=Math.random()*TUO.length|0;while(TUO.length>1&&i==tuoU);tuoU=i;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),dentro=!(Q1.svg&&Q1.svg.querySelector('.fulm'));s.buffer=TUO[i];l.type='lowpass';l.frequency.value=dentro?620:9000;out.gain.value*=dentro?.6:1;s.connect(l).connect(out);s.start(t);tuoS={s,g:out};s.onended=()=>{if(tuoS&&tuoS.s==s)tuoS=null}})};
-/* 14.15 (Rossana, 26/12, 22:11): i fogli che girano, carta di giornale. Tre registrazioni che si alternano; volume .42 per l'icona del calendario, .34 per quella dei libri, .1 sfogliando le pagine vere (leggerissimo) */
+/* 14.15 (Rossana, 26/12, 22:11): i fogli che girano, carta di giornale. Tre registrazioni che si alternano; volume .42 per l'icona del calendario, .1 per quella dei libri, .03 sfogliando le pagine vere (22:34: .34 e .1 erano «molto alti») */
 const CAR=[];let carP,carU=0;
 const caricaCarta=()=>{if(!ac||carP)return;carP=Promise.all([1,2,3].map(n=>fetch(`scuola/suoni/foglio${n}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{CAR[n-1]=b}))).catch(()=>{carP=null})};
 SUONI.foglio=(vol=.42)=>{if(!voce||!ac||ac.state!='running'||document.hidden)return;const i=carU++%3;if(!CAR[i])return caricaCarta();try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=CAR[i];s.playbackRate.value=[.9,.96,.86][i];g.gain.value=vol;s.connect(g).connect(ac.destination);s.start()}catch(e){}};
 /* la pioggia: fuori quella vera, dentro quella sui vetri; piu' forte col temporale, sfuma quando si apre una pagina, si scorre via o si spegne il suono */
 const PIO={};let pioP,pioT=0;
-const pioLiv=()=>!voce||document.hidden||!Q1.vede||COPERTO()?0:METEO=='temporale'?.13:METEO=='pioggia'?.11:METEO=='pioggerella'?.031:0;   /* 14.15 (Rossana, 26/12, 22:11): pioggia e tuono appena un sottofondo; prima 1, .85, .24 e tuono 2.2 */
+const pioLiv=()=>!voce||document.hidden||!Q1.vede||COPERTO()?0:METEO=='temporale'?.04:METEO=='pioggia'?.034:METEO=='pioggerella'?.012:0;   /* 14.15 (Rossana, 26/12, 22:11): pioggia e tuono appena un sottofondo; prima 1, .85, .24 e tuono 2.2. Alle 22:34 la pioggia ancora «molto alta»: da .13, .11, .031 a questi */
 const caricaPio=()=>pioP||(pioP=Promise.all([['fuori','pioggia'],['dentro','pioggia-vetri']].map(([k,n])=>fetch(`scuola/suoni/${n}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{PIO[k]={b}}))).then(pioggiaS).catch(()=>{pioP=null}));
 function pioggiaS(){if(!ac||ac.state!='running')return;const v=pioLiv(),d=v&&PIOD();if(v&&!(PIO.fuori&&PIO.dentro)){caricaPio();return}
  for(const k of ['fuori','dentro']){const p=PIO[k];if(!p)continue;const su=v&&(k=='dentro')==!!d?v*(d?.7:1):0;
@@ -696,7 +696,7 @@ async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];i
  if(!box.isConnected||F.some(f=>!f.naturalWidth)||scrollY>160){delete box.dataset.va;return}
  const cv=document.createElement('canvas'),R=3,B=125;cv.width=cv.height=(240+B*2)*R/1.5;const c=cv.getContext('2d'),z=cv.width/(240+B*2);cv.style.cssText=`position:absolute;pointer-events:none;left:${-B/2.4}%;top:${-B/2.4}%;width:${(240+B*2)/2.4}%;height:${(240+B*2)/2.4}%`;box.append(cv);
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
- const giri=nome=='calendario'?[0,1,2].map(i=>[2600*(FOGLIO_C.primo+i*FOGLIO_C.passo+FOGLIO_C.dur*.26),.42]):nome=='libri'?[0,1,2].map(i=>[3000*(.2+i*.17),.34]):[];for(const [ms,v] of giri)setTimeout(()=>box.isConnected&&SUONI.foglio(v),180+ms);
+ const giri=nome=='calendario'?[0,1,2].map(i=>[2600*(FOGLIO_C.primo+i*FOGLIO_C.passo+FOGLIO_C.dur*.26),.42]):nome=='libri'?[0,1,2].map(i=>[3000*(.2+i*.17),.1]):[];for(const [ms,v] of giri)setTimeout(()=>box.isConnected&&SUONI.foglio(v),180+ms);
  im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected){ok();return}const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
@@ -835,4 +835,4 @@ function avvia(ponte){P=ponte;try{const c=JSON.parse(leggiL('app4a_scuola')||'nu
  const h=document.getElementById('vaiHome');if(h){const oro=new Image();oro.onload=()=>{const i=h.querySelector('img');if(i)i.style.display='none';h.append(SCUDO)};oro.src='scuola/img/scudo-oro.webp';h.addEventListener('click',()=>{SCUDO.classList.remove('gira');void SCUDO.offsetWidth;SCUDO.classList.add('gira')})}
  [G,ORA]=adesso();ridisegna();temporale();
  setInterval(()=>{if(!document.hidden){dati();ridisegna();meteo()}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ridisegna();meteo()}else zittoT()})}
-return {avvia,pagina,mese,giorno,foglio:()=>SUONI.foglio(.1)}})();
+return {avvia,pagina,mese,giorno,foglio:()=>SUONI.foglio(.03)}})();
