@@ -379,7 +379,7 @@ window.LIBRO_STUDIO = function (P) {
     /* pulsanti */
     var indietro = function (verso) { chiudiT(); var s = storia(), a = verso ? s.r : s.u, b = verso ? s.u : s.r; if (!Q || !a.length) return; b.push(segni()); Q.cambia(n, a.pop()); disegna(); };
     var vai = function (k) { chiudiT(); if (Q && Q.stato !== 'ok') Q.manda(); n = k; P.ricorda(l.id, n); mostra(false); figura(); disegna(); adatta(); if (Q && Date.now() - Q.letto > 60000) Q.leggi().catch(function () {}); };
-    var passo = function (d) { var k = l.pagine[l.pagine.indexOf(n) + d]; if (k !== undefined) vai(k); };
+    var passo = function (d) { var k = l.pagine[l.pagine.indexOf(n) + d]; if (k !== undefined) { if (window.SCUOLA && window.SCUOLA.foglio) window.SCUOLA.foglio(); vai(k); } };   // 14.15: il fruscio del foglio
     $('prima').onclick = function () { passo(-1); }; $('dopo').onclick = function () { passo(1); }; $('num').onclick = function () { chiudiT(); P.chiediPagina(l, vai); };
     $('stampa').onclick = function () { chiudiT(); P.stampa(l, n); }; $('vaia').onclick = $('num').onclick; $('wa').onclick = function () { P.condividi(l, n); };
     ['pointerdown', 'mousedown', 'touchend'].forEach(function (t) { $('misura').addEventListener(t, function (e) { e.preventDefault(); if (t === 'pointerdown') { var b = e.target.closest('button'); if (b) piu(+b.dataset.m); } }); });   // senza togliere il cursore dal testo

@@ -37,8 +37,8 @@ function scene(e,comp){
  if(pratica(e))return [];
  if(/ultimo giorno/.test(t))return uno('festa',T,[[12,13.2,['atrio',{ev:'fine'}],'Ultimo giorno: evviva!'],[15.8,16.5,['atrio',{ev:'fine'}],'Buone vacanze!']],12.3);
  if(/campo scuola/.test(t)||/uscita didattica|\bgita\b|visita d/.test(t)){
-  /* 13.86 (Rossana, 24/12, 22:11): tre giorni, una tappa al giorno: Policoro, Matera, Metaponto. Provvisorio: quando c'è il programma si cambia solo l'ordine qui */
-  const tappe=['policoro','matera','metaponto'].filter(x=>t.includes(x)),tappa=i=>tappe[Math.min(i,tappe.length-1)],
+  /* 13.86 (Rossana, 24/12, 22:11): tre giorni, una tappa al giorno. 14.15 (Rossana, 26/12, 21:40): prima Metaponto, poi Matera, poi Policoro. Quando c'è il programma si cambia solo l'ordine qui */
+  const tappe=['metaponto','matera','policoro'].filter(x=>t.includes(x)),tappa=i=>tappe[Math.min(i,tappe.length-1)],
    dove=tappe.length?tappe[0]:/frascati/.test(t)?'frascati':/perugia/.test(t)?'perugia':/planetario/.test(t)?'planetario':'',nome=({policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco',frascati:'Esperimenti di fisica, che capelli!',perugia:'A Perugia, tra i cioccolatini',planetario:'Sotto le stelle del Planetario'})[dove]||'In gita',
    NOMI_L={policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco'},la=(x,y,s,d=dove)=>[x,y,d?['luogo',{d}]:['viaggio',{}],s||NOMI_L[d]||nome],val=f>g?{val:1}:{};
   const O=orariGita(e,f>g);
@@ -411,9 +411,9 @@ const ES_EV=[{g:'2027-06-05',c:'gita',n:'Gita d’estate (prova)',h:8,w:[[7,8,['
  {g:'2027-01-15',c:'gita',n:'Laboratorio di fisica a Frascati',h:10.8,w:[[7.6,8.5,['atrio',{ev:'partenza'}],'Si parte per Frascati'],[8.5,9.5,['viaggio',{}],'In viaggio verso Frascati'],[9.5,14,['luogo',{d:'frascati'}],'Esperimenti di fisica, che capelli!'],[14,15,['viaggio',{}],'Si torna a scuola'],[15,16.4,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]},
  {g:'2027-02-09',c:'idea',n:'Carnevale',h:10.5,w:[[10.33,10.67,['atrio',{ev:'carnevale'}],'Carnevale in cortile'],[13.1,13.75,['atrio',{ev:'carnevale'}],'Carnevale in cortile']]},
  {g:'2027-03-28',c:'chiuso',n:'Buona Pasqua!',h:11,ev:'pasqua'},
- {g:'2027-04-14',c:'gita',n:'Campo scuola, primo giorno',h:7.5,w:[[6.9,7.9,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[7.9,14,['viaggio',{}],'In viaggio verso Policoro'],[14,24,['luogo',{d:'policoro'}],'A Policoro, sulla spiaggia']]},
+ {g:'2027-04-14',c:'gita',n:'Campo scuola, primo giorno',h:7.5,w:[[6.9,7.9,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[7.9,14,['viaggio',{}],'In viaggio verso Metaponto'],[14,24,['luogo',{d:'metaponto'}],'A Metaponto, al tempio greco']]},
  {g:'2027-04-15',c:'gita',n:'Campo scuola, a Matera',h:20.3,w:[[0,24,['luogo',{d:'matera'}],'A Matera, tra i Sassi']]},
- {g:'2027-04-16',c:'gita',n:'Campo scuola, si torna',h:18.3,w:[[0,12,['luogo',{d:'metaponto'}],'A Metaponto, al tempio greco'],[12,18,['viaggio',{}],'Si torna a casa'],[18,19,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]},
+ {g:'2027-04-16',c:'gita',n:'Campo scuola, si torna',h:18.3,w:[[0,12,['luogo',{d:'policoro'}],'A Policoro, sulla spiaggia'],[12,18,['viaggio',{}],'Si torna a casa'],[18,19,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]},
  {g:'2027-05-14',c:'idea',n:'Recita della 4a',h:17.5,w:[[17,19,['teatro',{t:'recita',genitori:1}],'La recita della 4a']]},
  {g:'2027-06-02',c:'chiuso',n:'Festa della Repubblica',h:11,ev:'bandiere'},
  {g:'2027-06-08',c:'festa',n:'Ultimo giorno di scuola',h:12.3,w:[[12,13.2,['atrio',{ev:'fine'}],'Ultimo giorno: evviva!'],[15.8,16.5,['atrio',{ev:'fine'}],'Buone vacanze!']]}];
@@ -528,6 +528,49 @@ const FOGLI={};const caricaFoglio=n=>FOGLI[n]||(FOGLI[n]=Object.assign(new Image
 function fotogrammi(c,im,n,tot,t){const f=caricaFoglio(n);if(!f.complete||!f.naturalWidth){c.drawImage(im,0,0);return}const i=Math.min(tot-1,Math.floor(t*tot));c.drawImage(f,i%8*232,Math.floor(i/8)*232,232,232,0,0,240,240)}
 const pezzoVia=(c,x,y,w,h)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.clearRect(x,y,w,h);c.restore()};
 const DIV=[[0,160],[1,70],[2,50],[3,45],[4,45],[5,36],[6,46],[7,36],[8,36],[9,50],[10,48],[11,46],[12,46],[13,34],[14,34],[15,40],[16,34],[17,34],[18,46],[19,46],[20,48],[21,48],[22,36],[23,36],[24,46],[25,42],[26,46],[27,60],[28,75],[29,90],[30,110],[31,70],[32,42],[33,36],[34,36],[35,36],[36,38],[37,42],[41,44],[42,44],[43,44],[44,44],[45,44],[45,44],[44,44],[43,44],[42,44],[41,44],[40,44],[39,44],[38,44],[38,44],[39,44],[40,44],[41,44],[42,44],[43,44],[44,44],[45,44],[45,44],[44,44],[43,44],[42,44],[46,40],[47,40],[48,40],[49,60],[50,55],[51,42],[52,46],[53,38],[54,60],[55,100],[0,120]];/* divise: [fotogramma, millesimi] */
+/* 14.15 (Rossana, 26/12, 21:48: «poco fluida»): il foglio del calendario si arriccia, scavalca gli anelli e sparisce dietro */
+const FOGLIO_C = { y0: 61, y1: 210, x0: 10, x1: 211, cx: 110, N: 30, dur: 0.36, passo: 0.17, primo: 0.03, quanti: 3 };
+const morbido = k => k * k * k * (k * (6 * k - 15) + 10);          // parte e arriva piano, senza scatti
+/** k = 0 foglio fermo, k = 1 foglio sparito dietro */
+function foglioCal(c, im, k, dietro) {
+  const F = FOGLIO_C, H = F.y1 - F.y0, e = morbido(k), base = e * Math.PI * 1.5;           // angolo all'attaccatura: 0 giù, 90° verso chi guarda, 180° su, 270° dietro
+  const piega = Math.sin(Math.PI * Math.min(1, e * 1.08)) * 1.25;                         // la punta resta indietro: è carta, non cartone
+  const cer = F.y0 - 40 * morbido(Math.min(1, Math.max(0, (base - 0.7) / 1.5)));          // l'attaccatura sale agli anelli mentre il foglio li scavalca
+  let y = 0, z = 0; const P = [[cer, 0, 0]], d = H / F.N;
+  for (let i = 1; i <= F.N; i++) { const s = (i - 0.5) / F.N, a = base - piega * s; y += Math.cos(a) * d; z += Math.sin(a) * d; P.push([cer + y, z, a]); }
+  const sc = z => 1 / (1 - z / 620), py = q => 110 + (q[0] - 110) * sc(q[1]);
+  for (let j = 0; j < F.N; j++) {
+    const i = j, A = P[i], B = P[i + 1], a = B[2]; if ((a > Math.PI * 1.0) !== dietro) continue;
+    const ya = py(A), yb = py(B), s = sc((A[1] + B[1]) / 2), w = (F.x1 - F.x0) * s, x = F.cx + (F.x0 - F.cx) * s, h = yb - ya, fronte = h > 0;
+    const top = Math.min(ya, yb) - 0.35, alt = Math.abs(h) + 0.7;
+    if (fronte) c.drawImage(im, F.x0, F.y0 + i * d, F.x1 - F.x0, d, x, top, w, alt);
+    else { c.fillStyle = '#fff3cb'; c.fillRect(x, top, w, alt); }
+    const luce = fronte ? Math.max(0, Math.sin(a)) * 0.20 : 0.04 + 0.16 * Math.abs(Math.sin(a));
+    c.fillStyle = `rgba(110,62,10,${luce.toFixed(3)})`; c.fillRect(x, top, w, alt);
+    c.fillStyle = '#c98f1e'; c.fillRect(x - 0.6, top, 1.6, alt); c.fillRect(x + w - 1, top, 1.6, alt);
+    if (i === F.N - 1) c.fillRect(x, yb - 0.9, w, 1.8);
+  }
+}
+function calendarioM(c, im, t) {
+  const F = FOGLIO_C, l = [];
+  for (let i = 0; i < F.quanti; i++) { const k = (t - F.primo - i * F.passo) / F.dur; if (k > 0 && k < 1) l.push(k); }
+  l.forEach(k => foglioCal(c, im, k, true));
+  c.drawImage(im, 0, 0);
+  if (l.length) {                                                                        // ombra del foglio che si alza su quello sotto
+    const e = morbido(l[l.length - 1]), o = Math.sin(Math.PI * Math.min(1, e * 1.6)) * 0.22;
+    if (e < 0.62) { const g = c.createLinearGradient(0, F.y0, 0, F.y1); g.addColorStop(0, `rgba(90,50,0,${o})`); g.addColorStop(1, 'rgba(90,50,0,0)'); c.fillStyle = g; c.fillRect(F.x0 + 1, F.y0, F.x1 - F.x0 - 2, F.y1 - F.y0); }
+  }
+  for (let i = l.length - 1; i >= 0; i--) foglioCal(c, im, l[i], false);
+  if (l.length) for (let i = 0; i < 6; i++) {                                            // gli anelli restano davanti alla carta
+    c.save(); c.beginPath(); c.ellipse(35.5 + i * 29.6, 21, 10.5, 21, 0.12, 0, 7); c.clip(); c.drawImage(im, 0, 0); c.restore();
+  }
+  for (let i = 0; i < 5; i++) {                                                          // i segni sui giorni, con un piccolo rimbalzo
+    const k = Math.min(1, Math.max(0, (t - 0.76 - i * 0.03) / 0.12)); if (!k) continue;
+    const x = 33.5 + ((i * 2 + 1) % 6) * 29.8, y = 85 + ((i * 3 + 1) % 5) * 26.3, u = k - 1;
+    c.globalAlpha = 1 - Math.min(1, Math.max(0, (t - 0.95) / 0.05)); c.fillStyle = COL[i]; c.strokeStyle = '#fff'; c.lineWidth = 2;
+    c.beginPath(); c.arc(x, y, Math.max(0, 9.5 * (1 + 2.7 * u * u * u + 1.7 * u * u)), 0, 7); c.fill(); c.stroke(); c.globalAlpha = 1;
+  }
+}
 const ANIMA={
  orario:[2600,(c,im,t)=>{const M=[[139,171],[165,163],[188,128],[190,60],[240,54],[240,112],[217,112],[197,166],[152,186],[139,185.500]],b=t*9,f=b%1,on=t<.92;
   const a=on?-.185*Math.pow(Math.sin(f*Math.PI),2.200):0,q=on&&b>.5?onda(t,30,.022)*(1-((f+.5)%1)*.6):0;
@@ -559,8 +602,7 @@ const ANIMA={
   senza(c,im,[B,...N]);N.forEach((p,i)=>{pezzo(c,im,p,c=>{giro(c,p[0][0]+14,p[0][1]+18,onda(t*2+i*.3,1,.25)*k);c.translate(0,onda(t*2.500+i*.33,1,7)*k)})});
   if(k>.05){for(let i=0;i<6;i++){const z=(t*1.700+i/6)%1;nota1(c,50+onda(z+i*.2,1,12)+(i%2?-34:26)*z,118-z*150,.7+z*.5,Math.sin(z*Math.PI)*k,COL[i])}
    for(let i=0;i<4;i++)tr(c,`rgba(255,250,225,${.95*k})`,1.300,q=>{for(let j=0;j<=12;j++){const u=j/12,x=78+i*2.200-(40+i*.3)*u,y=76+i*.8+86*u;q[j?'lineTo':'moveTo'](x+Math.sin(u*Math.PI)*onda(t*24+i*.25,1,2.400),y)}})}}],
- calendario:[2600,(c,im,t)=>{c.drawImage(im,0,0);for(const [a,b] of [[.05,.4],[.35,.7]]){const k=K(t,a,b);if(k<=0||k>=1)continue;const s=Math.cos(k*Math.PI*.98);c.save();c.beginPath();c.rect(4,60-(s<0?90:0),210,s<0?92:170);c.clip();c.translate(0,60);c.transform(1,0,(1-Math.abs(s))*.12*(s<0?-1:1),s,0,0);c.translate(0,-60);if(s<0){c.fillStyle='#fff3c4';c.strokeStyle='#d9a21c';c.lineWidth=2;c.beginPath();c.rect(8,60,203,86);c.fill();c.stroke()}else{c.beginPath();c.rect(6,60,206,160);c.clip();c.drawImage(im,0,0)}c.restore()}
-  if(t>.66)for(let i=0;i<5;i++){const k=K(t,.66+i*.05,.76+i*.05);if(k>0){const x=33.500+((i*2+1)%6)*29.800,y=85+((i*3+1)%5)*26.300;c.globalAlpha=1-K(t,.93,1);c.fillStyle=COL[i];c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(x,y,(k<1?EZ(k)*12:9),0,7);c.fill();c.stroke();c.globalAlpha=1}}}],
+ calendario:[2600,calendarioM],
  documenti:[1500,(c,im,t)=>{const k=1-t;c.save();giro(c,120,220,onda(t,3,.09)*k);c.translate(0,-Math.abs(onda(t,3,9))*k);c.drawImage(im,0,0);c.restore()}]};
 /* tutto passa da qui: alza i medi (l'altoparlante del telefono i bassi non li fa) e tiene a bada i picchi */
 let usc=null;const uscita=()=>{if(usc&&usc.context==ac)return usc;const f=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();f.type='highshelf';f.frequency.value=450;f.gain.value=6;c.threshold.value=-14;c.ratio.value=8;c.attack.value=.004;c.release.value=.25;f.connect(c).connect(ac.destination);return usc=f};
@@ -582,13 +624,17 @@ let tempT=0;function temporale(){clearTimeout(tempT);if(METEO!='temporale')retur
 /* il tuono: tre registrazioni libere, mai due volte di fila la stessa; al chiuso arriva attutito. Il telefono lascia suonare solo dopo il primo tocco */
 const TUO=[];let tuoP,tuoU=-1,tuoS=null;
 const caricaTuoni=()=>tuoP||(tuoP=Promise.all([1,2,3].map(n=>fetch(`scuola/suoni/tuono${n}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>TUO.push(b)))).catch(()=>{tuoP=null}));
-const sveglia=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state!='running'){ac.resume();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(METEO=='temporale')caricaTuoni()}catch(e){}};
+const sveglia=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state!='running'){ac.resume();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(METEO=='temporale')caricaTuoni();if(voce)caricaCarta()}catch(e){}};
 for(const e of ['pointerup','touchend','click'])addEventListener(e,sveglia,{passive:true});addEventListener('keyup',sveglia);addEventListener('change',()=>setTimeout(sveglia,0));
 const zittoT=()=>{if(tuoS){try{tuoS.g.gain.setTargetAtTime(0,ac.currentTime,.12);tuoS.s.stop(ac.currentTime+.8)}catch(e){}tuoS=null}};
-SUONI.tuono=(forza=1)=>{if(!TUO.length){if(ac)caricaTuoni();return}zittoT();suona(forza*2.2,(out,t)=>{let i;do i=Math.random()*TUO.length|0;while(TUO.length>1&&i==tuoU);tuoU=i;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),dentro=!(Q1.svg&&Q1.svg.querySelector('.fulm'));s.buffer=TUO[i];l.type='lowpass';l.frequency.value=dentro?620:9000;out.gain.value*=dentro?.6:1;s.connect(l).connect(out);s.start(t);tuoS={s,g:out};s.onended=()=>{if(tuoS&&tuoS.s==s)tuoS=null}})};
+SUONI.tuono=(forza=1)=>{if(!TUO.length){if(ac)caricaTuoni();return}zittoT();suona(forza*.28,(out,t)=>{let i;do i=Math.random()*TUO.length|0;while(TUO.length>1&&i==tuoU);tuoU=i;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),dentro=!(Q1.svg&&Q1.svg.querySelector('.fulm'));s.buffer=TUO[i];l.type='lowpass';l.frequency.value=dentro?620:9000;out.gain.value*=dentro?.6:1;s.connect(l).connect(out);s.start(t);tuoS={s,g:out};s.onended=()=>{if(tuoS&&tuoS.s==s)tuoS=null}})};
+/* 14.15 (Rossana, 26/12, 22:11): i fogli che girano, carta di giornale. Tre registrazioni che si alternano; volume .42 per l'icona del calendario, .34 per quella dei libri, .1 sfogliando le pagine vere (leggerissimo) */
+const CAR=[];let carP,carU=0;
+const caricaCarta=()=>{if(!ac||carP)return;carP=Promise.all([1,2,3].map(n=>fetch(`scuola/suoni/foglio${n}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{CAR[n-1]=b}))).catch(()=>{carP=null})};
+SUONI.foglio=(vol=.42)=>{if(!voce||!ac||ac.state!='running'||document.hidden)return;const i=carU++%3;if(!CAR[i])return caricaCarta();try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=CAR[i];s.playbackRate.value=[.9,.96,.86][i];g.gain.value=vol;s.connect(g).connect(ac.destination);s.start()}catch(e){}};
 /* la pioggia: fuori quella vera, dentro quella sui vetri; piu' forte col temporale, sfuma quando si apre una pagina, si scorre via o si spegne il suono */
 const PIO={};let pioP,pioT=0;
-const pioLiv=()=>!voce||document.hidden||!Q1.vede||COPERTO()?0:METEO=='temporale'?1:METEO=='pioggia'?.85:METEO=='pioggerella'?.24:0;
+const pioLiv=()=>!voce||document.hidden||!Q1.vede||COPERTO()?0:METEO=='temporale'?.13:METEO=='pioggia'?.11:METEO=='pioggerella'?.031:0;   /* 14.15 (Rossana, 26/12, 22:11): pioggia e tuono appena un sottofondo; prima 1, .85, .24 e tuono 2.2 */
 const caricaPio=()=>pioP||(pioP=Promise.all([['fuori','pioggia'],['dentro','pioggia-vetri']].map(([k,n])=>fetch(`scuola/suoni/${n}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{PIO[k]={b}}))).then(pioggiaS).catch(()=>{pioP=null}));
 function pioggiaS(){if(!ac||ac.state!='running')return;const v=pioLiv(),d=v&&PIOD();if(v&&!(PIO.fuori&&PIO.dentro)){caricaPio();return}
  for(const k of ['fuori','dentro']){const p=PIO[k];if(!p)continue;const su=v&&(k=='dentro')==!!d?v*(d?.7:1):0;
@@ -650,6 +696,7 @@ async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];i
  if(!box.isConnected||F.some(f=>!f.naturalWidth)||scrollY>160){delete box.dataset.va;return}
  const cv=document.createElement('canvas'),R=3,B=125;cv.width=cv.height=(240+B*2)*R/1.5;const c=cv.getContext('2d'),z=cv.width/(240+B*2);cv.style.cssText=`position:absolute;pointer-events:none;left:${-B/2.4}%;top:${-B/2.4}%;width:${(240+B*2)/2.4}%;height:${(240+B*2)/2.4}%`;box.append(cv);
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
+ const giri=nome=='calendario'?[0,1,2].map(i=>[2600*(FOGLIO_C.primo+i*FOGLIO_C.passo+FOGLIO_C.dur*.26),.42]):nome=='libri'?[0,1,2].map(i=>[3000*(.2+i*.17),.34]):[];for(const [ms,v] of giri)setTimeout(()=>box.isConnected&&SUONI.foglio(v),180+ms);
  im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected){ok();return}const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
@@ -771,7 +818,7 @@ function quadroQ2(){if(!Q2){const q=document.createElement('div');q.className='s
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.schede-tab .tab'))setTimeout(()=>{if(inCima()&&!DIDA.isConnected){SCELTO='';giornoQ2(G)}},0)});
 function mese(box,g){if(!P||!g)return;quadroQ2();if(inCima())box.prepend(DIDA);else box.prepend(Q2.el,DIDA);requestAnimationFrame(()=>{if(Q2.el.isConnected)giornoQ2(g)})}
 /* ===== solo in BETA e solo per Rossana: «Vai a una scena…» ===== */
-const SCENE_=[['Entrata','2026-10-12',8.15],['Ponte d’onore','2026-09-09',8.8],['In classe, LIM e lavagna','2026-10-12',8.8],['In classe, dalla cattedra','2026-10-12',9.2],['Ricreazione','2026-10-12',10.5],['Ricreazione, piove','2026-10-12',10.5,'pioggia'],['Mensa','2026-10-12',12.7],['Uscita','2026-10-12',16.1],['Ginnastica ritmica','2026-10-12',17],['Judo','2026-10-13',16.6],['Temporale','2026-10-12',16.1,'temporale'],['Primavera, pollini','2027-04-27',10.5],['Estate','2027-06-07',10.5],['Neve','2027-01-20',8.15,'neve'],['Nebbia','2027-01-20',8.15,'nebbia'],['Gian Burrasca a teatro','2026-12-09',14.4],['Spettacolo di Natale','2026-12-17',17],['Carnevale','2027-02-09',10.5],['Pasqua','2027-03-28',11],['Recita della 4a','2027-05-14',17.5],...[['autunno','2026-11-24',8.1,8.6],['inverno','2027-01-15',8.3,9],['primavera','2027-04-14',7.6,9],['estate','2027-06-05',7.7,9]].flatMap(([q,g,a,b])=>[['Pullman, si parte · '+q,g,a],['In viaggio · '+q,g,b]]),['Frascati, laboratorio di fisica','2027-01-15',11],['Santa Messa in cappella','2026-10-23',11.2],['Perugia, la fontana','2026-11-19',12],['Planetario','2026-11-24',11],['Policoro, campo scuola','2027-04-14',15],['Policoro, di sera','2027-04-14',20.2],['Matera, campo scuola','2027-04-15',11],['Matera, di sera','2027-04-15',21],['Metaponto, campo scuola','2027-04-16',11],['Notte, luna quasi piena','2026-12-23',21],['Sera, falce di luna','2027-01-11',18.2]];
+const SCENE_=[['Entrata','2026-10-12',8.15],['Ponte d’onore','2026-09-09',8.8],['In classe, LIM e lavagna','2026-10-12',8.8],['In classe, dalla cattedra','2026-10-12',9.2],['Ricreazione','2026-10-12',10.5],['Ricreazione, piove','2026-10-12',10.5,'pioggia'],['Mensa','2026-10-12',12.7],['Uscita','2026-10-12',16.1],['Ginnastica ritmica','2026-10-12',17],['Judo','2026-10-13',16.6],['Temporale','2026-10-12',16.1,'temporale'],['Primavera, pollini','2027-04-27',10.5],['Estate','2027-06-07',10.5],['Neve','2027-01-20',8.15,'neve'],['Nebbia','2027-01-20',8.15,'nebbia'],['Gian Burrasca a teatro','2026-12-09',14.4],['Spettacolo di Natale','2026-12-17',17],['Carnevale','2027-02-09',10.5],['Pasqua','2027-03-28',11],['Recita della 4a','2027-05-14',17.5],...[['autunno','2026-11-24',8.1,8.6],['inverno','2027-01-15',8.3,9],['primavera','2027-04-14',7.6,9],['estate','2027-06-05',7.7,9]].flatMap(([q,g,a,b])=>[['Pullman, si parte · '+q,g,a],['In viaggio · '+q,g,b]]),['Frascati, laboratorio di fisica','2027-01-15',11],['Santa Messa in cappella','2026-10-23',11.2],['Perugia, la fontana','2026-11-19',12],['Planetario','2026-11-24',11],['Metaponto, campo scuola','2027-04-14',15],['Metaponto, di sera','2027-04-14',20.2],['Matera, campo scuola','2027-04-15',11],['Matera, di sera','2027-04-15',21],['Policoro, campo scuola','2027-04-16',11],['Notte, luna quasi piena','2026-12-23',21],['Sera, falce di luna','2027-01-11',18.2]];
 const MENU=document.createElement('select');MENU.className='sv-prova';MENU.setAttribute('aria-label','Prova: vai a una scena');MENU.innerHTML='<option value="">PROVA · vai a una scena… (adesso)</option>'+SCENE_.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')+'<option value="m">La moneta nel salvadanaio</option>';
 const TEMPO=document.createElement('select');TEMPO.className='sv-prova';TEMPO.setAttribute('aria-label','Prova: il tempo');TEMPO.innerHTML='<option value="">PROVA · che tempo fa? (quello vero, adesso)</option>'+Object.entries({sole:'Sole',nuvole:'Nuvole',pioggerella:'Pioggia leggera',pioggia:'Pioggia',temporale:'Temporale',nebbia:'Nebbia',neve:'Neve'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 TEMPO.onchange=()=>{const s=SCENE_[MENU.value];METEO=TEMPO.value||(s&&MENU.value!==''?s[3]||'':(meteoVale()||{}).m||'');TEMPO.blur();ridisegna();temporale()};
@@ -788,4 +835,4 @@ function avvia(ponte){P=ponte;try{const c=JSON.parse(leggiL('app4a_scuola')||'nu
  const h=document.getElementById('vaiHome');if(h){const oro=new Image();oro.onload=()=>{const i=h.querySelector('img');if(i)i.style.display='none';h.append(SCUDO)};oro.src='scuola/img/scudo-oro.webp';h.addEventListener('click',()=>{SCUDO.classList.remove('gira');void SCUDO.offsetWidth;SCUDO.classList.add('gira')})}
  [G,ORA]=adesso();ridisegna();temporale();
  setInterval(()=>{if(!document.hidden){dati();ridisegna();meteo()}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ridisegna();meteo()}else zittoT()})}
-return {avvia,pagina,mese,giorno}})();
+return {avvia,pagina,mese,giorno,foglio:()=>SUONI.foglio(.1)}})();
