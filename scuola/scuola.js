@@ -22,6 +22,14 @@ const giorniTra=(a,b)=>{const l=[],d=new Date(a+'T12:00');for(let i=0;i<120&&iso
 /* 13.71: pagamenti, moduli e altre pratiche non sono la festa o la gita di cui parlano: niente scena (Rossana, 24/12: «Campo Scuola: caparra» faceva partire il pullman per un mese) */
 const PRATICA=/scad|sced|consegn|ordin[ei]|modul|sondagg|autorizz|adesion|aderi|certificat|incontro|riunion|consiglio|ripresa|caparr|\bquot[ae]\b|acconto|\bsaldo\b|\brat[ae]\b|\brett[ae]\b|\bpaga|versa(re|te|ment)|bonific|fondo cassa|rimbors|iscrizion|prenotazion|\bfirm[ae]|document|liberatori|promemoria|entro il\b/i;
 const pratica=e=>PRATICA.test(e.titolo||'')||/pagament/i.test(e.calendario||'');
+/* 14.00 (Rossana, 25/12, 21:19): una gita con il programma a orari segue i suoi orari: partenza (pullman), arrivo (il luogo), ripartenza (pullman), rientro a scuola */
+const GITA=/campo scuola|uscita didattica|\bgita\b|visita d/i;
+const orariGita=(e,lunga)=>{const q=P.programmaDi?P.programmaDi(e):[],o={};if(!q.length)return null;
+ const l=q.map(x=>[oreN(x.ora),x.cosa.toLowerCase()]),rit=[],parte=/parten|partiam|si parte|pullman/,torna=/ripart|rientr|ritorn/,scuola=/(arriv|ingresso|entrata).*(scuola|barbarigo|istituto)/;
+ for(const [h,c] of l){if(torna.test(c)||o.su!=null&&(scuola.test(c)||parte.test(c)))rit.push([h,c]);else if(parte.test(c))o.su=h;
+  else if(/ritrov|raduno|appuntamento/.test(c)||scuola.test(c))o.ritr=o.ritr??h;else if(o.arr==null&&(!lunga||/arriv/.test(c))&&!rit.length&&(o.su!=null||!l.some(y=>y[0]>h&&parte.test(y[1])&&!torna.test(y[1]))))o.arr=h}
+ if(rit.length>1){o.giu=rit[0][0];o.casa=rit[rit.length-1][0]}else if(rit.length)o[/arriv|fine/.test(rit[0][1])?'casa':'giu']=rit[0][0];
+ return o.su==null&&o.arr==null&&!rit.length?null:o};
 /* da un appuntamento del calendario alle scene di quel giorno: [dalle, alle, scena, scritta] */
 function scene(e,comp){
  const T=String(e.titolo||''),t=T.toLowerCase(),g=e.data,f=e.fine&&e.fine>g?e.fine:g,a=oreN(e.ora),b0=oreN(e.oraFine),b=b0&&b0>a?b0:a==null?null:a+.5,uno=(c,n,w,h)=>[{g,c,n,w,h}];
@@ -33,7 +41,12 @@ function scene(e,comp){
   const tappe=['policoro','matera','metaponto'].filter(x=>t.includes(x)),tappa=i=>tappe[Math.min(i,tappe.length-1)],
    dove=tappe.length?tappe[0]:/frascati/.test(t)?'frascati':/perugia/.test(t)?'perugia':/planetario/.test(t)?'planetario':'',nome=({policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco',frascati:'Esperimenti di fisica, che capelli!',perugia:'A Perugia, tra i cioccolatini',planetario:'Sotto le stelle del Planetario'})[dove]||'In gita',
    NOMI_L={policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco'},la=(x,y,s,d=dove)=>[x,y,d?['luogo',{d}]:['viaggio',{}],s||NOMI_L[d]||nome],val=f>g?{val:1}:{};
-  if(f>g){const l=giorniTra(g,f);return l.map((d,i)=>({g:d,c:'gita',n:T,h:i==0?15:11,w:i==0?[[6.9,7.9,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[7.9,14,['viaggio',{}],'In viaggio verso il campo scuola'],la(14,24,0,tappa(0))]:i==l.length-1?[la(0,12,0,tappa(i)),[12,18,['viaggio',{}],'Si torna a casa'],[18,19,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]:[la(0,24,0,tappa(i))]}))}
+  const O=orariGita(e,f>g);
+  if(f>g){const l=giorniTra(g,f),su=O?.su??7.9,arr=O?.arr>su?O.arr:Math.max(14,su+1),giu=O?.giu??Math.min(12,(O?.casa??18)-1),casa=O?.casa>giu?O.casa:Math.max(18,giu+1);
+   return l.map((d,i)=>({g:d,c:'gita',n:T,h:i==0?Math.max(15,arr):11,w:i==0?[[Math.min(O?.ritr??su-1,su-.2),su,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[su,arr,['viaggio',{}],'In viaggio verso il campo scuola'],la(arr,24,0,tappa(0))]:i==l.length-1?[la(0,giu,0,tappa(i)),[giu,casa,['viaggio',{}],'Si torna a casa'],[casa,casa+1,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]:[la(0,24,0,tappa(i))]}))}
+  if(O){const su=O.su??(O.ritr!=null?O.ritr+.25:a!=null&&!(O.arr<=a)?a:O.arr!=null?O.arr-1.2:8),arr=O.arr>su?O.arr:su+1.2,dur=Math.min(arr-su,2),casa0=O.casa??(b0>(O.giu??arr+1)?b0:null),
+    giu=O.giu>arr?O.giu:casa0!=null?Math.max(arr+.1,casa0-dur):Math.max(arr+4,15.5),casa=casa0>giu?casa0:giu+dur;
+   return uno('gita',T,[[Math.min(O.ritr??su-.4,su-.2),su,['atrio',{ev:'partenza'}],'Si parte!'],[su,arr,['viaggio',{}],'In viaggio'],la(arr,giu),[giu,casa,['viaggio',{}],'Si torna a scuola'],[casa,casa+.6,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']],(arr+giu)/2)}
   const x=a==null?8:a,y=a==null||b<x+3?Math.max(x+7.5,15.5):b,v=Math.min(1.2,(y-x)/5);
   return uno('gita',T,[[x-.4,x+.35,['atrio',{ev:'partenza'}],'Si parte!'],[x+.35,x+.35+v,['viaggio',{}],'In viaggio'],la(x+.35+v,y-.1-v),[y-.1-v,y-.1,['viaggio',{}],'Si torna'],[y-.1,y+.6,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']],(x+y)/2)}
  if(a==null)return [];
@@ -53,7 +66,7 @@ function scene(e,comp){
 /* stesso ordine di RIC e di RIC_SCENE */
 const RIC_RE=[/inizio scuola|ponte d.onore/i,/nonni/i,/messa.*(inaugur|inizio)/i,/perugia/i,/planetario/i,/foto.*natal/i,/burrasca/i,/mercatin/i,/spettacolo.*natal/i,/ritmica.*apert/i,/fisica/i,/campo scuola/i,/ultimo giorno/i];
 /* 13.98: una giornata con il programma vale come i suoi momenti («Festa dei nonni: Giochi di una volta»), così scene e ricordi restano quelli di prima */
-const momenti=e=>{const r=e&&!e.fine&&P.programmaDi?P.programmaDi(e):[];return r.length?r.map((x,i)=>({...e,titolo:e.titolo+': '+x.cosa,ora:x.ora,oraFine:(r.slice(i+1).find(y=>y.ora>x.ora)||{ora:e.oraFine}).ora})):[e]};
+const momenti=e=>{const r=e&&!e.fine&&!GITA.test(e.titolo||'')&&P.programmaDi?P.programmaDi(e):[];return r.length?r.map((x,i)=>({...e,titolo:e.titolo+': '+x.cosa,ora:x.ora,oraFine:(r.slice(i+1).find(y=>y.ora>x.ora)||{ora:e.oraFine}).ora})):[e]};
 function leggiCal(dati){const l=(P.elencoEventi(dati)||[]).flatMap(momenti);if(!P.elencoEventi(dati))return;const M={};EV=[];ESCE={};
  for(const e of l){if(!e||!e.data)continue;const c=P.eCompleanno(e)?String(P.nomeCompleanno(e)).trim().split(/\s+/)[0]:'';
   const u=/uscita\s+(1[1-5])[:.](\d\d)/i.exec(e.titolo||'');if(u&&!/spettacolo/i.test(e.titolo)&&e.ora)ESCE[e.data]=+u[1]+u[2]/60;
