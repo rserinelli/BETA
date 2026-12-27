@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.21 BETA · 27 dicembre 2026 (Rossana, 21:04 e 21:16): tre schermate per LA SCUOLA È VIVA, dal «?» accanto a Impostazioni e dalla riga del riquadro «Novità!», che poi lascia sulla scena in Home (index.html, scuola/novita.js, scuola/img/sv-*.webp). Niente «?» in Home. Via i raggi di luce sotto il «?» (21:17). Script invariato (14.05). -->
 <!-- pagina 14.20 BETA · 27 dicembre 2026 (Rossana, 18:17 e 18:23): dal riquadro «Novità!» si torna all'elenco: pulsante dorato in basso con quante ne mancano, spunta su quelle viste, voce «Novità» nel menu per una settimana (solo index.html). Script invariato (14.05). -->
 <!-- pagina 14.19 BETA · 27 dicembre 2026 (Rossana, 13:21-13:54): IL PROFILO E LE IMPOSTAZIONI NEL MENU (via il pupazzetto dall'intestazione), IL VOLUME DI TUTTI I SUONI con una barra da OFF a 100 (si parte da 30), IL RIQUADRO «NOVITÀ!» in Home al posto delle schermate che partivano da sole; in Calendario e Libri il «?» si agita la prima volta (index.html, scuola/scuola.js, presepe.html). Script invariato (14.05). La 14.18 è dei Giochi di società. -->
 <!-- pagina 14.17 BETA · 26 dicembre 2026 (Rossana, 22:34): pioggia e fruscio dei libri molto più bassi (scuola/scuola.js). Script invariato. -->
@@ -3760,16 +3761,14 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 #menu > .voce > .nw-fum, #imSuoni .nw-fum { position: static; margin-left: auto; animation: none; } #menu > .voce > .nw-fum::after, #imSuoni .nw-fum::after { display: none; }
 #imSuoni .nw-fum { display: inline-block; margin-left: 10px; vertical-align: 2px; animation: nwLume 1.2s ease-in-out infinite; } @keyframes nwLume { 50% { transform: scale(1.12); box-shadow: 0 0 14px 5px rgba(255,190,40,.8); } }
 #apriMenu > .nw-fum { top: auto; bottom: -19px; right: auto; left: 6px; } #apriMenu > .nw-fum::after { bottom: auto; top: -6px; background: #ffe89a; border-width: 1.5px 0 0 1.5px; }
-/* il «?»: la prima volta si agita, brilla e manda raggi finché non lo si tocca */
+/* il «?»: la prima volta si agita, con qualche stellina, finché non lo si tocca. 14.21 (Rossana, 27/12, 21:17): via i raggi di luce e l'onda, erano troppo */
 .aiuto-q { position: relative; } .aiuto-q u { display: none; }
 .aiuto-q.nw-pazzo { margin: -11px 10px -11px 14px; }
-.aiuto-q.nw-pazzo i { position: relative; z-index: 1; width: 38px; height: 38px; font-size: 23px; font-weight: 900; border: 2.5px solid #fff; color: #5c3a00; background: radial-gradient(circle at 35% 28%, #fff6cf, #ffd34d 45%, #e9a51c); box-shadow: 0 0 0 2px #c99212, 0 0 18px 5px rgba(255,190,40,.85); animation: nwScl 2.4s linear infinite; }
-.aiuto-q.nw-pazzo::before { content: ''; position: absolute; inset: -22px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,190,40,.75) 0 9deg, transparent 9deg 30deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); animation: nwGira 6s linear infinite; pointer-events: none; }
-.aiuto-q.nw-pazzo::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 3px solid #f0b92b; animation: nwOnda 1.2s ease-out infinite; pointer-events: none; }
+.aiuto-q.nw-pazzo i { position: relative; z-index: 1; width: 38px; height: 38px; font-size: 23px; font-weight: 900; border: 2.5px solid #fff; color: #5c3a00; background: radial-gradient(circle at 35% 28%, #fff6cf, #ffd34d 45%, #e9a51c); box-shadow: 0 0 0 2px #c99212, 0 2px 8px rgba(92,58,0,.3); animation: nwScl 2.4s linear infinite; }
 .aiuto-q.nw-pazzo u { display: block; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; background: #ffcf3f; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: nwSci 1.2s ease-out infinite; --a: 20deg; pointer-events: none; }
 .aiuto-q.nw-pazzo u:nth-of-type(2) { --a: 110deg; animation-delay: .3s; background: #fff; } .aiuto-q.nw-pazzo u:nth-of-type(3) { --a: 200deg; animation-delay: .6s; } .aiuto-q.nw-pazzo u:nth-of-type(4) { --a: 290deg; animation-delay: .9s; background: #78c5f1; }
 @keyframes nwScl { 0% { transform: none; } 4% { transform: rotate(-24deg) scale(1.15); } 8% { transform: rotate(22deg) scale(1.2); } 12% { transform: translate(-4px,2px) rotate(-26deg) scale(1.1); } 16% { transform: translate(4px,-3px) rotate(24deg) scale(1.22); } 20% { transform: translate(-4px,-2px) rotate(-22deg) scale(1.12); } 24% { transform: translate(3px,3px) rotate(25deg) scale(1.2); } 28% { transform: rotate(-20deg) scale(1.15); } 32% { transform: translateY(-9px) rotate(14deg) scale(1.2); } 40% { transform: none; } 46% { transform: translateY(-6px); } 52% { transform: none; } 60% { transform: rotate(-18deg); } 64% { transform: rotate(18deg); } 68% { transform: rotate(-16deg); } 72% { transform: rotate(12deg); } 78%, 100% { transform: none; } }
-@keyframes nwGira { to { transform: rotate(1turn); } } @keyframes nwOnda { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes nwGira { to { transform: rotate(1turn); } }
 @keyframes nwSci { from { transform: rotate(var(--a)) translateX(12px) scale(.3); opacity: 1; } to { transform: rotate(var(--a)) translateX(42px) scale(1); opacity: 0; } }
 .nw-velo { position: fixed; inset: 0; z-index: 890; display: grid; place-items: center; padding: 26px 18px; background: rgba(21,36,59,.55); animation: nwAp .25s; } @keyframes nwAp { from { opacity: 0; } }
 .nw-foglio { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 350px; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); padding: 0 14px 16px; border: 3px solid #e2ab2b; border-radius: 24px; background: #fff; box-shadow: 0 18px 50px rgba(10,25,50,.45); animation: nwPop .55s cubic-bezier(.2,1.5,.4,1); } @keyframes nwPop { from { transform: scale(.4) rotate(-7deg); opacity: 0; } }
@@ -4278,7 +4277,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.20', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.21', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4672,6 +4671,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       }, 600);
     }).catch(function () {});
   }
+  /** La scena in Home si illumina: è lì che si guarda. */
+  function novLume() { var c = document.querySelector('.sv-casa'); if (c && STATO.pagina === 'home') { c.scrollIntoView({ block: 'center' }); c.classList.remove('nw-lume'); void c.offsetWidth; c.classList.add('nw-lume'); } }
   function novApri(righe) {
     var velo = el('div', { classe: 'nw-velo', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'nwTit' }), radice = document.documentElement, prima = radice.style.overflow;
     var via = function () { radice.style.overflow = prima; velo.remove(); window.removeEventListener('hashchange', via); document.removeEventListener('keydown', tasto); };
@@ -4691,7 +4692,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           NOV_GIRO = r.id === 'scuola' ? 'home' : r.id;
           if (r.id === 'scuola' && STATO.pagina !== 'home') { STATO.homeY = 0; vaiA('home'); }
           novTorna();
-          if (r.id === 'scuola') { var c = document.querySelector('.sv-casa'); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.remove('nw-lume'); void c.offsetWidth; c.classList.add('nw-lume'); } }
+          if (r.id === 'scuola') apriSchermate('scuola', function () { return STATO.pagina === 'home' && !location.hash; }, novLume);   // 14.21: prima le sue tre schermate, poi la scena
           else { if (r.id === 'calendario') STATO.calVista = 'prossimi'; vaiA(r.id); }
         } }, [ic, el('span', { classe: 'tx' }, [el('b', { testo: r.t }), el('small', { testo: r.d })]), ok ? svgSpan('nw-ok', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
       }))]));
@@ -4711,7 +4712,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function novAttiva() { Array.prototype.forEach.call(document.querySelectorAll('.voce'), function (v) { v.classList.toggle('attiva', v.getAttribute('data-id') === STATO.pagina); }); }
   var SUONO_ZITTO = null;
   function suonoZitto() { if (SUONO_ZITTO) SUONO_ZITTO(); }
-  /** v14.06: apre le schermate di «quale» (calendario o libri). «si» si controlla di nuovo dopo aver caricato il file; «aiuto» = aperte dal «?». */
+  /** v14.06: apre le schermate di «quale» (calendario, libri o, dalla 14.21, scuola). «si» si controlla di nuovo dopo aver caricato il file; «aiuto» = aperte dal «?». */
   function apriSchermate(quale, si, fine, apri, aiuto) {
     var mostra = function () {
       if (!window.NOVITA || (si && !si()) || document.querySelector('.nv')) return;
@@ -4720,12 +4721,12 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var via = function () { libera(); chiudi(); };                   // arriva un link (per esempio la notifica di un colloquio): si toglie subito
       radice.style.overflow = 'hidden';
       window.addEventListener('hashchange', via);
-      chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, puntoSchermate);   // 14.10: escono dal «?» e ci rientrano
+      chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, quale === 'scuola' && !aiuto ? null : puntoSchermate);   // 14.10: escono dal «?» e ci rientrano
     };
     if (window.NOVITA) { mostra(); return; }
     var n = document.createElement('script');
     n.src = 'scuola/novita.js?v=' + VERSIONE_PAGINA; n.async = true; n.onload = mostra;
-    n.onerror = function () { n.remove(); if (aiuto) toast('Manca la rete: riprova tra poco'); };
+    n.onerror = function () { n.remove(); if (aiuto) toast('Manca la rete: riprova tra poco'); else if (fine) fine(); };
     document.head.appendChild(n);
   }
   /** v14.11 (Rossana, 26/12, 12:49): da dove escono e dove rientrano le schermate. In Home, al primo accesso, si aprono sfumando e si accartocciano nel numero
@@ -4740,12 +4741,13 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   /** v14.06 (Rossana, 26/12, 11:46): il «?» piccolo accanto al titolo, solo a chi ha quella funzione. 14.19: le schermate non partono più da sole, la prima volta il «?» si agita. */
   function aiutoTitolo(id, titolo) {
-    if (!titolo || (id !== 'calendario' && id !== 'libri')) return;
+    if (!titolo || (id !== 'calendario' && id !== 'libri' && id !== 'impostazioni')) return;
     var metti = function () {
-      var b = el('button', { type: 'button', classe: 'aiuto-q', 'data-q': id, 'aria-label': 'Come funziona: ' + (id === 'libri' ? 'Libri' : 'Calendario'), onclick: function (e) { e.stopPropagation(); novTolta(id); apriSchermate(id, null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }, [el('u'), el('u'), el('u'), el('u'), el('i', { testo: '?' })]);
+      var b = el('button', { type: 'button', classe: 'aiuto-q', 'data-q': id, 'aria-label': 'Come funziona: ' + ({ libri: 'Libri', calendario: 'Calendario', impostazioni: 'La scuola è viva' })[id], onclick: function (e) { e.stopPropagation(); novTolta(id); apriSchermate(id === 'impostazioni' ? 'scuola' : id, null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }, [el('u'), el('u'), el('u'), el('u'), el('i', { testo: '?' })]);
       titolo.appendChild(b); novSegni();
     };
     if (id === 'libri') { if (puoStudiare()) metti(); return; }
+    if (id === 'impostazioni') { if (!SCU.no) metti(); return; }          // 14.21: con le notifiche della rappresentante il «?» aprirà due scelte
     STATO.documenti.then(function (dati) { if (dati && spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite) metti(); }).catch(function () {});
   }
   /** Un colloquio online confermato, da un'ora prima fino a mezz'ora dopo la fine. */
