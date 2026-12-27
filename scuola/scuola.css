@@ -399,3 +399,5 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 /* pagina ridisegnata: subito vicino; immagini ancora in arrivo: lo zoom aspetta */
 .sv-stanza.st-ricevimento.gia .sv-q svg.sc{animation:none}.sv-stanza.st-ricevimento .str[style*="opacity: 0"] *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.sv-stanza.st-ricevimento .sv-q svg.sc{animation:none!important}}
+/* 14.22: «Notifica a chi manca» */
+.sp-b.nota{flex-wrap:wrap;gap:0 8px;margin-bottom:9px}.sp-b.nota small{flex-basis:100%;font-size:13px;font-weight:700;opacity:.9}

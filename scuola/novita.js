@@ -3,7 +3,7 @@
    Classi: nv-… e nx-…, tutte dentro .nv. Tocco = avanti (a sinistra indietro), dito tenuto = ferma, alla fine si chiudono da sole. */
 (function(){
 'use strict';
-const R='#d50000',B='#1f5f99',IMG='scuola/img/sv-';
+const R='#d50000',B='#1f5f99',IMG='scuola/img/sv-',STEMMA='icona-180.png',DOCU='img/sezioni/documenti.webp';
 const si='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5 9-11"/></svg>';
 const riga=(g,n,t,c,ck,cl='',i=0)=>`<div class="nx-r ${cl&&'nx-'+cl}" style="--c:${c};--i:${i}">${ck?`<span class="nx-ck">${si}</span>`:'<span></span>'}<span class="nx-d">${g}<b>${n}</b></span><span class="nx-ev">${t}</span></div>`;
 const MOD=['lun',11,'Campo Scuola: modulo',B,1],CAP=['mer',20,'Campo Scuola: caparra',R,1],TOR=['gio',7,'Si torna a scuola',B,0];
@@ -69,7 +69,7 @@ function foglioVola(box,punto,chiude){
   const a=box.animate(F,op);
   return new Promise(ok=>{let gia;const via=()=>{if(gia)return;gia=1;if(!chiude){a.cancel();pie.remove();box.style.pointerEvents=''}ok(e)};a.onfinish=via;setTimeout(via,op.duration+250)});
 }
-/* 14.21 (Rossana, 27/12/2026, 21:16): le schermate della scuola viva, dal «?» delle Impostazioni e dal riquadro «Novità!». Le scene sono quelle vere della Home */
+/* 14.21 e 14.22 (Rossana, 27/12/2026, 21:16 e 22:01): la scuola viva e le notifiche, dal «?» delle Impostazioni e dal riquadro «Novità!». Le scene sono quelle vere della Home */
 const sce=(n,x='')=>`<img class="nx-sc" src="${IMG}${n}.webp" alt="" ${x}>`;
 const quattro=(L,N)=>`<div class="nv-q nx-qu"><div class="nx-p4"><i></i>${N.map(x=>`<span>${x}</span>`).join('')}</div><div class="nx-vs">${L.map((x,i)=>sce(x,i<3?`style="--i:${i}"`:'data-f')).join('')}</div></div>`;
 const RICORDI=`<span><svg viewBox="0 0 38 50" aria-hidden="true"><g stroke="#fff" stroke-width="1.300" stroke-linejoin="round"><rect x="13" y="40" width="12" height="9" fill="#e2574c"></rect><text x="19" y="47" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">1</text><rect x="7" y="31" width="12" height="9" fill="#f6c62e"></rect><text x="13" y="38" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">2</text><rect x="19" y="31" width="12" height="9" fill="#4aa3dc"></rect><text x="25" y="38" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">3</text><rect x="13" y="22" width="12" height="9" fill="#7fb95a"></rect><text x="19" y="29" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">4</text><rect x="7" y="13" width="12" height="9" fill="#b56bc0"></rect><text x="13" y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">5</text><rect x="19" y="13" width="12" height="9" fill="#ee7f3a"></rect><text x="25" y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">6</text><path d="M7 13a12 11 0 0 1 24 0z" fill="#f2c14b"></path></g></svg>Primo giorno</span><span><svg viewBox="-14 -11 28 22" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M-5-6l2-3.500h6l2 3.500z" fill="#5c6b85"></path><rect x="-12" y="-6" width="24" height="15" rx="2.500" fill="#d33a2f"></rect><path d="M-12-1.500h24v6h-24z" fill="#fff"></path><circle cy="1.500" r="5.600" fill="#34445c"></circle><circle cy="1.500" r="3.400" fill="#7fc4ee"></circle><circle cx="-1.200" cy=".3" r="1" fill="#fff" stroke="none"></circle><rect x="7" y="-4.300" width="3" height="2" rx=".5" fill="#ffd23c"></rect></g></svg>Foto di Natale</span><span><svg viewBox="288 14 34 28" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M305 28l-7 12M305 28l7 12M305 28v12" stroke-width="1.6"></path><g transform="rotate(-28 305 26)"><rect x="294" y="22" width="20" height="7" rx="1.5" fill="#3f73b8"></rect><rect x="313" y="20.6" width="5" height="9.8" rx="1" fill="#f2c14b"></rect><rect x="290" y="23.4" width="4" height="4.4" fill="#34445c"></rect></g></g></svg>Planetario</span><span><svg viewBox="-14 -14 28 28" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round" transform="rotate(14)"><path d="M-7.500-11.500h8.200a2.300 2.300 0 0 0 3 2.800a2.300 2.300 0 0 0 3.800 2.700V2h-15z" fill="#7a4423"></path><path d="M-5.800-9.900h4.700v4h-4.700zM.8-7.300h2.200l1 1.400h-3.200zM-5.800-4.200h4.700v4h-4.700zM.8-4.200h5v4H.8z" fill="#9a5b32" stroke-width=".5"></path><path d="M-9 .8l2.600-2 2.500 2.200L-1-1.400 1.800.9l3-2.100L9 .8V4H-9z" fill="#e9eef2"></path><path d="M-8.500 3l17-.2v9.700h-17z" fill="#d33a2f"></path><path d="M-8.500 5.600h17v4h-17z" fill="#f6cf52"></path><path d="M0 9q-2.200-1.300-1.500-2.500.8-.9 1.500.1.700-1 1.500-.1Q2.200 7.700 0 9z" fill="#d33a2f" stroke="none"></path></g></svg>Perugia</span><span><svg viewBox="-14 -12 28 24" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M-13-10h26v4h-26z" fill="#a5432f"></path><path d="M-13-6q7 5 5 16h-5zM13-6q-7 5-5 16h5z" fill="#c9563c"></path><path d="M-13 10h26v1.500h-26z" fill="#b98a5a"></path><path d="M-5.500-3q5.500 2.500 11 0q1 9-5.500 12q-6.500-3-5.500-12z" fill="#ffd9a8"></path><path d="M-3.600 1.200q1.300-1.500 2.600 0M1 1.200q1.300-1.500 2.600 0" fill="none"></path><path d="M-3 4q3 1 6 0q-.6 3-3 3t-3-3z" fill="#7a2a1e"></path></g></svg>Teatro</span><span><svg viewBox="224 2 22 20" aria-hidden="true"><path d="M235 4l2.4 5.2 5.6.7-4.2 3.8 1.2 5.6-5-2.8-5 2.8 1.2-5.6-4.2-3.8 5.6-.7z" fill="#ffd23c" stroke="#a87410" stroke-width=".8" stroke-linejoin="round"></path></svg>Spettacolo</span>`;
@@ -80,9 +80,19 @@ const SCUOLA_VIVA=[
   v:()=>quattro(['entrata','mensa','gita','festa'],['Entrata','Mensa','Gite','Feste'])},
  {t:8500,h:'I ricordi restano',p:'Toccate la scuola in Home, poi una giornata: la rivedete.',a:'Guarda la scuola',
   v:()=>`<div class="nv-q nx-qu nx-qr">${sce('mattina')}<b class="nx-ri">I ricordi</b><div class="nx-po"><h3>La nostra 4a</h3><div>${RICORDI}</div></div>${sce('perugia','data-p')}<i class="nx-dito"></i><i class="nx-dito nx-d2"></i></div>`}];
-const TEMI={calendario:['s',CALENDARIO],libri:['l',LIBRI,'Come si studia sul libro'],scuola:['v',SCUOLA_VIVA,'La scuola è viva']};
+const cmp='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.300 20a1.900 1.900 0 0 0 3.400 0"/></svg>';
+const ntf=(a,b,i=0)=>`<div class="nx-nt" style="--i:${i}"><img src="${STEMMA}" alt=""><span><b>${a}</b>${b}</span></div>`;
+const inter=(n,i)=>`<div class="nx-in" style="--i:${i}"><span class="nx-cm">${cmp}</span><span><b>${n}</b><small><i>Spente</i><i>Attive</i></small></span><span class="nx-sw"></span></div>`;
+const NOTIFICHE=[
+ {t:7500,h:'Si accendono con un tocco',p:"Qui, nelle Impostazioni. Su iPhone aprite l'app dalla sua icona, non da Safari.",
+  v:()=>`<div class="nv-q nx-ac"><div class="nx-ho">${'<i></i>'.repeat(5)}<span><img src="${STEMMA}" alt="">4a</span>${'<i></i>'.repeat(2)}</div><div class="nx-im"><h3>Notifiche su questo telefono</h3>${inter('Colloqui',0)}${inter('Dalla rappresentante',1)}</div><i class="nx-dito"></i><i class="nx-dito nx-d2"></i><i class="nx-dito nx-d3"></i></div>`},
+ {t:7000,h:'Che cosa arriva',p:'I vostri colloqui e quello che manda la rappresentante.',
+  v:()=>`<div class="nv-q nx-bl">${ntf('Colloquio tra 30 minuti','Alle 16:30, a scuola',0)+ntf('Nuovo documento','Orario del campo scuola',1)+ntf('Nuovo appuntamento','Riunione · gio 14 gennaio',2)+ntf('Manca il tuo voto','Quando fare la festa?',3)}</div>`},
+ {t:7500,h:'Un tocco e siete lì',p:"L'app si apre sulla pagina giusta: niente da cercare.",a:'Ho capito',
+  v:()=>`<div class="nv-q nx-bl nx-ap2">${ntf('Nuovo documento','Orario del campo scuola')}<div class="nx-pa"><h3><img src="${DOCU}" alt="">Documenti</h3><div class="nx-do nx-qi"><b>27<small>dic</small></b>Orario del campo scuola</div><div class="nx-do"><b>17<small>dic</small></b>Vacanze di Natale</div><div class="nx-do"><b>10<small>dic</small></b>Consiglio di classe</div></div><i class="nx-dito"></i></div>`}];
+const TEMI={calendario:['s',CALENDARIO],libri:['l',LIBRI,'Come si studia sul libro'],scuola:['v',SCUOLA_VIVA,'La scuola è viva'],notifiche:['n',NOTIFICHE,'Le notifiche']};
 /* fine() = chiusa in qualunque modo; apri() = toccato «Apri il calendario» */
-function novita(dove,fine,apri,quale,aiuto,punto){                              /* quale: 'libri', 'scuola' o il calendario; aiuto: riaperte dal «?»; punto(chiude): da dove escono e dove rientrano */
+function novita(dove,fine,apri,quale,aiuto,punto){                              /* quale: 'libri', 'scuola', 'notifiche' o il calendario; aiuto: riaperte dal «?»; punto(chiude): da dove escono e dove rientrano */
   const [SI,SCHERMATE,NOME]=TEMI[quale]||TEMI.calendario;
   const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,box=document.createElement('div');
   if(quale=='scuola')for(const x of ['mattina','sera','pioggia','neve','entrata','mensa','gita','festa','perugia'])new Image().src=IMG+x+'.webp';
@@ -243,13 +253,50 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-po span svg{height:52px;width:62px}
 .nv .nx-po span:nth-child(4){animation:nvN2 .5s 4.200s}
 .nv .nx-qr .nx-sc[data-p]{position:absolute;inset:0;border-radius:18px;transform-origin:17% 78%;animation:nvPg .6s 4.600s both cubic-bezier(.3,.8,.3,1)}
-.nv .nx-v3 .nx-dito{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(21,36,59,.34);box-shadow:0 0 0 2px rgba(255,255,255,.75);opacity:0;animation:nvD 1.500s .700s}
+.nv .nx-v3 .nx-dito,.nv .nx-n1 .nx-dito,.nv .nx-n3 .nx-dito{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(21,36,59,.34);box-shadow:0 0 0 2px rgba(255,255,255,.75);opacity:0;animation:nvD 1.500s .700s}
 .nv .nx-v3 .nx-dito{left:calc(50% - 22px);bottom:14px}
 .nv .nx-v3 .nx-d2{left:calc(17% - 18px);bottom:34px;animation-delay:3.300s}
+/* ===== le notifiche ===== */
+.nv .nx-ac{height:226px;overflow:hidden}
+.nv .nx-ho{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;justify-items:center;align-content:center;border-radius:18px;background:linear-gradient(#8ec5e8,#dcefe6)}
+.nv .nx-ho i,.nv .nx-ho img{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.55)}
+.nv .nx-ho span{font-size:14px;font-weight:800;text-align:center;line-height:20px}
+.nv .nx-ho img{display:block;padding:4px;background:#fff;object-fit:contain;box-shadow:0 3px 10px rgba(20,50,90,.25)}
+.nv .nx-im{position:absolute;inset:0;padding:14px;border-radius:18px;background:#fff;transform-origin:37% 74%;animation:nvPg .5s 1.800s both cubic-bezier(.3,.8,.3,1)}
+.nv .nx-im h3{font-size:17px}
+.nv .nx-in{display:grid;grid-template-columns:40px minmax(0,1fr) 52px;gap:12px;align-items:center;height:76px}
+.nv .nx-in+.nx-in{border-top:1px solid var(--line)}
+.nv .nx-cm{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#e1eff9;color:var(--brand)}
+.nv .nx-in b{display:block;font-size:16px;line-height:1.200}
+.nv .nx-in small{display:grid;font-size:14px;font-weight:700;color:var(--muted)}
+.nv .nx-in small i{grid-area:1/1;font-style:normal;animation:nvE .2s calc(3.800s + var(--i)*1.500s) both}
+.nv .nx-in small i:first-child{opacity:0;animation:nvVia .2s calc(3.800s + var(--i)*1.500s) both}
+.nv .nx-sw{position:relative;width:52px;height:30px;border-radius:99px;background:var(--brand);animation:nvSw .25s calc(3.800s + var(--i)*1.500s) backwards}
+.nv .nx-sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transform:translateX(22px);animation:nvB0 .25s calc(3.800s + var(--i)*1.500s) backwards}
+.nv .nx-n1 .nx-dito{left:calc(37.500% - 22px);top:126px}
+.nv .nx-n1 .nx-d2{left:auto;right:18px;top:60px;animation-delay:2.800s}
+.nv .nx-n1 .nx-d3{left:auto;right:18px;top:137px;animation-delay:4.300s}
+.nv .nx-bl{padding:14px 10px;background:linear-gradient(#17335c,#3c6f9f 55%,#d99a63)}
+.nv .nx-nt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px 9px 10px;border-radius:16px;background:rgba(255,255,255,.95);font-size:14.500px;line-height:1.300;color:#34465c;animation:nvCa .5s calc(.4s + var(--i)*.900s) both cubic-bezier(.2,1.200,.4,1)}
+.nv .nx-nt+.nx-nt{margin-top:8px}
+.nv .nx-nt b{display:block;font-size:15.500px;color:var(--ink)}
+.nv .nx-nt img{width:38px;height:38px;object-fit:contain}
+.nv .nx-ap2{height:250px;padding-top:60px;overflow:hidden}
+.nv .nx-pa{position:absolute;inset:0;padding:12px;border-radius:18px;background:#edf5fb;transform-origin:50% 36%;animation:nvPg .5s 2.400s both cubic-bezier(.3,.8,.3,1)}
+.nv .nx-pa h3{display:flex;align-items:center;gap:8px;font-size:20px}.nv .nx-pa h3 img{width:34px}
+.nv .nx-do{display:flex;align-items:center;gap:12px;height:54px;margin-top:8px;padding:0 12px;border:1px solid var(--line);border-left:5px solid #d9a520;border-radius:12px;background:#fff;font-size:15px;font-weight:700}
+.nv .nx-do b{flex:none;width:28px;text-align:center;font-size:18px;line-height:1}.nv .nx-do small{display:block;font-size:12px;color:var(--muted)}
+.nv .nx-qi{box-shadow:0 0 0 3px #e2ab2b;animation:nvQi 1s 3s 3}
+.nv .nx-n3 .nx-dito{left:calc(50% - 22px);top:68px;animation-delay:1.200s}
 @keyframes nvV2{0%{opacity:0}14%{opacity:1}88%{opacity:1}100%{opacity:0}}
 @keyframes nvPo{from{transform:translateY(105%)}}
 @keyframes nvPg{from{transform:scale(.12);opacity:0}30%{opacity:1}}
 @keyframes nvN2{40%{background:#5d86c4;box-shadow:0 0 0 4px #f6cd55}}
+@keyframes nvVia{from{opacity:1}}
+@keyframes nvSw{from{background:#aebdcb}}
+@keyframes nvB0{from{transform:none}}
+@keyframes nvCa{from{opacity:0;transform:translateY(-34px) scale(.94)}}
+@keyframes nvQi{50%{box-shadow:0 0 0 8px rgba(240,185,43,.55)}}
 @keyframes nvL{from{stroke-dashoffset:1.1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0}}
 @keyframes nvBt{from{transform:scaleX(1)}}
 @keyframes nvSa{0%,54%{opacity:1}58%,100%{opacity:0}}

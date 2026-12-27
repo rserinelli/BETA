@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.22 BETA · 27 dicembre 2026 (Rossana, 13:32–13:54 e 22:01): LE NOTIFICHE DELLA RAPPRESENTANTE. «Notifica alla classe», spento, in avviso, documento e appuntamento; «Notifica a chi manca» nei sondaggi; in Impostazioni due interruttori, Colloqui e Dalla rappresentante; toccandola si apre la pagina giusta; riga «Accendi le notifiche» nel riquadro «Novità!» e tre schermate dal «?» delle Impostazioni (index.html, scuola/novita.js, scuola/sondaggi.js). In BETA non parte niente: si vede la notifica finta. Serve lo script 14.22. -->
 <!-- pagina 14.21 BETA · 27 dicembre 2026 (Rossana, 21:04 e 21:16): tre schermate per LA SCUOLA È VIVA, dal «?» accanto a Impostazioni e dalla riga del riquadro «Novità!», che poi lascia sulla scena in Home (index.html, scuola/novita.js, scuola/img/sv-*.webp). Niente «?» in Home. Via i raggi di luce sotto il «?» (21:17). Script invariato (14.05). -->
 <!-- pagina 14.20 BETA · 27 dicembre 2026 (Rossana, 18:17 e 18:23): dal riquadro «Novità!» si torna all'elenco: pulsante dorato in basso con quante ne mancano, spunta su quelle viste, voce «Novità» nel menu per una settimana (solo index.html). Script invariato (14.05). -->
 <!-- pagina 14.19 BETA · 27 dicembre 2026 (Rossana, 13:21-13:54): IL PROFILO E LE IMPOSTAZIONI NEL MENU (via il pupazzetto dall'intestazione), IL VOLUME DI TUTTI I SUONI con una barra da OFF a 100 (si parte da 30), IL RIQUADRO «NOVITÀ!» in Home al posto delle schermate che partivano da sole; in Calendario e Libri il «?» si agita la prima volta (index.html, scuola/scuola.js, presepe.html). Script invariato (14.05). La 14.18 è dei Giochi di società. -->
@@ -1243,17 +1244,25 @@
   .notif .tx { min-width: 0; }
   .notif .tx b { display: block; font-size: 15.5px; line-height: 1.25; }
   .notif .tx small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; }
-  .notif.on .tx small { color: var(--ok); }
+  .notif.on .tx small { color: var(--brand); }
   .notif-q { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--brand); background: var(--card); color: var(--brand); font-weight: 900; font-size: 15px; display: grid; place-items: center; padding: 0; }
   .notif-sw { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: #c3cfdb; padding: 0; transition: background .15s; }
   .notif-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
-  .notif-sw[aria-checked="true"] { background: var(--ok); }
+  .notif-sw[aria-checked="true"] { background: var(--brand); }
   .notif-sw[aria-checked="true"]::after { transform: translateX(22px); }
   .notif-sw:disabled { opacity: .6; }
   .notif-q:focus-visible, .notif-sw:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .notif-ios { margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; background: #fff1dc; color: #9a4f04; font-size: 13px; font-weight: 700; }
   .pannello ul.notif-lista { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 10px; }
   .notif-lista li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.4; }
+  .notif-card h3 { margin: 2px 0 12px; font-size: 18px; font-weight: 800; } .notif-card .notif + .notif { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }   /* 14.22 */
+  .notif.chiama { border-radius: 14px; animation: nfChiama 1.1s ease-in-out infinite; } @keyframes nfChiama { 50% { background: #fff0c2; box-shadow: 0 0 0 5px #fff0c2, 0 0 0 8px #f0b92b; } }
+  .nf-scelta { margin: 2px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #f7fbfe; } .nf-scelta .notif { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .nf-vista { margin-top: 10px; padding: 10px; border-radius: 12px; background: linear-gradient(#17335c, #3c6f9f); } .nf-esito { font-weight: 700; color: var(--brand); }
+  .nf-carta { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 14px; background: #fff; color: #34465c; font-size: 14px; line-height: 1.3; font-weight: 600; text-align: left; } .nf-carta img { width: 38px; height: 38px; border-radius: 9px; }
+  .nf-carta b { display: block; color: #15243b; font-size: 15px; font-weight: 800; } .nf-carta span { min-width: 0; overflow-wrap: anywhere; } .nf-carta small { align-self: start; font-size: 12px; font-weight: 700; color: #5a6b80; }
+  #nfFinta { position: fixed; z-index: 1200; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; width: min(410px, calc(100vw - 20px)); transform: translateX(-50%); padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; box-shadow: 0 10px 34px rgba(10,25,50,.45), 0 0 0 1px rgba(20,50,90,.15); cursor: pointer; animation: nfCade .5s backwards cubic-bezier(.2,1.2,.4,1); } @keyframes nfCade { from { transform: translate(-50%, -130%); } }
+  @media (prefers-reduced-motion: reduce) { .notif.chiama, #nfFinta, .nw-campana svg { animation: none; } .notif.chiama { background: #fff0c2; } }
   .notif-lista li .e { font-size: 17px; line-height: 1.3; }
   .col-entro { color: #9a4f04 !important; font-weight: 800; }
   .col-chiusi { margin-top: 8px; }
@@ -3786,7 +3795,9 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 .nw-torna b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 99px; background: #5c3a00; color: #ffe89a; font-size: 14px; } .nw-torna:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .prova-striscia ~ .nw-torna, body:has(.prova-striscia) .nw-torna { bottom: 34px; }
 @media (prefers-reduced-motion: reduce) { .nw-torna { animation: none; } }
-.nw-ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; } .nw-ic img { width: 52px; height: 52px; object-fit: contain; } .nw-barre { background: var(--brand-soft); color: var(--brand); } .nw-barre svg { width: 30px; height: 30px; }
+.nw-ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; } .nw-ic img { width: 52px; height: 52px; object-fit: contain; } .nw-barre { background: var(--brand-soft); color: var(--brand); } .nw-barre svg { width: 30px; height: 30px; } .nw-campana { background: #fff; color: var(--brand); } .nw-campana svg { width: 30px; height: 30px; animation: nwDin 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+.nw-acc { background: var(--brand); border-color: var(--brand); color: #fff; } .nw-acc small { color: #e1eff9; } .nw-acc .nw-fr { color: #fff; } @keyframes nwDin { 0%, 50%, 100% { transform: none; } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-16deg); } }
+#imScelte { margin: 12px 0 0; display: grid; gap: 8px; } #imScelte .nw-r { animation-delay: 0s; animation-duration: .3s; } #imScelte .nw-r b { font-size: 17px; }
 .nw-scuola { background: url(scuola/img/imp-sole.webp) 48% 50% / auto 165%; }
 .nw-lume { animation: nwCasa 1.1s ease-in-out 3; } @keyframes nwCasa { 50% { box-shadow: 0 0 0 5px #f0b92b, 0 0 26px 8px rgba(240,185,43,.6); } }
 .nw-velo button:focus-visible, .mn-t:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
@@ -4005,7 +4016,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // Quelle che scrivono (salva, vota, firma, carica, prenota…) NON si riprovano: se la rete cade a metà potrebbero essere già arrivate.
   // Si riprova anche quando lo script stesso risponde «SERVER» (es. un foglio che per un attimo non risponde): per chi legge non fa danni.
   var SOLO_LETTURA = { avvio: 1, documenti: 1, sondaggi: 1, visti: 1, cassa: 1, cassaAlunno: 1, moduli: 1, contabilita: 1, classe: 1, alunni: 1,
-    gestione: 1, profilo: 1, alberoClassifica: 1, presepeLeggi: 1, presepeStatistiche: 1, libri: 1, libroPagina: 1, libroLink: 1, libroCerca: 1, libroSegni: 1, libroSegniSalva: 1, file: 1, inArrivo: 1, vistaElenco: 1, sondaggioFoto: 1 };
+    gestione: 1, profilo: 1, alberoClassifica: 1, presepeLeggi: 1, presepeStatistiche: 1, libri: 1, libroPagina: 1, libroLink: 1, libroCerca: 1, libroSegni: 1, libroSegniSalva: 1, file: 1, inArrivo: 1, vistaElenco: 1, sondaggioFoto: 1, notificaConta: 1 };
   var ATTESE_RIPROVA = [800, 2500];                                    // millisecondi prima del 2° e del 3° tentativo (+ fino a 0,4 s a caso)
   function inviaAlloScript(corpo, tentativo) {
     var ancora = !!SOLO_LETTURA[corpo.azione] && tentativo < ATTESE_RIPROVA.length;
@@ -4168,7 +4179,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // v10.24: Esci sta dentro Il mio profilo; nell'intestazione il pupazzetto apre il profilo
   function esci() {
     // v11.12: chi esce non riceve più le notifiche su questo telefono
-    if (leggi(K_NOTIF)) { chiama('notificheSpegni', { fcm: leggi(K_NOTIF) }).catch(function () {}); scrivi(K_NOTIF, ''); scrivi(K_NOTIF_Q, ''); }
+    if (leggi(K_NOTIF)) { chiama('notificheSpegni', { fcm: leggi(K_NOTIF) }).catch(function () {}); scrivi(K_NOTIF, ''); scrivi(K_NOTIF_Q, ''); scrivi(K_NOTIF_QUALI, ''); }
     presepeDimentica();                                                // v13.46
     studioDimentica();                                                 // 14.01
     scrivi(CHIAVE_TOKEN, '');
@@ -4277,7 +4288,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.21', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.22', SCRIPT_NECESSARIO = '14.22';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4607,7 +4618,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // ===== 14.19 (Rossana, 27/12, 13:32-13:54): IL RIQUADRO «NOVITÀ!», solo per le grandi modifiche. Una riga per sezione, X per chiudere; niente schermate che partono da sole.
   // Chi ha le schermate (calendario, libri) le apre dal «?», che la prima volta si agita. Le scritte «Novità!» spariscono quando si guarda la sezione, o dopo 7 giorni.
   // Per la prossima volta: cambiare n e le righe.
-  var NOV = { n: '14.20', giorni: 7, righe: [
+  var NOV = { n: '14.22', giorni: 7, righe: [
+    { id: 'notifiche', t: 'Accendi le notifiche', d: 'Ti avviso io se c’è qualcosa di nuovo' },
     { id: 'scuola', t: 'La scuola è viva', d: 'Cambia con l’ora e il tempo vero' },
     { id: 'calendario', t: 'Calendario', d: 'Si spuntano le cose fatte' },
     { id: 'libri', t: 'Libri', d: 'Si scrive sulle pagine' },
@@ -4641,7 +4653,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   /** 14.20: le righe che questa persona può vedere, con i dati già arrivati. */
   function novRighe(dati) {
     var ha = function (id) { return STATO.dati.pagine.some(function (p) { return p.id === id; }); };
-    var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true };
+    var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true, notifiche: !!(colloquiDi(dati) || {}).notificheR && !notifAccesa('r') };
     return NOV.righe.filter(function (r) { return puo[r.id]; });
   }
   // 14.20 (Rossana, 27/12, 18:17): il giro delle novità. Dalla sezione aperta con una riga si torna all'elenco con il pulsante dorato; finisce con la X o andando altrove.
@@ -4684,15 +4696,16 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     velo.appendChild(el('div', { classe: 'nw-foglio' }, [x,
       el('div', { classe: 'nw-cima' }, [el('i'), el('i'), el('i'), el('i'), el('h2', { id: 'nwTit', testo: 'Novità!' })]),
       el('div', { classe: 'nw-righe' }, righe.map(function (r, i) {
-        var ic = r.id === 'scuola' ? el('span', { classe: 'nw-ic nw-scuola' }) : r.id === 'impostazioni' ? svgSpan('nw-ic nw-barre', SVG_BARRE) : el('span', { classe: 'nw-ic' }, [illPagina(r.id)]);
+        var ic = r.id === 'scuola' ? el('span', { classe: 'nw-ic nw-scuola' }) : r.id === 'impostazioni' ? svgSpan('nw-ic nw-barre', SVG_BARRE) : r.id === 'notifiche' ? svgSpan('nw-ic nw-campana', SVG_CAMPANA) : el('span', { classe: 'nw-ic' }, [illPagina(r.id)]);
         var ok = viste.indexOf(r.id) >= 0;
-        return el('button', { type: 'button', classe: 'nw-r' + (ok ? ' vista' : ''), 'data-nov': r.id, style: '--i:' + i, onclick: function () {
+        return el('button', { type: 'button', classe: 'nw-r' + (ok ? ' vista' : r.id === 'notifiche' ? ' nw-acc' : ''), 'data-nov': r.id, style: '--i:' + i, onclick: function () {
           via();
           var y = novLeggi(); if (y) { y.w = (y.w || []).filter(function (k) { return k !== r.id; }).concat(r.id); scrivi(K_NOV, JSON.stringify(y)); }
-          NOV_GIRO = r.id === 'scuola' ? 'home' : r.id;
+          NOV_GIRO = r.id === 'scuola' ? 'home' : r.id === 'notifiche' ? 'impostazioni' : r.id;
           if (r.id === 'scuola' && STATO.pagina !== 'home') { STATO.homeY = 0; vaiA('home'); }
           novTorna();
           if (r.id === 'scuola') apriSchermate('scuola', function () { return STATO.pagina === 'home' && !location.hash; }, novLume);   // 14.21: prima le sue tre schermate, poi la scena
+          else if (r.id === 'notifiche') { STATO.notifChiama = true; vaiA('impostazioni'); }   // 14.22: l'interruttore si illumina
           else { if (r.id === 'calendario') STATO.calVista = 'prossimi'; vaiA(r.id); }
         } }, [ic, el('span', { classe: 'tx' }, [el('b', { testo: r.t }), el('small', { testo: r.d })]), ok ? svgSpan('nw-ok', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
       }))]));
@@ -4732,6 +4745,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   /** v14.11 (Rossana, 26/12, 12:49): da dove escono e dove rientrano le schermate. In Home, al primo accesso, si aprono sfumando e si accartocciano nel numero
    *  di «Da fare»; se non c'è, nell'icona di «Prossimi 7 giorni»; se non si vede nessuno dei due (o c'è sopra la striscia PROVA) si sfumano. */
   function puntoSchermate(chiude) {
+    if (STATO.pagina === 'impostazioni' && STATO.imPunto && STATO.imPunto.isConnected) return STATO.imPunto;   // 14.22
     if (STATO.pagina !== 'home') return document.querySelector('.aiuto-q i');
     if (!chiude) return null;
     var fondo = window.innerHeight - (IN_PROVA ? 24 : 0);
@@ -4743,12 +4757,27 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function aiutoTitolo(id, titolo) {
     if (!titolo || (id !== 'calendario' && id !== 'libri' && id !== 'impostazioni')) return;
     var metti = function () {
-      var b = el('button', { type: 'button', classe: 'aiuto-q', 'data-q': id, 'aria-label': 'Come funziona: ' + ({ libri: 'Libri', calendario: 'Calendario', impostazioni: 'La scuola è viva' })[id], onclick: function (e) { e.stopPropagation(); novTolta(id); apriSchermate(id === 'impostazioni' ? 'scuola' : id, null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }, [el('u'), el('u'), el('u'), el('u'), el('i', { testo: '?' })]);
+      var b = el('button', { type: 'button', classe: 'aiuto-q', 'data-q': id, 'aria-label': 'Come funziona: ' + ({ libri: 'Libri', calendario: 'Calendario', impostazioni: 'Impostazioni' })[id], onclick: function (e) { e.stopPropagation(); novTolta(id); if (id === 'impostazioni') { impScelte(b); return; } apriSchermate(id, null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }, [el('u'), el('u'), el('u'), el('u'), el('i', { testo: '?' })]);
       titolo.appendChild(b); novSegni();
     };
     if (id === 'libri') { if (puoStudiare()) metti(); return; }
-    if (id === 'impostazioni') { if (!SCU.no) metti(); return; }          // 14.21: con le notifiche della rappresentante il «?» aprirà due scelte
+    if (id === 'impostazioni') { metti(); return; }
     STATO.documenti.then(function (dati) { if (dati && spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite) metti(); }).catch(function () {});
+  }
+  /** 14.22: sotto il titolo di Impostazioni una riga per ogni spiegazione; restano aperte, così si guardano una dopo l'altra. Con una sola si apre subito. */
+  function impScelte(b) {
+    var box = $('imScelte'); if (box) { box.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    STATO.documenti.then(function (dati) { return !!(colloquiDi(dati) || {}).notificheR; }, function () { return false; }).then(function (r) {
+      var L = [SCU.no ? null : ['scuola', 'La scuola è viva', el('span', { classe: 'nw-ic nw-scuola' })], r ? ['notifiche', 'Le notifiche', svgSpan('nw-ic nw-barre', SVG_CAMPANA)] : null].filter(Boolean);
+      if (!b.isConnected || $('imScelte') || !L.length) return;
+      if (L.length === 1) { STATO.imPunto = null; apriSchermate(L[0][0], null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); return; }
+      box = el('div', { id: 'imScelte' }, L.map(function (x) {
+        var n = el('button', { type: 'button', classe: 'nw-r', 'data-spiega': x[0], onclick: function () { STATO.imPunto = x[2]; apriSchermate(x[0], null, function () { if (n.isConnected) n.focus({ preventScroll: true }); }, null, true); } },
+          [x[2], el('b', { testo: x[1] }), svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
+        return n;
+      }));
+      var tit = b.closest('.pagina-titolo'); tit.parentNode.insertBefore(box, tit.nextSibling); b.setAttribute('aria-expanded', 'true');
+    });
   }
   /** Un colloquio online confermato, da un'ora prima fino a mezz'ora dopo la fine. */
   function colloquioVicino(dati) {
@@ -4771,6 +4800,10 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (d === 'coordinate') { STATO.contoScelto = 'fc'; apriScheda('contabilita', SCHEDA_PAGAMENTI); return; }
     if (d === 'ricevimento') { vaiA('ricevimento'); return; }
+    var ha = function (id) { return STATO.dati.pagine.some(function (x) { return x.id === id; }); };
+    var gi = d.match(/^giorno-(\d{4}-\d{2}-\d{2})$/);                    // 14.22: notifica di un appuntamento
+    if (gi) { if (ha('calendario')) vaiAlGiorno(gi[1]); return; }
+    if (d === 'divise') { if (ha('divise')) vaiA('divise'); return; }
     var mo = d.match(/^modulo-(MD\d{1,4})$/);                           // v12.37: link del modulo su WhatsApp (sollecito di Rossana)
     if (mo) { if (STATO.dati.pagine.some(function (x) { return x.id === 'firme'; })) vaiA('firme'); mdApriDaLink(mo[1]); return; }          // v11.12: dalle notifiche dei colloqui     // v11.2: con "Fondo cassa" già scelto
     var dc = d.match(/^doc-([\w-]{10,100})$/);                         // v10.27: .../#doc-<id> apre un file (Condividi della casella ⋯)
@@ -4890,7 +4923,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     }
     var paginaPrima = STATO.pagina;                                    // v12.17
     if (paginaPrima === 'home' && id !== 'home') STATO.homeY = window.scrollY;   // 13.83: tornando in Home si riparte da qui
-    if (paginaPrima === 'impostazioni' && id !== 'impostazioni') { suonoZitto(); novTolta('impostazioni'); }   // 14.19
+    if (paginaPrima === 'impostazioni' && id !== 'impostazioni') { STATO.notifChiama = false; suonoZitto(); novTolta('impostazioni'); }   // 14.19
     STATO.pagina = id;
     Array.prototype.forEach.call(document.querySelectorAll('.voce'), function (v) {
       v.classList.toggle('attiva', v.getAttribute('data-id') === id);
@@ -4949,7 +4982,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       orario: function () { var o = null; ((STATO.dati && STATO.dati.pagine) || []).forEach(function (p) { (p.blocchi || []).forEach(function (b) { if (b.tipo === 'orario') o = b; }); }); return o; },
       SD_TXT: SD_TXT, sdAllElenco: sdAllElenco, sdBloccoScelta: sdBloccoScelta, sdCnData: sdCnData, sdCnDataCard: sdCnDataCard, sdCnSomma: sdCnSomma, sdConParte: sdConParte, sdConQD: sdConQD, sdContinuaDa: sdContinuaDa, sdContinuaRiquadro: sdContinuaRiquadro, sdDaConfermare: sdDaConfermare, sdDataParti: sdDataParti, sdDateRisposte: sdDateRisposte, sdDomande: sdDomande, sdHaSi: sdHaSi, sdIdeeNuove: sdIdeeNuove, sdInTesta: sdInTesta, sdLivPill: sdLivPill, sdMancaBox: sdMancaBox, sdMie: sdMie, sdModMia: sdModMia, sdModSotto: sdModSotto, sdModTitolo: sdModTitolo, sdModello: sdModello, sdNumeriChiusi: sdNumeriChiusi, sdOrdinePunti: sdOrdinePunti, sdPartecipaCaso: sdPartecipaCaso, sdParti: sdParti, sdPillProp: sdPillProp, sdPillTempo: sdPillTempo, sdPrincipale: sdPrincipale, sdPulisci: sdPulisci, sdPuntiRiga: sdPuntiRiga, sdQuandoVoto: sdQuandoVoto, sdQuantiTesta: sdQuantiTesta, sdRisScelta: sdRisScelta, sdRisposto: sdRisposto, sdRisultati: sdRisultati, sdStrato: sdStrato, sdSvg: sdSvg, sdTiUna: sdTiUna, sdTuttiInsieme: sdTuttiInsieme, sdUguali: sdUguali, sdAzione: sdAzione, sdTocca: sdTocca, sdElenco: sdElenco,
       sdMettiFoto: sdMettiFoto, sdTiColonne: sdTiColonne, sdMedia: sdMedia, sdCommentiBox: sdCommentiBox, sdModifiche: sdModifiche, sdTabIco: sdTabIco, sdDaVotare: sdDaVotare, sdGiorni: sdGiorni, sdPunti: sdPunti, apriSondaggio: apriSondaggio,   // 13.81
-      sdAdmin: sdAdmin, sdVice: function () { return !!(STATO.sdVice || sdVice()); }, sdVistaRapp: sdVistaRapp, sdPuoPer: sdPuoPer, sdVotoTesto: sdVotoTesto, sdNomiAdmin: sdNomiAdmin, sdGiro: sdGiro, sdFoglioWa: sdFoglioWa, sdTestoGruppo: sdTestoGruppo, sdFoglioRisultati: sdFoglioRisultati, sdAzioniAdmin: sdAzioniAdmin,
+      sdAdmin: sdAdmin, sdVice: function () { return !!(STATO.sdVice || sdVice()); }, sdVistaRapp: sdVistaRapp, sdPuoPer: sdPuoPer, esitoNotifica: esitoNotifica, famiglieNotif: famiglieNotif, notifDopo: notifDopo, sdVotoTesto: sdVotoTesto, sdNomiAdmin: sdNomiAdmin, sdGiro: sdGiro, sdFoglioWa: sdFoglioWa, sdTestoGruppo: sdTestoGruppo, sdFoglioRisultati: sdFoglioRisultati, sdAzioniAdmin: sdAzioniAdmin,
       sdProposteAdmin: sdProposteAdmin, sdCambiAdmin: sdCambiAdmin, sdUscitoDaPoco: sdUscitoDaPoco, sdFoglioPubblicato: sdFoglioPubblicato, sdFoglioNuovaProposta: sdFoglioNuovaProposta, sdFoglioContinua: sdFoglioContinua, sdStep16: sdStep16, sdChiedi: sdChiedi, foglioFile: foglioFile, sdEditNuovo: sdEditNuovo, sdQuando: sdQuando };   // 13.83
   }
   /** I sondaggi a finestra: il modulo, 'attesa' (sta arrivando) o null (non è arrivato: come prima). */
@@ -9496,6 +9529,11 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       fTutto.parentNode.classList.toggle('nascosto', si); fAl.parentNode.classList.toggle('nascosto', si);
       if (si) { ore.classList.add('nascosto'); sceltaOgni.classList.add('nascosto'); } else mostraOre();
     };
+    var fNotif = sceltaNotifica(function () {                                // 14.22
+      var dal = fDal.value, al = vuoleProg() || !fAl.value ? dal : fAl.value, gm = function (d) { return d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); }, a = dal && dataDa(dal), z = al && dataDa(al), ora = vuoleProg() ? (boxP._valori()[0] || {}).ora : fTutto.checked ? '' : fOra.value;
+      return { titolo: modo === 'modifica' ? 'Appuntamento aggiornato' : divise ? 'Nuova data delle divise' : 'Nuovo appuntamento', testo: (fTitolo.value.trim() || 'Titolo') + (!a ? '' : ' · ' + (dal === al ? GIORNI_SETT[a.getDay()].toLowerCase().slice(0, 3) + ' ' + gm(a) : (a.getMonth() === z.getMonth() ? a.getDate() : gm(a)) + '–' + gm(z)) + (ora ? ', ' + ora.replace(/^0/, '') : '')) };
+    });
+    if (fNotif) fNotif._vedi([fTitolo, fDal, fAl, fOra, fTutto, fProg, boxP]);
     var errore = el('p', { classe: 'ev-errore nascosto', role: 'alert' });
     var salva = el('button', { type: 'submit', classe: 'salva', testo: modo === 'duplica' ? 'Crea la copia' : 'Salva' });
     var velo = el('div', { classe: 'velo-doc' });
@@ -9521,6 +9559,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       fDocs ? el('div', { classe: 'ev-campo' }, [el('span', { testo: '📎 Documenti' }), fDocs]) : null,
       fAvv ? el('label', { classe: 'ev-interr ev-avviso' }, [fAvv, megafonino(), ' Vale come avviso']) : null,
       fScad ? el('label', { classe: 'ev-interr ev-avviso ev-scad' }, [fScad, anScad, ' È una scadenza']) : null,
+      fNotif,
       errore,
       el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: opz && opz.modulo ? 'Non ora' : 'Annulla', onclick: chiudi }), salva]),
       divise ? null : el('p', { classe: 'ev-google' }, ['Compleanni e altre ripetizioni (ogni settimana, ogni mese): ',
@@ -9551,13 +9590,14 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (fAvv && fAvv.checked) richiesta.note = ('[avviso] ' + richiesta.note).trim();   // v13.73
       if (fScad && fScad.checked) richiesta.note = ('[scadenza] ' + richiesta.note).trim();   // v13.93
       if (!tutto && dal !== al && ogni.v === 'ogni' && !divise) richiesta.ogniGiorno = true;   // v13.9
+      if (fNotif && fNotif._si()) richiesta.notifica = true;                  // 14.22
       if (modo === 'modifica') { richiesta.id = e.id; richiesta.calDa = e.ci; if (e.ogniGiorno) richiesta.serie = true; }
       occupato(salva, true, 'Salvo…');
       if (fIndir && fIndir.checked && richiesta.luogo && richiesta.luogo !== opz.indirizzo) chiama('indirizzoScuola', { indirizzo: richiesta.luogo }).then(function () { STATO.moduliP = null; }, function () {});   // v12.42
       chiama(modo === 'modifica' ? 'eventoModifica' : 'eventoNuovo', richiesta).then(function (r) {
         chiudi();
         dopoSalvataggio(r, scelto);
-        toast(modo === 'modifica' ? 'Modificato: lo vedono subito tutti' : modo === 'duplica' ? 'Copia creata' : 'Appuntamento aggiunto');
+        toast(esitoNotifica(r.notifica) || (modo === 'modifica' ? 'Modificato: lo vedono subito tutti' : modo === 'duplica' ? 'Copia creata' : 'Appuntamento aggiunto'));
       }).catch(function (x) {
         if (x.codice === 'SESSIONE') return;
         errore.textContent = x.message; errore.classList.remove('nascosto');
@@ -10078,15 +10118,19 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       storageBucket: 'app-4a-notifiche.firebasestorage.app', messagingSenderId: '175752538302', appId: '1:175752538302:web:c6fc956eab39268645d6ef' },
     chiave: 'BHcoQxDNEOhAEmeE50M1YaCYMVcOA6-UbKEBYablZV3fqWv7iSSjVIac7zW3-uNFBEAtS35oEyJN5En0-_7DutQ'
   };
-  var K_NOTIF = 'app4a_notifiche', K_NOTIF_Q = 'app4a_notifiche_q';      // codice di questo telefono e quando è stato rinnovato
-  function notifPossibili() { return 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window && location.protocol === 'https:'; }
+  var K_NOTIF = 'app4a_notifiche', K_NOTIF_Q = 'app4a_notifiche_q', K_NOTIF_QUALI = 'app4a_notifiche_quali';      // codice di questo telefono e quando è stato rinnovato
+  function notifPossibili() { return IN_PROVA || 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window && location.protocol === 'https:'; }
   /** 'maestra', 'genitore' o '' (niente interruttore: script senza notifiche, Visualizza come, profilo docente senza colloqui). */
   function notifChi(col) {
     if (!col || !col.notifiche || !STATO.sessione || STATO.sessione.vista) return '';
     if (col.maestra) return 'maestra';
     return (STATO.sessione.alunni || []).some(function (n) { return !senzaAlunno(n); }) ? 'genitore' : '';
   }
-  function notifAttiveQui() { return !!leggi(K_NOTIF) && notifPossibili() && Notification.permission === 'granted'; }
+  function notifPermesso() { return IN_PROVA ? 'granted' : Notification.permission; }   // 14.22: in BETA gli interruttori si provano senza toccare le notifiche vere
+  function notifAttiveQui() { return !!leggi(K_NOTIF) && notifPossibili() && notifPermesso() === 'granted'; }
+  /** 14.22: quali notifiche vuole questo telefono: c = colloqui, r = dalla rappresentante. Chi le aveva già accese ha solo i colloqui. */
+  function notifQuali() { var x = null; try { x = JSON.parse(leggi(K_NOTIF_QUALI) || 'null'); } catch (e) {} return leggi(K_NOTIF) ? x || { c: true, r: false } : { c: false, r: false }; }
+  function notifAccesa(q) { return notifAttiveQui() && !!notifQuali()[q]; }
   var FB_CARICATO = null;
   function caricaFirebase() {
     if (window.firebase && window.firebase.messaging) return Promise.resolve(window.firebase);
@@ -10114,6 +10158,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   /** Il codice con cui Firebase raggiunge questo telefono. */
   function codiceTelefono() {
+    if (IN_PROVA) return Promise.resolve(leggi(K_NOTIF) || 'prova-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + '-telefono');
     return Promise.all([caricaFirebase(), swAttivo()]).then(function (r) {
       var fb = r[0];
       if (!fb.apps.length) fb.initializeApp(FIREBASE.config);
@@ -10125,18 +10170,19 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return (IS_IOS ? 'iPhone/iPad' : /android/i.test(ua) ? 'Android' : 'Computer') + (IN_APP ? ' · icona' : ' · browser');
   }
   /** Interruttore acceso: permesso del telefono (subito dopo il tocco, serve a iPhone), codice, registrazione nello script. */
-  function attivaNotifiche(chi, fatto) {
-    if (IS_IOS && !IN_APP) { foglioNotifScarica(); return; }
+  function attivaNotifiche(q, fatto) {                                   // 14.22: q = 'c' (colloqui) o 'r' (dalla rappresentante)
+    if (IS_IOS && !IN_APP && !IN_PROVA) { foglioNotifScarica(); return; }
     if (!notifPossibili()) { toast('Questo browser non riceve notifiche. Su Android apri l’app con Chrome.'); return; }
-    var chiesta = Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
+    var chiesta = notifPermesso() === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
     Promise.resolve(chiesta).then(function (p) {
       if (p !== 'granted') { var e = new Error(p === 'denied' ? 'BLOCCATE' : 'Notifiche non attivate: puoi riprovare quando vuoi.'); e.codice = p; throw e; }
       toast('Attivo le notifiche…');
       return codiceTelefono();
     }).then(function (t) {
-      return chiama('notificheAttiva', { fcm: t, vecchio: leggi(K_NOTIF), sistema: sistemaTelefono() }).then(function () {
-        scrivi(K_NOTIF, t); scrivi(K_NOTIF_Q, String(Date.now()));
-        toast('Notifiche attivate su questo telefono ✓');
+      var quali = notifQuali(); quali[q] = true;
+      return chiama('notificheAttiva', { fcm: t, vecchio: leggi(K_NOTIF), sistema: sistemaTelefono(), quali: quali }).then(function () {
+        scrivi(K_NOTIF, t); scrivi(K_NOTIF_Q, String(Date.now())); scrivi(K_NOTIF_QUALI, JSON.stringify(quali)); NOTIF_CONTA = null;
+        toast(IN_PROVA ? 'Accese (nella PROVA non ne arrivano)' : 'Notifiche attivate su questo telefono ✓');
         fatto();
       });
     }).catch(function (e) {
@@ -10148,45 +10194,115 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   function spegniNotificheQui(fatto) {
     var t = leggi(K_NOTIF);
-    scrivi(K_NOTIF, ''); scrivi(K_NOTIF_Q, '');
+    scrivi(K_NOTIF, ''); scrivi(K_NOTIF_Q, ''); scrivi(K_NOTIF_QUALI, ''); NOTIF_CONTA = null;
     toast('Notifiche spente su questo telefono');
     fatto();
     if (t) chiama('notificheSpegni', { fcm: t }).catch(function () {});
   }
   /** All'avvio: se il telefono ha cambiato codice (succede) lo si comunica allo script; al massimo una volta alla settimana. */
+  /** 14.22: spegne solo una delle due; se era l'ultima, il telefono si toglie. */
+  function spegniUna(q, fatto) {
+    var quali = notifQuali(), prima = JSON.stringify(quali); quali[q] = false;
+    if (!quali.c && !quali.r) { spegniNotificheQui(fatto); return; }
+    scrivi(K_NOTIF_QUALI, JSON.stringify(quali)); NOTIF_CONTA = null; fatto();
+    chiama('notificheAttiva', { fcm: leggi(K_NOTIF), vecchio: leggi(K_NOTIF), sistema: sistemaTelefono(), quali: quali }).then(function () { toast('Spente su questo telefono'); },
+      function (e) { if (e && e.codice === 'SESSIONE') return; scrivi(K_NOTIF_QUALI, prima); fatto(); toast('Non riesco a spegnerle: controlla internet e riprova'); });
+  }
   function rinnovaNotifiche(col) {
-    if (!notifChi(col) || !leggi(K_NOTIF) || !notifPossibili()) return;
+    if (IN_PROVA || !notifChi(col) || !leggi(K_NOTIF) || !notifPossibili()) return;
     if (Notification.permission !== 'granted') { spegniNotificheQui(function () {}); return; }
     if (Date.now() - Number(leggi(K_NOTIF_Q) || 0) < 7 * 86400000) return;
     codiceTelefono().then(function (t) {
-      return chiama('notificheAttiva', { fcm: t, vecchio: leggi(K_NOTIF), sistema: sistemaTelefono() }).then(function () { scrivi(K_NOTIF, t); scrivi(K_NOTIF_Q, String(Date.now())); });
+      return chiama('notificheAttiva', { fcm: t, vecchio: leggi(K_NOTIF), sistema: sistemaTelefono(), quali: notifQuali() }).then(function () { scrivi(K_NOTIF, t); scrivi(K_NOTIF_Q, String(Date.now())); });
     }).catch(function () {});
   }
   var SVG_CAMPANA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
-  /** Il riquadro con l'interruttore "Notifiche dei colloqui" e il "?" (Il mio profilo e Ricevimento). null se non serve. */
-  function boxNotifiche(col) {
+  /** Il riquadro con gli interruttori: in Ricevimento solo i colloqui, in Impostazioni (tutte) anche «Dalla rappresentante» (14.22). null se non serve. */
+  function boxNotifiche(col, tutte) {
     var chi = notifChi(col);
     if (!chi) return null;
-    var box = el('div', { classe: 'card notif-card' });
-    var disegna = function () {
-      var on = notifAttiveQui(), occupato = false;
-      box.innerHTML = '';
+    var box = el('div', { classe: 'card notif-card' }), occupato = false;
+    var riga = function (q, nome) {
+      var on = notifAccesa(q);
       var camp = el('span', { classe: 'notif-camp', 'aria-hidden': 'true' }); camp.innerHTML = SVG_CAMPANA;
-      var sw = el('button', { type: 'button', classe: 'notif-sw', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': 'Notifiche dei colloqui' });
+      var sw = el('button', { type: 'button', classe: 'notif-sw', role: 'switch', 'data-quale': q, 'aria-checked': on ? 'true' : 'false', 'aria-label': nome });
       sw.addEventListener('click', function () {
         if (occupato) return;
-        occupato = true; sw.disabled = true;
-        if (notifAttiveQui()) spegniNotificheQui(disegna); else attivaNotifiche(chi, disegna);
+        occupato = true; sw.disabled = true; STATO.notifChiama = false;
+        var fatto = function () { occupato = false; disegna(); };
+        if (notifAccesa(q)) spegniUna(q, fatto); else attivaNotifiche(q, fatto);
       });
-      box.appendChild(el('div', { classe: 'notif' + (on ? ' on' : '') }, [camp,
-        el('span', { classe: 'tx' }, [el('b', { testo: 'Notifiche dei colloqui' }), el('small', { testo: on ? 'Attive su questo telefono' : 'Spente su questo telefono' })]),
-        el('button', { type: 'button', classe: 'notif-q', 'aria-label': 'Cosa succede se attivi le notifiche', testo: '?', onclick: function () { spiegaNotifiche(chi, col); } }),
-        sw]));
+      return el('div', { classe: 'notif' + (on ? ' on' : '') + (q === 'r' && !on && STATO.notifChiama ? ' chiama' : '') }, [camp,
+        el('span', { classe: 'tx' }, [el('b', { testo: nome }), el('small', { testo: on ? tutte ? 'Attive' : 'Attive su questo telefono' : tutte ? 'Spente' : 'Spente su questo telefono' })]),
+        q === 'c' ? el('button', { type: 'button', classe: 'notif-q', 'aria-label': 'Cosa succede se attivi le notifiche', testo: '?', onclick: function () { spiegaNotifiche(chi, col); } }) : el('span'), sw]);
+    };
+    var disegna = function () {
+      box.innerHTML = '';
+      if (tutte) box.appendChild(el('h3', { testo: 'Notifiche su questo telefono' }));
+      box.appendChild(riga('c', tutte ? 'Colloqui' : 'Notifiche dei colloqui'));
+      if (tutte && col.notificheR) box.appendChild(riga('r', 'Dalla rappresentante'));
       if (IS_IOS && !IN_APP) box.appendChild(el('p', { classe: 'notif-ios', testo: 'Su iPhone le notifiche arrivano solo se apri l’app dall’icona sulla schermata Home.' }));
-      else if (notifPossibili() && Notification.permission === 'denied') box.appendChild(el('p', { classe: 'notif-ios', testo: 'Le notifiche sono bloccate per questa app: riattivale dalle impostazioni del telefono.' }));
+      else if (!IN_PROVA && notifPossibili() && Notification.permission === 'denied') box.appendChild(el('p', { classe: 'notif-ios', testo: 'Le notifiche sono bloccate per questa app: riattivale dalle impostazioni del telefono.' }));
     };
     disegna();
     return box;
+  }
+  // ===== 14.22 (Rossana, 27/12, 13:32): LE NOTIFICHE DELLA RAPPRESENTANTE. Si scelgono ogni volta, l'interruttore parte sempre spento; dalle 7:00 alle 22:00.
+  var NOTIF_CONTA = null;
+  function contaNotifica() {
+    if (!NOTIF_CONTA || Date.now() - NOTIF_CONTA.q > 60000) { var c = NOTIF_CONTA = { q: Date.now(), p: chiama('notificaConta') }; c.p.catch(function () { if (NOTIF_CONTA === c) NOTIF_CONTA = null; }); }
+    return NOTIF_CONTA.p;
+  }
+  function famiglieNotif(n, tot) { return n === 0 ? 'Nessuna famiglia le ha ancora accese' : 'Arriva a ' + n + (n === 1 ? ' famiglia' : ' famiglie') + ' su ' + tot; }
+  function notifDopo() { var h = new Date().getHours(); return h < 7 ? ' · alle 7:00' : h >= 22 ? ' · domani alle 7:00' : ''; }
+  /** «Notifica alla classe»: null se non è Rossana o se lo script non manda notifiche. leggiT() = { titolo, testo } come arriverà. */
+  function sceltaNotifica(leggiT) {
+    if (!STATO.sessione.amministratore || STATO.sessione.vista || !(colloquiDi(STATO.datiDocumenti) || {}).notificheR) return null;
+    var on = false, camp = svgSpan('notif-camp', SVG_CAMPANA), dice = el('small', { testo: 'Spenta' }), conta = null;
+    var sw = el('button', { type: 'button', classe: 'notif-sw', role: 'switch', 'aria-checked': 'false', 'aria-label': 'Notifica alla classe' });
+    var vista = el('div', { classe: 'nf-vista nascosto' }), box = el('div', { classe: 'nf-scelta' }, [el('div', { classe: 'notif' }, [camp, el('span', { classe: 'tx' }, [el('b', { testo: 'Notifica alla classe' }), dice]), sw]), vista]);
+    var disegna = function () {
+      sw.setAttribute('aria-checked', on ? 'true' : 'false'); vista.classList.toggle('nascosto', !on);
+      dice.textContent = !on ? 'Spenta' : conta ? famiglieNotif(conta.famiglie, conta.totale) + (conta.famiglie ? notifDopo() : '') : 'Conto le famiglie…';
+      if (on) { var x = leggiT(); vista.innerHTML = ''; vista.appendChild(cartaNotifica(x.titolo, x.testo || '…', true)); }
+    };
+    sw.addEventListener('click', function () {
+      on = !on; disegna();
+      if (on && !conta) contaNotifica().then(function (r) { conta = r; disegna(); }, function (e) { if (e && e.codice === 'SESSIONE') return; dice.textContent = 'Non riesco a contare le famiglie'; });
+    });
+    box._si = function () { return on && !box.classList.contains('nascosto'); };
+    box._vedi = function (f) { f.forEach(function (c) { if (c) { c.addEventListener('input', disegna); c.addEventListener('change', disegna); } }); return box; };
+    return box;
+  }
+  function cartaNotifica(titolo, testo, corta) { return el('div', { classe: 'nf-carta' }, [el('img', { src: 'icona-180.png', alt: '' }), el('span', {}, [el('b', { testo: titolo }), el('span', { testo: testo })]), corta ? el('span') : el('small', { testo: IN_PROVA ? 'PROVA' : 'adesso' })]); }
+  /** Com'è andata, dalla risposta dello script: una frase, '' se non era chiesta. In BETA fa vedere la notifica finta. */
+  function esitoNotifica(n) {
+    if (!n) return '';
+    if (n.errore) return n.errore;
+    if (n.prova) setTimeout(function () { notificaFinta(n.prova); }, 1400);
+    return !n.famiglie ? 'Notifica: nessuna famiglia le ha ancora accese' : 'Notifica a ' + n.famiglie + (n.famiglie === 1 ? ' famiglia' : ' famiglie') + (n.dopo ? notifDopo() || ' alle 7:00' : '');
+  }
+  function notificaFinta(p) {
+    var v = $('nfFinta'); if (v) v.remove();
+    var b = el('button', { type: 'button', id: 'nfFinta', 'aria-label': 'Notifica di prova: ' + p.titolo + ', ' + p.testo, onclick: function () { b.remove(); clearTimeout(t); Array.prototype.forEach.call(document.querySelectorAll('.velo-doc'), function (x) { x.remove(); }); apriDaNotifica(p.ancora); } }, [cartaNotifica(p.titolo, p.testo)]);
+    var t = setTimeout(function () { b.remove(); }, 15000);
+    document.body.appendChild(b);
+  }
+  /** Una notifica toccata con l'app aperta: va sulla pagina giusta; se quella cosa non è ancora arrivata qui, prima rilegge. */
+  function apriDaNotifica(url) {
+    var h = (String(url || '').match(/#([\w-]+)$/) || [])[1] || '';
+    if (!STATO.sessione || !STATO.dati || !/^(?:ricevimento|divise|giorno-\d{4}-\d{2}-\d{2}|(?:sondaggio|condividi|proposta)-sd_[\w-]+|avviso-av_[\w-]+|doc-[\w-]{10,100})$/.test(h)) return;
+    chiudiMenu();
+    var av = (h.match(/^avviso-(av_[\w-]+)$/) || [])[1], dc = (h.match(/^doc-(.+)$/) || [])[1], giri = 0;
+    var ceLho = function () { var d = STATO.datiDocumenti; return av ? (avvisiDi(d) || []).some(function (x) { return x.id === av; }) : dc ? !!trovaDoc(d, dc) : true; };
+    var vai = function () {
+      if (!STATO.sessione) return;
+      if (!ceLho() && giri++ < 3) { ricarica().then(function (e) { setTimeout(vai, e === 'ok' ? 0 : 1200); }); return; }
+      DESTINAZIONE = h; vaiADestinazione();
+      if (av) vaiA('home', STATO.pagina === 'home');
+      else controllaNovita();
+    };
+    vai();
   }
   function foglioNotifScarica() {
     var x = foglioFile([el('h3', { testo: 'Prima scarica l’app' }),
@@ -10234,9 +10350,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   try {
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
       var d = ev.data || {};
-      if (d.tipo === 'apri' && STATO.sessione && /#ricevimento$/.test(String(d.url || ''))) { chiudiMenu(); vaiA('ricevimento'); }
-      var hs = d.tipo === 'apri' && STATO.sessione && String(d.url || '').match(/#((?:sondaggio|condividi)-sd_[\w-]+)$/);   // v12.2: notifiche dei sondaggi
-      if (hs) { chiudiMenu(); DESTINAZIONE = hs[1]; vaiADestinazione(); }
+      if (d.tipo === 'apri') apriDaNotifica(d.url);                   // 14.22
     });
   } catch (errNotif) {}
   // v11.12: regole dei colloqui (script 11.9): prenotazione almeno 36 ore prima, risposta della maestra entro le 18:00 del giorno prima
@@ -13482,7 +13596,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     document.body.appendChild(velo);
     foglio.appendChild(el('h3', { testo: 'Modifica avviso' }));
     foglio.appendChild(el('p', { testo: a.tolto ? 'È tolto dalla Home: resta tolto.' : 'Le famiglie vedono subito il testo nuovo. Chi l’aveva già letto non lo rivede come NUOVO.' }));
-    foglio.appendChild(moduloAvviso({ id: a.id, titolo: a.titolo, testo: a.testo, scade: a.scade, allegato: a.allegato }, chiudi, foglio));
+    foglio.appendChild(moduloAvviso({ id: a.id, tolto: a.tolto, titolo: a.titolo, testo: a.testo, scade: a.scade, allegato: a.allegato }, chiudi, foglio));
   }
 
   // ---------- Pannello della rappresentante: scrivere un avviso o mettere un file nell'app ----------
@@ -13532,6 +13646,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       rigaAllegato.appendChild(el('span', { testo: '📎 Documento' }));
       rigaAllegato.appendChild(fDoc);
     } else nascondi_(rigaAllegato, true);
+    var fNotif = b.tolto ? null : sceltaNotifica(function () { return { titolo: modifica ? 'Avviso aggiornato' : 'Nuovo avviso', testo: fTitolo.value.trim() }; });   // 14.22
+    if (fNotif) fNotif._vedi([fTitolo]);
     var errore = el('p', { classe: 'ev-errore nascosto', role: 'alert' });
     var salva = el('button', { type: 'submit', classe: 'salva', testo: modifica ? 'Salva' : 'Pubblica' });
     var modulo = el('form', { novalidate: 'novalidate' }, [
@@ -13541,6 +13657,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       el('label', { classe: 'ev-campo' }, [el('span', null, ['Sparisce dalla Home dopo il ', el('em', { testo: '(facoltativo)' })]), fScade]),
       el('label', { classe: 'ev-spunta' }, [fWa, el('span', null, [modifica ? 'Dopo il salvataggio condividi su WhatsApp' : 'Dopo la pubblicazione condividi su WhatsApp',
         el('small', { testo: 'Il messaggio contiene titolo, testo e il link che apre l’app su questo avviso: scegli tu la chat.' })])]),
+      fNotif,
       errore,
       el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Annulla', onclick: chiudi }), salva])
     ]);
@@ -13553,6 +13670,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       occupato(salva, true, modifica ? 'Salvo…' : 'Pubblico…');
       var richiesta = { titolo: t, testo: fTesto.value.trim(), scade: scade };
       if (allegato) { richiesta.allegato = allegato.id; richiesta.allegatoTitolo = allegato.titolo; }
+      if (fNotif && fNotif._si()) richiesta.notifica = true;                  // 14.22
       if (modifica) { richiesta.id = b.id; return salvaModifica(richiesta); }   // v11.21
       chiama('avvisoNuovo', richiesta).then(function (r) {
         if (STATO.visti && r.id) STATO.visti.documenti[r.id] = 1;          // chi lo scrive non lo vede come NUOVO
@@ -13563,6 +13681,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         foglio.innerHTML = '';
         foglio.appendChild(el('h3', { testo: 'Avviso pubblicato ✓' }));
         foglio.appendChild(el('p', { testo: 'Lo vedono subito tutte le famiglie, in cima alla Home.' }));
+        var en = esitoNotifica(r.notifica); if (en) foglio.appendChild(el('p', { classe: 'nf-esito', testo: en }));
         if (fWa.checked) foglio.appendChild(el('a', { classe: 'fatto-wa', href: linkWhatsapp(testoCondivisione(a)), target: '_blank', rel: 'noopener', onclick: function () { setTimeout(chiudi, 300); } }, [iconaWa(18), 'Condividi su WhatsApp']));
         foglio.appendChild(el('button', { type: 'button', classe: 'link-piccolo', testo: 'Chiudi', onclick: chiudi }));
       }).catch(function (x) {
@@ -13578,10 +13697,12 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         stessiDati(r);
         var a = (avvisiDi(r.documenti) || []).filter(function (x) { return x.id === b.id; })[0]
           || { id: b.id, titolo: richiesta.titolo, testo: richiesta.testo, allegato: allegato };
-        if (!fWa.checked) { chiudi(); toast('Avviso modificato ✓'); return; }
+        var en = esitoNotifica(r.notifica);
+        if (!fWa.checked) { chiudi(); toast(en || 'Avviso modificato ✓'); return; }
         foglio.innerHTML = '';
         foglio.appendChild(el('h3', { testo: 'Avviso modificato ✓' }));
         foglio.appendChild(el('p', { testo: 'Le famiglie vedono subito il testo nuovo.' }));
+        if (en) foglio.appendChild(el('p', { classe: 'nf-esito', testo: en }));
         foglio.appendChild(el('a', { classe: 'fatto-wa', href: linkWhatsapp(testoCondivisione(a)), target: '_blank', rel: 'noopener', onclick: function () { setTimeout(chiudi, 300); } }, [iconaWa(18), 'Condividi su WhatsApp']));
         foglio.appendChild(el('button', { type: 'button', classe: 'link-piccolo', testo: 'Chiudi', onclick: chiudi }));
       }).catch(function (x) {
@@ -13623,6 +13744,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var nome = el('div', { classe: 'fi-nome' });
     var errore = el('p', { classe: 'ev-errore nascosto', role: 'alert' });
     var salva = el('button', { type: 'submit', classe: 'salva' });
+    var fNotif = sceltaNotifica(function () { return { titolo: 'Nuovo documento', testo: fTitolo.value.trim() }; });   // 14.22: con l'avviso collegato la notifica si sceglie lì
+    if (fNotif) { fNotif._vedi([fTitolo]); fAvviso.addEventListener('change', function () { fNotif.classList.toggle('nascosto', fAvviso.checked); }); }
     function nomeCartella() { return CARTELLE_APP.filter(function (c) { return c[0] === sezione; })[0][1]; }
     function aggiornaNome() {
       var t = fTitolo.value.replace(/[\\\/:*?"<>|#%]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -13696,6 +13819,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       nome,
       el('label', { classe: 'ev-spunta' }, [fAvviso, el('span', null, ['Scrivi anche un avviso collegato',
         el('small', { testo: 'Dopo si apre il modulo dell’avviso, con il file già allegato.' })])]),
+      fNotif,
       errore,
       el('div', { classe: 'ev-azioni' }, [el('button', { type: 'button', testo: 'Annulla', onclick: chiudi }), salva])
     ]);
@@ -13708,6 +13832,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (msg) { errore.textContent = msg; errore.classList.remove('nascosto'); return; }
       errore.classList.add('nascosto');
       var base = { sezione: sezione, data: fData.value, titolo: t };
+      if (fNotif && fNotif._si()) base.notifica = true;                       // 14.22
       var invio;
       if (sorgente.tipo === 'arrivo') {
         occupato(salva, true, 'Sposto…');
@@ -13726,7 +13851,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       invio.then(function (r) {
         if (STATO.visti && r.file) STATO.visti.documenti[r.file.id] = 1;
         stessiDati(r);
-        toast('Messo in ' + nomeCartella() + ': le famiglie lo vedono subito');
+        toast(esitoNotifica(r.notifica) || 'Messo in ' + nomeCartella() + ': le famiglie lo vedono subito');
         if (fAvviso.checked && r.file) disegna('avviso', { titolo: t, allegato: { id: r.file.id, titolo: t } });
         else chiudi();
       }).catch(function (x) {
@@ -19217,7 +19342,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         el('div', { classe: 'im-sotto' }, [el('h3', { id: 'imSuoni', testo: 'Effetti sonori' }), el('div', { classe: 'im-riga' }, [barra, dice])])]));
       mostra_();
       var nb = el('div'); box.appendChild(nb);
-      STATO.documenti.then(function (dd) { var x = boxNotifiche(colloquiDi(dd)); if (x) nb.appendChild(x); }).catch(function () {});
+      STATO.documenti.then(function (dd) { var x = boxNotifiche(colloquiDi(dd), true); if (!x) return; nb.appendChild(x); var c = x.querySelector('.chiama'); if (c) c.scrollIntoView({ block: 'center' }); }).catch(function () {});
       return box;
     },
     // Il mio profilo: email (sola lettura; fino alla v10.26 anche il numero), password attuale con Visualizza, cambio password con doppio inserimento.

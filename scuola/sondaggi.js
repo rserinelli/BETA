@@ -445,11 +445,22 @@ window.SCUOLA_SONDAGGI = function (A) {
       return el('button', { type: 'button', classe: ric[x.k] ? 'ric' : '', 'data-manca': x.k, 'aria-label': nome + (ric[x.k] ? ', ricordato oggi' : ''), testo: (ric[x.k] ? '✓ ' : '') + nome, onclick: function () { gPersona(s, x); } });
     }));
   }
+  /** 14.22 (Rossana, 27/12, 13:43): «Notifica a chi manca», una volta al giorno; WhatsApp resta sotto per le famiglie che non hanno acceso le notifiche. */
+  function gNotifica(s) {
+    var n = s.gestione && s.gestione.notif;
+    if (!n || s.stato !== 'aperto' || (!n.famiglie && !n.oggi)) return null;
+    var b = spB(n.oggi ? '✓ Notifica mandata' : 'Notifica a chi manca', 'nota' + (n.oggi ? ' fatta' : ''), function () {
+      A.sdAzione('sondaggioNotifica', { id: s.id }, b, function (r) { toast(A.esitoNotifica(r.notifica)); }).catch(function () {});
+    }, 'notifica');
+    if (n.oggi) b.disabled = true; else b.appendChild(el('small', { testo: A.famiglieNotif(n.famiglie, s.gestione.manca.length) + A.notifDopo() }));
+    return b;
+  }
   function gManca(s, l) {
     if (!l.length) return el('div', { classe: 'sp-ma fatto', testo: s.votati ? '✓ Hanno votato tutti' : 'Nessuno da invitare' });
     var altri = l.filter(function (x) { return !(s.io && s.io.k === x.k); }), solo = altri.length === 1;
-    return el('div', { classe: 'sp-ma', 'data-mancano': String(l.length) }, [el('h3', {}, [l.length === 1 ? 'Manca 1 voto ' : 'Mancano ' + l.length + ' voti ', el('span', { testo: 'su ' + s.totale })]), gNomi(s, l),
-      altri.length ? spB('Ricorda ' + (solo ? 'a ' + altri[0].nome : 'a tutti') + ' su WhatsApp', '', function () { A.sdGiro(s, altri); }, 'ricorda') : null,
+    var notif = altri.length ? gNotifica(s) : null;
+    return el('div', { classe: 'sp-ma', 'data-mancano': String(l.length) }, [el('h3', {}, [l.length === 1 ? 'Manca 1 voto ' : 'Mancano ' + l.length + ' voti ', el('span', { testo: 'su ' + s.totale })]), gNomi(s, l), notif,
+      altri.length ? spB('Ricorda ' + (solo ? 'a ' + altri[0].nome : 'a tutti') + ' su WhatsApp', notif ? 'chiaro' : '', function () { A.sdGiro(s, altri); }, 'ricorda') : null,
       altri.length ? spLk('Scrivi nel gruppo', function () { A.sdFoglioWa('Testo per il gruppo', A.sdTestoGruppo(s), 'Apri WhatsApp'); }, '', 'gruppo') : null]);
   }
   function gAvviso(forte, sotto, testo, fai, az) { return el('div', { classe: 'sp-av' }, [el('p', {}, [el('b', { testo: forte }), sotto || null]), spB(testo, '', fai, az)]); }
