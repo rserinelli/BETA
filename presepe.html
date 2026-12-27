@@ -167,7 +167,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tremola{animation:tremola 1.7s ease-in-out infinite}
 @keyframes tremola{50%{opacity:.55}}
 .onda{animation:onda 2.4s linear infinite}
-.filo57{animation:filo57 1.6s linear infinite;stroke-dasharray:46 9}@keyframes filo57{to{stroke-dashoffset:-55}}.schiumaviva{animation:schiumaviva 1.7s ease-in-out infinite alternate;transform-origin:96px 548px}@keyframes schiumaviva{from{transform:scale(.97,.92)}to{transform:scale(1.03,1.08)}}
+.filo57{animation:filo57 1.6s steps(14) infinite;stroke-dasharray:46 9}@keyframes filo57{to{stroke-dashoffset:-55}}.schiumaviva{animation:schiumaviva 1.7s steps(9) infinite alternate;transform-origin:96px 548px}@keyframes schiumaviva{from{transform:scale(.97,.92)}to{transform:scale(1.03,1.08)}}
 .corrente{animation:corrente 3.6s ease-in-out infinite}@keyframes corrente{0%,100%{opacity:.25}50%{opacity:.95}}
 @keyframes onda{to{stroke-dashoffset:-40}}
 .cade{animation:cade 6s ease-in infinite;opacity:0}
@@ -973,7 +973,7 @@ const CASCATA = (() => {
   const r = rng(41), sx = y => y < 400 ? 40 + (y - 376) * .55 : 53 + (y - 400) * .135, dx = y => y < 400 ? 76 + (y - 376) * .72 : 93 + (y - 400) * .16;
   let fili = '', spruzzi = '', schiuma = '';
   for (let i = 0; i < 26; i++) { const f = .05 + r() * .9, y0 = 378 + r() * 60, y1 = Math.min(540, y0 + 45 + r() * 120), X = y => sx(y) + (dx(y) - sx(y)) * f + Math.sin(y / 17 + i) * 1.3, m1 = y0 + (y1 - y0) * .33, m2 = y0 + (y1 - y0) * .66, l = (y1 - y0).toFixed(0);
-    fili += `<path d="M${X(y0).toFixed(1)} ${y0.toFixed(0)}C${X(m1).toFixed(1)} ${m1.toFixed(0)} ${X(m2).toFixed(1)} ${m2.toFixed(0)} ${X(y1).toFixed(1)} ${y1.toFixed(0)}" stroke="${['#ffffff', '#e4f8ff', '#5aa9cf', '#cdeffb'][i % 4]}" stroke-width="${(1 + r() * 2.4).toFixed(1)}" opacity="${(.45 + r() * .45).toFixed(2)}" class="filo57" style="animation-delay:-${(r() * 2).toFixed(1)}s"/>`; }
+    fili += `<path d="M${X(y0).toFixed(1)} ${y0.toFixed(0)}C${X(m1).toFixed(1)} ${m1.toFixed(0)} ${X(m2).toFixed(1)} ${m2.toFixed(0)} ${X(y1).toFixed(1)} ${y1.toFixed(0)}" stroke="${['#ffffff', '#e4f8ff', '#5aa9cf', '#cdeffb'][i % 4]}" stroke-width="${(1 + r() * 2.4).toFixed(1)}" opacity="${(.45 + r() * .45).toFixed(2)}" class="${i % 2 ? 'filo57' : ''}" style="animation-delay:-${(r() * 2).toFixed(1)}s"/>`; }
   for (let i = 0; i < 26; i++) { const y = 440 + r() * 100, lato = r() < .3; spruzzi += `<circle cx="${(lato ? sx(y) - r() * 5 : dx(y) + r() * 9).toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5 + r() * 1.1).toFixed(1)}"/>`; }
   for (let i = 0; i < 24; i++) { const a = r() * 2 - 1, q = 3.5 + r() * 6 * (1 - Math.abs(a) * .5); schiuma += `<circle cx="${(94 + a * 36).toFixed(1)}" cy="${(543 - (1 - a * a) * r() * 17).toFixed(1)}" r="${q.toFixed(1)}" fill="${['#ffffff', '#f2fbff', '#d6f0fb'][i % 3]}" opacity="${(.7 + r() * .3).toFixed(2)}"/>`; }
   return { fili, spruzzi, schiuma };
@@ -997,7 +997,7 @@ function riflessiRuscello() {
 }
 const LAGHETTO = (() => {
   const r = rng(63), giro = (rx, ry, q) => { const n = 26, L = [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, k = 1 + (r() - .5) * q; return [Math.cos(a) * rx * k, Math.sin(a) * ry * k]; }); let d = ''; L.forEach((p, i) => { const b = L[(i + 1) % n], m = [(p[0] + b[0]) / 2, (p[1] + b[1]) / 2]; d += i ? `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}` : `M${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }); return d + 'Z'; };
-  let onde = ''; for (let i = 0; i < 20; i++) { const a = r() * 6.28, k = Math.sqrt(r()) * .82, x = Math.cos(a) * 126 * k, y = Math.sin(a) * 30 * k, l = 5 + r() * 9; onde += `<path d="M${(x - l).toFixed(1)} ${y.toFixed(1)}q${(l / 2).toFixed(1)} -2 ${l.toFixed(1)} 0t${l.toFixed(1)} 0" stroke="${r() < .6 ? '#d8eeff' : '#8cbcea'}" stroke-width="${(.8 + r() * .7).toFixed(1)}" class="corrente" style="animation-delay:-${(r() * 4).toFixed(1)}s"/>`; }
+  let onde = ''; for (let i = 0; i < 20; i++) { const a = r() * 6.28, k = Math.sqrt(r()) * .82, x = Math.cos(a) * 126 * k, y = Math.sin(a) * 30 * k, l = 5 + r() * 9; onde += `<path d="M${(x - l).toFixed(1)} ${y.toFixed(1)}q${(l / 2).toFixed(1)} -2 ${l.toFixed(1)} 0t${l.toFixed(1)} 0" stroke="${r() < .6 ? '#d8eeff' : '#8cbcea'}" stroke-width="${(.8 + r() * .7).toFixed(1)}" class="${i % 3 ? '' : 'corrente'}" style="animation-delay:-${(r() * 4).toFixed(1)}s"/>`; }
   let sassi = ''; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2 + r() * .1, x = Math.cos(a) * 131, y = Math.sin(a) * 32.5 + 1, w = 6 + r() * 6, h = 3 + r() * 2.6 + (y > 0 ? 1.2 : 0); sassi += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M${-w} ${(h * .5).toFixed(1)}C${-w} ${(-h * .7).toFixed(1)} ${(-w * .3).toFixed(1)} ${-h.toFixed(1)} ${(w * .2).toFixed(1)} ${(-h * .9).toFixed(1)}C${(w * .9).toFixed(1)} ${(-h * .6).toFixed(1)} ${w.toFixed(1)} 0 ${(w * .95).toFixed(1)} ${(h * .5).toFixed(1)}Q0 ${h.toFixed(1)} ${-w} ${(h * .5).toFixed(1)}Z" fill="${['#a3927a', '#8f7f69', '#b3a288'][i % 3]}" stroke="#55473a" stroke-width=".8"/>BIANCO<path d="M${(-w * .8).toFixed(1)} ${(-h * .1).toFixed(1)}C${(-w * .6).toFixed(1)} ${(-h * 1.1).toFixed(1)} ${(w * .5).toFixed(1)} ${(-h * 1.3).toFixed(1)} ${(w * .8).toFixed(1)} ${(-h * .2).toFixed(1)}Q${(w * .2).toFixed(1)} ${(h * .1).toFixed(1)} ${(-w * .8).toFixed(1)} ${(-h * .1).toFixed(1)}Z" fill="#f6f9ff"/>FINE</g>`; }
   return { sassi, riva: giro(141, 38, .07), pietra: giro(133, 34, .05), acqua: giro(127, 30, .03), fondo: giro(98, 20, .06), onde };
 })();
@@ -1432,7 +1432,7 @@ function punto(e) { const p = scena.createSVGPoint(); p.x = e.clientX; p.y = e.c
 
 /* mette al suo posto il pezzo scelto: toccando il riquadro che brilla o premendo di nuovo «Mettilo nel presepe» */
 function posa() {
-  const b = boxDi(scelto); ultimoPunto = [b[0] + b[2] / 2, b[1] + b[3] / 2]; if (!st.posati.includes(scelto)) st.posati.push(scelto); appena = scelto; avviso(scelto === 'zampognari' && !muto ? '🎶 Arrivano gli zampognari! Per spegnere la musica tocca 🔊' : '✨ ' + PZ[scelto].nome + ': al suo posto!'); const fatto = PEZZI.every(p => st.posati.includes(p.id)); scelto = null; salva(); disegna(); pannelli(); if (fatto) { coriandoli(); avviso('🎉 Il presepe è completo!'); }
+  const b = boxDi(scelto); ultimoPunto = [b[0] + b[2] / 2, b[1] + b[3] / 2]; if (!st.posati.includes(scelto)) st.posati.push(scelto); appena = scelto; avviso(scelto === 'zampognari' && !muto && VOLUME ? '🎶 Arrivano gli zampognari! Per spegnere la musica tocca 🔊' : '✨ ' + PZ[scelto].nome + ': al suo posto!'); const fatto = PEZZI.every(p => st.posati.includes(p.id)); scelto = null; salva(); disegna(); pannelli(); if (fatto) { coriandoli(); avviso('🎉 Il presepe è completo!'); }
 }
 scena.addEventListener('click', e => {
   if (vista === 'classe') { if (muoviPst) { muoviQui(...punto(e)); return; } if (conTesori() && e.target.closest('[data-miopst]')) { iniziaMuovi(); return; } const q = e.target.closest('[data-id]'); if (q) { tagId = q.dataset.id; disegna(); } return; }
@@ -1616,7 +1616,7 @@ function premiato(id, n, x, y, s, sesso) {
 function canta() {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { return; }
   let t = AC.currentTime + .05; const b = .27;
-  [[67, 2], [69, 1], [67, 2], [64, 1], [67, 2], [69, 1], [67, 2], [64, 1], [65, 2], [65, 1], [65, 2], [67, 1], [64, 3]].forEach(([m, d]) => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = 440 * Math.pow(2, (m + 5 - 69) / 12); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.003; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03); g.gain.exponentialRampToValueAtTime(.004, t + d * b); o.connect(g); o2.connect(g); g.connect(AC.destination); [o, o2].forEach(z => { z.start(t); z.stop(t + d * b); }); t += d * b; });
+  [[67, 2], [69, 1], [67, 2], [64, 1], [67, 2], [69, 1], [67, 2], [64, 1], [65, 2], [65, 1], [65, 2], [67, 1], [64, 3]].forEach(([m, d]) => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = 440 * Math.pow(2, (m + 5 - 69) / 12); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.003; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03); g.gain.exponentialRampToValueAtTime(.004, t + d * b); o.connect(g); o2.connect(g); g.connect(uscitaV(AC)); [o, o2].forEach(z => { z.start(t); z.stop(t + d * b); }); t += d * b; });
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-canta]')) canta(); });
 /* 13.57: dove stanno i tesori nella Betlemme della 4a (fuori dai posti dei pastorelli e dai pezzi) e chi li ha conquistati per primo */
@@ -2241,6 +2241,9 @@ AUDIO.addEventListener('ended', () => {
   if (suona) { const pr = AUDIO.play(); if (pr) pr.catch(() => { suona = false; }); }   // se il telefono non lo lascia ripartire, riparte al prossimo tocco (sblocca)
 });
 let muto = !!PONTE && PONTE.ricorda('muto') === '1';
+/* 14.19 (Rossana, 27/12): vale il volume scelto in Impostazioni; OFF spegne anche il presepe */
+const VOLUME = PONTE && PONTE.volume ? PONTE.volume() : 100, LIVELLO = VOLUME ? 10 ** (-(100 - VOLUME) * .2 / 20) * Math.min(1, VOLUME / 8) : 0;
+let busV = null; const uscitaV = c => { if (!busV || busV.context !== c) { busV = c.createGain(); busV.gain.value = LIVELLO; busV.connect(c.destination); } return busV; };
 let sfuma;
 /* sfuma in circa 1,5 s; su iPhone il volume non si cambia da programma: dopo i passi si ferma comunque */
 function volumeA(v, poi) { clearInterval(sfuma); let passi = 0; sfuma = setInterval(() => { passi++; const d = v - AUDIO.volume; if (Math.abs(d) < .04 || passi > 18) { try { AUDIO.volume = v; } catch (e) { } clearInterval(sfuma); if (poi) poi(); } else AUDIO.volume = Math.max(0, Math.min(1, AUDIO.volume + Math.sign(d) * .04)); }, 80); }
@@ -2248,14 +2251,14 @@ let suona = false;
 /* la musica c'è solo dopo che gli zampognari sono stati messi nel presepe da chi gioca (anche nella Betlemme della 4a) */
 function musica() {
   const aperto = !$('paginaPresepe').hidden, ok = aperto && pezziVisti('mio').includes('zampognari');
-  const b = $('musica'); b.hidden = !(ok || (aperto && scena.querySelector('.pecBela'))); b.textContent = muto ? '🔇' : '🔊';
-  b.setAttribute('aria-label', muto ? 'Accendi la musica' : 'Spegni la musica'); b.style.opacity = muto ? '.75' : '1';
-  const on = ok && !muto; if (on === suona) return; suona = on;
-  if (on) { try { AUDIO.volume = 0; } catch (e) { } const pr = AUDIO.play(); if (pr) pr.catch(() => { }); volumeA(.6); }
+  const b = $('musica'); b.hidden = !(ok || (aperto && scena.querySelector('.pecBela'))); b.textContent = muto || !VOLUME ? '🔇' : '🔊';
+  b.setAttribute('aria-label', muto || !VOLUME ? 'Accendi la musica' : 'Spegni la musica'); b.style.opacity = muto || !VOLUME ? '.75' : '1';
+  const on = ok && !muto && !!VOLUME; if (on === suona) return; suona = on;
+  if (on) { try { AUDIO.volume = 0; } catch (e) { } const pr = AUDIO.play(); if (pr) pr.catch(() => { }); volumeA(.6 * LIVELLO); }
   else if (muto) { clearInterval(sfuma); AUDIO.pause(); }
   else volumeA(0, () => { if (!suona) AUDIO.pause(); });
 }
-$('musica').onclick = () => { muto = !muto; PONTE.ricorda('muto', muto ? '1' : '0'); musica(); const m = pezziVisti('mio').includes('zampognari'); avviso(muto ? (m ? '🔇 Musica spenta' : '🔇 Suoni spenti') : (m ? '🔊 Musica accesa' : '🔊 Suoni accesi')); if (!muto) sblocca(); };
+$('musica').onclick = () => { if (!VOLUME) { avviso('🔇 I suoni sono su OFF: Menu → Impostazioni'); return; } muto = !muto; PONTE.ricorda('muto', muto ? '1' : '0'); musica(); const m = pezziVisti('mio').includes('zampognari'); avviso(muto ? (m ? '🔇 Musica spenta' : '🔇 Suoni spenti') : (m ? '🔊 Musica accesa' : '🔊 Suoni accesi')); if (!muto) sblocca(); };
 
 /* ---------- belati: suono fatto dal browser (niente registrazioni), bocca e testa insieme ---------- */
 let AC = null;
@@ -2271,7 +2274,7 @@ function beee(agnello) {
   const env = c.createGain(); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(.32, t + .07); env.gain.setValueAtTime(.32, t + d * .7); env.gain.linearRampToValueAtTime(0, t + d);
   const f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), lp = c.createBiquadFilter();
   f1.type = f2.type = 'bandpass'; f1.frequency.value = agnello ? 1100 : 850; f1.Q.value = 4; f2.frequency.value = agnello ? 2700 : 2300; f2.Q.value = 7; lp.type = 'lowpass'; lp.frequency.value = 3800;
-  o.connect(trem); trem.connect(f1); trem.connect(f2); f1.connect(lp); f2.connect(lp); lp.connect(env); env.connect(c.destination);
+  o.connect(trem); trem.connect(f1); trem.connect(f2); f1.connect(lp); f2.connect(lp); lp.connect(env); env.connect(uscitaV(c));
   [o, vib, lfo].forEach(n => { n.start(t); n.stop(t + d + .05); });
 }
 (function belato() {
@@ -2280,18 +2283,18 @@ function beee(agnello) {
   const ps = scena.querySelectorAll('.pecBela'); if (!ps.length) return;
   const p = ps[Math.floor(Math.random() * ps.length)];
   p.classList.remove('bel'); void p.getBBox(); p.classList.add('bel'); setTimeout(() => p.classList.remove('bel'), 1600);
-  if (!muto) beee(p.dataset.agnello);
+  if (!muto && VOLUME) beee(p.dataset.agnello);
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) AUDIO.pause(); else if (suona) AUDIO.play().catch(() => { }); });
 
-/* 13.56, i fiocchi: una tela sopra la scena, ferma quando non si vede; se il telefono fatica dimezza i fiocchi, poi li spegne */
+/* 13.56, i fiocchi: una tela sopra la scena, ferma quando non si vede; se il telefono fatica i fiocchi diminuiscono, ma non si spengono mai (24/12) */
 (() => {
   const c = $('cornice'), w = document.createElement('div'); w.className = 'nv-w'; c.before(w); w.append(c);
   const t = document.createElement('canvas'); t.className = 'nv-neve'; t.setAttribute('aria-hidden', 'true'); w.append(t);
   const g = t.getContext('2d'); let W = 0, H = 0, F = [], ul = 0, sx = 0, conta = 0, somma = 0, quanti = 1;
   const misura = () => { const k = Math.min(2, devicePixelRatio || 1); W = w.clientWidth; H = scena.clientHeight; t.width = W * k; t.height = H * k; t.style.height = H + "px"; g.setTransform(k, 0, 0, k, 0, 0); const n = Math.round(Math.min(170, W * H / 2100) * quanti); F = [...Array(n)].map(() => { const p = Math.random(); return { x: Math.random() * W, y: Math.random() * H, p, r: .9 + p * p * 3, v: 14 + p * 34, f: Math.random() * 6.28, a: .55 + p * .4 }; }); };
   new ResizeObserver(misura).observe(w);
-  const giro = q => { requestAnimationFrame(giro); if (q - ul < 30) return; const dt = Math.min(.08, (q - ul) / 1000); ul = q; if (!quanti) return; if ($('paginaPresepe').hidden || document.hidden) return; g.clearRect(0, 0, W, H); if (st.giorno < NEVICA) return; somma += dt; if (++conta === 45) { if (somma / conta > .06) { quanti = quanti > .5 ? .5 : 0; misura(); } conta = somma = 0; } const ds = c.scrollLeft - sx; sx = c.scrollLeft; g.fillStyle = '#fff'; F.forEach(o => { o.y += o.v * dt; o.f += dt * (.6 + o.p); o.x += Math.sin(o.f) * 9 * dt + 5 * dt - ds * (.35 + o.p * .75); if (o.y > H + 4) { o.y = -4; o.x = Math.random() * W; } o.x = ((o.x % W) + W) % W; g.globalAlpha = o.a; g.beginPath(); g.arc(o.x, o.y, o.r, 0, 6.3); g.fill(); }); };
+  const giro = q => { requestAnimationFrame(giro); if (q - ul < 30) return; const dt = Math.min(.08, (q - ul) / 1000); ul = q; if ($('paginaPresepe').hidden || document.hidden) return; g.clearRect(0, 0, W, H); if (st.giorno < NEVICA) return; somma += dt; if (++conta === 45) { const m = somma / conta, n = m > .06 ? Math.max(.4, quanti - .3) : m < .045 ? Math.min(1, quanti + .3) : quanti; if (n !== quanti) { quanti = n; misura(); } conta = somma = 0; } const ds = c.scrollLeft - sx; sx = c.scrollLeft; g.fillStyle = '#fff'; F.forEach(o => { o.y += o.v * dt; o.f += dt * (.6 + o.p); o.x += Math.sin(o.f) * 9 * dt + 5 * dt - ds * (.35 + o.p * .75); if (o.y > H + 4) { o.y = -4; o.x = Math.random() * W; } o.x = ((o.x % W) + W) % W; g.globalAlpha = o.a; g.beginPath(); g.arc(o.x, o.y, o.r, 0, 6.3); g.fill(); }); };
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) requestAnimationFrame(giro);
 })();
 
