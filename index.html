@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.20 BETA · 27 dicembre 2026 (Rossana, 18:17 e 18:23): dal riquadro «Novità!» si torna all'elenco: pulsante dorato in basso con quante ne mancano, spunta su quelle viste, voce «Novità» nel menu per una settimana (solo index.html). Script invariato (14.05). -->
 <!-- pagina 14.19 BETA · 27 dicembre 2026 (Rossana, 13:21-13:54): IL PROFILO E LE IMPOSTAZIONI NEL MENU (via il pupazzetto dall'intestazione), IL VOLUME DI TUTTI I SUONI con una barra da OFF a 100 (si parte da 30), IL RIQUADRO «NOVITÀ!» in Home al posto delle schermate che partivano da sole; in Calendario e Libri il «?» si agita la prima volta (index.html, scuola/scuola.js, presepe.html). Script invariato (14.05). La 14.18 è dei Giochi di società. -->
 <!-- pagina 14.17 BETA · 26 dicembre 2026 (Rossana, 22:34): pioggia e fruscio dei libri molto più bassi (scuola/scuola.js). Script invariato. -->
 <!-- pagina 14.15 BETA · 26 dicembre 2026 (Rossana, 21:40): CAMPO SCUOLA, tappe invertite: 14/4 Metaponto, 15/4 Matera, 16/4 Policoro; i fogli del calendario si arricciano; fruscio della carta su calendario, libri e pagine sfogliate; pioggia e tuono appena un sottofondo (scuola/, libri/studio.js). Script invariato. -->
@@ -3780,6 +3781,12 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 .nw-righe { display: grid; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }
 .nw-r { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 12px; align-items: center; width: 100%; padding: 8px 10px 8px 9px; border: 1px solid #ead9a4; border-radius: 16px; background: #fffaf0; color: var(--ink); text-align: left; animation: nwRiga .45s calc(.3s + var(--i) * .13s) backwards; } @keyframes nwRiga { from { opacity: 0; transform: translateX(-24px); } }
 .nw-r b { display: block; font-size: 18px; line-height: 1.2; font-weight: 800; } .nw-r small { display: block; font-size: 14.5px; line-height: 1.3; color: #34465c; font-weight: 600; } .nw-fr { color: #a87410; } .nw-fr svg { display: block; }
+.nw-r.vista { background: #f3f7fb; border-color: var(--line); } .nw-ok { display: grid; place-items: center; width: 24px; height: 24px; margin-left: -4px; border-radius: 50%; background: var(--brand); color: #fff; }
+.nw-stella svg { display: block; width: 36px; height: 36px; }
+.nw-torna { position: fixed; z-index: 28; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 14px; border: 2px solid #c99212; border-radius: 99px; background: linear-gradient(#ffe89a, #f0b92b); color: #5c3a00; font-size: 17px; font-weight: 900; white-space: nowrap; box-shadow: 0 6px 18px rgba(92,58,0,.35); animation: nwSali .45s .5s backwards cubic-bezier(.2,1.4,.4,1); } @keyframes nwSali { from { transform: translate(-50%, 110px); } }
+.nw-torna b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 99px; background: #5c3a00; color: #ffe89a; font-size: 14px; } .nw-torna:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.prova-striscia ~ .nw-torna, body:has(.prova-striscia) .nw-torna { bottom: 34px; }
+@media (prefers-reduced-motion: reduce) { .nw-torna { animation: none; } }
 .nw-ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; } .nw-ic img { width: 52px; height: 52px; object-fit: contain; } .nw-barre { background: var(--brand-soft); color: var(--brand); } .nw-barre svg { width: 30px; height: 30px; }
 .nw-scuola { background: url(scuola/img/imp-sole.webp) 48% 50% / auto 165%; }
 .nw-lume { animation: nwCasa 1.1s ease-in-out 3; } @keyframes nwCasa { 50% { box-shadow: 0 0 0 5px #f0b92b, 0 0 26px 8px rgba(240,185,43,.6); } }
@@ -4271,7 +4278,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.19', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.20', SCRIPT_NECESSARIO = '14.05';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4601,7 +4608,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // ===== 14.19 (Rossana, 27/12, 13:32-13:54): IL RIQUADRO «NOVITÀ!», solo per le grandi modifiche. Una riga per sezione, X per chiudere; niente schermate che partono da sole.
   // Chi ha le schermate (calendario, libri) le apre dal «?», che la prima volta si agita. Le scritte «Novità!» spariscono quando si guarda la sezione, o dopo 7 giorni.
   // Per la prossima volta: cambiare n e le righe.
-  var NOV = { n: '14.19', giorni: 7, righe: [
+  var NOV = { n: '14.20', giorni: 7, righe: [
     { id: 'scuola', t: 'La scuola è viva', d: 'Cambia con l’ora e il tempo vero' },
     { id: 'calendario', t: 'Calendario', d: 'Si spuntano le cose fatte' },
     { id: 'libri', t: 'Libri', d: 'Si scrive sulle pagine' },
@@ -4632,6 +4639,28 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (!vive && NOV_ALLA) { NOV_ALLA.disconnect(); NOV_ALLA = null; }
   }
   /** Una volta sola per telefono, in Home. Mai sopra un link diretto o un colloquio online vicino (si apre la volta dopo), mai in «Visualizza come». */
+  /** 14.20: le righe che questa persona può vedere, con i dati già arrivati. */
+  function novRighe(dati) {
+    var ha = function (id) { return STATO.dati.pagine.some(function (p) { return p.id === id; }); };
+    var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true };
+    return NOV.righe.filter(function (r) { return puo[r.id]; });
+  }
+  // 14.20 (Rossana, 27/12, 18:17): il giro delle novità. Dalla sezione aperta con una riga si torna all'elenco con il pulsante dorato; finisce con la X o andando altrove.
+  var NOV_GIRO = '';
+  function novInCorso() { var x = novLeggi(); return x && !VISTA.attiva && Date.now() - x.t < NOV.giorni * 864e5 ? x : null; }
+  function novRighePrese(x) { return NOV.righe.filter(function (r) { return (x.l || []).indexOf(r.id) >= 0; }); }
+  function novElenco() { var x = novInCorso(); if (x) novApri(novRighePrese(x)); }
+  function novTorna() {
+    var b = $('nwTorna'), x = NOV_GIRO && NOV_GIRO === STATO.pagina && STATO.sessione && !document.querySelector('.nw-velo') ? novInCorso() : null;
+    if (!x) { if (b) b.remove(); return; }
+    var n = novRighePrese(x).filter(function (r) { return (x.w || []).indexOf(r.id) < 0; }).length;
+    if (!b) {
+      b = el('button', { type: 'button', id: 'nwTorna', classe: 'nw-torna', onclick: novElenco });
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Novità</span><b></b>';
+      document.body.appendChild(b);
+    }
+    b.lastChild.textContent = n || '✓'; b.setAttribute('aria-label', n ? 'Torna alle novità, ' + n + ' da vedere' : 'Torna alle novità');
+  }
   function novRiquadro() {
     if (VISTA.attiva || novLeggi()) return;
     try { localStorage.setItem(K_NOV, 'prova'); if (localStorage.getItem(K_NOV) !== 'prova') return; localStorage.removeItem(K_NOV); } catch (e) { return; }   // se il telefono non ricorda, meglio mai che ogni volta
@@ -4639,39 +4668,47 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     STATO.documenti.then(function (dati) {
       setTimeout(function () {
         if (!dati || colloquioVicino(dati) || !si()) return;
-        var ha = function (id) { return STATO.dati.pagine.some(function (p) { return p.id === id; }); };
-        var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true };
-        novApri(NOV.righe.filter(function (r) { return puo[r.id]; }));
+        novApri(novRighe(dati));
       }, 600);
     }).catch(function () {});
   }
   function novApri(righe) {
     var velo = el('div', { classe: 'nw-velo', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'nwTit' }), radice = document.documentElement, prima = radice.style.overflow;
     var via = function () { radice.style.overflow = prima; velo.remove(); window.removeEventListener('hashchange', via); document.removeEventListener('keydown', tasto); };
-    var tasto = function (e) { if (e.key === 'Escape') via(); };
-    var x = el('button', { type: 'button', classe: 'nw-x', 'aria-label': 'Chiudi', onclick: via });
+    var fine = function () { NOV_GIRO = ''; via(); novTorna(); };         // 14.20: la X chiude il giro
+    var tasto = function (e) { if (e.key === 'Escape') fine(); };
+    var stato = novInCorso(), viste = stato && stato.w || [];
+    var x = el('button', { type: 'button', classe: 'nw-x', 'aria-label': 'Chiudi', onclick: fine });
     x.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     velo.appendChild(el('div', { classe: 'nw-foglio' }, [x,
       el('div', { classe: 'nw-cima' }, [el('i'), el('i'), el('i'), el('i'), el('h2', { id: 'nwTit', testo: 'Novità!' })]),
       el('div', { classe: 'nw-righe' }, righe.map(function (r, i) {
         var ic = r.id === 'scuola' ? el('span', { classe: 'nw-ic nw-scuola' }) : r.id === 'impostazioni' ? svgSpan('nw-ic nw-barre', SVG_BARRE) : el('span', { classe: 'nw-ic' }, [illPagina(r.id)]);
-        return el('button', { type: 'button', classe: 'nw-r', 'data-nov': r.id, style: '--i:' + i, onclick: function () {
+        var ok = viste.indexOf(r.id) >= 0;
+        return el('button', { type: 'button', classe: 'nw-r' + (ok ? ' vista' : ''), 'data-nov': r.id, style: '--i:' + i, onclick: function () {
           via();
+          var y = novLeggi(); if (y) { y.w = (y.w || []).filter(function (k) { return k !== r.id; }).concat(r.id); scrivi(K_NOV, JSON.stringify(y)); }
+          NOV_GIRO = r.id === 'scuola' ? 'home' : r.id;
+          if (r.id === 'scuola' && STATO.pagina !== 'home') { STATO.homeY = 0; vaiA('home'); }
+          novTorna();
           if (r.id === 'scuola') { var c = document.querySelector('.sv-casa'); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.remove('nw-lume'); void c.offsetWidth; c.classList.add('nw-lume'); } }
           else { if (r.id === 'calendario') STATO.calVista = 'prossimi'; vaiA(r.id); }
-        } }, [ic, el('span', { classe: 'tx' }, [el('b', { testo: r.t }), el('small', { testo: r.d })]), svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
+        } }, [ic, el('span', { classe: 'tx' }, [el('b', { testo: r.t }), el('small', { testo: r.d })]), ok ? svgSpan('nw-ok', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
       }))]));
-    velo.addEventListener('click', function (e) { if (e.target === velo) via(); });
+    velo.addEventListener('click', function (e) { if (e.target === velo) fine(); });
     window.addEventListener('hashchange', via);                          // arriva un link (per esempio la notifica di un colloquio): si toglie subito
     document.addEventListener('keydown', tasto);
-    radice.style.overflow = 'hidden'; document.body.appendChild(velo); x.focus({ preventScroll: true });
-    scrivi(K_NOV, JSON.stringify({ n: NOV.n, t: Date.now(), r: righe.map(function (r) { return r.id; }) })); novSegni();
+    radice.style.overflow = 'hidden'; document.body.appendChild(velo); x.focus({ preventScroll: true }); novTorna();
+    if (!stato) { var tutte = righe.map(function (r) { return r.id; }); scrivi(K_NOV, JSON.stringify({ n: NOV.n, t: Date.now(), r: tutte, l: tutte, w: [] })); disegnaMenu(); aggiornaContatori(); novAttiva(); }
+    novSegni();
   }
   // ===== 14.19: IL VOLUME DEI SUONI, da 0 (OFF) a 100, per telefono. Si parte da 30; chi aveva spento i suoni con l'altoparlantino resta su OFF.
   function volumeApp(v) {
     if (v === undefined) { var x = leggi('app4a_volume'); return x ? Math.max(0, Math.min(100, +x || 0)) : leggi('app4a_suoni') === '0' ? 0 : 30; }
     scrivi('app4a_volume', String(v)); if (window.SCUOLA && window.SCUOLA.volume) window.SCUOLA.volume(v);
   }
+  /** Il menu ridisegnato (voce «Novità») tiene accesa la sezione in cui si è. */
+  function novAttiva() { Array.prototype.forEach.call(document.querySelectorAll('.voce'), function (v) { v.classList.toggle('attiva', v.getAttribute('data-id') === STATO.pagina); }); }
   var SUONO_ZITTO = null;
   function suonoZitto() { if (SUONO_ZITTO) SUONO_ZITTO(); }
   /** v14.06: apre le schermate di «quale» (calendario o libri). «si» si controlla di nuovo dopo aver caricato il file; «aiuto» = aperte dal «?». */
@@ -4798,6 +4835,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     nav.appendChild(el('div', { classe: 'mn-due' }, [['profilo', 'Il mio profilo', SVG_PROFILO], ['impostazioni', 'Impostazioni', SVG_BARRE]].map(function (x) {   // 14.19 (Rossana, 27/12): in cima, affiancati
       return el('button', { type: 'button', classe: 'voce mn-t', 'data-id': x[0], onclick: function () { vaiA(x[0]); chiudiMenu(); } }, [svgSpan('mn-i', x[2]), el('span', { classe: 'tx', testo: x[1] })]);
     })));
+    if (novInCorso()) nav.appendChild(el('button', { type: 'button', classe: 'voce', 'data-novita': '1', onclick: function () { chiudiMenu(); novElenco(); } }, [   // 14.20: per una settimana
+      svgSpan('ic nw-stella', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z" fill="#f3bd33" stroke="#c99212" stroke-width="1.300" stroke-linejoin="round"/></svg>'), el('span', { classe: 'tx', testo: 'Novità' })]));
     ordineMenu(STATO.dati.pagine).forEach(function (p) {
       // v12.35 (Rossana, 27/11): Sondaggi sempre nel menu, per tutti (prima i profili docente solo se invitati)
       nav.appendChild(el('button', { classe: 'voce', 'data-id': p.id, onclick: function () { vaiA(p.id); chiudiMenu(); } }, [
@@ -4880,7 +4919,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (!ridisegno && id === 'home' && paginaPrima && paginaPrima !== 'home' && STATO.homeY) { var casaY = STATO.homeY; Promise.all([STATO.documenti, STATO.miei]).then(function () { setTimeout(function () { if (STATO.pagina === 'home') window.scrollTo(0, casaY); }, 0); }, function () {}); }   // 13.83
     main.classList.toggle('senza-lampo', !!ridisegno && Date.now() - (STATO.lampoTocco || 0) > 1500);   // 13.83: il lampo oro solo all'apertura e quando si sceglie una linguetta (decisione del 7/12)
     scuolaPagina(id, ridisegno, paginaPrima);                          // 13.61 scuola viva (aggancio 1)
-    novSegni();                                                        // 14.19
+    if (NOV_GIRO && NOV_GIRO !== id) NOV_GIRO = '';                    // 14.20: andato altrove da solo, il pulsante dorato sparisce
+    novTorna(); novSegni();                                            // 14.19
   }
 
   // ===== 13.61 SCUOLA VIVA (aggancio 2): il lavoro sta tutto in scuola/ (scuola.js, sondaggi.js, scuola.css, img, suoni). Qui solo il ponte.
