@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.27 BETA · 28 dicembre 2026 (Rossana, 08:50: «impossibile scrollare verso il basso»): IL MENU SCORRE FINO IN FONDO. Su iPhone 100vh era più alto dello schermo visibile: il menu credeva di starci tutto, non scorreva e l'ultima riga restava fuori. Ora va da bordo a bordo, con spazio in fondo, e la pagina dietro resta ferma. Le voci restano dov'erano: «Gestione accessi» e «Visualizza come» in fondo (Rossana, 08:58). Script invariato. -->
 <!-- pagina 14.25 BETA · 27 dicembre 2026 (Rossana, 23:35: «Rimettimi le novità come se non le avessi mai viste»): il riquadro «Novità!» si riapre da capo solo sul suo profilo di amministratrice (NOV.daCapo); per le famiglie non cambia niente (solo index.html). Script invariato (14.22 BETA). -->
 <!-- pagina 14.22 BETA · 27 dicembre 2026 (Rossana, 13:32–13:54 e 22:01): LE NOTIFICHE DELLA RAPPRESENTANTE. «Notifica alla classe», spento, in avviso, documento e appuntamento; «Notifica a chi manca» nei sondaggi; in Impostazioni due interruttori, Colloqui e Dalla rappresentante; toccandola si apre la pagina giusta; riga «Accendi le notifiche» nel riquadro «Novità!» e tre schermate dal «?» delle Impostazioni (index.html, scuola/novita.js, scuola/sondaggi.js). In BETA non parte niente: si vede la notifica finta. Serve lo script 14.22. -->
 <!-- pagina 14.21 BETA · 27 dicembre 2026 (Rossana, 21:04 e 21:16): tre schermate per LA SCUOLA È VIVA, dal «?» accanto a Impostazioni e dalla riga del riquadro «Novità!», che poi lascia sulla scena in Home (index.html, scuola/novita.js, scuola/img/sv-*.webp). Niente «?» in Home. Via i raggi di luce sotto il «?» (21:17). Script invariato (14.05). -->
@@ -2333,7 +2334,8 @@
   .voce .tondo.viola { background: #e7eeff; color: #0d3fc2; }
   .voce-admin { margin-top: 8px; padding-top: 8px; }
   @media (max-width: 860px) {
-    nav.menu { width: 300px; padding: 0 0 16px; border-right: 0; }
+    nav.menu { width: 300px; height: 100%; top: 0; bottom: auto; padding: 0 0 calc(64px + env(safe-area-inset-bottom, 0px)); border-right: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+    html.menu-su, html.menu-su body { overflow: hidden; } .velo { touch-action: none; }   /* menu aperto: la pagina dietro resta ferma */
     nav.menu.aperto { box-shadow: 4px 0 24px rgba(20,50,90,.25); }   /* v13.72: a menu chiuso l'ombra sporcava il bordo sinistro di ogni pagina */
     .menu-testa { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 16px; margin-bottom: 8px;
       background: var(--card); border-bottom: 3px solid var(--oro); }
@@ -4288,7 +4290,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.25', SCRIPT_NECESSARIO = '14.22';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.27', SCRIPT_NECESSARIO = '14.22';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4889,8 +4891,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   var PAGINA_IMPOSTAZIONI = { id: 'impostazioni', titolo: 'Impostazioni', blocchi: [{ tipo: 'impostazioni' }] };   // 14.19
   var PAGINE_FISSE = { gestione: PAGINA_GESTIONE, profilo: PAGINA_PROFILO, impostazioni: PAGINA_IMPOSTAZIONI };
 
-  function apriMenu() { $('menu').classList.add('aperto'); mostra('velo'); }
-  function chiudiMenu() { $('menu').classList.remove('aperto'); nascondi('velo'); }
+  function apriMenu() { $('menu').scrollTop = 0; $('menu').classList.add('aperto'); document.documentElement.classList.add('menu-su'); mostra('velo'); }
+  function chiudiMenu() { $('menu').classList.remove('aperto'); document.documentElement.classList.remove('menu-su'); nascondi('velo'); }
   $('apriMenu').addEventListener('click', apriMenu);
   document.addEventListener('visibilitychange', function () { if (document.hidden) suonoZitto(); });   // 14.19
   $('vaiHome').addEventListener('click', function () { chiudiMenu(); vaiA('home'); });
