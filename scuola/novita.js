@@ -14,7 +14,7 @@ const PROG=[['12:30','Uscita senza mensa'],['13:00','Uscita con mensa'],['16:00'
 const CALENDARIO=[
  {t:6000,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il cerchietto: una cosa da fare. Senza cerchietto: un appuntamento.',
   v:()=>`<div class="nv-q">${riga(...TOR,'',0)+riga(...MOD,'',1)+riga(...CAP,'',2)}</div>`},
- {t:7500,h:'Fatto? Tocca il cerchietto',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
+ {t:7500,h:'Fatto? Tocca il cerchietto',ps:'La spunta è solo vostra: ognuno ha le sue. È un promemoria, gli altri non la vedono.',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
   v:()=>`<div class="nv-q"><h3>Da fare</h3>${riga(...CAP,'b')}${riga(...MOD,'a')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola: modulo</div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne le cose da fare e mette in grigio l'appuntamento. Se cambiate idea, tornano.",
   v:()=>`<div class="nv-q">${riga('apr',14,'Campo Scuola',B,0,'gita')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola · non aderiamo</div><div class="nx-g">${riga('gen',11,'Campo Scuola: modulo',B,1)}<div class="nx-no"><b>Non aderiamo</b></div>${riga('gen',20,'Campo Scuola: caparra',R,1)}</div><i class="nx-dito"></i></div>`},
@@ -41,7 +41,7 @@ const LIBRI=[
   v:()=>`<div class="nv-q">${foglio(TIT+'<path class="nx-l nx-g1" pathLength="1" d="M16 59H264" stroke="#ffe135" stroke-width="19"/>'+FRASI+'<path class="nx-l nx-g2" pathLength="1" d="M150 101c-26-2-47 5-47 14s18 15 43 15 41-6 41-15-16-15-44-13" fill="none" stroke="#d02a2a" stroke-width="3" stroke-linecap="round"/>',142)}<div class="nx-col"><i style="background:#ffe135"></i><i style="background:#a8f0a0"></i><i style="background:#ffb8d6"></i><i style="background:#a6e0ff"></i><i class="nx-arco">+</i></div></div>`},
  {t:7500,h:'Toccate e scrivete',p:'La scritta prende la misura dello spazio. Con le due A la fate più piccola o più grande.',
   v:()=>`<div class="nv-q">${foglio(tx(20,34,'Quante fette sono rimaste?')+'<text x="24" y="106" fill="#1a4fc4" font-size="21" font-weight="600">Sono rimaste cinque fette</text><rect class="nx-batti" x="20" y="82" width="292" height="30" fill="#fff"/><path d="M20 112H300" stroke="#7d8ea3" stroke-width="2.500" stroke-dasharray="1 7" stroke-linecap="round"/>'+tx(20,162,'In cifre:')+'<rect x="92" y="142" width="30" height="30" rx="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/><text class="nx-cinque" x="107" y="164" text-anchor="middle" fill="#1a4fc4" font-size="20" font-weight="700">5</text>',188)}<div class="nx-aa"><b>A</b><b>A</b></div><i class="nx-dito"></i></div>`},
- {t:7500,h:'Si salva da solo',p:'Lo ritrovate su telefono e tablet. Lo vede solo la vostra famiglia, non le maestre.',
+ {t:7500,h:'Si salva da solo',p:'Lo ritrovate su telefono e tablet. Le vostre annotazioni le vedete solo voi.',
   v:()=>`<div class="nv-q nx-due"><div class="nx-tel">${mini}</div><svg class="nx-fr" viewBox="0 0 40 24"><path d="M3 12h32M27 4l8 8-8 8" fill="none" stroke="#c99212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="nx-tab">${mini}</div><span class="nx-salv">${si}Salvato</span></div>`},
  {t:7500,h:'Stampate come volete',p:'Con le annotazioni o con la pagina pulita, una pagina o tante insieme.',a:'Comincia',
   v:()=>`<div class="nv-q nx-st"><div class="nx-sf nx-sa">${fogl(1)}<b>Con annotazioni</b></div><div class="nx-sf nx-sb">${fogl(0)}<b>Pagina pulita</b></div><i class="nx-dito"></i></div>`}];
@@ -86,7 +86,7 @@ const inter=(n,i)=>`<div class="nx-in" style="--i:${i}"><span class="nx-cm">${cm
 const NOTIFICHE=[
  {t:7500,h:'Si accendono con un tocco',p:"Qui, nelle Impostazioni. Su iPhone aprite l'app dalla sua icona, non da Safari.",
   v:()=>`<div class="nv-q nx-ac"><div class="nx-ho">${'<i></i>'.repeat(5)}<span><img src="${STEMMA}" alt="">4a</span>${'<i></i>'.repeat(2)}</div><div class="nx-im"><h3>Notifiche su questo telefono</h3>${inter('Colloqui',0)}${inter('Dalla rappresentante',1)}</div><i class="nx-dito"></i><i class="nx-dito nx-d2"></i><i class="nx-dito nx-d3"></i></div>`},
- {t:7000,h:'Che cosa arriva',p:'I vostri colloqui e quello che manda la rappresentante.',
+ {t:7000,h:'Che cosa arriva',ps:'Avvisi, documenti e appuntamenti mandati dalla rappresentante.',p:'I vostri colloqui e quello che manda la rappresentante.',
   v:()=>`<div class="nv-q nx-bl">${ntf('Colloquio tra 30 minuti','Alle 16:30, a scuola',0)+ntf('Nuovo documento','Orario del campo scuola',1)+ntf('Nuovo appuntamento','Riunione · gio 14 gennaio',2)+ntf('Manca il tuo voto','Quando fare la festa?',3)}</div>`},
  {t:7500,h:'Un tocco e siete lì',p:"L'app si apre sulla pagina giusta: niente da cercare.",a:'Ho capito',
   v:()=>`<div class="nv-q nx-bl nx-ap2">${ntf('Nuovo documento','Orario del campo scuola')}<div class="nx-pa"><h3><img src="${DOCU}" alt="">Documenti</h3><div class="nx-do nx-qi"><b>27<small>dic</small></b>Orario del campo scuola</div><div class="nx-do"><b>17<small>dic</small></b>Vacanze di Natale</div><div class="nx-do"><b>10<small>dic</small></b>Consiglio di classe</div></div><i class="nx-dito"></i></div>`}];
@@ -107,7 +107,7 @@ function novita(dove,fine,apri,quale,aiuto,punto){                              
   function disegna(){
     const s=SCHERMATE[n];ferma(false);
     box.innerHTML=`<div class="nv-b" aria-hidden="true">${SCHERMATE.map((x,i)=>`<span class="${i<n||(calmo&&i==n)?'nx-ok':i==n?'nx-ora':''}" style="--t:${x.t}ms"><i></i></span>`).join('')}</div><button class="nv-x">${aiuto?"Chiudi":"Salta"}</button>
-<div class="nv-s nx-${SI}${n+1}"><div aria-live="polite"><h2>${aiuto&&s.k||s.h}</h2><p>${s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
+<div class="nv-s nx-${SI}${n+1}"><div aria-live="polite"><h2>${aiuto&&s.k||s.h}</h2><p>${novita.scuola&&s.ps||s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
 <button class="nv-a ${s.a||calmo?'':'nx-vuoto'}">${s.a?aiuto?'Ho capito':s.a:'Avanti'}</button>`;
     box.querySelector('.nv-x').onclick=()=>chiudi(fine);
     box.querySelector('.nv-a').onclick=()=>s.a?chiudi(()=>{fine&&fine();apri&&apri()},!!apri):vai(n+1);   /* 14.11: se poi si apre il Calendario, niente volo */

@@ -183,7 +183,7 @@ window.LIBRO_STUDIO = function (P) {
       var s = storia(), i = l.pagine.indexOf(n);
       $('ann').disabled = !s.u.length; $('rif').disabled = !s.r.length; $('capo').disabled = !segni().length;
       $('prima').disabled = i <= 0; $('dopo').disabled = i >= l.pagine.length - 1; $('num').textContent = P.etPag(n);
-      $('stato').textContent = Q ? STATI[Q.stato] : legge ? '' : 'Un attimo…';
+      $('stato').textContent = Q ? STATI[Q.stato] : legge ? (P.guarda && P.guarda() ? 'Le annotazioni sono private' : '') : 'Un attimo…';
       var b = Q && (elenco || []).filter(function (x) { return x.id === Q.bimbo; })[0];
       $('chi').textContent = b ? b.nome + ' · ' : '';
       $('cambia').hidden = !(elenco && elenco.length > 1); if (b) $('cambia').textContent = b.nome.charAt(0);
@@ -442,6 +442,10 @@ window.LIBRO_STUDIO = function (P) {
     document.body.appendChild(box); foglio.style.height = H + 'px'; ['evid', 'penne'].forEach(function (k) { $(k).setAttribute('viewBox', '0 0 1000 ' + H); $(k).style.height = H + 'px'; });
     strumenti(); comandi(); ro.observe(F); figura();
     var solo = function () { legge = true; $('att').hidden = true; $('occhio').hidden = true; $('stato').textContent = ''; };       // si legge soltanto
+    if (P.guarda && P.guarda()) {                    // 28/12: «Visualizza come»: stesso libro, strumenti in vista ma spenti; le annotazioni di un altro non si vedono mai
+      legge = true; box.classList.add('st-guarda'); $('occhio').hidden = true; comandi(); $('stato').textContent = 'Le annotazioni sono private';
+      return;
+    }
     var noti = bimbiNoti(); if (noti && noti.l.length) { elenco = noti.l; scegli(noti.scelto); }
     bimbi(l.id).then(function (x) { if (chiuso) return; elenco = x.l; if (!elenco.length) { solo(); return; } if (!Q && !(noti && noti.scelto === x.scelto)) scegli(x.scelto); else comandi(); },
       function (e) { if (chiuso || Q) return; if (e && e.codice === 'NEGATO') solo(); else if (!noti) { P.toast('Per scrivere, la prima volta serve internet'); $('stato').textContent = 'Senza internet'; } });

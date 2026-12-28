@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.28 BETA · 28 dicembre 2026 (Rossana, 09:09): UN SOLO LIBRO PER TUTTI. Anche maestre, preside e ospiti hanno la loro copia con le proprie annotazioni; il lettore di prima non c'è più (index.html, libri/studio.js, libri/studio.css, scuola/novita.js). Va con lo script 14.28. -->
 <!-- pagina 14.27 BETA · 28 dicembre 2026 (Rossana, 08:50: «impossibile scrollare verso il basso»): IL MENU SCORRE FINO IN FONDO. Su iPhone 100vh era più alto dello schermo visibile: il menu credeva di starci tutto, non scorreva e l'ultima riga restava fuori. Ora va da bordo a bordo, con spazio in fondo, e la pagina dietro resta ferma. Le voci restano dov'erano: «Gestione accessi» e «Visualizza come» in fondo (Rossana, 08:58). Script invariato. -->
 <!-- pagina 14.25 BETA · 27 dicembre 2026 (Rossana, 23:35: «Rimettimi le novità come se non le avessi mai viste»): il riquadro «Novità!» si riapre da capo solo sul suo profilo di amministratrice (NOV.daCapo); per le famiglie non cambia niente (solo index.html). Script invariato (14.22 BETA). -->
 <!-- pagina 14.22 BETA · 27 dicembre 2026 (Rossana, 13:32–13:54 e 22:01): LE NOTIFICHE DELLA RAPPRESENTANTE. «Notifica alla classe», spento, in avviso, documento e appuntamento; «Notifica a chi manca» nei sondaggi; in Impostazioni due interruttori, Colloqui e Dalla rappresentante; toccandola si apre la pagina giusta; riga «Accendi le notifiche» nel riquadro «Novità!» e tre schermate dal «?» delle Impostazioni (index.html, scuola/novita.js, scuola/sondaggi.js). In BETA non parte niente: si vede la notifica finta. Serve lo script 14.22. -->
@@ -4290,7 +4291,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.27', SCRIPT_NECESSARIO = '14.22';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.28', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4628,12 +4629,23 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     { id: 'impostazioni', t: 'Impostazioni', d: 'Scegli il volume dei suoni' }] };
   var K_NOV = 'app4a_novita_riquadro', NOV_ALLA = null, NOV_VEDE = 0;
   /** daCapo: aumentandolo il riquadro ricomincia solo per l'amministratrice, come mai visto; le famiglie restano come sono. */
-  function novN() { return NOV.n + (NOV.daCapo && STATO.sessione && STATO.sessione.amministratore ? '-' + NOV.daCapo : ''); }
-  function novLeggi() { var x = null; try { x = JSON.parse(leggi(K_NOV) || 'null'); } catch (e) {} return x && x.n === novN() && Array.isArray(x.r) ? x : null; }
-  function novDaVedere(id) { var x = novLeggi(); return !!x && !VISTA.attiva && Date.now() - x.t < NOV.giorni * 864e5 && x.r.indexOf(id) >= 0; }
+  // 28/12 (Rossana, 09:13): la scuola ha le stesse novità delle famiglie; '-s' = il riquadro torna una volta sola a maestre e preside, che prima avevano meno righe.
+  // In «Visualizza come» si vede com'è per quella persona, ogni volta che si sceglie la vista: niente resta sul telefono (NOV_VISTA).
+  function novN() { return NOV.n + (vedeComeDocente() ? '-s' : NOV.daCapo && STATO.sessione && STATO.sessione.amministratore ? '-' + NOV.daCapo : ''); }
+  var NOV_VISTA = null;
+  function novScrivi(x) { if (VISTA.attiva) NOV_VISTA = x; else { scrivi(K_NOV, JSON.stringify(x)); novManda(); } }
+  /** Lo script sa cosa resta da vedere a ognuno: serve a Rossana in «Visualizza come». Non fa rumore se non riesce, ci riprova alla prossima apertura. */
+  function novManda() {
+    var x = novInCorso(), m = x && JSON.stringify([x.n, x.r, x.w]);
+    if (!x || VISTA.attiva || leggi('app4a_novita_detto') === m) return;
+    chiama('novitaStato', { n: x.n, t: x.t, r: x.r, l: x.l, w: x.w }).then(function () { scrivi('app4a_novita_detto', m); }, function () {});
+  }
+  function novVia() { NOV_GIRO = ''; Array.prototype.forEach.call(document.querySelectorAll('.nw-velo'), function (v) { if (v.chiudi) v.chiudi(); }); novTorna(); }
+  function novLeggi() { if (VISTA.attiva) return NOV_VISTA; var x = null; try { x = JSON.parse(leggi(K_NOV) || 'null'); } catch (e) {} return x && x.n === novN() && Array.isArray(x.r) ? x : null; }
+  function novDaVedere(id) { var x = novLeggi(); return !!x && Date.now() - x.t < NOV.giorni * 864e5 && x.r.indexOf(id) >= 0; }
   function novTolta(id) {
-    var x = novLeggi(); if (!x || VISTA.attiva || x.r.indexOf(id) < 0) return;
-    x.r = x.r.filter(function (k) { return k !== id; }); scrivi(K_NOV, JSON.stringify(x)); novSegni();
+    var x = novLeggi(); if (!x || x.r.indexOf(id) < 0) return;
+    x.r = x.r.filter(function (k) { return k !== id; }); novScrivi(x); novSegni();
   }
   /** Le scritte «Novità!» e il «?» che si agita. Si può chiamare quante volte si vuole. */
   function novSegni() {
@@ -4657,12 +4669,12 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   /** 14.20: le righe che questa persona può vedere, con i dati già arrivati. */
   function novRighe(dati) {
     var ha = function (id) { return STATO.dati.pagine.some(function (p) { return p.id === id; }); };
-    var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true, notifiche: !!(colloquiDi(dati) || {}).notificheR && (STATO.sessione.amministratore || !notifAccesa('r')) };
+    var puo = { scuola: !SCU.no, calendario: ha('calendario') && !!elencoEventi(dati) && !!spunte(dati) && !STATO.sessione.ospite, libri: ha('libri') && puoStudiare(), impostazioni: true, notifiche: notifR(dati) && (VISTA.attiva || STATO.sessione.amministratore || !notifAccesa('r')) };
     return NOV.righe.filter(function (r) { return puo[r.id]; });
   }
   // 14.20 (Rossana, 27/12, 18:17): il giro delle novità. Dalla sezione aperta con una riga si torna all'elenco con il pulsante dorato; finisce con la X o andando altrove.
   var NOV_GIRO = '';
-  function novInCorso() { var x = novLeggi(); return x && !VISTA.attiva && Date.now() - x.t < NOV.giorni * 864e5 ? x : null; }
+  function novInCorso() { var x = novLeggi(); return x && Date.now() - x.t < NOV.giorni * 864e5 ? x : null; }
   function novRighePrese(x) { return NOV.righe.filter(function (r) { return (x.l || []).indexOf(r.id) >= 0; }); }
   function novElenco() { var x = novInCorso(); if (x) novApri(novRighePrese(x)); }
   function novTorna() {
@@ -4677,9 +4689,10 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     b.lastChild.textContent = n || '✓'; b.setAttribute('aria-label', n ? 'Torna alle novità, ' + n + ' da vedere' : 'Torna alle novità');
   }
   function novRiquadro() {
-    if (VISTA.attiva || novLeggi()) return;
-    try { localStorage.setItem(K_NOV, 'prova'); if (localStorage.getItem(K_NOV) !== 'prova') return; localStorage.removeItem(K_NOV); } catch (e) { return; }   // se il telefono non ricorda, meglio mai che ogni volta
-    var si = function () { return STATO.sessione && STATO.pagina === 'home' && !VISTA.attiva && !location.hash && !document.hidden && !document.querySelector('.velo-doc, .fs, .pv-tutto, .inv-g, .nv, .nw-velo, .menu.aperto'); };
+    if (novLeggi()) { novManda(); return; }
+    var vista = VISTA.scelta && VISTA.attiva ? VISTA.scelta : null;
+    if (!vista) try { localStorage.setItem(K_NOV, 'prova'); if (localStorage.getItem(K_NOV) !== 'prova') return; localStorage.removeItem(K_NOV); } catch (e) { return; }   // se il telefono non ricorda, meglio mai che ogni volta
+    var si = function () { return STATO.sessione && STATO.pagina === 'home' && (VISTA.attiva ? VISTA.scelta : null) === vista && !location.hash && !document.hidden && !document.querySelector('.velo-doc, .fs, .pv-tutto, .inv-g, .nv, .nw-velo, .menu.aperto'); };
     STATO.documenti.then(function (dati) {
       setTimeout(function () {
         if (!dati || colloquioVicino(dati) || !si()) return;
@@ -4704,7 +4717,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         var ok = viste.indexOf(r.id) >= 0;
         return el('button', { type: 'button', classe: 'nw-r' + (ok ? ' vista' : r.id === 'notifiche' ? ' nw-acc' : ''), 'data-nov': r.id, style: '--i:' + i, onclick: function () {
           via();
-          var y = novLeggi(); if (y) { y.w = (y.w || []).filter(function (k) { return k !== r.id; }).concat(r.id); scrivi(K_NOV, JSON.stringify(y)); }
+          var y = novLeggi(); if (y) { y.w = (y.w || []).filter(function (k) { return k !== r.id; }).concat(r.id); novScrivi(y); }
           NOV_GIRO = r.id === 'scuola' ? 'home' : r.id === 'notifiche' ? 'impostazioni' : r.id;
           if (r.id === 'scuola' && STATO.pagina !== 'home') { STATO.homeY = 0; vaiA('home'); }
           novTorna();
@@ -4714,10 +4727,11 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         } }, [ic, el('span', { classe: 'tx' }, [el('b', { testo: r.t }), el('small', { testo: r.d })]), ok ? svgSpan('nw-ok', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : svgSpan('nw-fr', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')]);
       }))]));
     velo.addEventListener('click', function (e) { if (e.target === velo) fine(); });
+    velo.chiudi = via;
     window.addEventListener('hashchange', via);                          // arriva un link (per esempio la notifica di un colloquio): si toglie subito
     document.addEventListener('keydown', tasto);
     radice.style.overflow = 'hidden'; document.body.appendChild(velo); x.focus({ preventScroll: true }); novTorna();
-    if (!stato) { var tutte = righe.map(function (r) { return r.id; }); scrivi(K_NOV, JSON.stringify({ n: novN(), t: Date.now(), r: tutte, l: tutte, w: [] })); disegnaMenu(); aggiornaContatori(); novAttiva(); }
+    if (!stato) { var tutte = righe.map(function (r) { return r.id; }); novScrivi({ n: novN(), t: Date.now(), r: tutte, l: tutte, w: [] }); disegnaMenu(); aggiornaContatori(); novAttiva(); }
     novSegni();
   }
   // ===== 14.19: IL VOLUME DEI SUONI, da 0 (OFF) a 100, per telefono. Si parte da 30; chi aveva spento i suoni con l'altoparlantino resta su OFF.
@@ -4738,6 +4752,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var via = function () { libera(); chiudi(); };                   // arriva un link (per esempio la notifica di un colloquio): si toglie subito
       radice.style.overflow = 'hidden';
       window.addEventListener('hashchange', via);
+      window.NOVITA.scuola = vedeComeDocente();                        // 28/12: due frasi del Calendario dette alla scuola
       chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, quale === 'scuola' && !aiuto ? null : puntoSchermate);   // 14.10: escono dal «?» e ci rientrano
     };
     if (window.NOVITA) { mostra(); return; }
@@ -4766,7 +4781,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     };
     if (id === 'libri') { if (puoStudiare()) metti(); return; }
     if (id === 'impostazioni') { if (!SCU.no) metti(); return; }          // solo la scuola viva: le notifiche si spiegano accanto al loro interruttore (Rossana, 28/12, 00:12)
-    STATO.documenti.then(function (dati) { if (dati && spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite) metti(); }).catch(function () {});
+    STATO.documenti.then(function (dati) { if (dati && spunte(dati) && !STATO.sessione.ospite) metti(); }).catch(function () {});
   }
   /** Un colloquio online confermato, da un'ora prima fino a mezz'ora dopo la fine. */
   function colloquioVicino(dati) {
@@ -5013,6 +5028,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var stessa = VISTA.persona && VISTA.scelta && JSON.stringify(VISTA.scelta) === JSON.stringify(scelta);
     if (!VISTA.attiva) VISTA.admin = fotografia();
     if (stessa) { VISTA.attiva = true; var dove = STATO.pagina; ripristina(VISTA.persona); STATO.moduliP = null; STATO.contabP = null; ridisegnaTutto(dove); return Promise.resolve(); }   // v12.36: moduli riletti
+    novVia(); NOV_VISTA = null;                                         // 28/12: ogni vista scelta ricomincia dal suo «Novità!»
     VISTA.scelta = scelta; VISTA.attiva = true; VISTA.persona = null;
     toast('Preparo la vista…');
     return chiama('avvio').then(function (r) {
@@ -5028,6 +5044,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       usaCarico(d);                                                      // v12.19
       ridisegnaTutto(dove);
       window.scrollTo(0, 0);
+      if (r.novita && r.novita.n === novN()) { NOV_VISTA = r.novita; novSegni(); } else novRiquadro();   // ha già aperto il riquadro: restano le scritte «Novità!» che non ha ancora guardato
     }).catch(function (e) {
       VISTA.attiva = false; if (VISTA.admin) ripristina(VISTA.admin); VISTA.scelta = null;
       ridisegnaTutto(STATO.pagina);
@@ -5037,6 +5054,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function tornaAdmin() {
     if (!VISTA.attiva) return;
     var dove = STATO.pagina;
+    novVia();
     VISTA.persona = fotografia(); VISTA.attiva = false;
     ripristina(VISTA.admin);
     STATO.moduliP = null; STATO.contabP = null;                          // v12.36
@@ -5044,6 +5062,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   function spegniVista(silenzioso) {
     var dove = STATO.pagina;
+    if (VISTA.attiva) novVia();
     if (VISTA.attiva && VISTA.admin) ripristina(VISTA.admin);
     STATO.moduliP = null; STATO.contabP = null;                          // v12.36
     var era = VISTA.attiva || VISTA.scelta;
@@ -5212,7 +5231,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   var RE_SCADENZA = /\s*\[scadenza\]\s*/gi;
   function scadSegnata(e) { return /\[scadenza\]/i.test(String((e && e.note) || '')); }
   function eScadenza(e) { return !!(e && !e.colloquio && !e.fcCal && (e.scadenza || scadSegnata(e)) && !eVacanza(e) && !eCompleanno(e)); }
-  function scadNascosta(e) { return eScadenza(e) && vedeComeDocente() && /pagament/i.test(e.calendario || ''); }   // i pagamenti delle famiglie non sono da fare per la scuola
+  function scadNascosta() { return false; }   // 28/12 (Rossana, 09:19): la scuola vede anche le scadenze dei pagamenti (rate, conto della scuola); il fondo cassa resta delle famiglie
   function linkEvento(e) {
     if (!e || e.colloquio || !e.note) return [];
     var visti = {};
@@ -7726,7 +7745,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (!dati) return;
       spunte(dati);
       corpo.innerHTML = '';
-      var filtri = filtriCalendari(dati, disegna, null, STATO.calVista === 'prossimi' ? null : STATO.giornoScelto), oggi = oggiISO(), l = limiti(), scelto = STATO.giornoScelto;
+      var filtri = filtriCalendari(dati, disegna, STATO.calVista === 'prossimi' || STATO.calVista === 'settimana' ? pulsanteEspandi() : null, STATO.calVista === 'prossimi' ? null : STATO.giornoScelto), oggi = oggiISO(), l = limiti(), scelto = STATO.giornoScelto;
       if (filtri) corpo.appendChild(filtri);
       if (STATO.calVista === 'prossimi') { prossimi(); banner(oggi); return; }
       var per = eventiPerGiorno(dati), d = dataDa(scelto);
@@ -7866,7 +7885,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (!dati || !elencoEventi(dati) || !spunte(dati)) return [];
     var docente = vedeComeDocente();
     return futuri(elencoEventi(dati), function (e) { return eScadenza(e) && e.id && !scadNascosta(e); }).filter(function (e) {
-      return !scadFatta(e) && -giorniDa(e.giorno) <= GIORNI_AVANTI && (docente || (!eIstituto(e) && !/fondo\s*cassa/i.test(e.titolo)));
+      return !scadFatta(e) && -giorniDa(e.giorno) <= GIORNI_AVANTI && (docente || !eIstituto(e)) && !/fondo\s*cassa/i.test(e.titolo);
     });
   }
   function rigaScadHome(e, dati, ridisegna) {
@@ -8011,6 +8030,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           if (nd) fare.push({ o: 1, n: riga('mod', m.titolo, { t: nd === 1 ? '1 alunno da cui ricevere qualcosa' : nd + ' alunni da cui ricevere qualcosa', cls: 'giallo' }, hfPill('DA RICEVERE', 'giallo'), apri(null), true) });
           return;
         }
+        if (m.soloInfo) { if (!m.chiuso) corso.push({ o: 2, n: riga('mod', m.titolo, null, hfPill('APRI', 'cel'), apri(null), false) }); return; }   // 28/12: la scuola vede che c'è
         miei.forEach(function (x) {
           var f = mdFase(m, x);
           if (f.chiuso) return;
@@ -8170,7 +8190,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (!m) return;
       var miei = m.miei || [];
       var x = miei.filter(function (y) { return mdDevoFirmare(m, y); })[0] || (r.chi === 'famiglia' ? miei[0] : null);
-      if (x) mdApri(m.id, x.id); else if (m.alunni) mdSituazione(m.id);
+      if (x) mdApri(m.id, x.id); else if (m.alunni || m.soloInfo) mdSituazione(m.id);
     });
   }
 
@@ -8443,6 +8463,14 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     function disegna(r) {
       p.innerHTML = '';
       var m = (r.moduli || []).filter(function (z) { return z.id === id; })[0];
+      if (m && m.soloInfo) {                                              // 28/12 (Rossana, 09:19): la scuola vede che il modulo c'è, non lo firma
+        var ci = el('div', { classe: 'md3-col', 'data-solo-info': m.id }); p.appendChild(ci);
+        ci.appendChild(el('button', { type: 'button', classe: 'md3-x', 'aria-label': 'Chiudi la pagina', onclick: x.chiudi }, ['✕']));
+        mdTesta(ci, Object.assign({}, m, { scaduto: false }), null);
+        ci.appendChild(el('p', { classe: 'md3-nota-blu', testo: 'Lo firmano solo i genitori.' }));
+        ci.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: x.chiudi }));
+        return;
+      }
       if (!m || !m.alunni) { p.appendChild(vuoto('Modulo non trovato: aggiorna l’app.')); p.appendChild(el('button', { type: 'button', classe: 'md3-b bianco', testo: 'Chiudi', onclick: x.chiudi })); return; }
       var admin = r.chi === 'admin' && !mdVista(), fondo = m.tipo === 'dal fondo cassa', q = fondo ? eur2(m.quota) : '', c = m.conta || {};
       var col = el('div', { classe: 'md3-col' });
@@ -10110,6 +10138,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   var K_NOTIF = 'app4a_notifiche', K_NOTIF_Q = 'app4a_notifiche_q', K_NOTIF_QUALI = 'app4a_notifiche_quali';      // codice di questo telefono e quando è stato rinnovato
   function notifPossibili() { return IN_PROVA || 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window && location.protocol === 'https:'; }
   /** 'maestra', 'genitore' o '' (niente interruttore: script senza notifiche, Visualizza come, profilo docente senza colloqui). */
+  /** 28/12: «Dalla rappresentante» c'è per ogni profilo; agli ospiti lo script lo dice fuori dai colloqui (che non vedono). */
+  function notifR(dati) { return !!(dati && ((dati.colloqui || {}).notificheR || dati.notificheR)); }
   function notifChi(col) {
     if (!col || !col.notifiche || !STATO.sessione || STATO.sessione.vista) return '';
     if (col.maestra) return 'maestra';
@@ -10198,7 +10228,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       function (e) { if (e && e.codice === 'SESSIONE') return; scrivi(K_NOTIF_QUALI, prima); fatto(); toast('Non riesco a spegnerle: controlla internet e riprova'); });
   }
   function rinnovaNotifiche(col) {
-    if (IN_PROVA || !notifChi(col) || !leggi(K_NOTIF) || !notifPossibili()) return;
+    if (IN_PROVA || VISTA.attiva || !(notifChi(col) || notifR(STATO.datiDocumenti)) || !leggi(K_NOTIF) || !notifPossibili()) return;
     if (Notification.permission !== 'granted') { spegniNotificheQui(function () {}); return; }
     if (Date.now() - Number(leggi(K_NOTIF_Q) || 0) < 7 * 86400000) return;
     codiceTelefono().then(function (t) {
@@ -10207,30 +10237,31 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   var SVG_CAMPANA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
   /** Il riquadro con gli interruttori: in Ricevimento solo i colloqui, in Impostazioni (tutte) anche «Dalla rappresentante» (14.22). null se non serve. */
-  function boxNotifiche(col, tutte) {
-    var chi = notifChi(col);
-    if (!chi) return null;
+  function boxNotifiche(col, tutte, conR) {
+    var chi = notifChi(col), guarda = !!STATO.sessione.vista;             // 28/12: in «Visualizza come» si vede quali interruttori ha quella persona, non se li ha accesi
+    if (guarda && tutte && col && col.notifiche) chi = STATO.sessione.vista === 'maestra' ? 'maestra' : vedeComeDocente() ? '' : 'genitore';
+    if (!chi && !conR) return null;
     var box = el('div', { classe: 'card notif-card' }), occupato = false;
     var riga = function (q, nome) {
-      var on = notifAccesa(q);
+      var on = !guarda && notifAccesa(q);
       var camp = el('span', { classe: 'notif-camp', 'aria-hidden': 'true' }); camp.innerHTML = SVG_CAMPANA;
       var sw = el('button', { type: 'button', classe: 'notif-sw', role: 'switch', 'data-quale': q, 'aria-checked': on ? 'true' : 'false', 'aria-label': nome });
       sw.addEventListener('click', function () {
-        if (occupato) return;
+        if (occupato || soloGuarda()) return;
         occupato = true; sw.disabled = true; STATO.notifChiama = false;
         var fatto = function () { occupato = false; disegna(); };
         if (notifAccesa(q)) spegniUna(q, fatto); else attivaNotifiche(q, fatto);
       });
       return el('div', { classe: 'notif' + (on ? ' on' : '') + (q === 'r' && !on && STATO.notifChiama ? ' chiama' : '') }, [camp,
-        el('span', { classe: 'tx' }, [el('b', { testo: nome }), el('small', { testo: on ? tutte ? 'Attive' : 'Attive su questo telefono' : tutte ? 'Spente' : 'Spente su questo telefono' })]),
+        el('span', { classe: 'tx' }, [el('b', { testo: nome }), el('small', { testo: guarda ? 'Decide dal suo telefono' : on ? tutte ? 'Attive' : 'Attive su questo telefono' : tutte ? 'Spente' : 'Spente su questo telefono' })]),
         q === 'c' ? el('button', { type: 'button', classe: 'notif-q', 'aria-label': 'Cosa succede se attivi le notifiche', testo: '?', onclick: function () { spiegaNotifiche(chi, col); } })
           : el('button', { type: 'button', classe: 'notif-q', 'data-spiega': 'notifiche', 'aria-label': 'Come funzionano le notifiche della rappresentante', testo: '?', onclick: function (e) { var b = e.currentTarget; STATO.imPunto = b; apriSchermate('notifiche', null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }), sw]);
     };
     var disegna = function () {
       box.innerHTML = '';
       if (tutte) box.appendChild(el('h3', { testo: 'Notifiche su questo telefono' }));
-      box.appendChild(riga('c', tutte ? 'Colloqui' : 'Notifiche dei colloqui'));
-      if (tutte && col.notificheR) box.appendChild(riga('r', 'Dalla rappresentante'));
+      if (chi) box.appendChild(riga('c', tutte ? 'Colloqui' : 'Notifiche dei colloqui'));
+      if (tutte && conR) box.appendChild(riga('r', 'Dalla rappresentante'));
       if (IS_IOS && !IN_APP) box.appendChild(el('p', { classe: 'notif-ios', testo: 'Su iPhone le notifiche arrivano solo se apri l’app dall’icona sulla schermata Home.' }));
       else if (!IN_PROVA && notifPossibili() && Notification.permission === 'denied') box.appendChild(el('p', { classe: 'notif-ios', testo: 'Le notifiche sono bloccate per questa app: riattivale dalle impostazioni del telefono.' }));
     };
@@ -10243,7 +10274,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (!NOTIF_CONTA || Date.now() - NOTIF_CONTA.q > 60000) { var c = NOTIF_CONTA = { q: Date.now(), p: chiama('notificaConta') }; c.p.catch(function () { if (NOTIF_CONTA === c) NOTIF_CONTA = null; }); }
     return NOTIF_CONTA.p;
   }
-  function famiglieNotif(n, tot) { return n === 0 ? 'Nessuna famiglia le ha ancora accese' : 'Arriva a ' + n + (n === 1 ? ' famiglia' : ' famiglie') + ' su ' + tot; }
+  function famiglieNotif(n, tot, altri) { return n === 0 && !altri ? 'Nessuna famiglia le ha ancora accese' : 'Arriva a ' + n + (n === 1 ? ' famiglia' : ' famiglie') + ' su ' + tot + altriNotif(altri); }
+  function altriNotif(n) { return !n ? '' : n === 1 ? ' e a 1 altra persona' : ' e ad altre ' + n + ' persone'; }   // 28/12: scuola e ospiti
   function notifDopo() { var h = new Date().getHours(); return h < 7 ? ' · alle 7:00' : h >= 22 ? ' · domani alle 7:00' : ''; }
   /** «Notifica alla classe»: null se non è Rossana o se lo script non manda notifiche. leggiT() = { titolo, testo } come arriverà. */
   function sceltaNotifica(leggiT) {
@@ -10253,7 +10285,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var vista = el('div', { classe: 'nf-vista nascosto' }), box = el('div', { classe: 'nf-scelta' }, [el('div', { classe: 'notif' }, [camp, el('span', { classe: 'tx' }, [el('b', { testo: 'Notifica alla classe' }), dice]), sw]), vista]);
     var disegna = function () {
       sw.setAttribute('aria-checked', on ? 'true' : 'false'); vista.classList.toggle('nascosto', !on);
-      dice.textContent = !on ? 'Spenta' : conta ? famiglieNotif(conta.famiglie, conta.totale) + (conta.famiglie ? notifDopo() : '') : 'Conto le famiglie…';
+      dice.textContent = !on ? 'Spenta' : conta ? famiglieNotif(conta.famiglie, conta.totale, conta.altri) + (conta.famiglie || conta.altri ? notifDopo() : '') : 'Conto le famiglie…';
       if (on) { var x = leggiT(); vista.innerHTML = ''; vista.appendChild(cartaNotifica(x.titolo, x.testo || '…', true)); }
     };
     sw.addEventListener('click', function () {
@@ -10270,7 +10302,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (!n) return '';
     if (n.errore) return n.errore;
     if (n.prova) setTimeout(function () { notificaFinta(n.prova); }, 1400);
-    return !n.famiglie ? 'Notifica: nessuna famiglia le ha ancora accese' : 'Notifica a ' + n.famiglie + (n.famiglie === 1 ? ' famiglia' : ' famiglie') + (n.dopo ? notifDopo() || ' alle 7:00' : '');
+    return !n.famiglie && !n.altri ? 'Notifica: nessuna famiglia le ha ancora accese' : 'Notifica a ' + n.famiglie + (n.famiglie === 1 ? ' famiglia' : ' famiglie') + altriNotif(n.altri) + (n.dopo ? notifDopo() || ' alle 7:00' : '');
   }
   function notificaFinta(p) {
     var v = $('nfFinta'); if (v) v.remove();
@@ -14104,7 +14136,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var SITI = b.siti || {};
     var box = el('div', { classe: 'lb-blocco' });
     box.appendChild(attesa('Carico i libri…'));
-    if (puoStudiare()) studioCarica().catch(function () {});       // 14.02: pronto prima di aprire il libro
+    studioCarica().catch(function () {});       // 14.02: pronto prima di aprire il libro
     (STATO.libri || caricaLibri()).then(function (elenco) {
       box.innerHTML = '';
       if (!elenco) {
@@ -14246,15 +14278,15 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return true;
   }
 
-  // ---------- 14.01: STUDIARE SUL LIBRO (cartella libri/): qui solo il ponte. 14.02: è LA vista del libro (una sola, non un secondo schermo); chi non può scrivere (maestre, ospiti, Visualizza come) ha il lettore di sempre.
+  // ---------- 14.01: STUDIARE SUL LIBRO (cartella libri/): qui solo il ponte. 14.02: è LA vista del libro (una sola, non un secondo schermo); 28/12 (Rossana, 09:09): per tutti, ognuno con la sua copia; in «Visualizza come» si guarda soltanto.
   var STUDIO = null, CHIAVE_STUDIO = (IN_PROVA ? 'beta_' : '') + 'app4a_segni_bimbi';
-  function puoStudiare() { var s = STATO.sessione; return !!(s && !s.ospite && !VISTA.attiva && (s.alunni || []).some(function (a) { return a && !senzaAlunno(a); })); }
+  function puoStudiare() { var s = STATO.sessione; return !!s; }
   function studioCarica() {
     if (STUDIO) return STUDIO;
     var file = function (css, url) { return new Promise(function (ok, no) { var n = document.createElement(css ? 'link' : 'script'); if (css) { n.rel = 'stylesheet'; n.href = url; } else n.src = url; n.onload = ok; n.onerror = function () { n.remove(); no(new Error('Non si apre: controlla internet e riprova.')); }; document.head.appendChild(n); }); };
     file(true, 'https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap').catch(function () {});
     STUDIO = Promise.all([file(true, 'libri/studio.css?v=' + VERSIONE_PAGINA), file(false, 'libri/spazio.js?v=' + VERSIONE_PAGINA), file(false, 'libri/studio.js?v=' + VERSIONE_PAGINA)]).then(function () {
-      return window.LIBRO_STUDIO({ el: el, chiama: chiama, toast: toast, etPag: etPag, chiediPagina: chiediPagina, condividi: condividi, ricorda: ricordaLibro, prova: IN_PROVA,
+      return window.LIBRO_STUDIO({ el: el, chiama: chiama, toast: toast, etPag: etPag, chiediPagina: chiediPagina, condividi: condividi, ricorda: ricordaLibro, prova: IN_PROVA, guarda: function () { return VISTA.attiva; },
         stampa: function (l, n) { LB.stampa = [{ libro: l.id, n: n }]; pannelloStampa(l, function () { LB.stampa = []; }); },
         utente: function () { return STATO.sessione ? STATO.sessione.email : ''; },
         leggibile: function (libro, n) {                                  // la pagina in un disegno di cui si possono leggere i pixel (stessa strada della stampa)
@@ -14289,111 +14321,8 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       LB.scelto = l.id;
       linkLibro(l.id);                                               // v10.18: i link di tutte le pagine, in una volta
       var pag = paginaVicina(l, n || l.pagine[0]);
-      if (!puoStudiare()) { mostraLettore(l, pag); return; }
-      studioCarica().then(function (s) { document.body.style.overflow = 'hidden'; s.apri(l, pag, function () { document.body.style.overflow = ''; }); }, function () { mostraLettore(l, pag); });   // 14.02; se non si carica, il lettore di sempre
+      studioCarica().then(function (s) { document.body.style.overflow = 'hidden'; s.apri(l, pag, function () { document.body.style.overflow = ''; }); }, function (e) { toast(e && e.message || 'Non si apre: controlla internet e riprova.'); });   // 14.02
     });
-  }
-  function mostraLettore(l, n) {
-    var vecchio = document.querySelector('.lb-lettore');
-    if (vecchio) vecchio.remove();
-    var zoom = false, x0 = null, y0 = null, ultimoTocco = 0, originale = false, W = larghezzaAnteprima();
-    var img = el('img', { alt: '' });
-    try { img.referrerPolicy = 'no-referrer'; } catch (e) {}
-    var scena = el('div', { classe: 'lb-scena' });
-    var prima = el('button', { type: 'button', classe: 'lb-freccia sx', 'aria-label': 'Pagina precedente', testo: '‹' });
-    var dopo = el('button', { type: 'button', classe: 'lb-freccia dx', 'aria-label': 'Pagina successiva', testo: '›' });
-    var numero = el('b'), etichetta = el('span', { testo: 'pagina' }), segno = el('span', { classe: 'seg nascosto', testo: '✓ da stampare' });
-    var bZoom = el('button', { type: 'button', classe: 'lb-btn', 'aria-label': 'Ingrandisci', testo: '＋' });
-    var bScegli = el('button', { type: 'button' }), bStampa = el('button', { type: 'button' });
-    var box = el('div', { classe: 'lb-lettore', role: 'dialog', 'aria-label': 'Libro ' + l.nome }, [
-      el('div', { classe: 'lb-testa' }, [el('button', { type: 'button', classe: 'lb-btn', 'aria-label': 'Chiudi il libro', testo: '✕', onclick: function () { chiudi(); } }),
-        el('span', { classe: 'tit', testo: (l.kit ? 'Kit docente · ' : '') + l.nome }), bZoom]),
-      scena,
-      el('div', { classe: 'lb-num' }, [etichetta, numero, segno]),
-      el('nav', { classe: 'lb-piede', 'aria-label': 'Azioni sulla pagina' }, [
-        el('button', { type: 'button', onclick: function () { chiediPagina(l, vai); } }, [el('span', { classe: 'ic', testo: '🔢' }), 'Vai a pagina']),
-        bScegli, bStampa,
-        el('button', { type: 'button', onclick: function () { condividi(l, n); } }, [el('span', { classe: 'ic', testo: '💬' }), 'Manda su WhatsApp'])
-      ])
-    ]);
-    scena.appendChild(prima); scena.appendChild(dopo);
-    function indice() { return l.pagine.indexOf(n); }
-    function scelta() { return LB.stampa.some(function (s) { return s.libro === l.id && s.n === n; }); }
-    function aggiornaPiede() {
-      var si = scelta();
-      segno.classList.toggle('nascosto', !si);
-      bScegli.className = si ? 'scelta' : '';
-      bScegli.innerHTML = ''; bScegli.appendChild(el('span', { classe: 'ic', testo: si ? '☑' : '☐' })); bScegli.appendChild(document.createTextNode(si ? 'Scelta per la stampa' : 'Aggiungi alla stampa'));
-      bStampa.innerHTML = ''; bStampa.appendChild(el('span', { classe: 'ic', testo: '🖨️' })); bStampa.appendChild(document.createTextNode(LB.stampa.length ? 'Stampa (' + LB.stampa.length + ')' : 'Stampa questa'));
-    }
-    function vai(nuova) {
-      n = paginaVicina(l, nuova); ricordaLibro(l.id, n);
-      zoom = false; scena.classList.remove('zoom'); bZoom.textContent = '＋';
-      numero.textContent = etPag(n); etichetta.textContent = eCopertina(n) ? 'copertina' : 'pagina';
-      prima.disabled = indice() <= 0; dopo.disabled = indice() >= l.pagine.length - 1;
-      aggiornaPiede();
-      Array.prototype.forEach.call(scena.querySelectorAll('.spinner, .errore'), function (x) { x.remove(); });
-      img.remove();
-      var attesaImg = el('div', { classe: 'spinner' }); scena.insertBefore(attesaImg, prima);
-      var chiesta = n; originale = false;
-      immaginePagina(l.id, n, W).then(function (x) {
-        if (chiesta !== n) return;
-        attesaImg.remove(); if (!originale) img.src = x.url; img.alt = l.nome + (eCopertina(n) ? ', copertina ' : ', pagina ') + etPag(n); scena.insertBefore(img, prima); scena.scrollTo(0, 0);
-      }).catch(function (e) {
-        if (chiesta !== n) return;
-        attesaImg.remove(); scena.insertBefore(el('div', { classe: 'errore', testo: e.codice === 'RETE' ? 'Pagina non arrivata: controlla internet e tocca di nuovo la freccia.' : (e.message || 'Pagina non disponibile') }), prima);
-      });
-      // v10.18: le tre pagine dopo e quella prima arrivano in anticipo, così sfogliare è subito
-      var i = indice();
-      [l.pagine[i + 1], l.pagine[i - 1], l.pagine[i + 2], l.pagine[i + 3]].forEach(function (p) { if (p !== undefined) immaginePagina(l.id, p, W).catch(function () {}); });
-    }
-    function sposta(d) { var i = indice() + d; if (i >= 0 && i < l.pagine.length) { if (window.SCUOLA && window.SCUOLA.foglio) window.SCUOLA.foglio(); vai(l.pagine[i]); } }   // 14.15: il fruscio del foglio
-    function cambiaZoom() {
-      zoom = !zoom; scena.classList.toggle('zoom', zoom); bZoom.textContent = zoom ? '－' : '＋'; bZoom.setAttribute('aria-label', zoom ? 'Rimpicciolisci' : 'Ingrandisci');
-      // v10.17: con lo zoom arriva in sottofondo la pagina originale, più nitida; resta finché si cambia pagina
-      if (zoom && !originale) {
-        var chiesta = n;
-        immaginePagina(l.id, n, 2400).then(function (x) { if (chiesta === n && !originale) { originale = true; img.src = x.url; } }).catch(function () {});   // v10.18: pagina grande dal link diretto
-      }
-    }
-    prima.addEventListener('click', function () { sposta(-1); });
-    dopo.addEventListener('click', function () { sposta(1); });
-    bZoom.addEventListener('click', cambiaZoom);
-    scena.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) cambiaZoom(); });
-    scena.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, { passive: true });
-    scena.addEventListener('touchend', function (e) {
-      if (x0 === null || e.target.closest('button')) { x0 = null; return; }
-      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (!zoom && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { sposta(dx < 0 ? 1 : -1); return; }
-      var ora = Date.now();
-      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && ora - ultimoTocco < 320) { e.preventDefault(); cambiaZoom(); ultimoTocco = 0; } else ultimoTocco = ora;
-    });
-    bScegli.addEventListener('click', function () {
-      if (scelta()) { LB.stampa = LB.stampa.filter(function (s) { return !(s.libro === l.id && s.n === n); }); toast('Pagina ' + etPag(n) + ' tolta dalla stampa'); }
-      else if (LB.stampa.length >= MAX_STAMPA) { toast('Al massimo ' + MAX_STAMPA + ' pagine alla volta'); return; }
-      else { LB.stampa.push({ libro: l.id, n: n }); ordinaStampa(); toast('Pagina ' + etPag(n) + ' aggiunta · ' + LB.stampa.length + ' da stampare'); }
-      aggiornaPiede();
-    });
-    bStampa.addEventListener('click', function () {
-      if (!LB.stampa.length) { LB.stampa.push({ libro: l.id, n: n }); aggiornaPiede(); }
-      pannelloStampa(l, aggiornaPiede);
-    });
-    function tasti(e) {
-      if (document.querySelector('.velo-doc.lb-sopra')) return;
-      if (e.key === 'ArrowRight') sposta(1); else if (e.key === 'ArrowLeft') sposta(-1); else if (e.key === 'Escape') chiudi();
-    }
-    // il tasto "indietro" del telefono chiude il libro invece di uscire dall'app
-    function indietro() { chiudi(true); }
-    function chiudi(daIndietro) {
-      document.removeEventListener('keydown', tasti); window.removeEventListener('popstate', indietro);
-      box.remove(); document.body.style.overflow = '';
-      Array.prototype.forEach.call(document.querySelectorAll('.velo-doc.lb-sopra'), function (v) { v.remove(); });
-      if (!daIndietro && history.state && history.state.lettore) { try { history.back(); } catch (e) {} }
-    }
-    document.addEventListener('keydown', tasti);
-    try { history.pushState({ lettore: 1 }, ''); window.addEventListener('popstate', indietro); } catch (e) {}
-    document.body.appendChild(box); document.body.style.overflow = 'hidden';
-    vai(n);
   }
   function ordinaStampa() {
     STATO.libri.then(function (elenco) {
@@ -14578,7 +14507,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           [['Con annotazioni', true], ['Pagina pulita', false]].forEach(function (v) { var b = el('button', { type: 'button', classe: conSegni === v[1] ? 'si' : '', 'aria-pressed': String(conSegni === v[1]), onclick: function () { conSegni = v[1]; esito.innerHTML = ''; disegnaScelta(); } }); b.innerHTML = foglietto(v[1]); b.appendChild(el('span', { testo: v[0] })); scelta.appendChild(b); });
         };
         disegnaScelta(); pannello.appendChild(scelta);
-        LB.stampa.filter(function (s, i, t) { return puoStudiare() && t.findIndex(function (x) { return x.libro === s.libro; }) === i; }).forEach(function (q) {
+        LB.stampa.filter(function (s, i, t) { return puoStudiare() && !VISTA.attiva && t.findIndex(function (x) { return x.libro === s.libro; }) === i; }).forEach(function (q) {
           prepara.disabled = true;
           studioCarica().then(function (st) { return st.perStampa(q.libro, LB.stampa.filter(function (s) { return s.libro === q.libro; }).map(function (s) { return s.n; })); })
             .then(function (o) { Object.keys(o).forEach(function (n) { segniLibro[q.libro + '|' + n] = o[n]; }); disegnaScelta(); }).catch(function () {}).then(function () { prepara.disabled = !LB.stampa.length; });
@@ -19042,7 +18971,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           d.ferme.forEach(function (f) {
             var bott = el('span', { classe: 'ga-bott' });
             f.genitori.forEach(function (p) { bott.appendChild(bottoneWa(p.testo, p.numero, f.genitori.length > 1 ? 'Scrivi a ' + p.nome : 'Scrivi')); });
-            fc.appendChild(el('div', { classe: 'ga-mancano' }, [el('span', { classe: 'tx' }, [el('b', { testo: chiE(f.alunno) }), el('small', { testo: f.chi + ' · ultimo accesso ' + f.ultimo })]), bott]));
+            fc.appendChild(el('div', { classe: 'ga-mancano' }, [el('span', { classe: 'tx' }, [el('b', { testo: chiE(f.alunno) }), el('small', { testo: f.chi + ' · ultimo accesso ' + f.ultimo + (f.vista ? ' · ' + f.vista : '') })]), bott]));
           });
           box.appendChild(fc);
         }
@@ -19332,7 +19261,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         el('div', { classe: 'im-sotto' }, [el('h3', { id: 'imSuoni', testo: 'Effetti sonori' }), el('div', { classe: 'im-riga' }, [barra, dice])])]));
       mostra_();
       var nb = el('div'); box.appendChild(nb);
-      STATO.documenti.then(function (dd) { var x = boxNotifiche(colloquiDi(dd), true); if (!x) return; nb.appendChild(x); var c = x.querySelector('.chiama'); if (c) c.scrollIntoView({ block: 'center' }); }).catch(function () {});
+      STATO.documenti.then(function (dd) { var x = boxNotifiche(colloquiDi(dd), true, notifR(dd)); if (!x) return; nb.appendChild(x); var c = x.querySelector('.chiama'); if (c) c.scrollIntoView({ block: 'center' }); }).catch(function () {});
       return box;
     },
     // Il mio profilo: email (sola lettura; fino alla v10.26 anche il numero), password attuale con Visualizza, cambio password con doppio inserimento.
