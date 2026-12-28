@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.46, 22/12/2026: SI APRE SUBITO con l'ultima situazione ricordata dal telefono e intanto chiede la nuova; le decorazioni si toccano solo con i dati freschi. Prima v13.42, 21/12/2026 pomeriggio: GLI ENIGMI IN FILA (in «Gli enigmi» tutti quelli usciti, prima quelli da risolvere, che scorrono di lato; in «Nelle tue mani» solo i pezzi da mettere), riga e bollino rosso degli enigmi da fare sulla porta «Fai il presepe», punti pieni anche per i giorni passati. Prima v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v14.31, 28/12/2026 (Rossana, 10:39): I RE MAGI PARTONO DA LONTANO. Dal 29/12 all'1/1 quattro tappe in piu' sul crinale, piccoli in fondo a sinistra e ogni giorno piu' vicini, per tutti; finche' sono ombre (29/12-3/1) blu notte con un filo d'oro in controluce; dal 2/1 i posti di sempre. Enigmi, pezzi e stelle invariati. Prima v13.46, 22/12/2026: SI APRE SUBITO con l'ultima situazione ricordata dal telefono e intanto chiede la nuova; le decorazioni si toccano solo con i dati freschi. Prima v13.42, 21/12/2026 pomeriggio: GLI ENIGMI IN FILA (in «Gli enigmi» tutti quelli usciti, prima quelli da risolvere, che scorrono di lato; in «Nelle tue mani» solo i pezzi da mettere), riga e bollino rosso degli enigmi da fare sulla porta «Fai il presepe», punti pieni anche per i giorni passati. Prima v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -520,6 +520,10 @@ const PEZZI = [
   { id: 'magi3', g: 18, nome: 'I Re Magi sotto le mura', z: 41, parola: 'INCENSO' },
   { id: 'magi4', g: 19, nome: 'I Re Magi alla capanna', z: 66.5, parola: 'MIRRA' }
 ];
+/* 14.31 (Rossana 28/12): prima del loro enigma i Magi sono gia' in viaggio, lontanissimi. Giorno del presepe (11 = 29/12) → posto, come in MAGI.
+   Natale 2027: si parte dal 27/12 (9), con due tappe in piu'. */
+const TAPPE_MAGI = { 11: [150, .2, 20, 0, 1], 12: [228, .27, 27, 0, 1], 13: [312, .34, 34, 0, 1], 14: [402, .42, 42, 0, 1] };
+const boxTappa = ([x, s, d]) => [x - d - 34 * s, fMonti(x) - 80 * s, d * 2 + 68 * s, 88 * s];
 PEZZI.forEach(p => { const m = MAGI[p.id]; if (!m) return; if (p.id === 'magi4') { p.box = [m[0] - 40, m[1] - 100, 230, 112]; return; } const [x, s, d, y] = m, b = y || 262 + 30 * Math.sin(x / 230 + 2) - 22 * Math.abs(Math.sin(x / 120)); p.box = [x - d - 34 * s, b - 80 * s, d * 2 + 68 * s, 88 * s]; });
 /* 13.31 (Rossana 20/12 sera): LE POSADAS. Messa la locanda (21/12), Maria in sella all'asinello e Giuseppe bussano:
    21/12 alla locanda, 22/12 e 23/12 a due porte di Betlemme, sempre respinti; poi camminano da soli con il calendario.
@@ -548,6 +552,7 @@ function posadas(ha) {
 const PZ = Object.fromEntries(PEZZI.map(p => [p.id, p]));
 /* 13.25 (Rossana 20/12): i Magi camminano da soli con il calendario. Basta averne messo uno; il 6 gennaio sono alla grotta per tutti. */
 const magiOggi = () => st.giorno >= 19 ? 'magi4' : st.giorno >= 18 ? 'magi3' : st.giorno >= 17 ? 'magi2' : 'magi1';
+const boxMagi = () => TAPPE_MAGI[st.giorno] ? boxTappa(TAPPE_MAGI[st.giorno]) : boxDi(magiOggi());   // dove sono oggi, dal 29/12
 const boxDi = id => /^magi/.test(id) && magiOggi() !== 'magi1' ? PZ[magiOggi()].box : id === 'magi1' && st.giorno >= 16 ? [MAGI.mura[0] - 88, 182, 176, 56] : PZ[id].box;   // dal 3/1 i Magi sono già dietro alla città
 
 /* ---------- enigmi: un tipo diverso quasi ogni giorno, solo 3 anagrammi ---------- */
@@ -799,8 +804,11 @@ function cammelloSeduto(c) { return `<ellipse cy="1" rx="30" ry="3.6" fill="#000
 const contorno = (c, w, dentro) => `<g stroke="${c}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke">${dentro}</g>`;   // lo prende solo chi non ha già un suo tratto
 /* in viaggio: tre cammelli in fila, ognuno con i piedi sulla sua collina */
 /* 13.57 (Rossana 23/12): il 2 e il 3 gennaio i Magi sono ancora lontani, profili blu notte; dal 4 si vedono a colori. Resta il chiarore dietro, che li stacca dal buio */
-function sagomaMagi(g) {
-  return g.replace(/<[^>]*url\(#gLuce\)[^>]*>/, t => t.replace(/ opacity="[^"]*"/, ' opacity=".8"') + '\u0001').split('\u0001').map((x, i) => i ? x.replace(/ (fill|stroke)="(?!none)[^"]*"/g, ' $1="#0e1538"').replace(/ stroke-opacity="[^"]*"/g, '') : x).join('');
+/* 14.31 (Rossana 28/12, 10:47, opzione C): blu notte con un filo d'oro in controluce, dalla parte della cometa. k = quanto sporge il filo */
+function sagomaMagi(g, k) {
+  const [luce, magi] = g.replace(/<[^>]*url\(#gLuce\)[^>]*>/, t => t.replace(/ opacity="[^"]*"/, ' opacity=".8"') + '\u0001').split('\u0001');
+  const tinta = c => `<g fill="${c}">${magi.replace(/ (fill|stroke)="(?!none)[^"]*"/g, ` $1="${c}"`).replace(/ stroke-opacity="[^"]*"/g, '')}</g>`;
+  return luce + `<g transform="translate(${k} ${-k})">${tinta('#ffd76a')}</g>` + tinta('url(#gOmbraMagi)');
 }
 function inViaggio(m, piedi) {
   const [cx, s, d, y0, v] = m, y = x => piedi ? piedi(x) : y0 || fMonti(x) + 8;
@@ -1083,7 +1091,7 @@ const ARTE = {
   lanterne: () => `<ellipse cx="700" cy="${fFar(700) - 30}" rx="640" ry="70" fill="url(#gLuce)" opacity=".4"/>`,   // le luci sono nelle finestre: le disegna citta()
   cadenti: () => cadenti(),
   dorme: () => `<g transform="translate(520 490)"><ellipse cy="3" rx="28" ry="4.4" fill="#000" opacity=".3"/>${sasso(-4, 0, 22, 16)}<path d="M-12 -14C-2 -16 10 -14 14 -10L16 0L10 0L8 -7C0 -7 -8 -8 -12 -10Z" fill="#8a6a3a"/><path d="M-14 -13C-17 -26 -9 -38 3 -42L9 -36C1 -32 -5 -24 -3 -13Z" fill="#8a6a3a"/><path d="M-12 -15C-14 -26 -8 -35 1 -39L4 -36C-3 -32 -7 -24 -7 -15Z" fill="#efe4cc"/><path d="M17 1L13 -56" stroke="#5b3d22" stroke-width="2.6" stroke-linecap="round"/><path d="M13 -56q-1 -6 -6 -5" stroke="#5b3d22" stroke-width="2.6" fill="none"/><path d="M4 -36C8 -40 12 -42 14 -42" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="-42" r="3" fill="#f0c9a0"/><g transform="rotate(18 9 -49)"><circle cx="9" cy="-49" r="6.4" fill="#f0c9a0"/><path d="M2 -50C2 -58 16 -59 16 -50Z" fill="#b5462f"/><path d="M4 -46Q9 -38 14 -46Z" fill="#8a7a6a"/><path d="M5.5 -49.5q1.8 1 3.4 0M10.5 -49.5q1.8 1 3.4 0" stroke="#3a2a1a" stroke-width=".9" fill="none"/></g><text x="16" y="-62" class="zz" font-family="Nunito" font-weight="800" font-size="12" fill="#ffe08a">z</text><text x="24" y="-70" class="zz" style="animation-delay:1.2s" font-family="Nunito" font-weight="800" font-size="9" fill="#ffe08a">z</text></g>`,
-  magi1: () => sagomaMagi(inViaggio(st.giorno >= 16 ? MAGI.mura : MAGI.magi1)), /* 2/1 all'orizzonte, 3/1 dietro alla città */ magi2: () => inViaggio(MAGI.magi2), magi3: () => inViaggio(MAGI.magi3), magi4: () => magiArrivo(...MAGI.magi4)
+  magi1: () => sagomaMagi(inViaggio(st.giorno >= 16 ? MAGI.mura : MAGI.magi1), 1.3), /* 2/1 all'orizzonte, 3/1 dietro alla città */ magi2: () => inViaggio(MAGI.magi2), magi3: () => inViaggio(MAGI.magi3), magi4: () => magiArrivo(...MAGI.magi4)
 };
 
 const TROMBA = `<path d="M3 -42L40 -60" stroke="url(#gOro)" stroke-width="2.4" stroke-linecap="round"/><path d="M36 -61L46 -70L49 -57Z" fill="url(#gOro)"/><path d="M14 -47l2 5" stroke="#c99212" stroke-width="1.4"/><path d="M22 -51c2 6 -6 12 -2 18" stroke="#b8323a" stroke-width="1.6" fill="none"/><rect x="18" y="-52" width="6" height="5" fill="#b8323a" transform="rotate(-25 21 -50)"/>`;
@@ -1224,7 +1232,7 @@ function zOf(x, y) {
   return 70.2 + cl((y - p) / 70 * 24, 0, 24);
 }
 
-document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}<defs><radialGradient id="fzB" cx=".38" cy=".3" r=".8"><stop stop-color="#8fb4f0"/><stop offset=".5" stop-color="#3563b5"/><stop offset="1" stop-color="#1a3a78"/></radialGradient><linearGradient id="fzO" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#e9bb3c"/><stop offset="1" stop-color="#a8740c"/></linearGradient><linearGradient id="fzW" x2="0" y2="1"><stop stop-color="#8a5228"/><stop offset="1" stop-color="#43230f"/></linearGradient><radialGradient id="fzL"><stop stop-color="#fff7cf"/><stop offset=".4" stop-color="#f2cf63" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient><radialGradient id="fzR" cx=".35" cy=".3"><stop stop-color="#ff8d7a"/><stop offset="1" stop-color="#8f1420"/></radialGradient></defs></svg>`);
+document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}<defs><linearGradient id="gOmbraMagi" gradientUnits="userSpaceOnUse" x1="-22" y1="4" x2="26" y2="-78"><stop stop-color="#0a1440"/><stop offset="1" stop-color="#1d3478"/></linearGradient><radialGradient id="fzB" cx=".38" cy=".3" r=".8"><stop stop-color="#8fb4f0"/><stop offset=".5" stop-color="#3563b5"/><stop offset="1" stop-color="#1a3a78"/></radialGradient><linearGradient id="fzO" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#e9bb3c"/><stop offset="1" stop-color="#a8740c"/></linearGradient><linearGradient id="fzW" x2="0" y2="1"><stop stop-color="#8a5228"/><stop offset="1" stop-color="#43230f"/></linearGradient><radialGradient id="fzL"><stop stop-color="#fff7cf"/><stop offset=".4" stop-color="#f2cf63" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient><radialGradient id="fzR" cx=".35" cy=".3"><stop stop-color="#ff8d7a"/><stop offset="1" stop-color="#8f1420"/></radialGradient></defs></svg>`);
 
 /* ---------- stato ---------- */
 /* I dati veri arrivano dall'app che apre questa pagina (PRESEPE_PONTE): login, script e coda dei salvataggi sono i suoi. */
@@ -1391,13 +1399,14 @@ function scenaSvg(v, opz) {
   const visti = pezziVisti(v), ha = id => visti.includes(id);
   luciOra = (v === 'classe' ? (conTesori() ? sistemaClasse().deco : dati.classe.deco.map(aDeco)) : st.deco).filter(d => FORZA_LUCE[d.t]).map(d => ({ x: d.x, y: d.y, f: FORZA_LUCE[d.t] })); luciOra.mulino = ha('mulino');
   cittaLuci = ha('lanterne'); cittaNuove = cittaLuci && appena === 'lanterne' && !opz.statica;
-  const magi = st.giorno >= 19 || visti.some(id => /^magi/.test(id)) ? magiOggi() : '', suoi = visti.filter(id => /^magi/.test(id)).pop();
+  const magi = st.giorno >= 15 ? magiOggi() : '', tappa = TAPPE_MAGI[st.giorno], suoi = visti.filter(id => /^magi/.test(id)).pop();
   const L = opz.mini ? [[10, cometa(ha('gesu'))], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()]] : [[0, base(v === 'classe' ? Math.min(1, dati.classe.stelle / CIELO) : null)], [10, cometa(ha('gesu'))], [20, monti()], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()], [21, '']];
   if (innevato) { const lu = s => ha('capanna') ? s : s.replace(/<ellipse.*/, ''); L.push([60.05, lu(NEVE_TERRA)], [70.05, lu(NEVE_PRATO)]); };
   if (!opz.mini) L.push([8, luna()]);   // 13.57
   if (!opz.statica) L.push([45.5, passanti()]);
   if (!opz.mini) { const pp = posadas(ha); if (pp) { L.push([34.2, pp[0]]); L.push([st.giorno >= 6 ? 64.4 : 34.6, pp[1]]); } }
   visti.forEach(id => { if (!/^magi/.test(id)) L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
+  if (tappa) L.push([94, `<g>${sagomaMagi(inViaggio(tappa), tappa[1] * 2.4)}</g>`]);   // 14.31
   if (magi) L.push([94, `<g ${suoi ? `data-id="${suoi}"` : ''} class="${/^magi/.test(appena) ? 'nuovo' : ''}">${ARTE[magi]()}</g>`]);
   const deco = v === 'classe' ? (conTesori() ? sistemaClasse().deco : dati.classe.deco.map(aDeco)) : st.deco;
   deco.forEach((d, i) => { const c = CAT[d.t]; if (!c) return; const sp = v === 'mio' && mano && mano.sposta === i; L.push([zOf(d.x, d.y), `<g ${v === 'mio' && !opz.statica ? `data-deco="${i}"` : ''} class="${d === appena ? 'nuovo' : ''}${sp ? ' inmano' : ''}">${gira(d, c.art(d.x, d.y))}</g>`]); });
@@ -1695,7 +1704,7 @@ const pstFirma = () => JSON.stringify([st.ps, st.ts.pr || '', st.ts.sx || '']);
  * prendono il posto libero più vicino; le decorazioni si spostano di poco e, se non c'è posto, si nascondono le meno importanti (prima natura, luci e oggetti, per ultime le persone).
  * Il conto è lo stesso su tutti i telefoni. Nel presepe personale non cambia niente. */
 const FERMI = () => PEZZI.filter(p => !['ruscello', 'laghetto', 'locanda', 'lanterne', 'cadenti', 'magi1', 'magi2', 'magi3', 'famiglia', 'gesu'].includes(p.id)).map(p => PZ[p.id].box).map(([x, y, w, h]) => [x, y, x + w, y + h])
-  .concat([[640, 486, 780, 522], [1276, 48, 1356, 128]], st.giorno >= 15 ? [boxDi(magiOggi())].map(([x, y, w, h]) => [x - 14, y - 8, x + w + 14, y + h + 4]) : []).concat([[0, 286, 104, 580], [100, 536, 180, 572], [170, 552, 262, 596], [250, 552, 356, 612], [340, 584, 440, 640], [540, 398, 575, 455], [835, 398, 880, 455], [1108, 554, 1330, 626], [1330, 530, 1392, 622]]);
+  .concat([[640, 486, 780, 522], [1276, 48, 1356, 128]], st.giorno >= 11 ? [boxMagi()].map(([x, y, w, h]) => [x - 14, y - 8, x + w + 14, y + h + 4]) : []).concat([[0, 286, 104, 580], [100, 536, 180, 572], [170, 552, 262, 596], [250, 552, 356, 612], [340, 584, 440, 640], [540, 398, 575, 455], [835, 398, 880, 455], [1108, 554, 1330, 626], [1330, 530, 1392, 622]]);
 const tocca = (a, b) => { const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; };
 const scalaPst = () => listaPastorelli().length > 14 ? .7 : .8;   // con tutta la classe un pochino più piccoli
 const boxPst = (x, y, nome, pr) => { const s = scalaPst() / .8, w = Math.max((pr ? 25 : 17) * s, String(nome || '').length * 2.85 + 7); return [x - w, y - (pr ? 47 : 41) * s, x + w, y + 22]; };
@@ -1709,7 +1718,7 @@ function sistemaClasse() {
   if (firma === posti57.firma) return posti57;
   const pieni = FERMI().concat(ts.filter(t => POSTI_TS[t[0]]).map(t => boxTs(t[0]))), posti = [], libero = (b, m) => pieni.every(p => tocca(b, p) <= (m || 0));
   const premio = q => q[2] === st.io && st.ps ? st.ts.pr : q[3], scelto = q => q[2] === st.io && st.pos ? st.pos : q[6];
-  const magiOra = st.giorno >= 15 ? [boxDi(magiOggi())].map(([x, y, w, h]) => [x - 6, y, x + w + 6, y + h])[0] : null, davanti = q => magiOra && tocca(boxPst(...scelto(q), q[0], premio(q)), magiOra) > 0;   // davanti ai Magi non si sta: ci si scansa finché passano
+  const magiOra = st.giorno >= 11 ? [boxMagi()].map(([x, y, w, h]) => [x - 6, y, x + w + 6, y + h])[0] : null, davanti = q => magiOra && tocca(boxPst(...scelto(q), q[0], premio(q)), magiOra) > 0;   // davanti ai Magi non si sta: ci si scansa finché passano
   pst.forEach((q, i) => { if (scelto(q) && !davanti(q)) { posti[i] = scelto(q).slice(); pieni.push(boxPst(...posti[i], q[0], premio(q))); } });
   pst.forEach((q, i) => {
     if (posti[i]) return;

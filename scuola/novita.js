@@ -107,12 +107,12 @@ function novita(dove,fine,apri,quale,aiuto,punto){                              
   function disegna(){
     const s=SCHERMATE[n];ferma(false);
     box.innerHTML=`<div class="nv-b" aria-hidden="true">${SCHERMATE.map((x,i)=>`<span class="${i<n||(calmo&&i==n)?'nx-ok':i==n?'nx-ora':''}" style="--t:${x.t}ms"><i></i></span>`).join('')}</div><button class="nv-x">${aiuto?"Chiudi":"Salta"}</button>
-<div class="nv-s nx-${SI}${n+1}"><div aria-live="polite"><h2>${aiuto&&s.k||s.h}</h2><p>${novita.scuola&&s.ps||s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
+<div class="nv-s nx-legge nx-${SI}${n+1}"><div class="nv-tx" aria-live="polite"><h2>${aiuto&&s.k||s.h}</h2><p>${novita.scuola&&s.ps||s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
 <button class="nv-a ${s.a||calmo?'':'nx-vuoto'}">${s.a?aiuto?'Ho capito':s.a:'Avanti'}</button>`;
     box.querySelector('.nv-x').onclick=()=>chiudi(fine);
     box.querySelector('.nv-a').onclick=()=>s.a?chiudi(()=>{fine&&fine();apri&&apri()},!!apri):vai(n+1);   /* 14.11: se poi si apre il Calendario, niente volo */
   }
-  box.addEventListener('animationend',e=>{if(e.animationName=='nvB')vai(n+1)});
+  box.addEventListener('animationend',e=>{if(e.animationName=='nvB')vai(n+1);if(e.animationName=='nvW')box.querySelector('.nv-s').classList.remove('nx-legge')});   /* finito il tempo per leggere, parte la scena */
   box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;giu=1;lungo=false;ferma(true);timer=setTimeout(()=>lungo=true,300)});
   box.addEventListener('pointerup',e=>{if(!giu)return;giu=0;clearTimeout(timer);ferma(false);if(lungo)return;const r=box.getBoundingClientRect();vai(e.clientX-r.left<r.width*.3?n-1:n+1)});
   for(const x of ['pointercancel','pointerleave'])box.addEventListener(x,()=>{if(giu){giu=0;clearTimeout(timer);ferma(false)}});
@@ -144,22 +144,26 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv-b span{flex:1;height:5px;border-radius:9px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px #b5cfe1}
 .nv-b i{display:block;height:100%;background:#d9a520;transform-origin:0;transform:scaleX(0)}
 .nv-b .nx-ok i{transform:none}
-.nv-b .nx-ora i{animation:nvB var(--t) linear forwards}
+.nv-b .nx-ora i{animation:nvB calc(var(--t) + 1.5s) linear forwards}
 .nv>.nv-x{width:auto;margin:4px max(-8px,calc(50% - 228px)) 0 auto;}
 .nv-x{min-height:44px;padding:0 8px;border:0;background:none;color:var(--brand);font-weight:800}
 .nv-s{flex:1;min-height:0;display:flex;flex-direction:column}
-.nv-v{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.nv-v::before{content:"";flex:1}.nv-v::after{content:"";flex:3}
+/* scritte e scena in un blocco solo, un po' sopra il centro; prima si legge (1,5 s), poi la scena si muove */
+.nv-s::before{content:"";flex:2}.nv-s::after{content:"";flex:3}
+.nv-tx{animation:nvTx .3s both ease-out}
+.nv-v{min-height:0;margin-top:16px;display:flex;flex-direction:column;animation:nvW 1.5s}
+.nv .nx-legge .nv-v *,.nv .nx-legge .nv-v *::before,.nv .nx-legge .nv-v *::after{animation-play-state:paused!important}
+@keyframes nvTx{from{opacity:0;transform:translateY(6px)}}
+@keyframes nvW{from{outline-color:transparent}}
 .nv-v .nv-q{flex:none}
 .nv-q{position:relative;background:var(--bg);border:1.5px solid #d9b44a;border-radius:20px;padding:12px;box-shadow:0 10px 26px rgba(20,50,90,.12)}
 .nv h2{margin:6px 0 6px;font-size:27px;font-weight:900;line-height:1.12;text-wrap:balance}
-.nv p{margin:0;font-size:17px;line-height:1.4;color:#34465c;min-height:4.2em}
+.nv p{margin:0;font-size:17px;line-height:1.4;color:#34465c}
 .nv-a{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:17px;font-weight:800}
 .nv-a.nx-vuoto{visibility:hidden}
 .nv h3{margin:0;font-size:18px;font-weight:800;line-height:30px}
 /* 1 */
-.nv .nx-s1 .nx-r{animation:nvS .5s calc(.25s + var(--i)*.35s) backwards cubic-bezier(.2,.8,.3,1)}
-.nv .nx-s1 .nx-ck{animation:nvP .7s calc(2.1s + var(--i)*.35s) 2}
+.nv .nx-s1 .nx-ck{animation:nvP .7s calc(.3s + var(--i)*.35s) 2}
 /* 2 */
 .nv .nx-s2 .nv-q{height:220px}
 .nv .nx-s2 .nx-a{position:absolute;left:12px;right:12px;top:42px;opacity:0;animation:nvA 3.3s}
@@ -199,7 +203,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-p4 span{position:relative;text-align:center;font-size:14px;font-weight:800;line-height:40px;color:#5c3a00}
 .nv .nx-p4 i{position:absolute;inset:0 75% 0 0;border:1px solid #c99212;border-radius:99px;background:linear-gradient(#fbe08a,#e9b93a);transform:translateX(300%);animation:nvO 6.4s backwards}
 .nv .nx-vs{position:relative;height:216px}
-.nv .nx-vs>div{position:absolute;inset:0;opacity:0;animation:nvV 1.75s calc(var(--i)*1.6s) backwards}
+.nv .nx-vs>div{position:absolute;inset:0;opacity:0;animation:nvV 1.95s calc(var(--i)*1.6s - .25s) backwards}
 .nv .nx-vs>.nx-fine{opacity:1;animation:nvE .3s 4.8s backwards}
 .nv .nx-w{display:grid;grid-template-columns:30px 1fr;align-items:center;height:30px;border-top:1px solid var(--line);font-size:14px;font-weight:800}
 .nv .nx-w span{display:flex;align-items:center;gap:6px;font-size:13px}
@@ -278,6 +282,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-n1 .nx-d3{left:auto;right:18px;top:137px;animation-delay:4.300s}
 .nv .nx-bl{padding:14px 10px;background:linear-gradient(#17335c,#3c6f9f 55%,#d99a63)}
 .nv .nx-nt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px 9px 10px;border-radius:16px;background:rgba(255,255,255,.95);font-size:14.500px;line-height:1.300;color:#34465c;animation:nvCa .5s calc(.4s + var(--i)*.900s) both cubic-bezier(.2,1.200,.4,1)}
+.nv .nx-nt:first-child{animation:none}   /* mentre si legge il riquadro non è vuoto */
 .nv .nx-nt+.nx-nt{margin-top:8px}
 .nv .nx-nt b{display:block;font-size:15.500px;color:var(--ink)}
 .nv .nx-nt img{width:38px;height:38px;object-fit:contain}

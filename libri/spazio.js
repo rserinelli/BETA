@@ -1,4 +1,4 @@
-/* QUANTO SPAZIO C'È (14.02 BETA). Guarda i pixel della pagina attorno al punto toccato e dice dove e quanto grande scrivere.
+/* QUANTO SPAZIO C'È (14.02). Guarda i pixel della pagina attorno al punto toccato e dice dove e quanto grande scrivere.
  * Tutto in unità di pagina (larghezza = 1000). Non cambia l'immagine e non manda niente a nessuno: il conto si fa sul dispositivo.
  *   crea(canvas)          → pagina letta: { corpo } = grandezza del testo stampato
  *   .dove(x, y)           → { tipo:'riga'|'casella'|'libero', x0, x1, base, corpo, passo, centro }

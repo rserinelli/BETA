@@ -1,25 +1,21 @@
 <!DOCTYPE html>
-<!-- pagina 14.28 BETA · 28 dicembre 2026 (Rossana, 09:09): UN SOLO LIBRO PER TUTTI. Anche maestre, preside e ospiti hanno la loro copia con le proprie annotazioni; il lettore di prima non c'è più (index.html, libri/studio.js, libri/studio.css, scuola/novita.js). Va con lo script 14.28. -->
-<!-- pagina 14.27 BETA · 28 dicembre 2026 (Rossana, 08:50: «impossibile scrollare verso il basso»): IL MENU SCORRE FINO IN FONDO. Su iPhone 100vh era più alto dello schermo visibile: il menu credeva di starci tutto, non scorreva e l'ultima riga restava fuori. Ora va da bordo a bordo, con spazio in fondo, e la pagina dietro resta ferma. Le voci restano dov'erano: «Gestione accessi» e «Visualizza come» in fondo (Rossana, 08:58). Script invariato. -->
-<!-- pagina 14.25 BETA · 27 dicembre 2026 (Rossana, 23:35: «Rimettimi le novità come se non le avessi mai viste»): il riquadro «Novità!» si riapre da capo solo sul suo profilo di amministratrice (NOV.daCapo); per le famiglie non cambia niente (solo index.html). Script invariato (14.22 BETA). -->
-<!-- pagina 14.22 BETA · 27 dicembre 2026 (Rossana, 13:32–13:54 e 22:01): LE NOTIFICHE DELLA RAPPRESENTANTE. «Notifica alla classe», spento, in avviso, documento e appuntamento; «Notifica a chi manca» nei sondaggi; in Impostazioni due interruttori, Colloqui e Dalla rappresentante; toccandola si apre la pagina giusta; riga «Accendi le notifiche» nel riquadro «Novità!» e tre schermate dal «?» delle Impostazioni (index.html, scuola/novita.js, scuola/sondaggi.js). In BETA non parte niente: si vede la notifica finta. Serve lo script 14.22. -->
-<!-- pagina 14.21 BETA · 27 dicembre 2026 (Rossana, 21:04 e 21:16): tre schermate per LA SCUOLA È VIVA, dal «?» accanto a Impostazioni e dalla riga del riquadro «Novità!», che poi lascia sulla scena in Home (index.html, scuola/novita.js, scuola/img/sv-*.webp). Niente «?» in Home. Via i raggi di luce sotto il «?» (21:17). Script invariato (14.05). -->
-<!-- pagina 14.20 BETA · 27 dicembre 2026 (Rossana, 18:17 e 18:23): dal riquadro «Novità!» si torna all'elenco: pulsante dorato in basso con quante ne mancano, spunta su quelle viste, voce «Novità» nel menu per una settimana (solo index.html). Script invariato (14.05). -->
-<!-- pagina 14.19 BETA · 27 dicembre 2026 (Rossana, 13:21-13:54): IL PROFILO E LE IMPOSTAZIONI NEL MENU (via il pupazzetto dall'intestazione), IL VOLUME DI TUTTI I SUONI con una barra da OFF a 100 (si parte da 30), IL RIQUADRO «NOVITÀ!» in Home al posto delle schermate che partivano da sole; in Calendario e Libri il «?» si agita la prima volta (index.html, scuola/scuola.js, presepe.html). Script invariato (14.05). La 14.18 è dei Giochi di società. -->
-<!-- pagina 14.17 BETA · 26 dicembre 2026 (Rossana, 22:34): pioggia e fruscio dei libri molto più bassi (scuola/scuola.js). Script invariato. -->
-<!-- pagina 14.15 BETA · 26 dicembre 2026 (Rossana, 21:40): CAMPO SCUOLA, tappe invertite: 14/4 Metaponto, 15/4 Matera, 16/4 Policoro; i fogli del calendario si arricciano; fruscio della carta su calendario, libri e pagine sfogliate; pioggia e tuono appena un sottofondo (scuola/, libri/studio.js). Script invariato. -->
-<!-- pagina 14.11 BETA · 26 dicembre 2026 (Rossana, 12:49): al primo accesso, in Home, le schermate del calendario si accartocciano nel numero di «Da fare» (index.html, scuola/novita.js). Script invariato (14.05). -->
-<!-- pagina 14.10 BETA · 26 dicembre 2026 (Rossana, 12:42): le schermate di aiuto escono dal «?» come un foglio accartocciato che si distende e, chiudendole, si riaccartocciano nel «?» (scuola/novita.js). Script invariato (14.05). -->
-<!-- pagina 14.09 BETA · 26 dicembre 2026 (Rossana, 12:26): nella schermata «Toccate e scrivete» la scritta non è più tagliata su iPhone; tolta la schermata dei due gommini, i Libri ne hanno 4 (scuola/novita.js). Script invariato (14.05). La 14.08 è dell'app vera. -->
-<!-- pagina 14.07 BETA · 26 dicembre 2026 (Rossana, 12:12): nelle schermate di aiuto titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Script invariato (14.05). -->
-<!-- pagina 14.06 BETA · 26 dicembre 2026 (Rossana, 11:46): LE SCHERMATE DI SPIEGAZIONE SI RIAPRONO QUANDO SI VUOLE con un «?» piccolo accanto al titolo di Calendario e Libri. Nuove quelle dei Libri (5, da sole la prima volta che si entra in Libri); quelle del calendario e il grigio di «Non aderiamo» arrivano dalla 14.00 dell'app vera (index.html, scuola/novita.js, scuola/scuola.js). Script invariato (14.05). -->
-<!-- pagina 14.05 BETA · 26 dicembre 2026 (Rossana, 11:40): SI SCRIVE SU TUTTI I LIBRI che stanno in Drive, non solo Matematica (Religione si apre sul sito dell'editore: lì no). Riconosciute anche le righe continue (Inglese) e le caselline con la cima tonda. Va con lo script TEST 14.05. -->
-<!-- pagina 14.04 BETA · 26 dicembre 2026 (Rossana, 11:35): la 14.02 (libro a vista sola) e la 14.03 (zoom del Ricevimento) insieme. Va con lo script TEST 14.02. -->
-<!-- pagina 14.03 BETA · 26 dicembre 2026 (Rossana): RICEVIMENTO, zoom fino alla cattedra; parla anche il papà, che ora ha il viso intero. Il lavoro sta in scuola/ (scuola.js, scuola.css, img). Dalla 14.01, senza la 14.02 (libro a vista sola, non installata). Script TEST invariato (14.01). -->
-<!-- pagina 14.02 BETA · 26 dicembre 2026 (Rossana, 10:05): UNA VISTA SOLA. Il libro su cui si studia si apre già con i propri segni, gli strumenti, le frecce e la stampa; tolto il pulsante «Studia»; due gommini, sottile e grosso; stampa: due foglietti disegnati, «Con annotazioni» e «Pagina pulita». La grandezza delle scritte la sceglie lo spazio della pagina (libri/spazio.js), con A− e A+. Va con lo script TEST 14.02. -->
-<!-- pagina 14.01 BETA · 26 dicembre 2026 (Rossana): STUDIARE SUL LIBRO, solo Matematica: evidenziatore, penna, scritte, due gomme sopra le pagine; ogni bambino ritrova i suoi segni, che vede solo la sua famiglia; stampa con o senza segni. Il lavoro sta in libri/ (studio.js, studio.css). Va con lo script TEST 14.01. -->
-<!-- pagina 13.93 BETA · 25 dicembre 2026 (Rossana): CALENDARIO UNICO, scadenze con la spunta e appuntamenti insieme (Prossimi, Giorno, Settimana, Mese); le scadenze anche in «DA FARE». Va con lo script TEST 13.93. -->
-<!-- pagina 13.60 BETA · 23 dicembre 2026 (Rossana): LA BETA RIPARTE DALL'APP VERA (uguale alla pagina 13.54 di APP-4A, commit 4002d96; presepe.html 13.59; Giochi di società della BETA, sala.html 13.50). Va con lo script TEST 13.60. -->
+<!-- pagina 14.33 BETA · 28 dicembre 2026 (Rossana, 13:04): LA BETA DI NUOVO IN PARI CON L'APP VERA (pagina 14.32, commit 03068e8): linguette in una fascia sola, scritte vicine nelle schermate del «?», Re Magi 14.31, immagini nuove del Ricevimento. Restano della BETA: sala.html 13.50, sw.js, manifest, pagine dell'Installatore, riquadro «Novità!» (n. 14.22). Va con lo script TEST 14.28. -->
+<!-- pagina 14.32 · 28 dicembre 2026 (Rossana, 13:04: «adoro»): LINGUETTE IN UNA FASCIA SOLA, l'oro scivola sulla voce scelta e poi luccica (Calendario, Orario, Afterschool, Contabilità, Divise, Teatro, Documenti su una riga, Gestione accessi, Moduli di Rossana). Solo grafica, script invariato (14.29). La 14.31 è di presepe.html. -->
+<!-- pagina 14.30 · 28 dicembre 2026 (Rossana, 10:12 e 10:24): SCRITTE VICINE ALL'ANIMAZIONE nelle schermate del «?» e delle novità: un blocco solo, prima si legge, poi la scena parte (scuola/novita.js). Script invariato (14.29). -->
+<!-- pagina 14.29 · 28 dicembre 2026 (Rossana, 09:09): UN SOLO LIBRO PER TUTTI. Anche maestre, preside e ospiti hanno la loro copia con le proprie annotazioni; il lettore di prima non c'è più (index.html, libri/studio.js, libri/studio.css, scuola/novita.js). Va con lo script 14.29. -->
+<!-- pagina 14.26 · 28 dicembre 2026 (Rossana, 08:50: «impossibile scrollare verso il basso»): IL MENU SCORRE FINO IN FONDO. Su iPhone 100vh era più alto dello schermo visibile: il menu credeva di starci tutto, non scorreva e l'ultima riga restava fuori. Ora va da bordo a bordo, con spazio in fondo, e la pagina dietro resta ferma. Le voci restano dov'erano: «Gestione accessi» e «Visualizza come» in fondo (Rossana, 08:58). Script invariato. -->
+<!-- pagina 14.24 · 28 dicembre 2026 (Rossana, 27/12, 23:35 e 23:59): LE NOTIFICHE DELLA RAPPRESENTANTE APERTE A TUTTE LE FAMIGLIE, dopo la sua prova sul telefono; il riquadro «Novità!» si riapre una volta a tutti, da capo, con «Accendi le notifiche» in cima (index.html, sw.js). Va con lo script 14.24. -->
+<!-- pagina 14.23 · 27 dicembre 2026 (Rossana, 22:46: «installi in app»): dalla BETA 14.19–14.22. Profilo e Impostazioni nel menu; volume di tutti i suoni con una barra (si parte da 30, OFF spegne anche Presepe Ville); riquadro «Novità!» al posto delle schermate che partivano da sole; tre schermate per la scuola viva; NOTIFICHE DELLA RAPPRESENTANTE per avvisi, documenti, appuntamenti e a chi manca nei sondaggi, per ora solo per Rossana (soloAmministratrice nello script). Va con lo script 14.23; presepe.html 13.68 con il volume. -->
+<!-- pagina 14.16 · 26 dicembre 2026 (Rossana, 21:40): CAMPO SCUOLA, tappe invertite: 14/4 Metaponto, 15/4 Matera, 16/4 Policoro; i fogli del calendario si arricciano; fruscio della carta su calendario, libri e pagine sfogliate; pioggia e tuono appena un sottofondo (scuola/, libri/studio.js). Script invariato. -->
+<!-- pagina 14.14 · 26 dicembre 2026 (Rossana, 19:53): RICEVIMENTO, zoom fino alla cattedra; parla anche il papà, che ora ha il viso intero (scuola/, come la BETA 14.03; immagini corrette con un nome nuovo, così i telefoni non tengono le vecchie). Script invariato (14.13). -->
+<!-- pagina 14.13 · 26 dicembre 2026 (Rossana, 13:32): STUDIARE SUL LIBRO nell'app della classe, su tutti i libri in Drive (Religione no): evidenziare, disegnare, scrivere, stampare con o senza annotazioni, viste solo dalla famiglia; il «?» con le schermate in Calendario e Libri. Dalla BETA 14.01–14.11, senza lo zoom del Ricevimento (14.03). Va con lo script 14.13. -->
+<!-- pagina 14.12 · 26 dicembre 2026 (Rossana, 13:25): chiudendosi, le schermate del calendario si accartocciano nel numero di «Da fare» (scuola/novita.js, lo stesso file della BETA 14.11). Chi le ha già viste non le rivede. Script invariato (13.99). 14.09–14.11 sono della BETA. -->
+<!-- pagina 14.08 · 26 dicembre 2026 (Rossana, 12:23): nelle schermate del calendario titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Chi le ha già viste (14.00) non le rivede. Dalla 14.00, script invariato (13.99). 14.01–14.07 sono della BETA. -->
+<!-- pagina 14.00 · 25 dicembre 2026 (Rossana): 5 schermate che presentano il calendario nuovo, solo la prima volta (scuola/novita.js); con «Non aderiamo» anche l'appuntamento dell'iniziativa va in grigio; nelle gite la scena segue partenza, arrivo, ripartenza e rientro (scuola/scuola.js). Script invariato (13.99). -->
+<!-- pagina 13.99 · 25 dicembre 2026 (Rossana): CALENDARIO UNICO nell'app della classe, dalla BETA 13.93–13.98: Prossimi, Giorno, Settimana, Mese; scadenze con la spunta; chi non partecipa; fondo cassa dalla Contabilità; programma a orari; pallino dei Sondaggi; icone animate con il codice della BETA. Va con lo script 13.99. -->
+<!-- pagina 13.97 · 25 dicembre 2026 (Rossana): tornano le icone animate accanto ai titoli delle sezioni, Sondaggi compresi; prima si muove l'icona, poi la stanza. Lavoro in scuola/. Dalla 13.92, script invariato (13.48). 13.93–13.96 sono della BETA. -->
+<!-- pagina 13.92 · 25 dicembre 2026 (Rossana): in Prossimi 7 giorni una fascia sola per la chiusura e le sue feste, che cambia con il giorno. Dalla 13.90, come la BETA 13.91. Script invariato (13.48). -->
+<!-- pagina 13.90 · 25 dicembre 2026 (Rossana): LA SCUOLA VIVA. Dalla BETA 13.89 (commit bac8af0), che parte dalla 13.54: scena della scuola in Home, ricordi, stanze delle sezioni, banner del Calendario, sondaggi a una schermata, «Vale come avviso», spese a ciambella, ritocchi grafici. Cartella scuola/. Script invariato (13.48). -->
 <!-- pagina 13.39 · 21 dicembre 2026 (Rossana): PRESEPE VILLE ANCHE IN VISUALIZZA COME. La scheda in Home si vede anche guardando l'app come un altro profilo (preside, docente, ospite…); lì toccandola si gioca solo uscendo da Visualizza come (non si salverebbe nulla). Solo pagina e sw.js. Dalla 13.38. -->
 <!-- pagina 13.38 · 21 dicembre 2026 (Rossana): LINK NEL CALENDARIO. Gli indirizzi scritti nelle note degli appuntamenti si toccano e si aprono, accorciati come negli avvisi (non escono più dallo schermo). Solo pagina e sw.js, script invariato. Dalla 13.37. -->
 <!-- pagina 13.37 · 21 dicembre 2026 (Rossana): PRESEPE VILLE VISIBILE A TUTTI. La scheda in Home stava dentro «Da fare / In corso», che gli ospiti senza la sezione Avvisi (e i genitori di chi è uscito) non hanno: ora, se manca, la scheda ha un posto suo sotto il saluto. Docenti e preside la vedevano già. Solo pagina e sw.js, script invariato (13.35/13.36). Dalla 13.35. -->
@@ -3653,6 +3649,20 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
 .pannello.con-x{position:relative}.foglio-x{display:block;position:sticky;top:0;z-index:6;justify-self:end;align-self:flex-end;width:44px;height:44px;margin:-6px -6px -38px auto;border:0;border-radius:50%;background:#e9f2f9;color:#15243b;font-size:18px;font-weight:800;cursor:pointer}
 @media (max-width:599px){.velo-doc:has(>.con-x){padding:0}.pannello.con-x{width:100%;max-width:none;border-radius:22px 22px 0 0;max-height:94vh;max-height:94dvh}}
 /* 13.93 (Rossana, 25/12/2026): calendario unico, scadenze con la spunta e appuntamenti insieme */
+/* 14.32 (Rossana, 28/12/2026: «adoro»): LINGUETTE IN UNA FASCIA SOLA, l'oro scivola sulla voce scelta e poi luccica. L'oro è il ::before della fascia: lo posa oroBarra(). Supera le pillole separate del 7/12. */
+body .oro-via:not(#_){position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;gap:0;padding:0;overflow:visible;background:#fbf3dd;border:0;border-radius:24px;box-shadow:inset 0 0 0 1.5px #ecd9a6}
+body .oro-via:not(#_)>button{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:8px 5px;border:0;border-radius:24px;background:none;box-shadow:none;color:#5c3a00;font-size:14px;font-weight:800;line-height:1.15;text-align:center;text-shadow:none;white-space:normal;animation:none}
+body .oro-via.cal4:not(#_)>button{min-height:44px}
+body .oro-via:not(#_)>button .conta{top:-6px;right:-2px}
+body .oro-via:not(#_)::before{content:"";position:absolute;left:0;top:0;width:var(--ow,0);height:var(--oh,0);transform:translate(var(--ox,0),var(--oy,0));opacity:var(--oo,0);box-sizing:border-box;border:2px solid #c99212;border-radius:24px;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 60%) no-repeat,linear-gradient(180deg,#fff6c8 0%,#f9dc6e 22%,#eebc2c 52%,#d99f12 78%,#f2cb52 100%);background-size:250% 100%,100% 100%;background-position:160% 0,0 0;box-shadow:0 2px 10px rgba(217,159,18,.45),inset 0 1px 0 rgba(255,255,255,.8);pointer-events:none}
+body .oro-via.oro-corre:not(#_)::before{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),height .38s}
+body .oro-via.oro-luce1:not(#_)::before{animation:oroLuce1 1.1s ease-out .34s both}
+body .oro-via.oro-luce2:not(#_)::before{animation:oroLuce2 1.1s ease-out .34s both}
+@keyframes oroLuce1{0%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
+@keyframes oroLuce2{0%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
+@media (max-width:480px){body .oro-via:not(.cal4):not(#_)>button{font-size:13px}}
+@media (max-width:360px){body .oro-via:not(#_)>button{padding:8px 3px;font-size:13px}body .oro-via.oro-lunga:not(#_)>button{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){body .oro-via:not(#_)::before{animation:none!important;transition:none!important}}
 body .schede-tab.cal4 { gap: 4px; margin-bottom: 10px; }
 body .schede-tab.cal4 .tab { flex: 1 1 auto; min-height: 44px; padding: 6px 6px; font-size: 14px; }
 .cal-unico .capo { margin: 4px 0 6px; font-size: 20px; font-weight: 800; line-height: 1.2; }
@@ -4291,7 +4301,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.28', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.33', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4601,7 +4611,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // ---------- App ----------
   function avviaApp() {
     STATO.homeY = 0;
-    if (!STATO.lampoAscolta) { STATO.lampoAscolta = true; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.schede-tab .tab, .doc-pill button')) { STATO.lampoTocco = Date.now(); $('contenuto').classList.remove('senza-lampo'); } }, true); }   // 13.83
+    if (!STATO.lampoAscolta) { STATO.lampoAscolta = true; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.schede-tab .tab, .doc-pill button, .oro-via > button')) { STATO.lampoTocco = Date.now(); $('contenuto').classList.remove('senza-lampo'); } }, true); }   // 13.83
     nascondi('schermoAccesso'); mostra('app');
     if (window.__ANTEPRIMA__) mostra('bandaAnteprima');
     var tt = titoliTesta();                                            // v10.28: "4a primaria" + "Barbarigo · 2026-27"
@@ -7695,8 +7705,36 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return dove;
   }
   function vaiAlGiorno(iso) { STATO.calVista = 'giorno'; STATO.giornoScelto = iso; vaiA('calendario'); }
+  /** 14.32 (Rossana, 28/12): la fascia delle linguette. L'oro (il ::before) si posa sotto la voce scelta (.attiva, .on); scivola e luccica solo quando si tocca,
+   *  luccica anche all'apertura; se la pagina si ridisegna da sola resta fermo. Una barra rifatta da capo dopo il tocco parte da dov'era l'oro in quella di prima. */
+  var ORO_DOVE = {};
+  function oroBarra(b) {
+    var chiave = '', prima = null, giro = 0, tocco = 0, ro = null;
+    b.classList.add('oro-via');
+    function metti(p) { ['ox', 'oy', 'ow', 'oh'].forEach(function (k, i) { b.style.setProperty('--' + k, p[i] + 'px'); }); b.style.setProperty('--oo', 1); }
+    function posa() {
+      if (!b.isConnected || !b.offsetWidth) return;
+      var s = b.querySelector('.attiva, .on');
+      if (!s) { b.style.setProperty('--oo', 0); prima = null; return; }   // Documenti: mentre si cerca nessuna voce è scelta
+      if (!chiave) { chiave = Array.prototype.map.call(b.children, function (t) { return (t.firstChild && t.firstChild.textContent) || ''; }).join('|'); b.classList.toggle('oro-lunga', chiave.length > 36); if (ro) Array.prototype.forEach.call(b.children, function (t) { ro.observe(t); }); }
+      var p = [s.offsetLeft, s.offsetTop, s.offsetWidth, s.offsetHeight], t = STATO.lampoTocco || 0, toccata = t !== tocco && Date.now() - t < 1500;
+      var nuova = !prima, da = prima || (toccata && ORO_DOVE[chiave]) || null;
+      if (da && da.join() === p.join() && !nuova) return;
+      if (toccata && da) { if (nuova) { b.classList.remove('oro-corre'); metti(da); void b.offsetWidth; } b.classList.add('oro-corre'); }
+      else if (!nuova && Date.now() - t > 600) b.classList.remove('oro-corre');   // lo schermo ha cambiato misura: si riposa senza scivolare
+      metti(p);
+      if (toccata || (nuova && !(b.closest && b.closest('.senza-lampo')))) { giro = giro === 1 ? 2 : 1; b.classList.remove('oro-luce1', 'oro-luce2'); b.classList.add('oro-luce' + giro); }
+      if (toccata) tocco = t;
+      prima = ORO_DOVE[chiave] = p;
+    }
+    new MutationObserver(posa).observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    if (window.ResizeObserver) { ro = new ResizeObserver(posa); ro.observe(b); }
+    else window.addEventListener('resize', posa);
+    requestAnimationFrame(posa);
+    return b;
+  }
   function calendarioUnico() {
-    var box = el('div', { classe: 'cal-unico' }), barra = el('div', { classe: 'schede-tab cal4', role: 'tablist' }), corpo = el('div', { classe: 'mese-cal' });
+    var box = el('div', { classe: 'cal-unico' }), barra = oroBarra(el('div', { classe: 'schede-tab cal4', role: 'tablist' })), corpo = el('div', { classe: 'mese-cal' });
     var NOMI = { prossimi: 'Prossimi', giorno: 'Giorno', settimana: 'Settimana', mese: 'Mese' }, dati = null;
     STATO.calVista = NOMI[STATO.calVista] ? STATO.calVista : 'prossimi';
     if (!STATO.giornoScelto) STATO.giornoScelto = oggiISO();
@@ -8484,11 +8522,11 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var tabs = admin ? (miei.length ? [['firma', 'Firma']] : []).concat([['ris', 'Risultati'], ['azioni', 'Azioni']]) : [];
       if (tabs.length) {
         if (!tabs.some(function (t) { return t[0] === scheda; })) scheda = tabs[0][0];
-        col.appendChild(el('div', { classe: 'sd-tabs quattro md3-pillole' }, tabs.map(function (t) {
+        col.appendChild(oroBarra(el('div', { classe: 'sd-tabs quattro md3-pillole' }, tabs.map(function (t) {
           var dx = null;
           if (t[0] === 'firma') { var dv = miei.filter(function (a) { return mdDevoFirmare(m, a); }).length; if (dv) dx = el('i', { testo: String(dv) }); }
           return el('button', { type: 'button', classe: scheda === t[0] ? 'on' : '', 'data-tab': t[0], onclick: function () { scheda = t[0]; disegna(r); } }, [t[1], dx]);
-        })));
+        }))));
       } else scheda = 'ris';
       if (scheda === 'firma') {
         miei.forEach(function (a, i) {                                    // Rossana è anche mamma: la sua firma qui dentro
@@ -17574,7 +17612,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       });
 
       var box = el('div');
-      var barra = el('div', { classe: 'schede-tab', role: 'tablist' });
+      var barra = oroBarra(el('div', { classe: 'schede-tab', role: 'tablist' }));
       var corpo = el('div');
       GIORNI.forEach(function (g, i) {
         barra.appendChild(el('button', { classe: 'tab' + (i === oggi ? ' oggi' : ''), role: 'tab', testo: g.slice(0, 3), onclick: function () { apri(i); } }));
@@ -17879,7 +17917,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     afterschool: function (b) {
       var att = b.attivita || [];
       var box = el('div', { classe: 'as' });
-      var barra = el('div', { classe: 'schede-tab', role: 'tablist' });
+      var barra = oroBarra(el('div', { classe: 'schede-tab', role: 'tablist' }));
       var corpo = el('div');
       var GIORNI_AS = ['', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven'], GIORNI_LUNGHI_AS = ['', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì'];
       var figli = (STATO.sessione.alunni || []).filter(function (n) { return !senzaAlunno(n); });
@@ -18591,7 +18629,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 
         // linguette
         var tab = STATO.schedaGestione || 0;
-        var barra = el('div', { classe: 'schede-tab', role: 'tablist' });
+        var barra = oroBarra(el('div', { classe: 'schede-tab', role: 'tablist' }));
         // v12.38: linguetta «Classe» prima di Accessi (solo con il file della classe: la riconosce dai dati della contabilità)
         var linguette = [['Accessi', da.length, 0], ['Fondo cassa', dv.length, 1], ['Statistiche', 0, 2]];
         if (STATO.versioneScript && versioneMaggiore(STATO.versioneScript, '12.38')) linguette.unshift(['Classe', 0, 3]);
@@ -19446,7 +19484,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
           PILL.push([k, ({ comunicazioni: 'Comunicazioni', moduli: 'Modulistica', verbali: 'Verbali', archivio: 'Archivio' })[k] || k]);
         });
         if (!elenchi[STATO.docPill]) STATO.docPill = sezioni[0];
-        var pill = el('div', { classe: 'doc-pill', role: 'tablist', 'aria-label': 'Tipo di documento' });
+        var pill = oroBarra(el('div', { classe: 'doc-pill', role: 'tablist', 'aria-label': 'Tipo di documento' }));
         PILL.forEach(function (x) {
           pill.appendChild(el('button', { type: 'button', role: 'tab', 'data-pill': x[0], onclick: function () { STATO.docPill = x[0]; c.value = ''; disegna(''); } }, [x[1]]));
         });
@@ -19612,7 +19650,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       };
       var principali = b.schede.length === 2 && b.schede.every(iconaScheda);
       if (principali) return calendarioUnico();                          // v13.93
-      var barra = el('div', { classe: 'schede-tab' + (principali ? ' principali' : ''), role: 'tablist' });
+      var barra = oroBarra(el('div', { classe: 'schede-tab', role: 'tablist' }));
       var corpo = el('div');
       var attiva = STATO.schede[chiave] || 0;
       function apri(i) {
