@@ -401,3 +401,24 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 @media(prefers-reduced-motion:reduce){.sv-stanza.st-ricevimento .sv-q svg.sc{animation:none!important}}
 /* 14.22: «Notifica a chi manca» */
 .sp-b.nota{flex-wrap:wrap;gap:0 8px;margin-bottom:9px}.sp-b.nota small{flex-basis:100%;font-size:13px;font-weight:700;opacity:.9}
+
+/* la nebbia (29/12) */
+.sv-q .rifl{opacity:calc(.26 - var(--nbk,0)*.12)}
+.sv-q .nebk{opacity:var(--nbk,0)}
+.sv-q .codag{transform-origin:7.4px -2.5px;animation:sv-codag 2.6s ease-in-out infinite alternate}@keyframes sv-codag{0%,35%{transform:rotate(0)}100%{transform:rotate(9deg)}}
+.sv-q .respg{transform-origin:0 0;animation:sv-respg 2.1s ease-in-out infinite alternate}.sv-q .respg.due{animation-delay:-1.3s}@keyframes sv-respg{to{transform:scaleY(1.018)}}
+.sv-q .nebo{animation:sv-nebo var(--t,80s) linear infinite}@keyframes sv-nebo{to{transform:translateX(800px)}}
+.sv-q .nebv{animation:sv-nebv 16s ease-in-out infinite alternate}@keyframes sv-nebv{0%,8%{opacity:.95}80%,100%{opacity:0}}
+.sv-q .nebv.due{animation-duration:27s;animation-delay:-21s}
+.sv-q .nebn{opacity:calc(.06 + var(--n,0)*.94)}
+.sv-q .sc .notte.nebnt{opacity:calc(var(--n,0)*.3)}
+.sv-q .nebw{opacity:calc(1 - var(--n,0)*.68)}
+.sv-q .nebg{opacity:calc(1 - var(--n,0)*1.6)}
+.sv-q .nebl{opacity:var(--nbl,0)}.sv-q .nebsol{transform:translate(var(--sx),var(--sy))}.sv-q .nebalba{opacity:calc(var(--nba,0)*.42)}.sv-q .nebm{opacity:var(--nbm,0)}
+.sv-q .neba{animation:sv-neba 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}@keyframes sv-neba{from{opacity:.6}to{opacity:1}}
+.sv-q .nebq{animation:sv-nebq 2.3s ease-in-out infinite alternate;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}@keyframes sv-nebq{from{transform:scaleX(.6);opacity:.12}to{transform:scaleX(1.15)}}
+.sv-q .stormo{animation:sv-stormo 38s linear infinite 6s both}@keyframes sv-stormo{0%{transform:translate(110px,58px);opacity:0}12%{opacity:.75}40%{opacity:.6}56%,100%{transform:translate(400px,24px);opacity:0}}
+.sv-q .nebu{animation:sv-nebu .55s ease-in-out infinite alternate;animation-delay:var(--d,0s)}@keyframes sv-nebu{to{transform:scaleY(-.5)}}
+.sv-q .nebfg{animation:sv-nebfg 22s linear infinite 2s both}@keyframes sv-nebfg{0%{transform:translate(158px,92px);opacity:0}3%{opacity:1}42%,72%{transform:translate(188px,176px);opacity:1}80%,100%{transform:translate(188px,176px);opacity:0}}
+.sv-q .nebfo{animation:sv-nebfo 22s ease-in-out infinite 2s both}@keyframes sv-nebfo{0%{transform:rotate(-20deg)}8%{transform:translateX(12px) rotate(35deg)}17%{transform:translateX(-9px) rotate(-30deg)}26%{transform:translateX(10px) rotate(40deg)}35%{transform:translateX(-5px) rotate(-15deg)}42%,100%{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.sv-q .nebv{animation:none!important;opacity:.35}.sv-q .nebfg,.sv-q .stormo{display:none}}
