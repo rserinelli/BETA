@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.51 BETA · 30 dicembre 2026 (Rossana, 10:14 e 10:19): GESTIONE ACCESSI, ORDINE PER ULTIMO ACCESSO: in «Tutti gli accessi» le pillole «Per alunno» (come prima) e «Ultimo accesso», famiglie, scuola e ospiti insieme. Solo index.html. «Novità!» non cambia. Script invariato. -->
 <!-- pagina 14.49 BETA · 30 dicembre 2026 (Rossana, 08:59): ENTRATA E USCITA CON I GRADI sotto il saluto (scuola/scuola.js e scuola/scuola.css, gli stessi file dell'app vera 14.48). -->
 <!-- pagina 14.47 BETA · 30 dicembre 2026 (Rossana, 08:42): POCO NUVOLOSO E MOLTO NUVOLOSO (scuola/scuola.js e scuola/scuola.css, gli stessi file dell'app vera 14.46). -->
 <!-- pagina 14.45 BETA · 30 dicembre 2026 (Rossana, 08:33): IL SOLE VELATO col nuvoloso (scuola/scuola.js, lo stesso file dell'app vera 14.44). -->
@@ -1591,6 +1592,8 @@
   .ga-elenco .cerca { margin-bottom: 10px; }
   .ga-filtro { border: 1px solid var(--line); background: var(--card); color: var(--brand); border-radius: 999px; min-height: 34px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .ga-filtro.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ga-ordine { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ga-pers .quando { flex: none; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand); white-space: nowrap; }
   .ga-gruppo { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; padding-bottom: 4px; border-bottom: 2px solid #ecd9a6; }
   .ga-gruppo b { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; color: #8a6212; }
   .ga-gruppo small { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
@@ -4310,7 +4313,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.49', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.51', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -18728,8 +18731,19 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         ca.appendChild(el('div', { classe: 'filtri' }, [['tutti', 'Tutti'], ['da', 'Da mandare (' + da.length + ')'], ['inviata', 'Non entrati (' + inviate.length + ')'], ['dentro', 'Entrati (' + dentro.length + ')']].map(function (f) {
           return el('button', { type: 'button', classe: 'ga-filtro' + (vista === f[0] ? ' on' : ''), 'aria-pressed': vista === f[0] ? 'true' : 'false', testo: f[1], onclick: function () { vista = f[0]; disegna(g); } });
         })));
+        var ordine = el('div', { classe: 'ga-ordine', role: 'group', 'aria-label': 'Ordina' });
+        [['alunno', 'Per alunno'], ['ultimo', 'Ultimo accesso']].forEach(function (o) {
+          var on = (STATO.accessiOrdine || 'alunno') === o[0];
+          ordine.appendChild(el('button', { type: 'button', classe: 'ga-filtro' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', testo: o[1], onclick: function () { STATO.accessiOrdine = o[0]; disegna(g); } }));
+        });
+        ca.appendChild(ordine);
         var elenco = el('div');
         ca.appendChild(elenco);
+        function quandoUltimo(iso) {                                                     // «oggi, 09:42» · «ieri, 21:05» · «18 dic, 07:50», ora di Roma
+          function giorno(x) { return x.toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short' }); }
+          var d = new Date(iso), gg = giorno(d), ora = d.toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+          return (gg === giorno(new Date()) ? 'oggi' : gg === giorno(new Date(Date.now() - 86400000)) ? 'ieri' : gg) + ', ' + ora;
+        }
         function ruoliScuola(p) {                                                        // v11.24: un tocco = preside o maestro comune
           var box = el('div', { classe: 'ga-ruoli', role: 'group', 'aria-label': 'Profilo a scuola' });
           if (p.scuola === 'maestra') { box.appendChild(el('span', { classe: 'fisso', 'aria-label': 'Maestra principale', testo: '🍎' })); return box; }
@@ -18752,14 +18766,15 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
             }).catch(function (e) { b.disabled = false; if (e.codice !== 'SESSIONE') toast(e.codice === 'AZIONE' ? 'Serve lo script 12.10' : e.message); });
           } });
         }
-        function rigaPersona(p, nome) {
+        function rigaPersona(p, nome, sotto) {                                      // sotto: solo nell'ordine «Ultimo accesso»
           var io = p.chiave === STATO.sessione.chiave, id = nome + '|' + p.chiave, aperto = aperta === id;
           var riga = el('div', { classe: 'ga-persona' + (aperto ? ' aperta' : '') });
           var freccia = svgSpan('giu', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
           riga.appendChild(el('button', { type: 'button', classe: 'ga-pers', 'aria-expanded': aperto ? 'true' : 'false', onclick: function () { aperta = aperto ? '' : id; disegnaElenco(); } }, [
-            el('span', { classe: 'tx' }, [el('span', { classe: 'nome-r' }, [el('b', { testo: nomePersona(p) }), pill(p, io), p.sondaggi ? el('span', { classe: 'ga-sd-segno', 'aria-label': 'Rappresentante', testo: '🗳️' }) : null]), el('small', { testo: contatto(p) })]),
+            el('span', { classe: 'tx' }, [el('span', { classe: 'nome-r' }, [el('b', { testo: nomePersona(p) }), sotto && p.stato === 'dentro' && !io ? null : pill(p, io), p.sondaggi ? el('span', { classe: 'ga-sd-segno', 'aria-label': 'Rappresentante', testo: '🗳️' }) : null]), el('small', { testo: sotto || contatto(p) })]),
+            sotto && p.ultimoIso ? el('span', { classe: 'quando', testo: quandoUltimo(p.ultimoIso) }) : null,
             freccia]));
-          if (p.scuola) riga.appendChild(ruoliScuola(p));                          // v11.24 (n. 71): maestra / preside / maestro comune
+          if (p.scuola && (!sotto || aperto)) riga.appendChild(ruoliScuola(p));                          // v11.24 (n. 71): maestra / preside / maestro comune
           if (p.stato !== 'dentro' && !io) riga.appendChild(pulsantiInvio(p));
           if (aperto) {
             var d = el('div', { classe: 'ga-dett' });
@@ -18776,20 +18791,35 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         }
         function disegnaElenco() {
           elenco.innerHTML = '';
-          var q = filtro.toLowerCase().trim(), trovati = 0;
+          var q = filtro.toLowerCase().trim(), trovati = 0, perData = STATO.accessiOrdine === 'ultimo', insieme = [];
           g.alunni.forEach(function (a) {
             var sue = a.persone.filter(function (p) {
+              if (perData && p.senzaStatistiche) return false;
               return (!q || (a.alunno + ' ' + (p.mail || '') + ' ' + (p.telefono || '').replace(/\s/g, '') + ' ' + (p.nome || '')).toLowerCase().indexOf(q.replace(/\s/g, '')) >= 0 || (a.alunno + ' ' + (p.mail || '') + ' ' + (p.nome || '')).toLowerCase().indexOf(q) >= 0)
                 && (vista === 'tutti' || p.stato === vista);
             });
             if (!sue.length) return;
             trovati++;
+            if (perData) {                                                               // tutti insieme, una riga a persona (chi ha due figli una volta sola)
+              sue.forEach(function (p) {
+                var gia = insieme.filter(function (x) { return x.p.chiave === p.chiave; })[0];
+                if (gia) gia.di.push(a.alunno);
+                else insieme.push({ p: p, nome: a.alunno, scuola: !!a.docente, di: [a.alunno] });
+              });
+              return;
+            }
             var entr = a.persone.filter(function (p) { return p.stato === 'dentro'; }).length;
             elenco.appendChild(el('div', { classe: 'ga-gruppo' }, [el('b', { testo: a.docente ? 'Profilo docente · nessun alunno' : a.alunno }),
               el('small', { testo: entr + ' su ' + a.persone.length + ' entrat' + (a.persone.length === 1 && entr === 1 ? 'o' : 'i') })]));
             sue.forEach(function (p) { elenco.appendChild(rigaPersona(p, a.alunno)); });
           });
-          if (!q && vista === 'tutti' && g.amministratori.length) {
+          insieme.sort(function (x, y) {
+            var a = x.p.ultimoIso || '', b = y.p.ultimoIso || '';
+            return a === b ? nomePersona(x.p).localeCompare(nomePersona(y.p), 'it') : a < b ? 1 : -1;
+          }).forEach(function (x) {
+            elenco.appendChild(rigaPersona(x.p, x.nome, x.scuola ? ({ maestra: 'Maestra principale', preside: 'Preside' }[x.p.scuola] || 'Insegnante') : x.di.join(', ')));
+          });
+          if (!perData && !q && vista === 'tutti' && g.amministratori.length) {
             elenco.appendChild(el('div', { classe: 'ga-gruppo' }, [el('b', { testo: 'Amministratrice' })]));
             g.amministratori.forEach(function (p) { elenco.appendChild(rigaPersona(p, '')); });
           }
