@@ -73,11 +73,17 @@ function foglioVola(box,punto,chiude){
 const sce=(n,x='')=>`<img class="nx-sc" src="${IMG}${n}.webp" alt="" ${x}>`;
 const quattro=(L,N)=>`<div class="nv-q nx-qu"><div class="nx-p4"><i></i>${N.map(x=>`<span>${x}</span>`).join('')}</div><div class="nx-vs">${L.map((x,i)=>sce(x,i<3?`style="--i:${i}"`:'data-f')).join('')}</div></div>`;
 const RICORDI=`<span><svg viewBox="0 0 38 50" aria-hidden="true"><g stroke="#fff" stroke-width="1.300" stroke-linejoin="round"><rect x="13" y="40" width="12" height="9" fill="#e2574c"></rect><text x="19" y="47" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">1</text><rect x="7" y="31" width="12" height="9" fill="#f6c62e"></rect><text x="13" y="38" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">2</text><rect x="19" y="31" width="12" height="9" fill="#4aa3dc"></rect><text x="25" y="38" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">3</text><rect x="13" y="22" width="12" height="9" fill="#7fb95a"></rect><text x="19" y="29" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">4</text><rect x="7" y="13" width="12" height="9" fill="#b56bc0"></rect><text x="13" y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">5</text><rect x="19" y="13" width="12" height="9" fill="#ee7f3a"></rect><text x="25" y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">6</text><path d="M7 13a12 11 0 0 1 24 0z" fill="#f2c14b"></path></g></svg>Primo giorno</span><span><svg viewBox="-14 -11 28 22" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M-5-6l2-3.500h6l2 3.500z" fill="#5c6b85"></path><rect x="-12" y="-6" width="24" height="15" rx="2.500" fill="#d33a2f"></rect><path d="M-12-1.500h24v6h-24z" fill="#fff"></path><circle cy="1.500" r="5.600" fill="#34445c"></circle><circle cy="1.500" r="3.400" fill="#7fc4ee"></circle><circle cx="-1.200" cy=".3" r="1" fill="#fff" stroke="none"></circle><rect x="7" y="-4.300" width="3" height="2" rx=".5" fill="#ffd23c"></rect></g></svg>Foto di Natale</span><span><svg viewBox="288 14 34 28" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M305 28l-7 12M305 28l7 12M305 28v12" stroke-width="1.6"></path><g transform="rotate(-28 305 26)"><rect x="294" y="22" width="20" height="7" rx="1.5" fill="#3f73b8"></rect><rect x="313" y="20.6" width="5" height="9.8" rx="1" fill="#f2c14b"></rect><rect x="290" y="23.4" width="4" height="4.4" fill="#34445c"></rect></g></g></svg>Planetario</span><span><svg viewBox="-14 -14 28 28" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round" transform="rotate(14)"><path d="M-7.500-11.500h8.200a2.300 2.300 0 0 0 3 2.800a2.300 2.300 0 0 0 3.800 2.700V2h-15z" fill="#7a4423"></path><path d="M-5.800-9.900h4.700v4h-4.700zM.8-7.300h2.200l1 1.400h-3.200zM-5.800-4.200h4.700v4h-4.700zM.8-4.200h5v4H.8z" fill="#9a5b32" stroke-width=".5"></path><path d="M-9 .8l2.600-2 2.500 2.200L-1-1.400 1.800.9l3-2.100L9 .8V4H-9z" fill="#e9eef2"></path><path d="M-8.500 3l17-.2v9.700h-17z" fill="#d33a2f"></path><path d="M-8.500 5.600h17v4h-17z" fill="#f6cf52"></path><path d="M0 9q-2.200-1.300-1.500-2.500.8-.9 1.500.1.700-1 1.500-.1Q2.200 7.700 0 9z" fill="#d33a2f" stroke="none"></path></g></svg>Perugia</span><span><svg viewBox="-14 -12 28 24" aria-hidden="true"><g stroke="#5b3a1e" stroke-width=".7" stroke-linejoin="round"><path d="M-13-10h26v4h-26z" fill="#a5432f"></path><path d="M-13-6q7 5 5 16h-5zM13-6q-7 5-5 16h5z" fill="#c9563c"></path><path d="M-13 10h26v1.500h-26z" fill="#b98a5a"></path><path d="M-5.500-3q5.500 2.500 11 0q1 9-5.500 12q-6.500-3-5.500-12z" fill="#ffd9a8"></path><path d="M-3.600 1.200q1.300-1.500 2.600 0M1 1.200q1.300-1.500 2.600 0" fill="none"></path><path d="M-3 4q3 1 6 0q-.6 3-3 3t-3-3z" fill="#7a2a1e"></path></g></svg>Teatro</span><span><svg viewBox="224 2 22 20" aria-hidden="true"><path d="M235 4l2.4 5.2 5.6.7-4.2 3.8 1.2 5.6-5-2.8-5 2.8 1.2-5.6-4.2-3.8 5.6-.7z" fill="#ffd23c" stroke="#a87410" stroke-width=".8" stroke-linejoin="round"></path></svg>Spettacolo</span>`;
+const MS=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">${d}</svg>`;
+/* la stessa icona della Home (scuola.js, icona()) */
+const METEO=(()=>{const B='stroke="#5b3a1e" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"';return `<svg class="nx-mi" viewBox="0 0 64 64" aria-hidden="true">${[...Array(12)].map((_,i)=>`<path transform="rotate(${i*30} 25 25)" d="M22.600 11.500L25 ${i%2?7:4.5}L27.400 11.500z" fill="${i%2?'#f7c948':'#f2a52e'}" stroke="#5b3a1e" stroke-linejoin="round"/>`).join('')}<circle cx="25" cy="25" r="11.500" fill="#fbd04e" ${B}/><g stroke="#2f7fc1" stroke-width="2.600" stroke-linecap="round"><path d="M25 49l-1.500 4M33 49l-1.500 4"/></g><path d="M22 47.500a7.800 7.800 0 0 1-.6-15.500 10.200 10.200 0 0 1 18.800-4.200 8.200 8.200 0 0 1 10.500 8.200 5.900 5.900 0 0 1-1.200 11.500z" fill="#e3eff8" ${B}/><circle cx="50" cy="50" r="12.500" fill="#f5cf5c" stroke="#c99212" stroke-width="1.500"/><path d="M46.500 44v12L56 50z" fill="#5c3a00"/></svg>`})();
 const SCUOLA_VIVA=[
  {t:7500,h:'La scuola è viva',p:"Cambia con l'ora e con il tempo vero: se fuori piove, piove anche lì.",
   v:()=>quattro(['mattina','sera','pioggia','neve'],['Giorno','Sera','Pioggia','Neve'])},
  {t:7500,h:'Segue la giornata',p:"Dall'entrata all'uscita. E poi le gite e le feste, nel loro giorno.",
   v:()=>quattro(['entrata','mensa','gita','festa'],['Entrata','Mensa','Gite','Feste'])},
+ /* 14.42 (Rossana, 30/12, 07:47): il pulsante del meteo in Home */
+ {t:7500,h:'Che tempo farà?',p:'Toccate il sole in Home: la giornata corre fino a mezzanotte. Dalle 17, anche domani.',
+  v:()=>`<div class="nv-q nx-mt"><div class="nx-ms">${sce('mattina')}${sce('pioggia','style="--a:3.300s"')}${sce('sera','style="--a:4.700s"')}${METEO}</div><div class="nx-mb"><div><b class="nx-mo"><i>08:00</i><i style="--a:3.300s">13:00</i><i style="--a:4.700s">20:00</i></b><div class="nx-mp"><span style="flex:4;background:#cfeafb">${MS('<circle cx="12" cy="12" r="5" fill="#f2a900"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.200 4.200l2 2M17.800 17.800l2 2M4.200 19.800l2-2M17.800 6.200l2-2" stroke="#f2a900" stroke-width="2.200" stroke-linecap="round"/>')}</span><span style="flex:4;background:#456f9c">${MS('<path d="M7 14a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8z" fill="#fff"/><path d="M7.500 17l-2 5M12.500 17l-2 5M17.500 17l-2 5" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>')}</span><span style="flex:4;background:#2b3d78">${MS('<path d="M9 5l1.600 4.400L15 11l-4.400 1.600L9 17l-1.600-4.400L3 11l4.400-1.600zM18 3l.8 2.200L21 6l-2.200.8L18 9l-.8-2.200L15 6l2.200-.8zM18 14l.8 2.200L21 17l-2.200.8L18 20l-.8-2.200L15 17l2.200-.8z" fill="#ffe9a6"/>')}</span><u></u></div></div></div><i class="nx-dito"></i></div>`},
  {t:8500,h:'I ricordi restano',p:'Toccate la scuola in Home, poi una giornata: la rivedete.',a:'Guarda la scuola',
   v:()=>`<div class="nv-q nx-qu nx-qr">${sce('mattina')}<b class="nx-ri">I ricordi</b><div class="nx-po"><h3>La nostra 4a</h3><div>${RICORDI}</div></div>${sce('perugia','data-p')}<i class="nx-dito"></i><i class="nx-dito nx-d2"></i></div>`}];
 const cmp='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.300 20a1.900 1.900 0 0 0 3.400 0"/></svg>';
@@ -248,6 +254,23 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-vs>.nx-sc{position:absolute;inset:0;opacity:0;animation:nvV2 2.1s calc(var(--i)*1.6s - .25s) both}
 .nv .nx-vs>.nx-sc[data-f]{animation:nvE .5s 4.600s both;opacity:1}
 .nv .nx-sc[src*=mensa]{object-position:100% 50%}
+/* 14.42: il pulsante del meteo */
+.nv .nx-mt{padding:10px}
+.nv .nx-ms{position:relative;aspect-ratio:860/400;border-radius:13px;overflow:hidden}
+.nv .nx-ms .nx-sc{position:absolute;inset:0;border-radius:0}
+.nv .nx-ms .nx-sc+.nx-sc{animation:nvE .5s var(--a) both}
+.nv .nx-mi{position:absolute;left:8px;bottom:6px;width:52px;height:52px;overflow:visible;filter:drop-shadow(0 1px 1.500px rgba(30,20,5,.55));animation:nvP .7s .3s}
+.nv .nx-mb{display:grid;grid-template-rows:1fr;height:98px;align-content:start;animation:nvMb .4s 1.700s backwards ease-out}
+.nv .nx-mb>div{overflow:hidden;min-height:0;padding:6px 4px 0}
+.nv .nx-mo{position:relative;display:block;height:32px;color:#1c4587;font-size:25px;line-height:32px;font-weight:900;font-variant-numeric:tabular-nums}
+.nv .nx-mo i{position:absolute;left:0;top:0;padding-right:8px;background:var(--bg);font-style:normal}
+.nv .nx-mo i+i{animation:nvE .15s var(--a) both}
+.nv .nx-mp{position:relative;display:flex;gap:2px;height:36px;margin-top:5px}
+.nv .nx-mp span{display:grid;place-items:center}
+.nv .nx-mp span:first-child{border-radius:10px 0 0 10px}.nv .nx-mp span:nth-child(3){border-radius:0 10px 10px 0}
+.nv .nx-mp u{position:absolute;left:97%;top:-4px;width:4px;height:44px;margin-left:-2px;border-radius:4px;background:#1c4587;box-shadow:0 0 0 2px #fff;animation:nvMp 4.200s 2.100s backwards linear}
+.nv .nx-mp u::after{content:"";position:absolute;left:-7px;bottom:-7px;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#1c4587;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.nv .nx-v3 .nx-dito{position:absolute;left:18px;bottom:122px;width:44px;height:44px;border-radius:50%;background:rgba(21,36,59,.34);box-shadow:0 0 0 2px rgba(255,255,255,.75);opacity:0;animation:nvD 1.500s .700s}
 .nv .nx-qr{height:264px;overflow:hidden}
 .nv .nx-ri{position:absolute;left:50%;bottom:20px;padding:0 14px;border-radius:99px;background:#fff;color:var(--brand);font-size:15px;line-height:32px;box-shadow:0 3px 10px rgba(20,50,90,.3);transform:translateX(-50%)}
 .nv .nx-po{position:absolute;inset:0;padding:8px 12px;border-radius:18px;background:#14397a;color:#fff;animation:nvPo .55s 1.900s both cubic-bezier(.3,.8,.3,1)}
@@ -257,9 +280,9 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-po span svg{height:52px;width:62px}
 .nv .nx-po span:nth-child(4){animation:nvN2 .5s 4.200s}
 .nv .nx-qr .nx-sc[data-p]{position:absolute;inset:0;border-radius:18px;transform-origin:17% 78%;animation:nvPg .6s 4.600s both cubic-bezier(.3,.8,.3,1)}
-.nv .nx-v3 .nx-dito,.nv .nx-n1 .nx-dito,.nv .nx-n3 .nx-dito{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(21,36,59,.34);box-shadow:0 0 0 2px rgba(255,255,255,.75);opacity:0;animation:nvD 1.500s .700s}
-.nv .nx-v3 .nx-dito{left:calc(50% - 22px);bottom:14px}
-.nv .nx-v3 .nx-d2{left:calc(17% - 18px);bottom:34px;animation-delay:3.300s}
+.nv .nx-v4 .nx-dito,.nv .nx-n1 .nx-dito,.nv .nx-n3 .nx-dito{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(21,36,59,.34);box-shadow:0 0 0 2px rgba(255,255,255,.75);opacity:0;animation:nvD 1.500s .700s}
+.nv .nx-v4 .nx-dito{left:calc(50% - 22px);bottom:14px}
+.nv .nx-v4 .nx-d2{left:calc(17% - 18px);bottom:34px;animation-delay:3.300s}
 /* ===== le notifiche ===== */
 .nv .nx-ac{height:226px;overflow:hidden}
 .nv .nx-ho{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;justify-items:center;align-content:center;border-radius:18px;background:linear-gradient(#8ec5e8,#dcefe6)}
@@ -297,6 +320,8 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 @keyframes nvPo{from{transform:translateY(105%)}}
 @keyframes nvPg{from{transform:scale(.12);opacity:0}30%{opacity:1}}
 @keyframes nvN2{40%{background:#5d86c4;box-shadow:0 0 0 4px #f6cd55}}
+@keyframes nvMb{from{grid-template-rows:0fr;opacity:0}}
+@keyframes nvMp{from{left:3%}}
 @keyframes nvVia{from{opacity:1}}
 @keyframes nvSw{from{background:#aebdcb}}
 @keyframes nvB0{from{transform:none}}
