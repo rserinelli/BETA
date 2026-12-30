@@ -3987,13 +3987,16 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // ===== L'UNICA RIGA DA CAMBIARE: l'indirizzo /exec dello script (Distribuisci → Gestisci distribuzioni) =====
   var URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyNjL0yFWN_iHiz0YbMchoD4SJ9xIbyghddOe8wHS1s3OrwGUFH71-RLOc0TSv-uD7j/exec';
 
-  // v12.35: APP DI PROVA. In rserinelli.github.io/BETA/ la stessa pagina usa lo script di prova, tiene il login separato
-  // dall'app vera (chiavi del telefono con «beta_» davanti) e mostra la striscia «PROVA».
-  var IN_PROVA = /\/BETA\//i.test(location.pathname);
+  // v14.54: L'APP VERA È SOLO AGLI INDIRIZZI DI QUESTO ELENCO. Ovunque altro (BETA su GitHub, BETA su Firebase, copie, anteprime) è PROVA:
+  // script TEST e striscia «PROVA». Quando l'app vera cambia casa si aggiunge qui il suo indirizzo nuovo.
+  var CASE_VERE = ['rserinelli.github.io/APP-4A/'];
+  var IN_PROVA = !CASE_VERE.some(function (c) { return location.protocol === 'https:' && (location.host + location.pathname).toLowerCase().indexOf(c.toLowerCase()) === 0; });
+  // Le chiavi «beta_» servono solo su GitHub, dove BETA e APP-4A hanno la stessa memoria del telefono. Un sito suo ha la memoria sua.
+  var PRE_CHIAVI = IN_PROVA && location.hostname === 'rserinelli.github.io' ? 'beta_' : '';
   var URL_SCRIPT_PROVA = 'https://script.google.com/macros/s/AKfycbzt6QFqc0h60vhrbD1vay_4-0pCyFjX1RAwmtg1QcTqnU7LbpZlvsJEhf-ZgGRcbhlGeg/exec';   // copia «App 4a primaria – TEST» (27/11)
   if (IN_PROVA) {
     URL_SCRIPT = URL_SCRIPT_PROVA;
-    try { ['getItem', 'setItem', 'removeItem'].forEach(function (f) { var o = Storage.prototype[f]; Storage.prototype[f] = function (k) { var a = [].slice.call(arguments); a[0] = 'beta_' + k; return o.apply(this, a); }; }); } catch (e) {}
+    if (PRE_CHIAVI) try { ['getItem', 'setItem', 'removeItem'].forEach(function (f) { var o = Storage.prototype[f]; Storage.prototype[f] = function (k) { var a = [].slice.call(arguments); a[0] = PRE_CHIAVI + k; return o.apply(this, a); }; }); } catch (e) {}
     setTimeout(function () { var x = document.createElement('div'); x.className = 'prova-striscia'; x.textContent = 'PROVA'; document.body.appendChild(x); }, 0);
   }
   var CHIAVE_TOKEN = 'app4a_sessione', CHIAVE_EMAIL = 'app4a_email';
@@ -4314,7 +4317,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.53', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.54', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -10397,7 +10400,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   function foglioNotifBloccate() {
     var x = foglioFile([el('h3', { testo: 'Notifiche bloccate' }),
       el('p', { testo: IS_IOS ? 'Le hai bloccate per questa app. Per riattivarle: Impostazioni → Notifiche → 4a primaria → Consenti notifiche. Poi tocca di nuovo l’interruttore.'
-        : 'Le hai bloccate per questa app. Per riattivarle: impostazioni del telefono → App → Chrome (o 4a primaria) → Notifiche, e consenti quelle di rserinelli.github.io. Poi tocca di nuovo l’interruttore.' }),
+        : 'Le hai bloccate per questa app. Per riattivarle: impostazioni del telefono → App → Chrome (o 4a primaria) → Notifiche, e consenti quelle di ' + location.hostname + '. Poi tocca di nuovo l’interruttore.' }),
       el('button', { type: 'button', classe: 'btn btn-primario', testo: 'Ho capito', onclick: function () { x.chiudi(); } })]);
   }
   /** Il "?" accanto all'interruttore: cosa arriva e quando (genitori al tu, maestra al Lei). */
@@ -11190,7 +11193,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   }
   function presepeDimentica() {                                            // chi esce non lascia nomi e punteggi nel telefono
     PRESEPE.dati = null; PRESEPE.arrivo = 0; PRESEPE.di = ''; PRESEPE.provata = 0; PRESEPE.chiede = null;
-    try { Object.keys(localStorage).forEach(function (k) { if (IN_PROVA) { if (k.indexOf('beta_') !== 0) return; k = k.slice(5); } if (k.indexOf('app4a_pvcopia_') === 0) localStorage.removeItem(k); }); } catch (e) {}
+    try { Object.keys(localStorage).forEach(function (k) { if (PRE_CHIAVI) { if (k.indexOf(PRE_CHIAVI) !== 0) return; k = k.slice(PRE_CHIAVI.length); } if (k.indexOf('app4a_pvcopia_') === 0) localStorage.removeItem(k); }); } catch (e) {}
   }
   function presepeCopia() {                                                // { q: quando, r: risposta } oppure null
     try {
@@ -16310,7 +16313,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return pezzi.join('\n\n');
   }
   // v13.17: le parole per la maestra, ricordate su questo telefono: { <id sondaggio>: { per, et, frase, t } } (al massimo 30 sondaggi)
-  var CHIAVE_PAROLE = (/\/BETA\//i.test(location.pathname) ? 'beta_' : '') + 'app4a_parole_maestra';
+  var CHIAVE_PAROLE = PRE_CHIAVI + 'app4a_parole_maestra';
   function sdParole(id, nuove) {
     var tutte = {};
     try { tutte = JSON.parse(localStorage.getItem(CHIAVE_PAROLE) || '{}') || {}; } catch (e) {}

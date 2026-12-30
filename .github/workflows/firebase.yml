@@ -1,0 +1,32 @@
+# A ogni caricamento su main pubblica la BETA su Firebase Hosting (sito app-4a-beta). Nessuna chiave: Google riconosce questo repository.
+name: Pubblica la BETA su Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: firebase-beta
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepara e controlla (solo script TEST)
+        run: node firebase/prepara.mjs
+      - name: Strumento di Firebase
+        run: npm install --global --no-audit --no-fund firebase-tools@16.0.1
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: app-4a-notifiche
+          workload_identity_provider: projects/175752538302/locations/global/workloadIdentityPools/github/providers/beta
+          service_account: pubblica-beta@app-4a-notifiche.iam.gserviceaccount.com
+      - name: Pubblica
+        run: firebase deploy --only hosting --project app-4a-notifiche --non-interactive
+      - name: Controlla il sito pubblicato
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 "https://app-4a-beta.web.app/?c=$GITHUB_RUN_ID" -o online.html
+          cmp online.html dist/index.html && echo "✓ online c'è la pagina giusta"
