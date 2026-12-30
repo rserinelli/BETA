@@ -506,7 +506,7 @@ const VERSO=116,nelCielo=(az,alt)=>{const d=((az-VERSO+540)%360)-180;if(Math.abs
 /* il disco è quello di Presepe Ville (Rossana, 24/12, 04:16; immagine fatta da presepe.html, 13.57); la fase è quella vera di oggi: crescente a destra, calante a sinistra */
 const discoLuna=(e,r,inc=18)=>{const cala=e>180,a=cala?360-e:e,rx=(r*Math.abs(Math.cos(a*Math.PI/180))).toFixed(2),pi=(1-Math.cos(e*Math.PI/180))/2;return `<circle r="${r*.98}" fill="#fbeab4"/><image href="scuola/img/luna.webp" x="${-r*1.02}" y="${-r*1.02}" width="${r*2.04}" height="${r*2.04}"/>${inc?'':`<circle class="velo" r="${r*1.01}" fill="#fff"/>`}${pi>.985?'':`<path transform="rotate(${cala?-inc:inc})${cala?' scale(-1 1)':''}" d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}A${rx} ${r} 0 0 ${a>90?1:0} 0 ${-r}Z" style="fill:var(--lom,#161f55);stroke:var(--lom,#161f55)" stroke-width="${(r*.03).toFixed(2)}" opacity="${inc?.94:.97}"/>`}`};
 let GG='2026-10-12',PROVA=0;
-/* 14.39 (Rossana, 30/12, 06:47): il tempo e' quello del posto dove si trova la classe. Nelle gite [latitudine, longitudine, scritta]; '' = la scuola. Un posto nuovo si aggiunge qui */
+/* 14.40 (Rossana, 30/12, 06:47): il tempo e' quello del posto dove si trova la classe. Nelle gite [latitudine, longitudine, scritta]; '' = la scuola. Un posto nuovo si aggiunge qui */
 const LUOGHI={'':[41.9648,12.4064],frascati:[41.8083,12.6804,'a Frascati'],perugia:[43.1122,12.3888,'a Perugia'],metaponto:[40.3830,16.8090,'a Metaponto'],matera:[40.6664,16.6043,'a Matera'],policoro:[40.2127,16.6780,'a Policoro']};
 let QUI=LUOGHI[''];
 /* dove si trova la classe nel giorno g all'ora h; in viaggio vale il posto piu' vicino: prima meta' quello da cui si parte, seconda meta' quello dove si arriva */
