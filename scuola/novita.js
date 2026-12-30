@@ -13,10 +13,10 @@ const sett=()=>['lun','mar','mer','gio','ven','sab','dom'].map((g,i)=>`<div clas
 const PROG=[['12:30','Uscita senza mensa'],['13:00','Uscita con mensa'],['16:00','Rientro già vestiti'],['16:30','Spettacolo']];
 const CALENDARIO=[
  {t:6000,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il cerchietto: una cosa da fare. Senza cerchietto: un appuntamento.',
-  v:()=>`<div class="nv-q">${riga(...TOR,'',0)+riga(...MOD,'',1)+riga(...CAP,'',2)}</div>`},
+  v:()=>`<div class="nv-q"><h3>Appuntamento</h3>${riga(...TOR,'',0)}<h3 class="nx-h">Da fare</h3>${riga(...MOD,'',1)+riga(...CAP,'',2)}</div>`},
  {t:7500,h:'Fatto? Tocca il cerchietto',ps:'La spunta è solo vostra: ognuno ha le sue. È un promemoria, gli altri non la vedono.',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
   v:()=>`<div class="nv-q"><h3>Da fare</h3>${riga(...CAP,'b')}${riga(...MOD,'a')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola: modulo</div><i class="nx-dito"></i></div>`},
- {t:7500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne le cose da fare e mette in grigio l'appuntamento. Se cambiate idea, tornano.",
+ {t:8500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne tutte le cose da fare di quell'evento. L'appuntamento resta, in grigio. Se cambiate idea, tutto torna.",
   v:()=>`<div class="nv-q">${riga('apr',14,'Campo Scuola',B,0,'gita')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola · non aderiamo</div><div class="nx-g">${riga('gen',11,'Campo Scuola: modulo',B,1)}<div class="nx-no"><b>Non aderiamo</b></div>${riga('gen',20,'Campo Scuola: caparra',R,1)}</div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Tanti orari, un appuntamento solo',p:'Toccate la giornata: dentro trovate tutto il programma, ora per ora.',
   v:()=>`<div class="nv-q"><div class="nx-r" style="--c:${B}"><span class="nx-d">gio<b>17</b></span><div class="nx-ev">Spettacolo di Natale<div class="nx-ap"><div>${PROG.map((x,i)=>`<div class="nx-pg" style="--i:${i}">${x[0]}<i></i><span>${x[1]}</span></div>`).join('')}</div></div></div></div><i class="nx-dito"></i></div>`},
@@ -92,7 +92,7 @@ const inter=(n,i)=>`<div class="nx-in" style="--i:${i}"><span class="nx-cm">${cm
 const NOTIFICHE=[
  {t:7500,h:'Si accendono con un tocco',p:"Qui, nelle Impostazioni. Su iPhone aprite l'app dalla sua icona, non da Safari.",
   v:()=>`<div class="nv-q nx-ac"><div class="nx-ho">${'<i></i>'.repeat(5)}<span><img src="${STEMMA}" alt="">4a</span>${'<i></i>'.repeat(2)}</div><div class="nx-im"><h3>Notifiche su questo telefono</h3>${inter('Colloqui',0)}${inter('Dalla rappresentante',1)}</div><i class="nx-dito"></i><i class="nx-dito nx-d2"></i><i class="nx-dito nx-d3"></i></div>`},
- {t:7000,h:'Che cosa arriva',ps:'Avvisi, documenti e appuntamenti mandati dalla rappresentante.',p:'I vostri colloqui e quello che manda la rappresentante.',
+ {t:8500,h:'Che cosa arriva',ps:'Le notifiche delle informazioni che la rappresentante sceglie di inviarvi.',p:'<span class="nx-el">Le notifiche dei vostri colloqui</span><span class="nx-el">Le notifiche delle informazioni che la rappresentante sceglie di inviarvi</span>',
   v:()=>`<div class="nv-q nx-bl">${ntf('Colloquio tra 30 minuti','Alle 16:30, a scuola',0)+ntf('Nuovo documento','Orario del campo scuola',1)+ntf('Nuovo appuntamento','Riunione · gio 14 gennaio',2)+ntf('Manca il tuo voto','Quando fare la festa?',3)}</div>`},
  {t:7500,h:'Un tocco e siete lì',p:"L'app si apre sulla pagina giusta: niente da cercare.",a:'Ho capito',
   v:()=>`<div class="nv-q nx-bl nx-ap2">${ntf('Nuovo documento','Orario del campo scuola')}<div class="nx-pa"><h3><img src="${DOCU}" alt="">Documenti</h3><div class="nx-do nx-qi"><b>27<small>dic</small></b>Orario del campo scuola</div><div class="nx-do"><b>17<small>dic</small></b>Vacanze di Natale</div><div class="nx-do"><b>10<small>dic</small></b>Consiglio di classe</div></div><i class="nx-dito"></i></div>`}];
@@ -170,6 +170,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv h3{margin:0;font-size:18px;font-weight:800;line-height:30px}
 /* 1 */
 .nv .nx-s1 .nx-ck{animation:nvP .7s calc(.3s + var(--i)*.35s) 2}
+.nv .nx-s1 .nx-h{margin-top:10px}
 /* 2 */
 .nv .nx-s2 .nv-q{height:220px}
 .nv .nx-s2 .nx-a{position:absolute;left:12px;right:12px;top:42px;opacity:0;animation:nvA 3.3s}
@@ -306,6 +307,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-bl{padding:14px 10px;background:linear-gradient(#17335c,#3c6f9f 55%,#d99a63)}
 .nv .nx-nt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px 9px 10px;border-radius:16px;background:rgba(255,255,255,.95);font-size:14.500px;line-height:1.300;color:#34465c;animation:nvCa .5s calc(.4s + var(--i)*.900s) both cubic-bezier(.2,1.200,.4,1)}
 .nv .nx-nt:first-child{animation:none}   /* mentre si legge il riquadro non è vuoto */
+.nv .nx-el{display:block;position:relative;padding-left:18px}.nv .nx-el+.nx-el{margin-top:4px}.nv .nx-el::before{content:'';position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:#e9a51c}
 .nv .nx-nt+.nx-nt{margin-top:8px}
 .nv .nx-nt b{display:block;font-size:15.500px;color:var(--ink)}
 .nv .nx-nt img{width:38px;height:38px;object-fit:contain}
