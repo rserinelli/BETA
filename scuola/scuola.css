@@ -39,6 +39,10 @@
 .sv-q .din{transform-box:fill-box;transform-origin:50% 0}
 .sv-q .din.va{animation:sv-din 1.8s ease-out}
 .sv-q .nuv{animation:sv-nuv 60s linear infinite}
+/* 14.46: poco nuvoloso, più nuvole e una che passa davanti al sole */
+.sv-q .nupo{opacity:var(--np,0);transition:opacity .8s}
+.sv-q .nuso{transform:translate(var(--sx),var(--sy))}.sv-q .nuso path{animation:sv-nuso 26s ease-in-out infinite alternate}
+@keyframes sv-nuso{from{transform:translate(30px,-8px)}to{transform:translate(-22px,-6px)}}
 .sv-q .stella{animation:sv-tre 1.6s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
 .sv-q .corre{animation:sv-corre var(--t,12s) linear infinite}
 .sv-q .trema{animation:sv-trema .28s ease-in-out infinite alternate}
