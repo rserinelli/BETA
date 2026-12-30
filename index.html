@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.45 BETA · 30 dicembre 2026 (Rossana, 08:33): IL SOLE VELATO col nuvoloso (scuola/scuola.js, lo stesso file dell'app vera 14.44). -->
 <!-- pagina 14.43 BETA · 30 dicembre 2026 (Rossana, 08:17): una schermata in più in «La scuola è viva», «Che tempo farà?» (scuola/novita.js, lo stesso file dell'app vera 14.42). -->
 <!-- pagina 14.41 BETA · 30 dicembre 2026 (Rossana, 07:46: «bellissimo»): IL PULSANTE DEL METEO IN HOME: un tocco e la giornata corre da adesso a mezzanotte con le previsioni (dopo le 17 fino alla mezzanotte di domani); pausa con un altro tocco, la barra si chiude da sola; quando il tempo è di un altro posto (gite) è scritto in arancio con il nome del posto, anche sotto il saluto. Solo scuola/scuola.js e scuola/scuola.css. Script invariato. Per tornare indietro: 55d95e6 -->
 <!-- pagina 14.40 BETA · 30 dicembre 2026 (Rossana, 06:47): IL METEO DEL POSTO DELLA GITA: nei giorni di gita cielo, pioggia, suoni e scritta sono quelli di Frascati, Metaponto, Matera, Policoro o Perugia, non quelli della scuola; prima della partenza e dopo il ritorno la scuola. Solo scuola/scuola.js. Script invariato. Per tornare indietro: 3ddc403 -->
@@ -4307,7 +4308,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.43', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.45', SCRIPT_NECESSARIO = '14.28';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
