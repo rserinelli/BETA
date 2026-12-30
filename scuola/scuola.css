@@ -457,3 +457,13 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 @media(min-width:900px){.home-n4>.sv-casa .sv-tenda{border-radius:0 0 14px 14px}}
 @media(max-width:350px){.sv-dida2{min-height:62px}.sv-dida2 b{width:68px}.sv-tenda.via .c{font-size:14px;letter-spacing:-.01em}.sv-dida2 small{letter-spacing:-.02em}.sv-dida2 .sv-targa{font-size:13px;padding-right:5px;margin-right:4px}}
 @media(prefers-reduced-motion:reduce){.sv-meteo .raggi,.sv-meteo .nuv,.sv-meteo .gc{animation:none}.sv-tenda,.sv-tenda>div{transition:none}}
+
+/* 14.48: entrata e uscita con i gradi, sotto il saluto */
+.sv-due{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 0;padding:0;border:0;background:none;font:inherit;text-align:left;color:#1c4587;cursor:pointer}
+.sv-due em{flex:none;font-size:14px;font-style:normal;font-weight:800}
+.sv-due span{flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:44px;padding:0 9px 0 6px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px #d5e3ef;color:#44566c;font-size:14px;font-weight:700;white-space:nowrap}
+.sv-due i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px}.sv-due svg{width:24px;height:24px}
+.sv-due b{margin-left:auto;color:#1c4587;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.sv-due .via,.sv-due .via b{color:#b84a00}
+@media(min-width:700px){.sv-due{max-width:420px}}
+@media(max-width:350px){.sv-due{gap:6px}.sv-due em{font-size:12px}.sv-due span{gap:4px;padding:0 6px 0 4px;font-size:12px}.sv-due i{width:28px;height:28px}.sv-due b{font-size:16px}}

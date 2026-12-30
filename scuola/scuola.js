@@ -879,6 +879,7 @@ const nomeL=po=>LUOGHI[po][2].slice(2),TARGA=po=>`<span class="sv-targa"><svg vi
 const meteoGiusto=()=>{if(TEMPO.value)return TEMPO.value;const po=postoDi(G,ORA);if(PROVA){const s=SCENE_[MENU.value];if(s&&s[3])return s[3];if(!po)return ''}return (meteoVale(po)||{}).m||''};
 function ridisegna(){if(GIRO)return;if(!PROVA)[G,ORA]=adesso();const mt=meteoGiusto(),cambia=mt!=METEO;METEO=mt;if(cambia)temporale();orologi();const m=Q1.mostra(G,ORA),s=CASA.nextElementSibling&&CASA.nextElementSibling.querySelector('small'),x=meteoT(G,ORA);icona();
  if(s&&CASA.isConnected){const po=x&&postoDi(G,ORA),t=`${Maiu(lungo(G))}, ${oraT(ORA)} · ${x&&!po?x+' · ':''}${m.tx}`;s.textContent=t;if(po){s.append(' ');s.insertAdjacentHTML('beforeend',`<span class="sv-fuori">${TARGA(po)} ${x}</span>`)}}
+ riga();
  if(m.tx!=ultimo){if(ultimo&&!PROVA&&CASA.isConnected&&!document.hidden&&['Si entra!','Intervallo!','Si esce!'].includes(m.tx)){SUONI.campana();rintocca()}ultimo=m.tx}
  if(Q2&&Q2.g==G&&Q2.el.isConnected&&!PROVA)giornoQ2(G)}
 /* il tempo vero sopra la scuola e, nei giorni di gita, nel posto della gita: Open-Meteo, solo le coordinate del posto. Mai aspettarlo: vale l'ultimo (fino a 3 ore), se no il tempo di stagione. Mai neve finta */
@@ -886,11 +887,11 @@ function ridisegna(){if(GIRO)return;if(!PROVA)[G,ORA]=adesso();const mt=meteoGiu
 const METEO_DI=c=>c<=1?'sole':c==2?'poco':c==3?'nuvole':c==45||c==48?'nebbia':c>=95?'temporale':c>=71&&c<=77||c==85||c==86?'neve':[51,53,55,56,61,66,80].includes(c)?'pioggerella':c>=51?'pioggia':'';
 const chiaveM=po=>'app4a_meteo'+(po?'_'+po:'');
 function meteoVale(po=''){try{const m=JSON.parse(leggiL(chiaveM(po))||'null');return m&&Date.now()-m.t<108e5?m:null}catch(e){return null}}
-const meteoVolo={};
+const meteoVolo={},meteoNo={};
 /* nei giorni di gita si chiede anche il tempo del posto, gia' dalla mattina: all'arrivo e' pronto */
 function meteo(){if(meteoGiusto()!=METEO)ridisegna();if(document.hidden||navigator.onLine===false)return;const gg=ORA>=SERA?[G,domani(G)]:[G];for(const po of new Set(['',...gg.flatMap(g=>(evDi(g)?.w||[]).map(w=>w[2][0]=='luogo'&&LUOGHI[w[2][1].d]?w[2][1].d:''))]))meteoChiedi(po)}
 function meteoChiedi(po){const m=meteoVale(po);if(meteoVolo[po]||m&&Date.now()-m.t<9e5)return;meteoVolo[po]=1;const ab=new AbortController(),t=setTimeout(()=>ab.abort(),8000),[la,lo]=LUOGHI[po];
- fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code&hourly=weather_code,temperature_2m&forecast_days=2&timezone=Europe%2FRome`,{signal:ab.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j&&j.current&&j.current.weather_code;if(typeof c!='number')throw 0;const H=j.hourly||{};scriviL(chiaveM(po),JSON.stringify({m:METEO_DI(c),t:Date.now(),da:(H.time||[])[0]?.slice(0,10),ore:(H.weather_code||[]).map(c=>typeof c=='number'?METEO_DI(c):''),gradi:H.temperature_2m||[]}));icona(1);if(GIRO)barraF(GIRO);if(meteoGiusto()!=METEO)ridisegna();return 6e4}).catch(()=>9e5).then(q=>{clearTimeout(t);setTimeout(()=>{meteoVolo[po]=0},q)})}
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code&hourly=weather_code,temperature_2m&forecast_days=2&timezone=Europe%2FRome`,{signal:ab.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j&&j.current&&j.current.weather_code;if(typeof c!='number')throw 0;const H=j.hourly||{};scriviL(chiaveM(po),JSON.stringify({m:METEO_DI(c),t:Date.now(),da:(H.time||[])[0]?.slice(0,10),ore:(H.weather_code||[]).map(c=>typeof c=='number'?METEO_DI(c):''),gradi:H.temperature_2m||[]}));meteoNo[po]=0;icona(1);if(GIRO)barraF(GIRO);if(meteoGiusto()!=METEO)ridisegna();else riga();return 6e4}).catch(()=>{meteoNo[po]=1;riga();return 9e5}).then(q=>{clearTimeout(t);setTimeout(()=>{meteoVolo[po]=0},q)})}
 /* ===== 13.85: toccando un ricordo si apre la scena di quel giorno (Rossana, 24/12, 20:58: «clicco sopra e non vedo nulla») =====
    Stesso ordine di RIC: [ora, scena, com'è fatta, scritta]. Niente meteo: vale il tempo di stagione */
 const RIC_SCENE=[[8.8,'luogo',{d:'ponte'},'Il ponte d’onore: benvenuti!'],[11.2,'atrio',{ev:'nonni'},'I nonni in cortile con i bambini'],[11.2,'luogo',{d:'cappella'},'Tutti insieme in cappella, a inizio anno'],[12,'luogo',{d:'perugia'},'Tutti davanti alla Fontana Maggiore'],[11,'luogo',{d:'planetario'},'Sotto le stelle, con il naso all’insù'],[9.2,'atrio',{ev:'foto'},'Sorridete! La foto di Natale'],[14.4,'teatro',{t:'gian'},'A teatro: il Natale di Gian Burrasca'],[17.3,'atrio',{ev:'mercatini'},'I mercatini di Natale'],[16.8,'teatro',{t:'natale',genitori:1},'Sul palco, davanti a tutti'],[17.4,'palestra',{co:'ritmica'},'La lezione aperta, in palestra'],[11,'luogo',{d:'frascati'},'Esperimenti di fisica, che capelli!'],[11,'luogo',{d:'matera'},'A Matera, tra i Sassi'],[12.3,'atrio',{ev:'fine'},'Ultimo giorno: evviva!']];
@@ -1002,6 +1003,20 @@ function filmTocco(){if(fV){pausaF();return}clearTimeout(fK);sveglia();const nuo
  tendaF(true);if(fermo){icona(1);fraF(8000);return}
  fV=true;icona(1);const io=++fN;fP=passiF(GIRO.x);fA=0;caricaF(fP,io);fU=performance.now();fR=requestAnimationFrame(passoF)}
 FM.onclick=filmTocco;
+/* ===== 14.48 (Rossana, 30/12, 08:53 e 08:59): ENTRATA E USCITA CON I GRADI, sotto il saluto. Dalle 17 della sera prima «Domani», poi «Oggi»; dopo l'entrata resta l'uscita.
+   Solo per i giorni di scuola; nei giorni di gita, al posto dell'uscita, il posto (in arancio). Un tocco apre il film */
+const RIGA=document.createElement('button');RIGA.type='button';RIGA.className='sv-due';RIGA.onclick=()=>{if(!fV)filmTocco()};let rigaU='';
+const scuolaDi=g=>g>=ANNO.da&&g<=ANNO.a&&!chiusoDi(g)&&!FESTE(g)&&dt(g).getDay()%6!=0;
+function momentiR(){const dom=ORA>=SERA,g=dom?domani(G):G;if(!scuolaDi(g))return null;const w=evDi(g)?.w||[],v=w.find(x=>x[2][0]=='luogo'&&LUOGHI[x[2][1].d]),pa=w.find(x=>x[2][1].ev=='partenza'),en=pa?pa[0]:8.25,us=ESCE[g]||Math.max(...(PROVA?ES_LEZ:LEZ).map(x=>x[1])),l=[];
+ if((dom||ORA<(pa?pa[1]:8.5))&&!(v&&postoDi(g,en)))l.push({n:'Entrata',h:en});
+ if(v){if(dom||ORA<v[1])l.push({n:nomeL(v[2][1].d),h:Math.min(Math.max((v[0]+v[1])/2,10),16),po:v[2][1].d})}else if(dom||ORA<us)l.push({n:'Uscita',h:us});
+ return l.length?{dom,l}:null}
+function riga(){if(GIRO)return;const sal=CASA.isConnected&&CASA.nextElementSibling;if(!sal)return;const r=momentiR(),f=nuovoF();let h='',a='';
+ if(r){const q=r.l.map(m=>({...m,p:previsto(f,Math.max(m.h+(r.dom?24:0),f.da))}));
+  /* mentre il tempo arriva il posto è già tenuto, così la Home non salta; se non si riesce a sapere, niente riga */
+  if(!q.some(m=>!m.p&&(meteoNo[m.po||'']||navigator.onLine===false||PROVA||TEMPO.value))){h=`<em>${r.dom?'Domani':'Oggi'}</em>`+q.map(m=>{const k=m.p?.m||'';return `<span class="${m.po?'via':''}"><i style="background:${TINTE[k]}">${MI[k]?`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${MI[k]}</svg>`:''}</i>${m.n}<b>${m.p&&m.p.c!=null?m.p.c+'°':''}</b></span>`}).join('');
+   a=(r.dom?'Domani':'Oggi')+': '+q.map(m=>m.n.toLowerCase()+(m.p?' '+(m.p.c!=null?m.p.c+' gradi, ':'')+(m.p.m=='sole'?'sereno':MTX[m.p.m]||''):'')).join('; ')+'. Guarda la giornata'}}
+ if(!h){RIGA.remove();rigaU='';return}if(h!=rigaU){rigaU=h;RIGA.innerHTML=h;RIGA.setAttribute('aria-label',a)}if(RIGA.parentNode!=sal)sal.append(RIGA)}
 /* col film aperto un tocco sulla scena fa pausa o continua; i ricordi si aprono a film chiuso */
 CASA.firstElementChild.addEventListener('click',e=>{if(GIRO){e.stopImmediatePropagation();e.preventDefault();filmTocco()}},true);
 FC.oninput=()=>{if(!GIRO)return;if(fV)pausaF();mostraF(+FC.value);fraF(5000)};
