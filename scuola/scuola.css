@@ -435,6 +435,11 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 .sv-meteo .raggi{animation:sv-rg 40s linear infinite}@keyframes sv-rg{to{transform:rotate(1turn)}}
 .sv-meteo .nuv{animation:sv-nu 5s ease-in-out infinite alternate}@keyframes sv-nu{to{transform:translateX(2.500px)}}
 .sv-meteo .gc{animation:sv-gc 1.100s linear infinite}.sv-meteo .gc:nth-of-type(2){animation-delay:-.4s}.sv-meteo .gc:nth-of-type(3){animation-delay:-.75s}@keyframes sv-gc{from{transform:translate(1px,-3px);opacity:0}30%{opacity:1}to{transform:translate(-1.500px,5px);opacity:0}}
+/* 14.60: il tasto della velocità, accanto al pulsante del meteo, solo col film aperto */
+.sv-vel{position:absolute;left:58px;bottom:5px;min-width:52px;height:46px;padding:0;border:0;background:none;display:none;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sv-vel span{min-width:46px;box-sizing:border-box;padding:0 9px;border-radius:15px;background:rgba(255,255,255,.94);color:#1c4587;font:800 15px/30px Nunito,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(20,30,50,.45)}
+.sv-casa.film .sv-vel{display:grid}.sv-vel:focus-visible{outline:3px solid #1f5f99;outline-offset:1px;border-radius:15px}
+@media(prefers-reduced-motion:reduce){.sv-casa.film .sv-vel{display:none}}
 .sv-casa.film .sv-apri{display:none}
 .sv-tenda{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff}.sv-tenda.su{grid-template-rows:1fr}.sv-tenda.secca{transition:none}
 .sv-tenda>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .35s}.sv-tenda.su>div{visibility:visible}

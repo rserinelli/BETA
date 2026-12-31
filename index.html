@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- pagina 14.53 BETA · 30 dicembre 2026 (Rossana, 10:35-10:43): nelle «Novità!» ogni riga porta al suo «?», che si agita: «La scuola è viva» a quello delle Impostazioni, «Accendi le notifiche» a quello delle notifiche; testi delle schermate: che cosa arriva con le notifiche, «Appuntamento» e «Da fare» nel calendario, «Non aderiamo». index.html e scuola/novita.js. «Novità!» non cambia. Script invariato. -->
 <!-- pagina 14.51 BETA · 30 dicembre 2026 (Rossana, 10:14 e 10:19): GESTIONE ACCESSI, ORDINE PER ULTIMO ACCESSO: in «Tutti gli accessi» le pillole «Per alunno» (come prima) e «Ultimo accesso», famiglie, scuola e ospiti insieme. Solo index.html. «Novità!» non cambia. Script invariato. -->
+<!-- pagina 14.60 BETA · 31 dicembre 2026 (Rossana, 17:51): L'ANIMAZIONE DEL METEO A VELOCITÀ COSTANTE, col tasto 1× / 1,5× / 2× (scuola/scuola.js, scuola/scuola.css). -->
 <!-- pagina 14.58 BETA · 31 dicembre 2026 (Rossana, 17:44): I FUOCHI DI CAPODANNO solo da mezzanotte alle 2 dell'1 gennaio (scuola/scuola.js). -->
 <!-- pagina 14.57 BETA · 31 dicembre 2026 (Rossana, 13:59): IL METEO DI GOOGLE, chiesto dallo script una volta per tutti; «pioggia in arrivo» quando adesso non piove ma sta per piovere (scuola/scuola.js, script 14.57). -->
 <!-- pagina 14.49 BETA · 30 dicembre 2026 (Rossana, 08:59): ENTRATA E USCITA CON I GRADI sotto il saluto (scuola/scuola.js e scuola/scuola.css, gli stessi file dell'app vera 14.48). -->
@@ -4319,7 +4320,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.58', SCRIPT_NECESSARIO = '14.57';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.60', SCRIPT_NECESSARIO = '14.57';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }

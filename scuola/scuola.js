@@ -987,12 +987,15 @@ function mostraF(x){const f=GIRO,y=Math.min(x,f.a-.01),g=giornoF(f,y),h=oraF(y),
  fq('.o').textContent=x>=f.a?'24:00':oraT(h);fq('em').textContent=y>=24?'domani':'';fq('.c').textContent=tx;FB.classList.toggle('via',!!po);
  fq('small').innerHTML=po?TARGA(po):'';fq('small').append(mt?Maiu(mt)+gr:'');
  fq('.sv-ago').style.left=percF(f,x);FC.value=x;FC.setAttribute('aria-valuetext',[y>=24?'domani':'',oraT(h),tx,mt+(po?' '+LUOGHI[po][2]:'')].filter(Boolean).join(', '))}
-/* il film a passi di 5 minuti, ognuno con i suoi secondi: piano nei momenti della scuola, all'alba, al tramonto e quando c'è la luna; la notte corre */
+/* 14.60 (Rossana, 31/12, 17:51): VELOCITA' COSTANTE, giorno e notte uguali: ogni ora dura LENTO secondi. Il tasto 1x / 1,5x / 2x la cambia, come nei vocali di WhatsApp; il telefono ricorda la scelta */
+const LENTO=2.5,VELOCI=[1,1.5,2];let VEL=VELOCI.find(v=>v==leggiL('app4a_velFilm'))||1;
+const FQ=document.createElement('button');FQ.type='button';FQ.className='sv-vel';FT.append(FQ);
+const velScrivi=()=>{const t=String(VEL).replace('.',',')+'×';FQ.innerHTML=`<span>${t}</span>`;FQ.setAttribute('aria-label','Velocità '+t+', tocca per cambiarla')};velScrivi();
+FQ.onclick=()=>{VEL=VELOCI[(VELOCI.indexOf(VEL)+1)%VELOCI.length];scriviL('app4a_velFilm',VEL);velScrivi();if(GIRO&&!fV)fraF(5000)};
+/* il film a passi di 5 minuti, tutti lunghi uguali */
 function passiF(da){const f=GIRO,l=[],q=[],mm=METEO;
- try{for(let x=da;x<f.a-1e-6;x+=CINQUE){const g=giornoF(f,x),h=oraF(x);METEO=previsto(f,x)?.m||'';const m=momento(g,h),al=conQui('',()=>altoSole(g,h)),k=m.k+m.tx,vac=m.k=='atrio'&&m.o.gente=='vuoto'&&(m.o.spenta&&h<20&&h>7||chiusoDi(g));
-  let s=h>=22||h<5.75?.02:al>-10&&al<8?.15:.055;if(vac)s*=.6;if(lunaF(f,x))s=.09;
-  let p=q[q.length-1];if(!p||p.k!=k||p.n!=(x>=24))q.push(p={k,n:x>=24,m,i:[]});p.i.push(l.length);l.push({a:x,b:Math.min(f.a,x+CINQUE),s,m,met:METEO})}}finally{METEO=mm}
- for(const p of q){const o=p.m.o,k=p.m.k,t={classe:1.2,mensa:1.9,palestra:2.3,corridoio:1.9,luogo:4.5,viaggio:3,strada:3,teatro:4}[k]||(o.gente=='entrano'||o.gente=='escono'?4:o.gente=='gioco'||o.gente=='motoria'?2.4:o.ev&&!o.gente?3:0);if(t)for(const i of p.i)l[i].s=Math.min(t/p.i.length,1.5)}
+ try{for(let x=da;x<f.a-1e-6;x+=CINQUE){const g=giornoF(f,x),h=oraF(x);METEO=previsto(f,x)?.m||'';const m=momento(g,h),k=m.k+m.tx;
+  let p=q[q.length-1];if(!p||p.k!=k||p.n!=(x>=24))q.push(p={k,n:x>=24,m,i:[]});p.i.push(l.length);l.push({a:x,b:Math.min(f.a,x+CINQUE),s:LENTO*CINQUE,m,met:METEO})}}finally{METEO=mm}
  return l}
 /* le immagini si chiedono solo quando si guarda il film, una scena alla volta nell'ordine in cui arrivano */
 const PRESE={};const presa=u=>PRESE[u]||(PRESE[u]=new Promise(ok=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(ok,ok):ok();i.onerror=ok;i.src=u;PRESE['_'+u]=i}));
@@ -1006,7 +1009,7 @@ function filmChiudi(){if(!GIRO)return;clearTimeout(fK);cancelAnimationFrame(fR);
 const fraF=ms=>{clearTimeout(fK);fK=setTimeout(()=>fD?fraF(ms):filmChiudi(),ms)};
 function pausaF(){fV=false;fN++;cancelAnimationFrame(fR);icona(1);fraF(5000)}
 function passoF(t){if(!fV)return;if(!CASA.isConnected){filmChiudi();return}const d=Math.min(t-fU,120);
- if(d>=66){fU=t;let s=d/1000,x=GIRO.x;const q0=fP.find(q=>x<q.b-1e-7);
+ if(d>=66){fU=t;let s=d/1000*VEL,x=GIRO.x;const q0=fP.find(q=>x<q.b-1e-7);
   /* rete lenta: si aspetta la scena, non più di 4 secondi */
   if(q0&&!q0.sc.ok&&fA<4){fA+=d/1000;fR=requestAnimationFrame(passoF);return}fA=0;
   while(s>0&&x<GIRO.a-1e-6){const p=fP.find(q=>x<q.b-1e-7);if(!p){x=GIRO.a;break}const r=(p.b-x)/CINQUE*p.s;if(r>s){x+=s/p.s*CINQUE;s=0}else{x=p.b;s-=r;const n=fP.find(q=>x<q.b-1e-7);if(n&&!n.sc.ok)break}}
