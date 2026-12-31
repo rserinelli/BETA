@@ -987,8 +987,8 @@ function mostraF(x){const f=GIRO,y=Math.min(x,f.a-.01),g=giornoF(f,y),h=oraF(y),
  fq('.o').textContent=x>=f.a?'24:00':oraT(h);fq('em').textContent=y>=24?'domani':'';fq('.c').textContent=tx;FB.classList.toggle('via',!!po);
  fq('small').innerHTML=po?TARGA(po):'';fq('small').append(mt?Maiu(mt)+gr:'');
  fq('.sv-ago').style.left=percF(f,x);FC.value=x;FC.setAttribute('aria-valuetext',[y>=24?'domani':'',oraT(h),tx,mt+(po?' '+LUOGHI[po][2]:'')].filter(Boolean).join(', '))}
-/* 14.60 (Rossana, 31/12, 17:51): VELOCITA' COSTANTE, giorno e notte uguali: ogni ora dura LENTO secondi. Il tasto 1x / 1,5x / 2x la cambia, come nei vocali di WhatsApp; il telefono ricorda la scelta */
-const LENTO=2.5,VELOCI=[1,1.5,2];let VEL=VELOCI.find(v=>v==leggiL('app4a_velFilm'))||1;
+/* 14.60 (Rossana, 31/12, 17:51): VELOCITA' COSTANTE, giorno e notte uguali: ogni ora dura LENTO secondi. Il tasto 1x / 1,5x / 2x / 3x (18:00) la cambia, come nei vocali di WhatsApp; il telefono ricorda la scelta */
+const LENTO=2.5,VELOCI=[1,1.5,2,3];let VEL=VELOCI.find(v=>v==leggiL('app4a_velFilm'))||1;
 const FQ=document.createElement('button');FQ.type='button';FQ.className='sv-vel';FT.append(FQ);
 const velScrivi=()=>{const t=String(VEL).replace('.',',')+'×';FQ.innerHTML=`<span>${t}</span>`;FQ.setAttribute('aria-label','Velocità '+t+', tocca per cambiarla')};velScrivi();
 FQ.onclick=()=>{VEL=VELOCI[(VELOCI.indexOf(VEL)+1)%VELOCI.length];scriviL('app4a_velFilm',VEL);velScrivi();if(GIRO&&!fV)fraF(5000)};
