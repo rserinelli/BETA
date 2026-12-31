@@ -281,7 +281,8 @@ function atrio(o){const k='s'+(++uid),st=o.st,neve=o.neve,piove=PIOVE(o.met),ev=
  /* luci sull'albero: solo nelle vacanze di Natale e solo col buio (Rossana, 23/12, 23:48) */
  if(ev=='natale'||ev=='capodanno'||ev=='magi')dop=`<g class="luci">${lucine(k)}</g>`;
  if(ev=='natale')g+=`<g ${S}>${[[52,'#d33a2f'],[64,'#3f73b8'],[74,'#7fb95a']].map(([x,c],i)=>`<rect x="${x}" y="${170-i%2*2}" width="10" height="${9+i%2*2}" fill="${c}"/><path d="M${x+5} ${170-i%2*2}v${9+i%2*2}M${x} 175h10" stroke="#ffe28a" stroke-width="1.500"/>`).join('')}</g>`;
- if(ev=='capodanno')dop+=[[90,34,0],[190,26,1],[300,40,2],[140,60,3],[240,56,4],[350,30,5]].map(([x,y,i])=>`<g class="botto" style="--d:${-i*.6}s">${[...Array(12)].map((_,a)=>`<path transform="rotate(${a*30} ${x} ${y})" d="M${x} ${y-7}v-14" stroke="${COL[i]}" stroke-width="2.200" stroke-linecap="round"/>`).join('')}</g>`).join('');
+ /* 14.58 (Rossana, 31/12, 17:44): i fuochi solo la notte tra il 31 e l'1, da mezzanotte alle 2 */
+ if(ev=='capodanno'&&o.botti)dop+=[[90,34,0],[190,26,1],[300,40,2],[140,60,3],[240,56,4],[350,30,5]].map(([x,y,i])=>`<g class="botto" style="--d:${-i*.6}s">${[...Array(12)].map((_,a)=>`<path transform="rotate(${a*30} ${x} ${y})" d="M${x} ${y-7}v-14" stroke="${COL[i]}" stroke-width="2.200" stroke-linecap="round"/>`).join('')}</g>`).join('');
  if(ev=='magi')dop+=`<g class="vola2" style="--t:16s"><path d="M0 44l-70 14l64-22z" fill="url(#al${k})"/><path d="M0 30l3 7 8 .8-6 5 2 8-7-4.500-7 4.500 2-8-6-5 8-.8z" fill="#ffd23c" stroke="#a87410" stroke-width=".8"/></g>`;
  if(ev=='carnevale'){su=festoni();const B_=[['bt1',50,186],['bt2',104,190],['bt3',160,187],['bt1v',218,191],['bt3v',274,187],['bt2v',326,190]];
   g=`<g class="treno">${['bt3v','bt1','bt2v','bt1v','bt3'].map((n,i)=>`<g transform="translate(${46+i*24} 175)"><ellipse rx="9" ry="1.500" fill="#261c18" opacity=".2"/><g class="volta">${film(n,0,0,PRS(175),2.600,-i*.35)}</g></g>`).join('')}</g>`+OMT(372,184)+`<g class="fermi">${adulto(372,184,'#b5506a','',{su:1})}</g>`+B_.map(([n,x,y],i)=>OMT(x,y)+film(n,x,y,PRS(y),[2.900,3.600,3.100][i%3],-i*.55,i==5)).join('')+filanti}
@@ -539,7 +540,7 @@ function momento(g,h){GG=g;const d=new Date(g+'T12:00'),w=d.getDay(),st=stagione
   if(v=='partenza'&&h>=m)return R('strada',{val},'Tutti sul pullman!');if(v=='ritorno'&&h<m)return R('strada',{giu:1,val},'Si scende dal pullman');return R(s[0],s[1],tx)}
  if(e?.c=='gita'&&e.w?.length){const [,b,s,tx]=e.w[e.w.length-1];if(s[1].ev=='ritorno'&&h>=b&&h<16.5&&b>=15.5)return R(s[0],s[1],tx)}
  const bagna=PIOVE(METEO);
- if(c||e?.ev||FESTE(g))return R('atrio',{gente:'vuoto',ev:e?.ev||FESTE(g)||(/natal/i.test(c[2])?'natale':/pasqu/i.test(c[2])?'pasqua':''),spenta:1},e?.ev?e.n:FESTE(g)=='pasqua'?'Buona Pasqua!':c?c[2]:'Buona festa!');
+ if(c||e?.ev||FESTE(g))return R('atrio',{gente:'vuoto',ev:e?.ev||FESTE(g)||(/natal/i.test(c[2])?'natale':/pasqu/i.test(c[2])?'pasqua':''),spenta:1,...(g.slice(5)=='01-01'&&h<2?{botti:1}:{})},e?.ev?e.n:FESTE(g)=='pasqua'?'Buona Pasqua!':c?c[2]:'Buona festa!');
  if(estate)return R('atrio',{gente:'vuoto',spenta:1},'Vacanze: restano solo i gatti');
  if(w==0||w==6)return R('atrio',{gente:'vuoto',spenta:1},h<7||h>=20?'Buonanotte':w==6?'È sabato, si riposa':'È domenica, si riposa');
  const nat=st=='inverno'&&g<'2026-12-24'?{}:{};
