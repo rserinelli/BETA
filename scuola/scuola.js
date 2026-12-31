@@ -877,21 +877,33 @@ const meteoT=(g,h)=>{if(!METEO)return '';QUI=LUOGHI[postoDi(g,h)];if(METEO=='sol
 const nomeL=po=>LUOGHI[po][2].slice(2),TARGA=po=>`<span class="sv-targa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>${nomeL(po)}</span>`;
 /* il tempo da mostrare adesso; dal menu di prova, nei posti delle gite, quello vero di oggi in quel posto */
 const meteoGiusto=()=>{if(TEMPO.value)return TEMPO.value;const po=postoDi(G,ORA);if(PROVA){const s=SCENE_[MENU.value];if(s&&s[3])return s[3];if(!po)return ''}return (meteoVale(po)||{}).m||''};
-function ridisegna(){if(GIRO)return;if(!PROVA)[G,ORA]=adesso();const mt=meteoGiusto(),cambia=mt!=METEO;METEO=mt;if(cambia)temporale();orologi();const m=Q1.mostra(G,ORA),s=CASA.nextElementSibling&&CASA.nextElementSibling.querySelector('small'),x=meteoT(G,ORA);icona();
+function ridisegna(){if(GIRO)return;if(!PROVA)[G,ORA]=adesso();const mt=meteoGiusto(),cambia=mt!=METEO;METEO=mt;if(cambia)temporale();orologi();const m=Q1.mostra(G,ORA),s=CASA.nextElementSibling&&CASA.nextElementSibling.querySelector('small'),x0=meteoT(G,ORA),x=x0&&x0+inArrivo();icona();
  if(s&&CASA.isConnected){const po=x&&postoDi(G,ORA),t=`${Maiu(lungo(G))}, ${oraT(ORA)} · ${x&&!po?x+' · ':''}${m.tx}`;s.textContent=t;if(po){s.append(' ');s.insertAdjacentHTML('beforeend',`<span class="sv-fuori">${TARGA(po)} ${x}</span>`)}}
  riga();
  if(m.tx!=ultimo){if(ultimo&&!PROVA&&CASA.isConnected&&!document.hidden&&['Si entra!','Intervallo!','Si esce!'].includes(m.tx)){SUONI.campana();rintocca()}ultimo=m.tx}
  if(Q2&&Q2.g==G&&Q2.el.isConnected&&!PROVA)giornoQ2(G)}
-/* il tempo vero sopra la scuola e, nei giorni di gita, nel posto della gita: Open-Meteo, solo le coordinate del posto. Mai aspettarlo: vale l'ultimo (fino a 3 ore), se no il tempo di stagione. Mai neve finta */
+/* 14.57 (Rossana, 31/12, 13:59): IL METEO DI GOOGLE. Lo chiede lo script una volta per tutti (azione meteo): il tempo di adesso ogni 15 minuti, le ore dopo ogni ora.
+   Google permette di tenerlo al massimo un'ora: poi si cancella anche da qui. Se manca, Open-Meteo come prima. Mai aspettarlo: se non c'e' vale il tempo di stagione. Mai neve finta */
 /* 14.46 (Rossana, 30/12, 08:35): Open-Meteo dice 0 sereno, 1 quasi sereno, 2 in parte nuvoloso, 3 coperto: 2 = «poco nuvoloso», 3 = «molto nuvoloso» */
 const METEO_DI=c=>c<=1?'sole':c==2?'poco':c==3?'nuvole':c==45||c==48?'nebbia':c>=95?'temporale':c>=71&&c<=77||c==85||c==86?'neve':[51,53,55,56,61,66,80].includes(c)?'pioggerella':c>=51?'pioggia':'';
-const chiaveM=po=>'app4a_meteo'+(po?'_'+po:'');
-function meteoVale(po=''){try{const m=JSON.parse(leggiL(chiaveM(po))||'null');return m&&Date.now()-m.t<108e5?m:null}catch(e){return null}}
+const chiaveM=po=>'app4a_meteoG'+(po?'_'+po:''),UNORA=36e5;try{for(const k of Object.keys(localStorage))if(/^app4a_meteo(_|$)/.test(k))localStorage.removeItem(k)}catch(e){}
+function meteoVale(po=''){try{const k=chiaveM(po),m=JSON.parse(leggiL(k)||'null');if(!m)return null;const o=Date.now(),v=t=>o-t<UNORA&&o-t>-6e4;if(!v(m.t))m.m='';if(!v(m.to)){m.ore=[];m.gradi=[]}if(m.m||m.ore.length)return m;localStorage.removeItem(k);return null}catch(e){return null}}
 const meteoVolo={},meteoNo={};
 /* nei giorni di gita si chiede anche il tempo del posto, gia' dalla mattina: all'arrivo e' pronto */
 function meteo(){if(meteoGiusto()!=METEO)ridisegna();if(document.hidden||navigator.onLine===false)return;const gg=ORA>=SERA?[G,domani(G)]:[G];for(const po of new Set(['',...gg.flatMap(g=>(evDi(g)?.w||[]).map(w=>w[2][0]=='luogo'&&LUOGHI[w[2][1].d]?w[2][1].d:''))]))meteoChiedi(po)}
-function meteoChiedi(po){const m=meteoVale(po);if(meteoVolo[po]||m&&Date.now()-m.t<9e5)return;meteoVolo[po]=1;const ab=new AbortController(),t=setTimeout(()=>ab.abort(),8000),[la,lo]=LUOGHI[po];
- fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code&hourly=weather_code,temperature_2m&forecast_days=2&timezone=Europe%2FRome`,{signal:ab.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j&&j.current&&j.current.weather_code;if(typeof c!='number')throw 0;const H=j.hourly||{};scriviL(chiaveM(po),JSON.stringify({m:METEO_DI(c),t:Date.now(),da:(H.time||[])[0]?.slice(0,10),ore:(H.weather_code||[]).map(c=>typeof c=='number'?METEO_DI(c):''),gradi:H.temperature_2m||[]}));meteoNo[po]=0;icona(1);if(GIRO)barraF(GIRO);if(meteoGiusto()!=METEO)ridisegna();else riga();return 6e4}).catch(()=>{meteoNo[po]=1;riga();return 9e5}).then(q=>{clearTimeout(t);setTimeout(()=>{meteoVolo[po]=0},q)})}
+function meteoChiedi(po){const m=meteoVale(po),o=Date.now();if(meteoVolo[po]||m&&m.m&&m.ore.length&&o-m.r<9e5&&o-m.to<33e5)return;meteoVolo[po]=1;
+ meteoScript(po).catch(()=>({})).then(d=>d.m&&d.ore?d:meteoOpen(po).then(a=>({...a,...d}),()=>d)).then(d=>{if(!d.m&&!d.ore)throw 0;scriviL(chiaveM(po),JSON.stringify({m:'',t:0,ore:[],gradi:[],to:0,da:'',...d,r:Date.now()}));
+  meteoNo[po]=d.ore?0:1;icona(1);if(GIRO)barraF(GIRO);if(meteoGiusto()!=METEO)ridisegna();else riga();fonte();return 6e4}).catch(()=>{meteoNo[po]=1;riga();return 9e5}).then(q=>setTimeout(()=>{meteoVolo[po]=0},q))}
+const entro=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(no,ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+/* dallo script: eta = quanti secondi fa lo script l'ha avuto da Google */
+const meteoScript=po=>entro(P.chiama('meteo',{posto:po}),12000).then(r=>{const o=Date.now(),a=r.ora,b=r.ore,d={};if(a&&a.m)Object.assign(d,{m:a.m,t:o-a.eta*1000,f:a.f});if(b&&b.ore)Object.assign(d,{ore:b.ore,gradi:b.gradi,da:b.da,to:o-b.eta*1000,fo:b.f});return d});
+const meteoOpen=po=>{const ab=new AbortController(),t=setTimeout(()=>ab.abort(),8000),[la,lo]=LUOGHI[po];
+ return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code&hourly=weather_code,temperature_2m&forecast_days=2&timezone=Europe%2FRome`,{signal:ab.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j&&j.current&&j.current.weather_code;if(typeof c!='number')throw 0;const H=j.hourly||{},o=Date.now();return {m:METEO_DI(c),t:o,f:'open',ore:(H.weather_code||[]).map(c=>typeof c=='number'?METEO_DI(c):''),gradi:H.temperature_2m||[],da:(H.time||[])[0]?.slice(0,10),to:o,fo:'open'}}).finally(()=>clearTimeout(t))};
+/* 14.57: adesso non piove, ma le previsioni danno pioggia entro circa 3 ore */
+function inArrivo(){if(PROVA||TEMPO.value||!METEO||PIOVE(METEO)||METEO=='neve')return '';const f=nuovoF(),d=meteoVale(postoDi(G,ORA));if(!d||!d.ore.length)return '';const l=[d.ore[Math.floor(indF(d,f,ORA))]];for(let k=1;k<=3;k++){const x=Math.floor(ORA)+k;if(x<f.a)l.push(previsto(f,x)?.m)}return l.includes('temporale')?' · temporale in arrivo':l.some(m=>m&&PIOVE(m))?' · pioggia in arrivo':''}
+/* da dove arrivano i dati: Google chiede di scriverlo accanto al meteo */
+function fonte(){const v=new Set();for(const po in LUOGHI){const d=meteoVale(po);if(d){if(d.m)v.add(d.f);if(d.ore.length)v.add(d.fo)}}const h=[v.has('google')&&'Fonte: include dati meteo di Google',v.has('aeroporto')&&'osservazioni degli aeroporti di Roma (aviationweather.gov)',v.has('open')&&'<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>'].filter(Boolean).join(' · ');
+ for(const n of document.querySelectorAll('.sv-nota'))if(n.dataset.h!=h){n.dataset.h=h;n.innerHTML=h&&!v.has('google')?'Meteo: '+h:h}}
 /* ===== 13.85: toccando un ricordo si apre la scena di quel giorno (Rossana, 24/12, 20:58: «clicco sopra e non vedo nulla») =====
    Stesso ordine di RIC: [ora, scena, com'è fatta, scritta]. Niente meteo: vale il tempo di stagione */
 const RIC_SCENE=[[8.8,'luogo',{d:'ponte'},'Il ponte d’onore: benvenuti!'],[11.2,'atrio',{ev:'nonni'},'I nonni in cortile con i bambini'],[11.2,'luogo',{d:'cappella'},'Tutti insieme in cappella, a inizio anno'],[12,'luogo',{d:'perugia'},'Tutti davanti alla Fontana Maggiore'],[11,'luogo',{d:'planetario'},'Sotto le stelle, con il naso all’insù'],[9.2,'atrio',{ev:'foto'},'Sorridete! La foto di Natale'],[14.4,'teatro',{t:'gian'},'A teatro: il Natale di Gian Burrasca'],[17.3,'atrio',{ev:'mercatini'},'I mercatini di Natale'],[16.8,'teatro',{t:'natale',genitori:1},'Sul palco, davanti a tutti'],[17.4,'palestra',{co:'ritmica'},'La lezione aperta, in palestra'],[11,'luogo',{d:'frascati'},'Esperimenti di fisica, che capelli!'],[11,'luogo',{d:'matera'},'A Matera, tra i Sassi'],[12.3,'atrio',{ev:'fine'},'Ultimo giorno: evviva!']];
@@ -925,7 +937,7 @@ MENU.onchange=()=>{filmChiudi();if(MENU.value=='m'){MENU.value='';const im=docum
    Le ore dopo la mezzanotte continuano: 32 = le 8 di domani. Senza previsioni non si scrive nessun tempo (mai inventato) */
 const SERA=17,CINQUE=1/12,domani=g=>{const d=dt(g);d.setDate(d.getDate()+1);return iso(d)};
 const FT=document.createElement('div');FT.className='sv-riga';FT.innerHTML='<button type="button" class="sv-meteo"></button>';
-const FB=document.createElement('div');FB.className='sv-tenda';FB.innerHTML=`<div><div class="sv-ore"><div class="sv-dida2"><b><i class="o"></i><em></em></b><div><span class="c"></span><small></small></div></div><div class="sv-via" hidden></div><div class="sv-pista"><div class="sv-tempi"></div><div class="sv-dom"></div><div class="sv-ago"></div><input type="range" step="any" aria-label="Ora della giornata"></div><div class="sv-num"></div></div></div>`;
+const FB=document.createElement('div');FB.className='sv-tenda';FB.innerHTML=`<div><div class="sv-ore"><div class="sv-dida2"><b><i class="o"></i><em></em></b><div><span class="c"></span><small></small></div></div><div class="sv-via" hidden></div><div class="sv-pista"><div class="sv-tempi"></div><div class="sv-dom"></div><div class="sv-ago"></div><input type="range" step="any" aria-label="Ora della giornata"></div><div class="sv-num"></div><p class="sv-nota"></p></div></div>`;
 CASA.append(FT,FB);
 const FM=FT.firstElementChild,fq=x=>FB.querySelector(x),FC=fq('input'),apertaF=()=>FB.classList.contains('su');
 let fV=false,fP=[],fR=0,fU=0,fK=0,fN=0,fD=false,fA=0;
@@ -1025,7 +1037,8 @@ FC.onkeydown=e=>{const d={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.
 /* ===== agganci ===== */
 function casa(col){const sal=col.querySelector(':scope > .saluto');if(!sal)return;const v=col.querySelector(':scope > .sv-posto');if(v)v.remove();col.insertBefore(CASA,sal);{const q=getComputedStyle(document.getElementById('contenuto'));CASA.style.margin=innerWidth<900?`-${q.paddingTop} -${q.paddingRight} 0 -${q.paddingLeft}`:''}
  if(P.prova&&P.adminVero())sal.after(MENU,TEMPO);
- if(!col.querySelector('.sv-nota')){const n=document.createElement('p');n.className='sv-nota';n.innerHTML='Meteo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>';col.append(n)}
+ if(!col.querySelector(':scope > .sv-nota')){const n=document.createElement('p');n.className='sv-nota';col.append(n)}
+ fonte();
  ridisegna();meteo()}
 let datiU=null,prima=true;
 function dati(){const s=P.STATO,p=s.documenti;if(p&&p!==datiU){datiU=p;p.then(d=>{if(p!==P.STATO.documenti||!d||d.errore)return;try{leggiCal(d);leggiOrario(s.orarioSalvato||d.orario||P.orario())}catch(e){}ridisegna();if(Q1.el.isConnected)meteo()},()=>{})}}
