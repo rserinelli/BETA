@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.69 BETA · 1 gennaio 2027 (Rossana, 10:06: «devo poter aggiungere n allegati»): ALLEGATI SENZA LIMITE per ogni spesa e versamento, anche più file insieme con «PDF o foto»; la graffetta dice quanti sono. Serve lo script 14.69. -->
 <!-- pagina 14.67 BETA · 1 gennaio 2027 (Rossana, 09:34 e 09:42): MOVIMENTI DEL FONDO CASSA, il menu «Entrate e uscite / Solo entrate / Solo uscite» accanto a «Tutti / Solo di …», e FINO A DUE ALLEGATI per ogni spesa e per ogni versamento (graffetta con il 2). Serve lo script 14.67 (Codice e Contabilita). -->
 <!-- pagina 14.53 BETA · 30 dicembre 2026 (Rossana, 10:35-10:43): nelle «Novità!» ogni riga porta al suo «?», che si agita: «La scuola è viva» a quello delle Impostazioni, «Accendi le notifiche» a quello delle notifiche; testi delle schermate: che cosa arriva con le notifiche, «Appuntamento» e «Da fare» nel calendario, «Non aderiamo». index.html e scuola/novita.js. «Novità!» non cambia. Script invariato. -->
 <!-- pagina 14.51 BETA · 30 dicembre 2026 (Rossana, 10:14 e 10:19): GESTIONE ACCESSI, ORDINE PER ULTIMO ACCESSO: in «Tutti gli accessi» le pillole «Per alunno» (come prima) e «Ultimo accesso», famiglie, scuola e ospiti insieme. Solo index.html. «Novità!» non cambia. Script invariato. -->
@@ -4331,7 +4332,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.67', SCRIPT_NECESSARIO = '14.67';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.69', SCRIPT_NECESSARIO = '14.69';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -6289,7 +6290,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var admin12 = ctNuovo(a);
       visibili.forEach(function (t) {
         var rg = el('span', {}, [t.ragione || '—', t.prenotato ? el('span', { classe: 'pren', testo: 'PRENOTATO' }) : null,   // v12.35
-          t.ricevuta ? el('button', { type: 'button', classe: 'clip' + (t.ricevuta2 ? ' due' : ''), 'aria-label': t.ricevuta2 ? '2 allegati' : 'Ricevuta', onclick: function (e) { e.stopPropagation(); apriRicevute(t); } }, [ctIcona(P_CLIP, 15), t.ricevuta2 ? el('b', { testo: '2' }) : null]) : null,
+          t.ricevuta ? el('button', { type: 'button', classe: 'clip' + (ricIds(t).length > 1 ? ' due' : ''), 'aria-label': ricIds(t).length > 1 ? ricIds(t).length + ' allegati' : 'Ricevuta', onclick: function (e) { e.stopPropagation(); apriRicevute(t); } }, [ctIcona(P_CLIP, 15), ricIds(t).length > 1 ? el('b', { testo: String(ricIds(t).length) }) : null]) : null,
           admin12 && t.id && t.tipo !== 'Saldo anno precedente' ? el('button', { type: 'button', classe: 'ct2-matita', 'aria-label': 'Modifica ' + (t.ragione || ''), onclick: function (e) { e.stopPropagation(); ctApri(t.id); } }, [ctIcona(MD_ICO_MATITA, 15)]) : null]);   // v12.37: matita dorata, la riga non si tocca più
         var rr = riga('', dataCorta(t.data) || '—', rg, t.nota, imp(t.quota, 'al'), imp(t.classe, 'cl'));
         if (!admin12 && t.ricevuta) { rr.classList.add('tocca-ric'); rr.addEventListener('click', function () { apriRicevute(t); }); }
@@ -6320,15 +6321,17 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       return Object.assign(n, STATO.ricCaricate || {});
     });
   }
-  /** La graffetta: con un allegato si apre subito, con due si sceglie. */
+  /** v14.69: tutti gli ID degli allegati di un movimento (uno script di prima manda solo ricevuta e ricevuta2). */
+  function ricIds(t) { return Array.isArray(t.allegati) ? t.allegati : [t.ricevuta, t.ricevuta2].filter(Boolean); }
+  /** La graffetta: con un allegato si apre subito, con più di uno si sceglie. */
   function apriRicevute(t) {
     var titolo = 'Ricevuta · ' + (t.ragione || '');
-    if (!t.ricevuta2) { apriFile({ id: t.ricevuta, titolo: titolo }); return; }
+    if (ricIds(t).length < 2) { apriFile({ id: t.ricevuta, titolo: titolo }); return; }
     var y = foglioFile([el('h3', { testo: t.ragione || 'Allegati' })]), box = el('div');
     y.pannello.appendChild(box);
     function voci(nomi) {
       box.innerHTML = '';
-      [t.ricevuta, t.ricevuta2].forEach(function (id, i) {
+      ricIds(t).forEach(function (id, i) {
         var nome = nomi[id] || 'Allegato ' + (i + 1);
         box.appendChild(el('button', { type: 'button', classe: 'ct2-rich chiara', onclick: function () { apriFile({ id: id, titolo: nome }); } }, [ctIcona(P_CLIP, 18), el('span', { classe: 'tx' }, [el('b', { testo: nome })])]));
       });
@@ -6532,40 +6535,46 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return v;
   }
 
-  /** v14.67: il riquadro «Allegati» di spese e versamenti, al massimo due. dati() = { data, cosa } per il nome del file.
-   *  Ritorna ids() = «id1 id2» come nella casella del foglio, e carica() = c'è un caricamento in corso. */
+  /** v14.67: il riquadro «Allegati» di spese e versamenti, quanti se ne vogliono (v14.69). dati() = { data, cosa } per il nome del file.
+   *  Ritorna ids() = «id1 id2 id3…» come nella casella del foglio, e carica() = c'è un caricamento in corso. */
   function ctAllegati(p, mv, dati) {
-    var lista = String((mv && mv.file) || '').split(/\s+/).filter(String).slice(0, 2).map(function (id, i) { return { id: id, nome: i ? 'Allegato 2' : 'Ricevuta' }; });
+    var lista = String((mv && mv.file) || '').split(/\s+/).filter(String).map(function (id, i) { return { id: id, nome: i ? 'Allegato ' + (i + 1) : 'Ricevuta' }; });
     var scegli = !lista.length, occupato = false, box = el('div', { classe: 'ct2-campo ct2-allegati' });
     p.appendChild(box);
-    function metti(id, nome) { if (lista.length < 2 && !lista.some(function (f) { return f.id === id; })) lista.push({ id: id, nome: nome }); scegli = false; disegna(); }
+    function metti(id, nome) { if (!lista.some(function (f) { return f.id === id; })) lista.push({ id: id, nome: nome }); scegli = false; disegna(); }
     function disegna() {
       box.innerHTML = '';
-      box.appendChild(el('span', { classe: 'ct2-et', testo: 'Allegati · ' + lista.length + ' di 2' }));
+      box.appendChild(el('span', { classe: 'ct2-et', testo: 'Allegati' + (lista.length ? ' · ' + lista.length : '') }));
       lista.forEach(function (f, i) {
         box.appendChild(el('div', { classe: 'ct2-file' }, [ctIcona(P_CLIP, 18), el('span', { classe: 'tx' }, [el('b', { testo: f.nome }), el('small', { testo: 'Lo vedono tutte le famiglie' })]),
           el('button', { type: 'button', classe: 'ct2-meno tondo', 'aria-label': 'Togli ' + f.nome, onclick: function () { if (occupato) return; lista.splice(i, 1); scegli = !lista.length; disegna(); } }, [ctIcona(P_MENO, 16)])]));
       });
-      if (lista.length > 1) return;
-      if (!scegli) { box.appendChild(el('button', { type: 'button', classe: 'ct2-secondo', onclick: function () { scegli = true; disegna(); } }, [ctIcona(P_PIU, 15), 'Secondo allegato'])); return; }
+      if (!scegli) { box.appendChild(el('button', { type: 'button', classe: 'ct2-secondo', onclick: function () { scegli = true; disegna(); } }, [ctIcona(P_PIU, 15), 'Altro allegato'])); return; }
       var foto = el('input', { type: 'file', accept: 'image/*', capture: 'environment', classe: 'nascosto' });
-      var pdf = el('input', { type: 'file', accept: 'image/*,application/pdf', classe: 'nascosto' });
+      var pdf = el('input', { type: 'file', accept: 'image/*,application/pdf', multiple: 'multiple', classe: 'nascosto' });   // v14.69: anche più file insieme
       var stato = el('small', { classe: 'ct2-ris' });
-      function carica(inp) {
-        var f = inp.files && inp.files[0];
-        if (!f || occupato) return;
+      function carica(inp) {                                             // v14.69: uno dopo l'altro; se uno non va, gli altri caricati restano
+        var file = [].slice.call(inp.files || []);
+        if (!file.length || occupato) return;
         occupato = true;
-        stato.textContent = 'Carico l’allegato…';
-        var x = dati(), titolo = 'Ricevuta ' + x.cosa + (lista.length ? ' 2' : '');
-        ctLeggiFile(f).then(function (b64) {
-          return chiama('ricevutaCarica', { dati: b64, mime: f.type || 'application/octet-stream', nome: f.name, data: x.data || oggiISO(), titolo: titolo });
-        }).then(function (r) {
-          occupato = false;
-          if (r && r.ok && r.file) {
-            STATO.ricCaricate = STATO.ricCaricate || {}; STATO.ricCaricate[r.file.id] = r.file.titolo || titolo;
-            metti(r.file.id, r.file.titolo || titolo);
-          } else { stato.textContent = ''; ctErrore(r); }
-        }, function () { occupato = false; stato.textContent = ''; toast('Caricamento non riuscito: riprova.'); });
+        var k = 0, avviso = null;
+        function finito() { occupato = false; if (!lista.length) scegli = true; disegna(); if (avviso) avviso(); }
+        function prossimo() {
+          if (k >= file.length) { finito(); return; }
+          var f = file[k++], x = dati(), base = 'Ricevuta ' + x.cosa, n = lista.length + 1, titolo = n > 1 ? base + ' ' + n : base;
+          while (lista.some(function (y) { return y.nome === titolo; })) titolo = base + ' ' + (++n);
+          stato.textContent = file.length > 1 ? 'Carico ' + k + ' di ' + file.length + '…' : 'Carico l’allegato…';
+          ctLeggiFile(f).then(function (b64) {
+            return chiama('ricevutaCarica', { dati: b64, mime: f.type || 'application/octet-stream', nome: f.name, data: x.data || oggiISO(), titolo: titolo });
+          }).then(function (r) {
+            if (r && r.ok && r.file) {
+              STATO.ricCaricate = STATO.ricCaricate || {}; STATO.ricCaricate[r.file.id] = r.file.titolo || titolo;
+              lista.push({ id: r.file.id, nome: r.file.titolo || titolo }); scegli = false;
+            } else avviso = function () { ctErrore(r); };
+            prossimo();
+          }, function () { avviso = function () { toast('Caricamento non riuscito: riprova.'); }; prossimo(); });
+        }
+        prossimo();
       }
       foto.addEventListener('change', function () { carica(foto); });
       pdf.addEventListener('change', function () { carica(pdf); });
@@ -6747,7 +6756,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var c = quote();
       salva.disabled = true;
       chiama('spesaSalva', { id: mv ? mv.id : '', data: iData.value, descrizione: iDesc.value.trim(), tipologia: s.tip, ricevuta: Math.abs(c.ric),
-        formula: /^=/.test(iRic.value.trim()) ? iRic.value.trim() : '', nota: iNota.value.trim(), file: alleg.ids(), aMano: Object.keys(s.fisse).length > 0,
+        formula: /^=/.test(iRic.value.trim()) ? iRic.value.trim() : '', nota: iNota.value.trim(), file: alleg.ids(), tuttiFile: true, aMano: Object.keys(s.fisse).length > 0,
         quote: Object.keys(c.q).map(function (k) { var t = s.fisse[k] !== undefined ? String(s.fisse[k]).trim() : ''; return { alunno: k, quota: c.q[k], op: /^=/.test(t) ? t : '' }; }) }).then(function (r) {
         salva.disabled = false;
         if (r.ok) { x.chiudi(); ctDopo(mv ? 'Spesa modificata' : 'Spesa salvata'); } else ctErrore(r);
@@ -6828,7 +6837,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (alleg.carica()) { mancaV.textContent = 'Aspetta: sto caricando l’allegato'; return; }
       if (!salva.pronto) { mancaV.textContent = 'Manca: ' + [!iData.value ? 'data' : '', !iDesc.value.trim() ? 'descrizione' : '', 'almeno un importo giusto'].filter(String).join(', '); return; }
       salva.disabled = true;
-      chiama('versamentoSalva', { id: mv ? mv.id : '', file: alleg.ids(), data: iData.value, descrizione: iDesc.value.trim(), nota: iNota.value.trim(),
+      chiama('versamentoSalva', { id: mv ? mv.id : '', file: alleg.ids(), tuttiFile: true, data: iData.value, descrizione: iDesc.value.trim(), nota: iNota.value.trim(),
         importi: Object.keys(pill).map(function (id) { var t = String(importi[id] || '').trim(); return { alunno: id, importo: t ? ctFormula(t) : 0, op: /^=/.test(t) ? t : '' }; }).filter(function (q) { return q.importo > 0; }) })
         .then(function (r) {
           salva.disabled = false;
