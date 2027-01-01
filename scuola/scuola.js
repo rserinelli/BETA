@@ -888,7 +888,7 @@ function ridisegna(){if(GIRO)return;if(!PROVA)[G,ORA]=adesso();const mt=meteoGiu
 /* 14.46 (Rossana, 30/12, 08:35): Open-Meteo dice 0 sereno, 1 quasi sereno, 2 in parte nuvoloso, 3 coperto: 2 = «poco nuvoloso», 3 = «molto nuvoloso» */
 const METEO_DI=c=>c<=1?'sole':c==2?'poco':c==3?'nuvole':c==45||c==48?'nebbia':c>=95?'temporale':c>=71&&c<=77||c==85||c==86?'neve':[51,53,55,56,61,66,80].includes(c)?'pioggerella':c>=51?'pioggia':'';
 const chiaveM=po=>'app4a_meteoG'+(po?'_'+po:''),UNORA=36e5;try{for(const k of Object.keys(localStorage))if(/^app4a_meteo(_|$)/.test(k))localStorage.removeItem(k)}catch(e){}
-function meteoVale(po=''){try{const k=chiaveM(po),m=JSON.parse(leggiL(k)||'null');if(!m)return null;const o=Date.now(),v=t=>o-t<UNORA&&o-t>-6e4;if(!v(m.t))m.m='';if(!v(m.to)){m.ore=[];m.gradi=[]}if(m.m||m.ore.length)return m;localStorage.removeItem(k);return null}catch(e){return null}}
+function meteoVale(po=''){try{const k=chiaveM(po),m=JSON.parse(leggiL(k)||'null');if(!m)return null;const o=Date.now(),v=t=>o-t<UNORA&&o-t>-6e4;if(!v(m.t))m.m='';if(!v(m.to)){m.ore=[];m.gradi=[];m.prob=[];m.vento=[]}if(m.m||m.ore.length)return m;localStorage.removeItem(k);return null}catch(e){return null}}
 const meteoVolo={},meteoNo={};
 /* nei giorni di gita si chiede anche il tempo del posto, gia' dalla mattina: all'arrivo e' pronto */
 function meteo(){if(meteoGiusto()!=METEO)ridisegna();if(document.hidden||navigator.onLine===false)return;const gg=ORA>=SERA?[G,domani(G)]:[G];for(const po of new Set(['',...gg.flatMap(g=>(evDi(g)?.w||[]).map(w=>w[2][0]=='luogo'&&LUOGHI[w[2][1].d]?w[2][1].d:''))]))meteoChiedi(po)}
@@ -897,7 +897,7 @@ function meteoChiedi(po){const m=meteoVale(po),o=Date.now();if(meteoVolo[po]||m&
   meteoNo[po]=d.ore?0:1;icona(1);if(GIRO)barraF(GIRO);if(meteoGiusto()!=METEO)ridisegna();else riga();fonte();return 6e4}).catch(()=>{meteoNo[po]=1;riga();return 9e5}).then(q=>setTimeout(()=>{meteoVolo[po]=0},q))}
 const entro=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(no,ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
 /* dallo script: eta = quanti secondi fa lo script l'ha avuto da Google */
-const meteoScript=po=>entro(P.chiama('meteo',{posto:po}),12000).then(r=>{const o=Date.now(),a=r.ora,b=r.ore,d={};if(a&&a.m)Object.assign(d,{m:a.m,t:o-a.eta*1000,f:a.f});if(b&&b.ore)Object.assign(d,{ore:b.ore,gradi:b.gradi,da:b.da,to:o-b.eta*1000,fo:b.f});return d});
+const meteoScript=po=>entro(P.chiama('meteo',{posto:po}),12000).then(r=>{const o=Date.now(),a=r.ora,b=r.ore,d={};if(a&&a.m)Object.assign(d,{m:a.m,t:o-a.eta*1000,f:a.f});if(b&&b.ore)Object.assign(d,{ore:b.ore,gradi:b.gradi,prob:b.prob||[],vento:b.vento||[],da:b.da,to:o-b.eta*1000,fo:b.f});return d});
 const meteoOpen=po=>{const ab=new AbortController(),t=setTimeout(()=>ab.abort(),8000),[la,lo]=LUOGHI[po];
  return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code&hourly=weather_code,temperature_2m&forecast_days=2&timezone=Europe%2FRome`,{signal:ab.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j&&j.current&&j.current.weather_code;if(typeof c!='number')throw 0;const H=j.hourly||{},o=Date.now();return {m:METEO_DI(c),t:o,f:'open',ore:(H.weather_code||[]).map(c=>typeof c=='number'?METEO_DI(c):''),gradi:H.temperature_2m||[],da:(H.time||[])[0]?.slice(0,10),to:o,fo:'open'}}).finally(()=>clearTimeout(t))};
 /* 14.57: adesso non piove, ma le previsioni danno pioggia entro circa 3 ore */
@@ -938,7 +938,7 @@ MENU.onchange=()=>{filmChiudi();if(MENU.value=='m'){MENU.value='';const im=docum
    Le ore dopo la mezzanotte continuano: 32 = le 8 di domani. Senza previsioni non si scrive nessun tempo (mai inventato) */
 const SERA=17,CINQUE=1/12,domani=g=>{const d=dt(g);d.setDate(d.getDate()+1);return iso(d)};
 const FT=document.createElement('div');FT.className='sv-riga';FT.innerHTML='<button type="button" class="sv-meteo"></button>';
-const FB=document.createElement('div');FB.className='sv-tenda';FB.innerHTML=`<div><div class="sv-ore"><div class="sv-dida2"><b><i class="o"></i><em></em></b><div><span class="c"></span><small></small></div></div><div class="sv-via" hidden></div><div class="sv-pista"><div class="sv-tempi"></div><div class="sv-dom"></div><div class="sv-ago"></div><input type="range" step="any" aria-label="Ora della giornata"></div><div class="sv-num"></div><p class="sv-nota"></p></div></div>`;
+const FB=document.createElement('div');FB.className='sv-tenda';FB.innerHTML=`<div><div class="sv-ore"><div class="sv-dida2"><b><i class="o"></i><em></em></b><div><span class="c"></span><small></small><span class="vn"></span></div></div><div class="sv-via" hidden></div><div class="sv-pista"><div class="sv-tempi"></div><div class="sv-dom"></div><div class="sv-ago"></div><input type="range" step="any" aria-label="Ora della giornata"></div><div class="sv-num"></div><p class="sv-nota"></p></div></div>`;
 CASA.append(FT,FB);
 const FM=FT.firstElementChild,fq=x=>FB.querySelector(x),FC=fq('input'),apertaF=()=>FB.classList.contains('su');
 let fV=false,fP=[],fR=0,fU=0,fK=0,fN=0,fD=false,fA=0;
@@ -947,7 +947,13 @@ const giornoF=(f,x)=>x>=24&&f.g2?f.g2:f.g,oraF=x=>x>=48?23.99:x>=24?x-24:x;
 /* la previsione del punto x: il tempo e i gradi del posto dove si trova la classe. null = non si sa */
 function previsto(f,x){const g=giornoF(f,x),h=oraF(x),po=postoDi(g,h);if(TEMPO.value)return {m:TEMPO.value,po};const d=meteoVale(po);if(!d)return null;
  if(!f.prova&&!po&&x<Math.floor(f.da)+1&&d.m)return {m:d.m,c:gradiF(d,f,x),po};
- const i=indF(d,f,x),m=d.ore&&d.ore[Math.floor(i)];return m?{m,c:gradiF(d,f,x),po}:null}
+ const i=indF(d,f,x),m=d.ore&&d.ore[Math.floor(i)];return m?{m,c:gradiF(d,f,x),po,pr:(d.prob||[])[Math.floor(i)]}:null}
+/* 14.73 (Rossana, 1/1, 14:11): previsto asciutto ma la pioggia è possibile (dal 20%): la probabilità si scrive accanto */
+const forseP=p=>p&&p.pr>=20&&!PIOVE(p.m)&&p.m!='neve'?` (pioggia ${Math.round(p.pr)}%)`:'';
+/* 14.73 (Rossana, 1/1, 14:23: «da noi al mattino chiedi che vento c'è»): IL VENTO. Il nome dice da dove viene, la freccia va dove va lui; forte da 39 km/h o con raffiche da 50 */
+const ROSA=['Tramontana','Grecale','Levante','Scirocco','Ostro','Libeccio','Ponente','Maestrale'];
+function ventoF(f,x){const d=meteoVale(postoDi(giornoF(f,x),oraF(x))),v=d&&(d.vento||[])[Math.floor(indF(d,f,x))];if(!v||v[1]==null||f.prova&&TEMPO.value)return null;if(v[1]<2)return {t:'Niente vento'};
+ return {g:v[0],forte:v[1]>=39||v[2]>=50,t:(v[0]==null?'Vento':ROSA[Math.round(v[0]/45)%8])+' · '+v[1]+' km/h'}}
 const indF=(d,f,x)=>x+(f.prova?Math.round((dt(adesso()[0])-dt(d.da||adesso()[0]))/864e5):Math.round((dt(f.g)-dt(d.da||f.g))/864e5))*24;
 const gradiF=(d,f,x)=>{const l=d.gradi||[],i=indF(d,f,x),a=l[Math.floor(i)],b=l[Math.floor(i)+1];return typeof a!='number'?null:Math.round(a+((typeof b=='number'?b:a)-a)*(i%1))};
 const GRIGI={poco:.16,nuvole:.55,pioggerella:.68,pioggia:.85,temporale:1,nebbia:.8,neve:.45};
@@ -985,8 +991,9 @@ function barraF(f){const runs=(fn)=>{const l=[];let i=0;for(let x=f.da;x<f.a-1e-
 function mostraF(x){const f=GIRO,y=Math.min(x,f.a-.01),g=giornoF(f,y),h=oraF(y),p=previsto(f,y),t=p?p.m:'',cambia=t!=METEO;f.x=x;f.o=h;METEO=t;FILM_GR=t?grigioF(f,y):null;let m;try{m=Q1.mostra(g,h)}finally{FILM_GR=null}if(cambia)temporale();
  const tx=h<5.75&&m.tx=='La scuola si sveglia'?'Buonanotte':m.tx,mt=t?meteoT(g,h):'',po=p&&p.po,gr=p&&p.c!=null?' · '+p.c+'°':'';
  fq('.o').textContent=x>=f.a?'24:00':oraT(h);fq('em').textContent=y>=24?'domani':'';fq('.c').textContent=tx;FB.classList.toggle('via',!!po);
- fq('small').innerHTML=po?TARGA(po):'';fq('small').append(mt?Maiu(mt)+gr:'');
- fq('.sv-ago').style.left=percF(f,x);FC.value=x;FC.setAttribute('aria-valuetext',[y>=24?'domani':'',oraT(h),tx,mt+(po?' '+LUOGHI[po][2]:'')].filter(Boolean).join(', '))}
+ fq('small').innerHTML=po?TARGA(po):'';fq('small').append(mt?Maiu(mt)+forseP(p)+gr:'');
+ const ve=ventoF(f,y);fq('.vn').className='vn'+(ve&&ve.forte?' forte':'');fq('.vn').innerHTML=ve?(ve.g==null?'':`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${ve.g+180}deg)"><path d="M12 2l7 9h-4.500v11h-5V11H5z"/></svg>`)+ve.t+(ve.forte?' · forte':''):'';
+ fq('.sv-ago').style.left=percF(f,x);FC.value=x;FC.setAttribute('aria-valuetext',[y>=24?'domani':'',oraT(h),tx,mt+forseP(p).replace('(','(probabilità di ')+(po?' '+LUOGHI[po][2]:''),ve?ve.t.replace(' · ',' ')+(ve.forte?' forte':''):''].filter(Boolean).join(', '))}
 /* 14.60 (Rossana, 31/12, 17:51): VELOCITA' COSTANTE, giorno e notte uguali: ogni ora dura LENTO secondi. Il tasto 1x / 1,5x / 2x / 3x (18:00) la cambia, come nei vocali di WhatsApp; il telefono ricorda la scelta */
 const LENTO=2.5,VELOCI=[1,1.5,2,3];let VEL=VELOCI.find(v=>v==leggiL('app4a_velFilm'))||1;
 const FQ=document.createElement('button');FQ.type='button';FQ.className='sv-vel';FT.append(FQ);

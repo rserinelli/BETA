@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.73 BETA · 1 gennaio 2027 (Rossana, 14:14 e 14:23): METEO, accanto al tempo la PROBABILITÀ DI PIOGGIA dal 20% e sotto IL VENTO con il nome, la freccia e i km/h (scuola/scuola.js, scuola/scuola.css). Serve lo script 14.73. -->
 <!-- pagina 14.69 BETA · 1 gennaio 2027 (Rossana, 10:06: «devo poter aggiungere n allegati»): ALLEGATI SENZA LIMITE per ogni spesa e versamento, anche più file insieme con «PDF o foto»; la graffetta dice quanti sono. Serve lo script 14.69. -->
 <!-- pagina 14.67 BETA · 1 gennaio 2027 (Rossana, 09:34 e 09:42): MOVIMENTI DEL FONDO CASSA, il menu «Entrate e uscite / Solo entrate / Solo uscite» accanto a «Tutti / Solo di …», e FINO A DUE ALLEGATI per ogni spesa e per ogni versamento (graffetta con il 2). Serve lo script 14.67 (Codice e Contabilita). -->
 <!-- pagina 14.53 BETA · 30 dicembre 2026 (Rossana, 10:35-10:43): nelle «Novità!» ogni riga porta al suo «?», che si agita: «La scuola è viva» a quello delle Impostazioni, «Accendi le notifiche» a quello delle notifiche; testi delle schermate: che cosa arriva con le notifiche, «Appuntamento» e «Da fare» nel calendario, «Non aderiamo». index.html e scuola/novita.js. «Novità!» non cambia. Script invariato. -->
@@ -4332,7 +4333,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.69', SCRIPT_NECESSARIO = '14.69';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.73', SCRIPT_NECESSARIO = '14.73';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
