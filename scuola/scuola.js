@@ -808,8 +808,8 @@ const STANZE={
   gente=P.map((p,i)=>`<svg x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" viewBox="0 0 220 255" preserveAspectRatio="none" overflow="hidden"><image class="vo-t vo-t${i}" href="scuola/img/voti-teste.webp" width="1320" height="765"/></svg>`).join(''),
   voti=T.map((t,i)=>`<g class="vo-x vo-v${i}" style="--dx:${(U[0]-t[0]).toFixed(2)}px"><g class="vo-y" style="--dy:${(U[1]-t[1]).toFixed(2)}px"><g transform="translate(${t})"><g class="vo-s"><svg x="-17" y="-17" width="34" height="34" viewBox="${N[i]=='si'?'2 2 111 107':'127 2 113 107'}" preserveAspectRatio="none"><image href="img/sezioni/sondaggi.webp" width="240" height="240"/></svg></g></g></g></g>`).join('');
   return `<clipPath id="vo%k"><path clip-rule="evenodd" d="M0 0H400V200H0zM44 ${U[1]+.9}L108 ${U[1]-1.1}V160H44z"/></clipPath>${gente}<g clip-path="url(#vo%k)">${voti}</g>`})()),
- /* conto digitale: i movimenti si accendono con la loro fetta della ciambella, poi la moneta cade nel salvadanaio */
- contabilita:camera('contabilita',[],[["uno",121.93,28.82,179.68,92.77],["due",131.02,61.35,168.72,76.91],["tre",140.37,59.74,157.75,95.19]],'',`<clipPath id="mo%k"><path d="M280 0H400V122.84L354.45 121.64L280 122.64z"/></clipPath><g clip-path="url(#mo%k)"><g class="soldo"><g transform="translate(354.45 114.64)"><ellipse rx="5.6" ry="6" fill="#f2c230" stroke="#8a5a10" stroke-width=".8"/><ellipse rx="3.7" ry="4" fill="#f9dc6c" stroke="#c9942a" stroke-width=".6"/><path d="M-3.800-2.200Q-2.500-4.700 .4-4.900" fill="none" stroke="#fff6cf" stroke-width="1" stroke-linecap="round"/></g></g></g>`),
+ /* conto digitale: i movimenti si accendono con la loro fetta della ciambella, poi la moneta cade nel salvadanaio. 14.64 (Rossana, 31/12): moneta in proporzione al maialino, quasi larga come la fessura */
+ contabilita:camera('contabilita',[],[["uno",121.93,28.82,179.68,92.77],["due",131.02,61.35,168.72,76.91],["tre",140.37,59.74,157.75,95.19]],'',`<clipPath id="mo%k"><path d="M280 0H400V112.5L368.9 117L360 118.700L351 120.700L345 122.200L280 123z"/></clipPath><g clip-path="url(#mo%k)"><g class="soldo"><g transform="translate(357 110.5) scale(1.75)"><ellipse rx="5.6" ry="6" fill="#f2c230" stroke="#8a5a10" stroke-width=".8"/><ellipse rx="3.7" ry="4" fill="#f9dc6c" stroke="#c9942a" stroke-width=".6"/><path d="M-3.800-2.200Q-2.500-4.700 .4-4.900" fill="none" stroke="#fff6cf" stroke-width="1" stroke-linecap="round"/></g></g></g>`),
  orario:o=>{const m=momento(G,ORA);return classe({...o,v:0,mat:m.k=='classe'?m.o.mat:'4a primaria'})},
  teatro:o=>teatro({...o,t:'recita'}),
  afterschool:o=>palestra({...o,ling:1,co:[2,4].includes(new Date(G+'T12:00').getDay())?'judo':'ritmica'}),
@@ -948,9 +948,9 @@ const giornoF=(f,x)=>x>=24&&f.g2?f.g2:f.g,oraF=x=>x>=48?23.99:x>=24?x-24:x;
 function previsto(f,x){const g=giornoF(f,x),h=oraF(x),po=postoDi(g,h);if(TEMPO.value)return {m:TEMPO.value,po};const d=meteoVale(po);if(!d)return null;
  if(!f.prova&&!po&&x<Math.floor(f.da)+1&&d.m)return {m:d.m,c:gradiF(d,f,x),po};
  const i=indF(d,f,x),m=d.ore&&d.ore[Math.floor(i)];return m?{m,c:gradiF(d,f,x),po,pr:(d.prob||[])[Math.floor(i)]}:null}
-/* 14.73 (Rossana, 1/1, 14:11): previsto asciutto ma la pioggia è possibile (dal 20%): la probabilità si scrive accanto */
+/* 14.72 (Rossana, 1/1, 14:11): previsto asciutto ma la pioggia è possibile (dal 20%): la probabilità si scrive accanto */
 const forseP=p=>p&&p.pr>=20&&!PIOVE(p.m)&&p.m!='neve'?` (pioggia ${Math.round(p.pr)}%)`:'';
-/* 14.73 (Rossana, 1/1, 14:23: «da noi al mattino chiedi che vento c'è»): IL VENTO. Il nome dice da dove viene, la freccia va dove va lui; forte da 39 km/h o con raffiche da 50 */
+/* 14.72 (Rossana, 1/1, 14:23: «da noi al mattino chiedi che vento c'è»): IL VENTO. Il nome dice da dove viene, la freccia va dove va lui; forte da 39 km/h o con raffiche da 50 */
 const ROSA=['Tramontana','Grecale','Levante','Scirocco','Ostro','Libeccio','Ponente','Maestrale'];
 function ventoF(f,x){const d=meteoVale(postoDi(giornoF(f,x),oraF(x))),v=d&&(d.vento||[])[Math.floor(indF(d,f,x))];if(!v||v[1]==null||f.prova&&TEMPO.value)return null;if(v[1]<2)return {t:'Niente vento'};
  return {g:v[0],forte:v[1]>=39||v[2]>=50,t:(v[0]==null?'Vento':ROSA[Math.round(v[0]/45)%8])+' · '+v[1]+' km/h'}}

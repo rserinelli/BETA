@@ -12,12 +12,12 @@ const mese=()=>{let h='';for(let i=0;i<35;i++){const n=i-3;h+=n<1||n>31?'<span><
 const sett=()=>['lun','mar','mer','gio','ven','sab','dom'].map((g,i)=>`<div class="nx-w"><b>${11+i}</b><span style="--c:${B}">${i?'':'<i class="nx-c"></i>Campo Scuola: modulo'}</span></div>`).join('');
 const PROG=[['12:30','Uscita senza mensa'],['13:00','Uscita con mensa'],['16:00','Rientro già vestiti'],['16:30','Spettacolo']];
 const CALENDARIO=[
- {t:6000,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il cerchietto: una cosa da fare. Senza cerchietto: un appuntamento.',
+ {t:6000,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il quadratino: una cosa da fare. Senza quadratino: un appuntamento.',
   v:()=>`<div class="nv-q"><h3>Appuntamento</h3>${riga(...TOR,'',0)}<h3 class="nx-h">Da fare</h3>${riga(...MOD,'',1)+riga(...CAP,'',2)}</div>`},
- {t:7500,h:'Fatto? Tocca il cerchietto',ps:'La spunta è solo vostra: ognuno ha le sue. È un promemoria, gli altri non la vedono.',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
-  v:()=>`<div class="nv-q"><h3>Da fare</h3>${riga(...CAP,'b')}${riga(...MOD,'a')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola: modulo</div><i class="nx-dito"></i></div>`},
+ {t:7500,h:'Fatto? Tocca il quadratino',ps:'La spunta è solo vostra: ognuno ha le sue. È un promemoria, gli altri non la vedono.',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
+  v:()=>`<div class="nv-q"><h3>Da fare</h3>${riga(...CAP,'b')}${riga(...MOD,'a')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f"><i class="nx-fq">${si}</i>Campo Scuola: modulo</div><i class="nx-dito"></i></div>`},
  {t:8500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne tutte le cose da fare di quell'evento. L'appuntamento resta, in grigio. Se cambiate idea, tutto torna.",
-  v:()=>`<div class="nv-q">${riga('apr',14,'Campo Scuola',B,0,'gita')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f">${si}Campo Scuola · non aderiamo</div><div class="nx-g">${riga('gen',11,'Campo Scuola: modulo',B,1)}<div class="nx-no"><b>Non aderiamo</b></div>${riga('gen',20,'Campo Scuola: caparra',R,1)}</div><i class="nx-dito"></i></div>`},
+  v:()=>`<div class="nv-q">${riga('apr',14,'Campo Scuola',B,0,'gita')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f"><i class="nx-fq no">–</i>Campo Scuola · non aderiamo</div><div class="nx-g">${riga('gen',11,'Campo Scuola: modulo',B,1)}<div class="nx-no"><b>Non aderiamo</b></div>${riga('gen',20,'Campo Scuola: caparra',R,1)}</div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Tanti orari, un appuntamento solo',p:'Toccate la giornata: dentro trovate tutto il programma, ora per ora.',
   v:()=>`<div class="nv-q"><div class="nx-r" style="--c:${B}"><span class="nx-d">gio<b>17</b></span><div class="nx-ev">Spettacolo di Natale<div class="nx-ap"><div>${PROG.map((x,i)=>`<div class="nx-pg" style="--i:${i}">${x[0]}<i></i><span>${x[1]}</span></div>`).join('')}</div></div></div></div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Quattro modi per guardarlo',p:"Ogni cosa da fare compare una volta sola, nell'ultimo giorno utile.",a:'Apri il calendario',
@@ -133,7 +133,7 @@ function novita(dove,fine,apri,quale,aiuto,punto){                              
 }
 const stile=document.createElement('style');stile.textContent=`/* righe del calendario, come nell'app */
 .nv .nx-r{display:grid;grid-template-columns:34px 38px minmax(0,1fr);gap:8px;align-items:center;height:64px}
-.nv .nx-ck{display:grid;place-items:center;width:30px;height:30px;border:2.5px solid var(--c);border-radius:50%;background:#fff;color:#fff}
+.nv .nx-ck{display:grid;place-items:center;width:30px;height:30px;border:2.5px solid var(--c);border-radius:8px;background:#fff;color:#c3ccd6}.nv .nx-fq{flex:none;display:grid;place-items:center;width:26px;height:26px;border:2px solid #1a73e8;border-radius:7px;background:#1a73e8;color:#fff;font-style:normal;font-weight:900}.nv .nx-fq.no{background:#fff;border-color:#9aa6b2;color:#9aa6b2}
 .nv .nx-d{text-align:center;font-size:12px;font-weight:800;line-height:1.1;color:var(--muted);text-transform:uppercase}
 .nv .nx-d b{display:block;font-size:20px;color:var(--ink)}
 .nv .nx-ev{padding:9px 10px 9px 12px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;font-size:15px;font-weight:800;line-height:1.25}
@@ -214,7 +214,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv .nx-vs>.nx-fine{opacity:1;animation:nvE .3s 4.8s backwards}
 .nv .nx-w{display:grid;grid-template-columns:30px 1fr;align-items:center;height:30px;border-top:1px solid var(--line);font-size:14px;font-weight:800}
 .nv .nx-w span{display:flex;align-items:center;gap:6px;font-size:13px}
-.nv .nx-c{display:inline-block;flex:none;width:12px;height:12px;border:2px solid var(--c);border-radius:50%;background:#fff}
+.nv .nx-c{display:inline-block;flex:none;width:12px;height:12px;border:2px solid var(--c);border-radius:3px;background:#fff}
 .nv .nx-m{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .nv .nx-m span{height:33px;border-radius:8px;text-align:center;font-size:13px;font-weight:800;line-height:18px;color:#5a6b80}
 .nv .nx-m .nx-vac{background:#f3e6f8}.nx-m .nx-on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #b8cde0}
@@ -343,7 +343,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 @keyframes nvS{from{opacity:0;transform:translateY(18px)}}
 @keyframes nvP{45%{transform:scale(1.25);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent)}}
 @keyframes nvA{0%,96%{opacity:1}100%{opacity:0}}
-@keyframes nvC{from{background:#fff}50%{transform:scale(1.18)}to{background:var(--c)}}
+@keyframes nvC{from{background:#fff}50%{transform:scale(1.18)}to{background:#1a73e8;border-color:#1a73e8;color:#fff}}
 @keyframes nvG{to{color:#8a96a3}}
 @keyframes nvT{from{stroke-dashoffset:24}}
 @keyframes nvSu{from{transform:translateY(64px)}}
